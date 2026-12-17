@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Value Pick</title>
+<meta name="theme-color" content="#0d1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Value Pick">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+  :root {
+    --bg: #0d1117; --card: #161b22; --line: #262d36; --text: #e6edf3;
+    --muted: #8b949e; --accent: #2ecc71; --accent-dim: #1b3b2a; --warn: #f0b429;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent; }
+  header { position: sticky; top: 0; z-index: 5; background: rgba(13,17,23,.94);
+    backdrop-filter: blur(8px); padding: calc(env(safe-area-inset-top) + 12px) 16px 10px;
+    border-bottom: 1px solid var(--line); }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -.3px; }
+  h1 span { color: var(--accent); }
+  #refresh { background: var(--card); color: var(--text); border: 1px solid var(--line);
+    border-radius: 20px; padding: 7px 14px; font-size: 14px; }
+  #refresh:active { transform: scale(.96); }
+  #updated { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 2px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; background: var(--card); border: 1px solid var(--line); color: var(--muted);
+    border-radius: 16px; padding: 5px 12px; font-size: 13px; }
+  .chip.on { background: var(--accent-dim); border-color: var(--accent); color: var(--text); }
+  main { padding: 6px 12px calc(env(safe-area-inset-bottom) + 24px); max-width: 640px; margin: 0 auto; }
+  .day { color: var(--muted); font-size: 13px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .6px; margin: 18px 4px 8px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 14px; margin-bottom: 10px; }
+  .card.past { opacity: .5; }
+  .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 12.5px; }
+  .match { font-weight: 600; font-size: 16px; margin: 4px 0 10px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .bet { font-size: 15px; }
+  .bet small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .odds { text-align: right; }
+  .odds b { font-size: 20px; }
+  .edge { display: inline-block; background: var(--accent-dim); color: var(--accent);
+    border-radius: 8px; padding: 2px 8px; font-size: 12.5px; font-weight: 600; margin-top: 3px; }
+  .empty { text-align: center; color: var(--muted); padding: 50px 20px; }
+  .empty b { display: block; color: var(--text); font-size: 17px; margin-bottom: 6px; }
+  .note { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line);
+    margin-top: 22px; padding-top: 12px; }
+  .note b { color: var(--warn); font-weight: 600; }
+  .stale { color: var(--warn); }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Value<span>Pick</span></h1>
+    <button id="refresh">Refresh</button>
+  </div>
+  <div id="updated">Loading…</div>
+  <div class="chips" id="chips"></div>
+</header>
+<main id="list"></main>
+
+<script>
+const list = document.getElementById("list");
+const chipsEl = document.getElementById("chips");
+const updatedEl = document.getElementById("updated");
+let data = null;
+let league = "All";
+try { league = localStorage.getItem("league") || "All"; } catch (e) {}
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function todayISO() {
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+function dayLabel(iso) {
+  const t = todayISO();
+  const diff = Math.round((new Date(iso) - new Date(t)) / 86400000);
+  if (diff === 0) return "Today";
+  if (diff === 1) return "Tomorrow";
+  if (diff === -1) return "Yesterday";
+  return new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" });
+}
+function ago(iso) {
+  const mins = Math.round((Date.now() - new Date(iso)) / 60000);
+  if (mins < 1) return "just now";
+  if (mins < 60) return mins + " min ago";
+  const h = Math.round(mins / 60);
+  if (h < 48) return h + (h === 1 ? " hour ago" : " hours ago");
+  return Math.round(h / 24) + " days ago";
+}
+
+function renderChips() {
+  const leagues = ["All", ...new Set((data?.picks || []).map(p => p.league))];
+  if (!leagues.includes(league)) league = "All";
+  chipsEl.innerHTML = leagues.map(l =>
+    `<button class="chip ${l === league ? "on" : ""}" data-l="${esc(l)}">${esc(l)}</button>`).join("");
+}
+chipsEl.addEventListener("click", e => {
+  const b = e.target.closest(".chip");
+  if (!b) return;
+  league = b.dataset.l;
+  try { localStorage.setItem("league", league); } catch (e) {}
+  render();
+});
+
+function render() {
+  renderChips();
+  if (!data) return;
+  const hrs = (Date.now() - new Date(data.generated_at)) / 3600000;
+  updatedEl.innerHTML = `Updated ${ago(data.generated_at)}` +
+    (hrs > 12 ? ` <span class="stale">· may be out of date</span>` : "") +
+    ` · ${data.fixtures_checked} matches checked`;
+
+  const picks = data.picks.filter(p => league === "All" || p.league === league);
+  const t = todayISO();
+  let html = "";
+  if (data.status !== "ok") {
+    html = `<div class="empty"><b>No fixtures available</b>The fixtures file couldn't be downloaded. It will try again at the next update.</div>`;
+  } else if (!picks.length) {
+    html = `<div class="empty"><b>No value bets right now</b>No bookmaker is beating the sharp fair price by ${data.min_edge_pct}% or more. New odds come in a few times a week.</div>`;
+  } else {
+    let day = null;
+    for (const p of picks) {
+      if (p.date !== day) { day = p.date; html += `<div class="day">${esc(dayLabel(day))}</div>`; }
+      html += `<div class="card ${p.date < t ? "past" : ""}">
+        <div class="meta"><span>${esc(p.time || "")} · ${esc(p.league)}</span><span>vs ${esc(p.vs)}</span></div>
+        <div class="match">${esc(p.home)} v ${esc(p.away)}</div>
+        <div class="row">
+          <div class="bet">${esc(p.bet)}<small>at ${esc(p.bookmaker)} · fair ${p.fair_odds.toFixed(2)}</small></div>
+          <div class="odds"><b>${p.odds.toFixed(2)}</b><br><span class="edge">+${p.edge_pct.toFixed(1)}%</span></div>
+        </div>
+      </div>`;
+    }
+  }
+  html += `<div class="note"><b>Check the price before betting.</b> Odds are from when the fixtures file was made and may have moved. ` +
+    `"Fair" is the sharp bookmaker's price with its margin removed; the edge is how much better the bookmaker's odds are. ` +
+    `Times are UK time.</div>`;
+  list.innerHTML = html;
+}
+
+async function load() {
+  updatedEl.textContent = "Loading…";
+  try {
+    const r = await fetch("picks.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    data = await r.json();
+  } catch (e) {
+    if (!data) {
+      updatedEl.textContent = "Couldn't load picks";
+      list.innerHTML = `<div class="empty"><b>Offline</b>Couldn't reach the server. Tap Refresh when you're online.</div>`;
+      return;
+    }
+  }
+  render();
+}
+document.getElementById("refresh").addEventListener("click", load);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+load();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>

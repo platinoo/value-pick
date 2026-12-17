@@ -17,7 +17,8 @@ How it works
 Commands
   python football_value_bets.py picks        # suggestions for upcoming fixtures
   python football_value_bets.py backtest     # how the rules would have done this season
-  python football_value_bets.py sharp        # bets where a bookie beats Pinnacle's fair price
+  python football_value_bets.py sharp        # bets where a bookie beats the sharp fair price
+                                             # (Pinnacle, or Betfair Exchange when Pinnacle is missing)
   python football_value_bets.py sharpbacktest --seasons 2324 2425 2526 2627
   Options: --leagues E0 SP1 T1   --edge 0.05   --offline   --season 2627   --use-max
 
@@ -342,12 +343,24 @@ def cmd_backtest(args):
 # ---------------------------------------------------------------- sharp mode
 # Uses Pinnacle's odds (with their margin removed) as the "true" probability
 # and flags bets where a normal bookmaker offers a better price.
-SHARP_GROUPS = {
-    "1X2": {"H": "PSH", "D": "PSD", "A": "PSA"},
-    "OU": {"O2.5": "P>2.5", "U2.5": "P<2.5"},
+# football-data.co.uk dropped Pinnacle from the 2026/27 files, so when Pinnacle's
+# odds are missing the Betfair Exchange price is used as the sharp reference instead.
+SHARP_SOURCES = {
+    "Pinnacle": {
+        "groups": {"1X2": {"H": "PSH", "D": "PSD", "A": "PSA"},
+                   "OU": {"O2.5": "P>2.5", "U2.5": "P<2.5"}},
+        "close": {"H": "PSCH", "D": "PSCD", "A": "PSCA", "O2.5": "PC>2.5", "U2.5": "PC<2.5"},
+    },
+    "Betfair Exchange": {
+        "groups": {"1X2": {"H": "BFEH", "D": "BFED", "A": "BFEA"},
+                   "OU": {"O2.5": "BFE>2.5", "U2.5": "BFE<2.5"}},
+        "close": {"H": "BFECH", "D": "BFECD", "A": "BFECA",
+                  "O2.5": "BFEC>2.5", "U2.5": "BFEC<2.5"},
+    },
 }
-SHARP_CLOSE = {"H": "PSCH", "D": "PSCD", "A": "PSCA", "O2.5": "PC>2.5", "U2.5": "PC<2.5"}
-SOFT_BOOKS = ["B365", "BW", "IW", "WH", "VC", "1XB", "BV", "LB"]
+SHARP_GROUPS = SHARP_SOURCES["Pinnacle"]["groups"]
+SHARP_CLOSE = SHARP_SOURCES["Pinnacle"]["close"]
+SOFT_BOOKS = ["B365", "BW", "IW", "WH", "VC", "1XB", "BV", "LB", "BFD", "PP", "SKB"]
 SOFT_SUFFIX = {"H": "H", "D": "D", "A": "A", "O2.5": ">2.5", "U2.5": "<2.5"}
 SHARP_MAX_ODDS = 8.0
 
@@ -384,10 +397,19 @@ def best_soft_price(row, market, use_max=False):
     return best, book
 
 
+def sharp_source(row, group):
+    """First sharp bookmaker (Pinnacle, then Betfair Exchange) with full odds for this market group."""
+    for name, src in SHARP_SOURCES.items():
+        fair = fair_probs(row, src["groups"][group])
+        if fair:
+            return name, fair
+    return None, None
+
+
 def sharp_bets(row, edge_min, use_max=False):
     out = []
-    for cols in SHARP_GROUPS.values():
-        fair = fair_probs(row, cols)
+    for group in SHARP_GROUPS:
+        ref, fair = sharp_source(row, group)
         if not fair:
             continue
         for mkt, p in fair.items():
@@ -397,13 +419,14 @@ def sharp_bets(row, edge_min, use_max=False):
             edge = p * o - 1
             if edge >= edge_min:
                 out.append({"market": mkt, "odds": o, "book": book,
-                            "fair_p": p, "edge": edge})
+                            "fair_p": p, "edge": edge, "ref": ref})
     return out
 
 
-def closing_fair(row, market):
-    group = SHARP_GROUPS["1X2"] if market in ("H", "D", "A") else SHARP_GROUPS["OU"]
-    close_cols = {m: SHARP_CLOSE[m] for m in group}
+def closing_fair(row, market, ref="Pinnacle"):
+    src = SHARP_SOURCES[ref]
+    group = src["groups"]["1X2"] if market in ("H", "D", "A") else src["groups"]["OU"]
+    close_cols = {m: src["close"][m] for m in group}
     fair = fair_probs(row, close_cols)
     return fair[market] if fair else None
 
@@ -420,7 +443,7 @@ def load_season(div, season, offline):
 
 def cmd_sharp_backtest(args):
     seasons = args.seasons or [previous_season_code(args.season), args.season]
-    print(f"Sharp backtest (Pinnacle fair price vs best bookmaker), seasons {', '.join(seasons)}, "
+    print(f"Sharp backtest (Pinnacle / Betfair Exchange fair price vs best bookmaker), seasons {', '.join(seasons)}, "
           f"edge >= {args.edge:.0%}, 1 unit flat stakes\n")
     allbets = []
     for div in args.leagues:
@@ -432,9 +455,9 @@ def cmd_sharp_backtest(args):
                 won = {"H": r.FTHG > r.FTAG, "D": r.FTHG == r.FTAG, "A": r.FTHG < r.FTAG,
                        "O2.5": goals > 2, "U2.5": goals <= 2}
                 for vb in sharp_bets(r, args.edge, args.use_max):
-                    cp = closing_fair(r, vb["market"])
+                    cp = closing_fair(r, vb["market"], vb["ref"])
                     bets.append({"league": div, "season": s, "market": vb["market"],
-                                 "book": vb["book"],
+                                 "book": vb["book"], "ref": vb["ref"],
                                  "pnl": vb["odds"] - 1 if won[vb["market"]] else -1.0,
                                  "clv": cp * vb["odds"] - 1 if cp else np.nan})
         b = pd.DataFrame(bets)
@@ -450,7 +473,7 @@ def cmd_sharp_backtest(args):
     a = pd.concat(allbets)
     print(f"\n{'ALL':22s} bets {len(a):4d}  profit {a.pnl.sum():+8.2f}u  "
           f"ROI {a.pnl.mean():+6.1%}  CLV {a.clv.mean():+5.1%}")
-    for key, label in (("season", "By season"), ("market", "By market"), ("book", "By bookmaker")):
+    for key, label in (("season", "By season"), ("ref", "By sharp reference"), ("market", "By market"), ("book", "By bookmaker")):
         g = a.groupby(key).agg(bets=("pnl", "size"), profit=("pnl", "sum"),
                                ROI=("pnl", "mean"), CLV=("clv", "mean"))
         if key == "market":
@@ -459,7 +482,7 @@ def cmd_sharp_backtest(args):
         g["CLV"] = (g["CLV"] * 100).round(1).astype(str) + "%"
         print(f"\n{label}:")
         print(g.round(2).to_string())
-    print("\nCLV = how much better your price was than Pinnacle's fair closing price. "
+    print("\nCLV = how much better your price was than the sharp book's fair closing price. "
           "A steady positive CLV is the best sign of a real edge, even when profit swings with luck.")
 
 
@@ -476,11 +499,11 @@ def cmd_sharp_picks(args):
         for vb in sharp_bets(r, args.edge, args.use_max):
             rows.append({"date": r.Date.date(), "league": LEAGUES[r.Div],
                          "match": f"{r.HomeTeam} v {r.AwayTeam}",
-                         "bet": LABEL[vb["market"]], "bookmaker": vb["book"],
+                         "bet": LABEL[vb["market"]], "bookmaker": vb["book"], "vs": vb["ref"],
                          "odds": vb["odds"], "fair_odds": round(1 / vb["fair_p"], 2),
                          "edge_%": round(vb["edge"] * 100, 1)})
     if not rows:
-        print("No bets where a bookmaker beats Pinnacle's fair price right now.")
+        print("No bets where a bookmaker beats the sharp fair price right now.")
         return
     out = pd.DataFrame(rows).sort_values(["date", "edge_%"], ascending=[True, False])
     pd.set_option("display.width", 200, "display.max_rows", 500)

@@ -21,6 +21,16 @@ python football_value_bets.py sharpbacktest --seasons 2324 2425 2526 2627
 
 Options: `--leagues E0 SP1 T1`, `--edge 0.05`, `--offline`, `--season 2627`, `--use-max`, `--all`.
 
+### Sharp reference
+
+`sharp` mode treats a sharp bookmaker's odds (margin removed) as the true probability and flags normal bookmakers offering more. football-data.co.uk dropped Pinnacle's odds from the 2026/27 files, so the script uses Pinnacle when it's there and falls back to the Betfair Exchange price otherwise. Each pick says which one it was compared against.
+
+## Phone app
+
+The `docs/` folder is a small web app that shows the latest sharp picks. It's served by GitHub Pages at https://platinoo.github.io/value-pick/ and can be added to a phone's home screen.
+
+A GitHub Actions job (`.github/workflows/update-picks.yml`) runs `export_picks.py` every 3 hours and saves the picks to `docs/picks.json`. Run it by hand from the Actions tab with "Run workflow".
+
 Downloaded CSVs are cached in `data/` (not committed).
 
 Bookmaker odds include a margin and are hard to beat: backtest and paper-trade before staking real money.
