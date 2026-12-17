@@ -75,6 +75,18 @@ def main():
         fixtures = fvb.load_fixtures(args.offline)
         if fixtures.empty and not fvb.DOWNLOAD_ERRORS:
             fvb.DOWNLOAD_ERRORS.append("fixtures.csv downloaded but had no matches for these leagues")
+            try:
+                raw = open(os.path.join(fvb.DATA_DIR, "fixtures.csv"), "rb").read()
+                df = fvb._read_csv_bytes(raw)
+                info = f"{len(raw)} bytes, {len(df)} rows, columns {list(df.columns)[:8]}"
+                if "Div" in df.columns:
+                    info += f", divisions {df['Div'].value_counts().to_dict()}"
+                if "Date" in df.columns and len(df):
+                    info += f", dates {df['Date'].iloc[0]} .. {df['Date'].iloc[-1]}"
+                fvb.DOWNLOAD_ERRORS.append(info)
+                fvb.DOWNLOAD_ERRORS.append("start: " + raw[:150].decode("latin-1"))
+            except Exception as e:
+                fvb.DOWNLOAD_ERRORS.append(f"could not inspect fixtures.csv: {e}")
 
     ok = not fixtures.empty
     picks, checked = build(fixtures, args.edge, args.use_max, today) if ok else ([], 0)
