@@ -1,12 +1,10 @@
 {
- "generated_at": "2026-12-17T19:39:53+00:00",
- "status": "no_fixtures",
+ "generated_at": "2026-12-17T19:41:29+00:00",
+ "status": "ok",
  "min_edge_pct": 2.0,
  "fixtures_checked": 0,
- "picks": [],
- "errors": [
-  "fixtures.csv downloaded but had no matches for these leagues",
-  "3200 bytes, 9 rows, columns ['Div', 'Date', 'Time', 'HomeTeam', 'AwayTeam', 'Referee', 'B365H', 'B365D'], divisions {'E2': 3, 'E3': 2, 'G1': 1, 'SC1': 1, 'SC2': 1, 'SC3': 1}, dates 15/12/2026 .. 15/12/2026",
-  "start: \u00ef\u00bb\u00bfDiv,Date,Time,HomeTeam,AwayTeam,Referee,B365H,B365D,B365A,BFDH,BFDD,BFDA,BVH,BVD,BVA,BWH,BWD,BWA,PPH,PPD,PPA,SKBH,SKBD,SKBA,MaxH,MaxD,MaxA,AvgH,Avg"
- ]
+ "sharp_prices": [
+  "Betfair Exchange"
+ ],
+ "picks": []
 }
