@@ -127,7 +127,9 @@ function render() {
   const t = todayISO();
   let html = "";
   if (data.status !== "ok") {
-    html = `<div class="empty"><b>No fixtures available</b>The fixtures file couldn't be downloaded. It will try again at the next update.</div>`;
+    html = `<div class="empty"><b>Couldn't get the odds</b>The fixtures file couldn't be downloaded. It will try again at the next update.</div>`;
+  } else if (!data.fixtures_checked) {
+    html = `<div class="empty"><b>No upcoming matches yet</b>football-data.co.uk hasn't posted odds for upcoming games in your leagues. Weekend games usually appear by Friday, midweek ones by Tuesday.</div>`;
   } else if (!picks.length) {
     html = `<div class="empty"><b>No value bets right now</b>No bookmaker is beating the sharp fair price by ${data.min_edge_pct}% or more. New odds come in a few times a week.</div>`;
   } else {

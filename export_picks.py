@@ -73,29 +73,22 @@ def main():
         fixtures = fixtures[fixtures["Div"].isin(fvb.LEAGUES)] if not fixtures.empty else fixtures
     else:
         fixtures = fvb.load_fixtures(args.offline)
-        if fixtures.empty and not fvb.DOWNLOAD_ERRORS:
-            fvb.DOWNLOAD_ERRORS.append("fixtures.csv downloaded but had no matches for these leagues")
-            try:
-                raw = open(os.path.join(fvb.DATA_DIR, "fixtures.csv"), "rb").read()
-                df = fvb._read_csv_bytes(raw)
-                info = f"{len(raw)} bytes, {len(df)} rows, columns {list(df.columns)[:8]}"
-                if "Div" in df.columns:
-                    info += f", divisions {df['Div'].value_counts().to_dict()}"
-                if "Date" in df.columns and len(df):
-                    info += f", dates {df['Date'].iloc[0]} .. {df['Date'].iloc[-1]}"
-                fvb.DOWNLOAD_ERRORS.append(info)
-                fvb.DOWNLOAD_ERRORS.append("start: " + raw[:150].decode("latin-1"))
-            except Exception as e:
-                fvb.DOWNLOAD_ERRORS.append(f"could not inspect fixtures.csv: {e}")
-
-    ok = not fixtures.empty
-    picks, checked = build(fixtures, args.edge, args.use_max, today) if ok else ([], 0)
+    downloaded = not (fvb.DOWNLOAD_ERRORS and fixtures.empty)
+    picks, checked = build(fixtures, args.edge, args.use_max, today) if not fixtures.empty else ([], 0)
+    raw_cols = []
+    if not args.fixtures:
+        try:
+            with open(os.path.join(fvb.DATA_DIR, "fixtures.csv"), "rb") as f:
+                raw_cols = list(fvb._read_csv_bytes(f.read()).columns)
+        except Exception:
+            pass
 
     data = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "status": "ok" if ok else "no_fixtures",
+        "status": "ok" if downloaded else "download_failed",
         "min_edge_pct": round(args.edge * 100, 1),
         "fixtures_checked": checked,
+        "sharp_prices": [n for n, c in (("Pinnacle", "PSH"), ("Betfair Exchange", "BFEH")) if c in raw_cols],
         "picks": picks,
     }
     if fvb.DOWNLOAD_ERRORS:
