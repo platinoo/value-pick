@@ -77,6 +77,9 @@ def _read_csv_bytes(raw):
     raise ValueError("Could not decode CSV")
 
 
+DOWNLOAD_ERRORS = []
+
+
 def fetch(url, filename, offline=False):
     os.makedirs(DATA_DIR, exist_ok=True)
     path = os.path.join(DATA_DIR, filename)
@@ -88,6 +91,7 @@ def fetch(url, filename, offline=False):
             with open(path, "wb") as f:
                 f.write(raw)
         except Exception as e:
+            DOWNLOAD_ERRORS.append(f"{url}: {e}")
             print(f"  ! download failed for {url}: {e}", file=sys.stderr)
     if not os.path.exists(path):
         return None

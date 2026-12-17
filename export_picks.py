@@ -73,6 +73,8 @@ def main():
         fixtures = fixtures[fixtures["Div"].isin(fvb.LEAGUES)] if not fixtures.empty else fixtures
     else:
         fixtures = fvb.load_fixtures(args.offline)
+        if fixtures.empty and not fvb.DOWNLOAD_ERRORS:
+            fvb.DOWNLOAD_ERRORS.append("fixtures.csv downloaded but had no matches for these leagues")
 
     ok = not fixtures.empty
     picks, checked = build(fixtures, args.edge, args.use_max, today) if ok else ([], 0)
@@ -84,6 +86,10 @@ def main():
         "fixtures_checked": checked,
         "picks": picks,
     }
+    if fvb.DOWNLOAD_ERRORS:
+        data["errors"] = fvb.DOWNLOAD_ERRORS
+        for e in fvb.DOWNLOAD_ERRORS:
+            print(f"::warning::download failed: {e}")
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w") as f:
         json.dump(data, f, indent=1)
