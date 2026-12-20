@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T20:31:17+00:00",
+ "generated_at": "2026-12-20T20:45:00+00:00",
  "status": "ok",
  "min_edge_pct": 2.0,
  "fixtures_checked": 49,
@@ -15,5 +15,2457 @@
  "sharp_prices": [
   "Betfair Exchange"
  ],
- "picks": []
+ "picks": [],
+ "matches": [
+  {
+   "date": "2026-12-19",
+   "time": "10:30",
+   "league": "Turkish Super Lig",
+   "home": "Konyaspor",
+   "away": "Eyupspor",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.34,
+     "odds": 1.33,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -0.6,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 5.88,
+     "odds": 5.0,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -14.9,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 12.16,
+     "odds": 10.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -17.8,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.89,
+     "odds": 1.8,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.0,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.12,
+     "odds": 2.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.6,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "12:30",
+   "league": "Premier League",
+   "home": "Brentford",
+   "away": "Newcastle",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.05,
+     "odds": 1.95,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.0,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.98,
+     "odds": 3.9,
+     "bookmaker": "Bet365",
+     "edge_pct": -1.9,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.82,
+     "odds": 3.6,
+     "bookmaker": "BetVictor",
+     "edge_pct": -5.9,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.68,
+     "odds": 1.62,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.5,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.47,
+     "odds": 2.3,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.0,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "13:00",
+   "league": "La Liga",
+   "home": "Sevilla",
+   "away": "Santander",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.58,
+     "odds": 1.55,
+     "bookmaker": "Bet365",
+     "edge_pct": -1.6,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 5.02,
+     "odds": 4.6,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -8.3,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 6.02,
+     "odds": 5.5,
+     "bookmaker": "Betfred",
+     "edge_pct": -8.7,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.49,
+     "odds": 1.44,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.6,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 3.03,
+     "odds": 2.75,
+     "bookmaker": "Bet365",
+     "edge_pct": -9.2,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "13:00",
+   "league": "Turkish Super Lig",
+   "home": "Buyuksehyr",
+   "away": "Erzurumspor",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.65,
+     "odds": 1.57,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -5.0,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.49,
+     "odds": 4.2,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -6.4,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 5.81,
+     "odds": 5.75,
+     "bookmaker": "Bet365",
+     "edge_pct": -1.1,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.71,
+     "odds": 1.65,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.4,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.41,
+     "odds": 2.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -8.8,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "14:00",
+   "league": "Serie A",
+   "home": "Sassuolo",
+   "away": "Parma",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.98,
+     "odds": 1.9,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.2,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.78,
+     "odds": 3.6,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.7,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 4.33,
+     "odds": 4.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.3,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.96,
+     "odds": 1.91,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.3,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.05,
+     "odds": 1.91,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.7,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "14:30",
+   "league": "Bundesliga",
+   "home": "Augsburg",
+   "away": "Paderborn",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.68,
+     "odds": 1.65,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -1.6,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.72,
+     "odds": 4.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.6,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 5.22,
+     "odds": 4.75,
+     "bookmaker": "Bet365",
+     "edge_pct": -9.0,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.43,
+     "odds": 1.36,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.7,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 3.34,
+     "odds": 3.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.2,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "14:30",
+   "league": "Bundesliga",
+   "home": "Elversberg",
+   "away": "Hamburg",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.82,
+     "odds": 1.8,
+     "bookmaker": "Betfred",
+     "edge_pct": -1.0,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.34,
+     "odds": 4.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.6,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 4.55,
+     "odds": 4.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.6,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.57,
+     "odds": 1.53,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.5,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.75,
+     "odds": 2.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -9.3,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "14:30",
+   "league": "Bundesliga",
+   "home": "Leverkusen",
+   "away": "Ein Frankfurt",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.51,
+     "odds": 1.48,
+     "bookmaker": "Bet365",
+     "edge_pct": -1.9,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 5.83,
+     "odds": 5.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.7,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 6.03,
+     "odds": 5.5,
+     "bookmaker": "BetVictor",
+     "edge_pct": -8.9,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.28,
+     "odds": 1.22,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.7,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 4.57,
+     "odds": 4.33,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.3,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "14:30",
+   "league": "Bundesliga",
+   "home": "Mainz",
+   "away": "FC Koln",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.09,
+     "odds": 2.0,
+     "bookmaker": "Betfred",
+     "edge_pct": -4.2,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.97,
+     "odds": 3.9,
+     "bookmaker": "Bet365",
+     "edge_pct": -1.7,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.72,
+     "odds": 3.6,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.1,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.64,
+     "odds": 1.57,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.1,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.57,
+     "odds": 2.38,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.3,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "15:00",
+   "league": "Premier League",
+   "home": "Bournemouth",
+   "away": "Coventry",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.43,
+     "odds": 1.4,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -2.4,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 5.21,
+     "odds": 5.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.1,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 9.02,
+     "odds": 8.0,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -11.4,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.62,
+     "odds": 1.53,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.5,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.61,
+     "odds": 2.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.4,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "15:00",
+   "league": "Premier League",
+   "home": "Leeds",
+   "away": "Fulham",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.87,
+     "odds": 1.82,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -2.7,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.87,
+     "odds": 3.7,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.4,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 4.83,
+     "odds": 4.5,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -6.8,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 2.11,
+     "odds": 2.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.3,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 1.9,
+     "odds": 1.8,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.2,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "15:00",
+   "league": "Premier League",
+   "home": "Man City",
+   "away": "Hull",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.28,
+     "odds": 1.27,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -1.2,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 7.63,
+     "odds": 7.0,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -8.2,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 11.04,
+     "odds": 11.0,
+     "bookmaker": "BetVictor",
+     "edge_pct": -0.4,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.48,
+     "odds": 1.44,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.4,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 3.1,
+     "odds": 2.75,
+     "bookmaker": "Bet365",
+     "edge_pct": -11.4,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "15:00",
+   "league": "Scottish Premiership",
+   "home": "Dundee United",
+   "away": "Kilmarnock",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.04,
+     "odds": 1.95,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -4.6,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.4,
+     "odds": 4.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.7,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.53,
+     "odds": 3.4,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.6,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.49,
+     "odds": 1.44,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.1,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 3.05,
+     "odds": 2.75,
+     "bookmaker": "Bet365",
+     "edge_pct": -10.0,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "15:00",
+   "league": "Scottish Premiership",
+   "home": "Hibernian",
+   "away": "St Johnstone",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.88,
+     "odds": 1.8,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.4,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.07,
+     "odds": 3.9,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.2,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 4.48,
+     "odds": 4.33,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -3.3,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.75,
+     "odds": 1.67,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.8,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.33,
+     "odds": 2.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.4,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "15:00",
+   "league": "Scottish Premiership",
+   "home": "Motherwell",
+   "away": "Dundee",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.91,
+     "odds": 1.82,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -4.6,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.03,
+     "odds": 3.9,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.2,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 4.39,
+     "odds": 4.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.6,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.82,
+     "odds": 1.73,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.0,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.22,
+     "odds": 2.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.3,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "15:00",
+   "league": "Scottish Premiership",
+   "home": "St Mirren",
+   "away": "Falkirk",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.34,
+     "odds": 2.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.0,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.76,
+     "odds": 3.6,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.4,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.26,
+     "odds": 3.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.9,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.82,
+     "odds": 1.73,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.8,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.22,
+     "odds": 2.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.6,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "15:15",
+   "league": "La Liga",
+   "home": "Valencia",
+   "away": "Espanol",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.3,
+     "odds": 2.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.5,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.44,
+     "odds": 3.3,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.9,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.64,
+     "odds": 3.5,
+     "bookmaker": "Betfred",
+     "edge_pct": -3.8,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 2.23,
+     "odds": 2.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.8,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 1.81,
+     "odds": 1.73,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.6,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "16:00",
+   "league": "Turkish Super Lig",
+   "home": "Galatasaray",
+   "away": "Alanyaspor",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.23,
+     "odds": 1.21,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -1.9,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 8.29,
+     "odds": 7.5,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -9.5,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 14.65,
+     "odds": 12.0,
+     "bookmaker": "BetVictor",
+     "edge_pct": -18.1,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.43,
+     "odds": 1.36,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.9,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 3.32,
+     "odds": 3.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.7,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "17:00",
+   "league": "Serie A",
+   "home": "Milan",
+   "away": "Como",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.68,
+     "odds": 2.6,
+     "bookmaker": "Betfred",
+     "edge_pct": -3.1,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.63,
+     "odds": 3.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.6,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 2.84,
+     "odds": 2.7,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.0,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.86,
+     "odds": 1.8,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.0,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.17,
+     "odds": 2.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.8,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "17:30",
+   "league": "Bundesliga",
+   "home": "RB Leipzig",
+   "away": "Dortmund",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.08,
+     "odds": 2.0,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -4.0,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.45,
+     "odds": 4.2,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -5.6,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.39,
+     "odds": 3.3,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.6,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.36,
+     "odds": 1.33,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.0,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 3.8,
+     "odds": 3.4,
+     "bookmaker": "Bet365",
+     "edge_pct": -10.5,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "17:30",
+   "league": "Premier League",
+   "home": "Liverpool",
+   "away": "Tottenham",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.93,
+     "odds": 1.85,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -4.0,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.99,
+     "odds": 3.9,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.2,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 4.34,
+     "odds": 4.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.5,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.7,
+     "odds": 1.62,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.9,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.42,
+     "odds": 2.3,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.0,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "17:30",
+   "league": "La Liga",
+   "home": "Osasuna",
+   "away": "Villarreal",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 3.33,
+     "odds": 3.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.8,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.78,
+     "odds": 3.6,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -4.8,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 2.3,
+     "odds": 2.25,
+     "bookmaker": "Betfred",
+     "edge_pct": -2.1,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.84,
+     "odds": 1.73,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.1,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.19,
+     "odds": 2.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.0,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "19:45",
+   "league": "Serie A",
+   "home": "Roma",
+   "away": "Juventus",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.02,
+     "odds": 1.95,
+     "bookmaker": "Betfred",
+     "edge_pct": -3.3,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.73,
+     "odds": 3.6,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.5,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 4.24,
+     "odds": 4.0,
+     "bookmaker": "Betfred",
+     "edge_pct": -5.6,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.79,
+     "odds": 1.73,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.1,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.27,
+     "odds": 2.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.6,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "20:00",
+   "league": "La Liga",
+   "home": "Barcelona",
+   "away": "Sociedad",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.15,
+     "odds": 1.14,
+     "bookmaker": "Bet365",
+     "edge_pct": -0.7,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 12.59,
+     "odds": 11.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -12.6,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 20.14,
+     "odds": 15.0,
+     "bookmaker": "BetVictor",
+     "edge_pct": -25.5,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.17,
+     "odds": 1.14,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.6,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 6.86,
+     "odds": 5.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -19.8,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "10:30",
+   "league": "Turkish Super Lig",
+   "home": "Genclerbirligi",
+   "away": "Corum",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.86,
+     "odds": 2.65,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -7.5,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.53,
+     "odds": 3.3,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.5,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 2.72,
+     "odds": 2.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -8.1,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.96,
+     "odds": 1.85,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.6,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.04,
+     "odds": 1.95,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.5,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "11:30",
+   "league": "Serie A",
+   "home": "Fiorentina",
+   "away": "Bologna",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.37,
+     "odds": 2.25,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.9,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.44,
+     "odds": 3.4,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -1.1,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.49,
+     "odds": 3.3,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -5.4,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 2.05,
+     "odds": 1.91,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.7,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 1.96,
+     "odds": 1.91,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.3,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "12:00",
+   "league": "Scottish Premiership",
+   "home": "Aberdeen",
+   "away": "Celtic",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 6.37,
+     "odds": 6.0,
+     "bookmaker": "BetVictor",
+     "edge_pct": -5.9,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 5.14,
+     "odds": 4.75,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.6,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 1.54,
+     "odds": 1.48,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.0,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.51,
+     "odds": 1.44,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.9,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.94,
+     "odds": 2.75,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.6,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "13:00",
+   "league": "La Liga",
+   "home": "Vallecano",
+   "away": "Malaga",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.63,
+     "odds": 1.6,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -1.8,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.53,
+     "odds": 4.33,
+     "bookmaker": "Betfred",
+     "edge_pct": -4.4,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 6.04,
+     "odds": 5.75,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.8,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.73,
+     "odds": 1.67,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.6,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.36,
+     "odds": 2.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.0,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "13:00",
+   "league": "Turkish Super Lig",
+   "home": "Samsunspor",
+   "away": "Gaziantep",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.13,
+     "odds": 2.0,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -6.1,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.88,
+     "odds": 3.6,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -7.1,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.67,
+     "odds": 3.4,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.4,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.83,
+     "odds": 1.73,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.4,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.21,
+     "odds": 2.08,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.8,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "14:00",
+   "league": "Premier League",
+   "home": "Brighton",
+   "away": "Ipswich",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.36,
+     "odds": 1.33,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -2.2,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 6.04,
+     "odds": 5.75,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.9,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 10.07,
+     "odds": 9.5,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -5.7,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.59,
+     "odds": 1.53,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.0,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.68,
+     "odds": 2.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.8,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "14:00",
+   "league": "Premier League",
+   "home": "Nott'm Forest",
+   "away": "Everton",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.24,
+     "odds": 2.15,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.2,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.49,
+     "odds": 3.4,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -2.5,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.74,
+     "odds": 3.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.4,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 2.13,
+     "odds": 2.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.3,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 1.88,
+     "odds": 1.8,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.4,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "14:00",
+   "league": "Premier League",
+   "home": "Sunderland",
+   "away": "Crystal Palace",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.45,
+     "odds": 2.3,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.0,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.46,
+     "odds": 3.4,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -1.7,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.31,
+     "odds": 3.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.3,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 2.05,
+     "odds": 2.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.5,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 1.95,
+     "odds": 1.8,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.7,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "14:00",
+   "league": "Serie A",
+   "home": "Torino",
+   "away": "Cagliari",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.08,
+     "odds": 2.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.0,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.39,
+     "odds": 3.3,
+     "bookmaker": "BetVictor",
+     "edge_pct": -2.6,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 4.45,
+     "odds": 4.2,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -5.6,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 2.19,
+     "odds": 2.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.3,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 1.84,
+     "odds": 1.73,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.9,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "14:00",
+   "league": "Serie A",
+   "home": "Venezia",
+   "away": "Monza",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.46,
+     "odds": 2.3,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -6.4,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.48,
+     "odds": 3.5,
+     "bookmaker": "Bet&Win",
+     "edge_pct": 0.7,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.27,
+     "odds": 3.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.3,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.96,
+     "odds": 1.8,
+     "bookmaker": "Bet365",
+     "edge_pct": -8.2,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.04,
+     "odds": 2.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.0,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "14:30",
+   "league": "Bundesliga",
+   "home": "Freiburg",
+   "away": "Stuttgart",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.98,
+     "odds": 1.93,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -2.5,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.12,
+     "odds": 4.0,
+     "bookmaker": "Betfred",
+     "edge_pct": -2.9,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.97,
+     "odds": 3.75,
+     "bookmaker": "Sky Bet",
+     "edge_pct": -5.5,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.6,
+     "odds": 1.53,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.6,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.66,
+     "odds": 2.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.0,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "14:30",
+   "league": "Scottish Premiership",
+   "home": "Rangers",
+   "away": "Hearts",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.71,
+     "odds": 1.6,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -6.3,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.5,
+     "odds": 4.33,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -3.7,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 5.21,
+     "odds": 5.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.1,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.59,
+     "odds": 1.53,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.9,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.69,
+     "odds": 2.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.0,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "15:15",
+   "league": "La Liga",
+   "home": "Celta",
+   "away": "Ath Madrid",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 4.33,
+     "odds": 4.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.3,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.67,
+     "odds": 3.6,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.0,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 2.01,
+     "odds": 1.91,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -5.1,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 2.05,
+     "odds": 1.91,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.9,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 1.95,
+     "odds": 1.91,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.1,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "16:00",
+   "league": "Turkish Super Lig",
+   "home": "Besiktas",
+   "away": "Rizespor",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.46,
+     "odds": 1.4,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -4.4,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 5.71,
+     "odds": 5.25,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -8.0,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 7.06,
+     "odds": 7.0,
+     "bookmaker": "BetVictor",
+     "edge_pct": -0.8,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.42,
+     "odds": 1.36,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.3,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 3.37,
+     "odds": 3.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -8.1,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "16:30",
+   "league": "Bundesliga",
+   "home": "Union Berlin",
+   "away": "Hoffenheim",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 4.04,
+     "odds": 4.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -1.1,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.65,
+     "odds": 4.33,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.9,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 1.86,
+     "odds": 1.8,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -3.2,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.51,
+     "odds": 1.44,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.7,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.96,
+     "odds": 2.75,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.1,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "16:30",
+   "league": "Premier League",
+   "home": "Arsenal",
+   "away": "Man United",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.43,
+     "odds": 1.39,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -2.9,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 5.85,
+     "odds": 5.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.9,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 7.66,
+     "odds": 7.5,
+     "bookmaker": "BetVictor",
+     "edge_pct": -2.1,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.5,
+     "odds": 1.44,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.2,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.99,
+     "odds": 2.75,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.9,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "17:00",
+   "league": "Serie A",
+   "home": "Genoa",
+   "away": "Udinese",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.38,
+     "odds": 2.3,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.5,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.23,
+     "odds": 3.13,
+     "bookmaker": "BetVictor",
+     "edge_pct": -3.2,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.69,
+     "odds": 3.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.1,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 2.49,
+     "odds": 2.3,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.5,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 1.67,
+     "odds": 1.62,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.1,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "17:30",
+   "league": "La Liga",
+   "home": "Alaves",
+   "away": "Elche",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.86,
+     "odds": 1.8,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.0,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.91,
+     "odds": 3.75,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -4.0,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 4.87,
+     "odds": 4.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.6,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.96,
+     "odds": 1.91,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.6,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.04,
+     "odds": 1.91,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.4,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "17:30",
+   "league": "La Liga",
+   "home": "Getafe",
+   "away": "Levante",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.55,
+     "odds": 2.4,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.9,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.29,
+     "odds": 3.25,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -1.2,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.29,
+     "odds": 3.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.7,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 2.36,
+     "odds": 2.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.7,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 1.74,
+     "odds": 1.67,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.9,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "18:30",
+   "league": "Bundesliga",
+   "home": "Schalke 04",
+   "away": "M'gladbach",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.27,
+     "odds": 2.15,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.2,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.96,
+     "odds": 3.75,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.4,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.26,
+     "odds": 3.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.9,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.67,
+     "odds": 1.62,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.8,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.5,
+     "odds": 2.3,
+     "bookmaker": "Bet365",
+     "edge_pct": -8.0,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "19:45",
+   "league": "Serie A",
+   "home": "Atalanta",
+   "away": "Napoli",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.6,
+     "odds": 2.55,
+     "bookmaker": "Bet365",
+     "edge_pct": -1.9,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.03,
+     "odds": 4.0,
+     "bookmaker": "Betfred",
+     "edge_pct": -0.8,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 2.72,
+     "odds": 2.6,
+     "bookmaker": "Sky Bet",
+     "edge_pct": -4.5,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.52,
+     "odds": 1.44,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.5,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.91,
+     "odds": 2.75,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.4,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "20:00",
+   "league": "La Liga",
+   "home": "La Coruna",
+   "away": "Real Madrid",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 13.11,
+     "odds": 11.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -16.1,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 7.66,
+     "odds": 7.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -8.7,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 1.26,
+     "odds": 1.25,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -0.8,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.39,
+     "odds": 1.33,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.4,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 3.55,
+     "odds": 3.4,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.4,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "time": "17:00",
+   "league": "Turkish Super Lig",
+   "home": "Trabzonspor",
+   "away": "Kocaelispor",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.56,
+     "odds": 1.46,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -6.6,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 5.07,
+     "odds": 4.6,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -9.3,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 6.13,
+     "odds": 6.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.1,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.69,
+     "odds": 1.6,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.2,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.45,
+     "odds": 2.3,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.3,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "time": "20:00",
+   "league": "Premier League",
+   "home": "Chelsea",
+   "away": "Aston Villa",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.08,
+     "odds": 2.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.8,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.04,
+     "odds": 3.9,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -3.4,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.68,
+     "odds": 3.4,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.7,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.61,
+     "odds": 1.57,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.3,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.65,
+     "odds": 2.38,
+     "bookmaker": "Bet365",
+     "edge_pct": -10.1,
+     "value": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "time": "20:00",
+   "league": "La Liga",
+   "home": "Ath Bilbao",
+   "away": "Betis",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.0,
+     "odds": 1.93,
+     "bookmaker": "Bet&Win",
+     "edge_pct": -3.4,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.14,
+     "odds": 3.8,
+     "bookmaker": "Bet365",
+     "edge_pct": -8.1,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.88,
+     "odds": 3.75,
+     "bookmaker": "Betfred",
+     "edge_pct": -3.4,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.76,
+     "odds": 1.67,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.3,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.31,
+     "odds": 2.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.8,
+     "value": false
+    }
+   ]
+  }
+ ]
 }
