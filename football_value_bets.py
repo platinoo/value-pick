@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-Football value-bet finder for 7 leagues:
+Football value-bet finder for 10 leagues:
   Premier League (E0), La Liga (SP1), Serie A (I1), Bundesliga (D1),
-  Ligue 1 (F1), Scottish Premiership (SC0), Turkish Super Lig (T1)
+  Ligue 1 (F1), Scottish Premiership (SC0), Turkish Super Lig (T1),
+  Championship (E1), Eredivisie (N1), Primeira Liga (P1)
 
 How it works
   1. Downloads results + bookmaker odds from football-data.co.uk
@@ -47,6 +48,9 @@ LEAGUES = {
     "F1": "Ligue 1",
     "SC0": "Scottish Premiership",
     "T1": "Turkish Super Lig",
+    "E1": "Championship",
+    "N1": "Eredivisie",
+    "P1": "Primeira Liga",
 }
 BASE = "https://www.football-data.co.uk"
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")

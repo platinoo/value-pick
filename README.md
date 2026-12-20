@@ -1,6 +1,6 @@
 # value-pick
 
-Football value-bet finder for 7 leagues: Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Scottish Premiership and Turkish Super Lig.
+Football value-bet finder for 10 leagues: Premier League, Championship, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Primeira Liga, Scottish Premiership and Turkish Super Lig.
 
 It downloads results and bookmaker odds from football-data.co.uk, fits a Poisson goals model per league, and lists bets where the model's probability beats the odds (Home/Draw/Away, Over/Under 2.5, BTTS).
 
@@ -27,7 +27,7 @@ Options: `--leagues E0 SP1 T1`, `--edge 0.05`, `--offline`, `--season 2627`, `--
 
 ### Early odds from The Odds API
 
-football-data.co.uk only posts the next round of fixtures. If the `ODDS_API_KEY` secret is set, `odds_api.py` also pulls matches and odds from The Odds API about once a day (free plan: 500 credits a month, about 14 per update) and adds the ones football-data doesn't have yet. The last response is saved in `docs/odds_api.json`.
+football-data.co.uk only posts the next round of fixtures. If the `ODDS_API_KEY` secret is set, `odds_api.py` also pulls matches and odds from The Odds API every 30 hours (free plan: 500 credits a month, 20 per update) and adds the ones football-data doesn't have yet. The last response is saved in `docs/odds_api.json`.
 
 ## Phone app (Platino Pick)
 

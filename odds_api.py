@@ -3,7 +3,7 @@ Extra fixtures and odds from The Odds API (the-odds-api.com), so matches show up
 days before football-data.co.uk posts them.
 
 The free plan has 500 credits a month and each league costs 2 credits per update
-(match result + over/under), so this only calls the API about once a day. The last
+(match result + over/under), so with 10 leagues this calls the API every 30 hours. The last
 result is saved in docs/odds_api.json and reused in between.
 
 Needs the ODDS_API_KEY environment variable (a GitHub Actions secret). Without it,
@@ -26,12 +26,16 @@ SPORT_KEYS = {
     "F1": "soccer_france_ligue_one",
     "SC0": "soccer_spl",
     "T1": "soccer_turkey_super_league",
+    "E1": "soccer_efl_champ",
+    "N1": "soccer_netherlands_eredivisie",
+    "P1": "soccer_portugal_primeira_liga",
 }
 SHARP_KEY = "betfair_ex_uk"
 EXCHANGES = {"betfair_ex_uk", "betfair_ex_eu", "matchbook", "smarkets"}
 CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "odds_api.json")
-MIN_HOURS_BETWEEN_CALLS = 20
-KEEP_CREDITS = 20
+# 10 leagues x 2 credits = 20 per update; every 30 hours keeps it under 500 a month
+MIN_HOURS_BETWEEN_CALLS = 30
+KEEP_CREDITS = 25
 UK = ZoneInfo("Europe/London")
 
 
@@ -41,21 +45,10 @@ def _get(url):
         return json.load(r), r.headers.get("x-requests-remaining")
 
 
-def refresh(force=False):
-    """Call the API if the saved copy is old enough and a key is set. Returns the saved data."""
-    data = load()
-    key = os.environ.get("ODDS_API_KEY", "").strip()
-    if not key:
-        return data
-    if data and not force:
-        age = datetime.now(timezone.utc) - datetime.fromisoformat(data["fetched_at"])
-        if age < timedelta(hours=MIN_HOURS_BETWEEN_CALLS):
-            return data
-        left = data.get("credits_left")
-        if left is not None and int(float(left)) < KEEP_CREDITS:
-            return data
+def _fetch(key, divs):
     events, errors, left = [], [], None
-    for div, sport in SPORT_KEYS.items():
+    for div in divs:
+        sport = SPORT_KEYS[div]
         q = urllib.parse.urlencode({"apiKey": key, "regions": "uk", "markets": "h2h,totals",
                                     "oddsFormat": "decimal"})
         try:
@@ -66,11 +59,43 @@ def refresh(force=False):
         except Exception as e:
             # never save the key in error messages
             errors.append(f"{sport}: {str(e).replace(key, '***')}")
-    data = {"fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "credits_left": left, "errors": errors, "events": events}
+    return events, errors, left
+
+
+def _save(data):
     os.makedirs(os.path.dirname(CACHE), exist_ok=True)
     with open(CACHE, "w") as f:
         json.dump(data, f)
+
+
+def refresh(force=False):
+    """Call the API if the saved copy is old enough and a key is set. Returns the saved data.
+    Leagues added since the last call are fetched straight away on their own."""
+    data = load()
+    key = os.environ.get("ODDS_API_KEY", "").strip()
+    if not key:
+        return data
+    left = int(float(data["credits_left"])) if data and data.get("credits_left") is not None else None
+    if left is not None and left < KEEP_CREDITS and not force:
+        return data
+    due = force or not data or (datetime.now(timezone.utc) - datetime.fromisoformat(data["fetched_at"])
+                                >= timedelta(hours=MIN_HOURS_BETWEEN_CALLS))
+    if due:
+        events, errors, left = _fetch(key, list(SPORT_KEYS))
+        data = {"fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "credits_left": left, "errors": errors, "leagues": list(SPORT_KEYS), "events": events}
+        _save(data)
+        return data
+    have = set(data.get("leagues") or {ev["div"] for ev in data.get("events", [])})
+    missing = [d for d in SPORT_KEYS if d not in have]
+    if missing:
+        events, errors, left = _fetch(key, missing)
+        data["events"] = [ev for ev in data["events"] if ev["div"] not in missing] + events
+        data["errors"] = data.get("errors", []) + errors
+        data["leagues"] = sorted(have | set(missing))
+        if left is not None:
+            data["credits_left"] = left
+        _save(data)
     return data
 
 
