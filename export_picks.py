@@ -18,7 +18,7 @@ import pandas as pd
 import football_value_bets as fvb
 
 BOOK_NAMES = {
-    "B365": "Bet365", "BW": "Bet&Win", "IW": "Interwetten", "WH": "William Hill",
+    "B365": "Bet365", "BW": "bwin", "IW": "Interwetten", "WH": "William Hill",
     "VC": "VC Bet", "1XB": "1xBet", "BV": "BetVictor", "LB": "Ladbrokes",
     "BFD": "Betfred", "PP": "Paddy Power", "SKB": "Sky Bet",
     "Max": "Best available",

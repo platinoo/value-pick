@@ -56,6 +56,10 @@
     margin-top: 22px; padding-top: 12px; }
   .note b { color: var(--warn); font-weight: 600; }
   .stale { color: var(--warn); }
+  .go { display: block; margin-top: 10px; text-align: center; background: var(--accent); color: #062012;
+    font-weight: 700; font-size: 14.5px; border-radius: 10px; padding: 9px; text-decoration: none; }
+  .go:active { transform: scale(.98); }
+  a.bk { text-decoration: none; color: var(--muted); }
   .section { font-size: 17px; font-weight: 700; margin: 22px 4px 4px; }
   .section small { color: var(--muted); font-weight: 400; font-size: 13px; }
   .mcard { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
@@ -100,6 +104,22 @@ let data = null;
 let league = "All";
 try { league = localStorage.getItem("league") || "All"; } catch (e) {}
 
+const BOOK_LINKS = {
+  "Bet365": "https://www.bet365.com/",
+  "bwin": "https://sports.bwin.com/",
+  "Bet&Win": "https://sports.bwin.com/",
+  "Betfred": "https://www.betfred.com/sport",
+  "BetVictor": "https://www.betvictor.com/",
+  "Paddy Power": "https://www.paddypower.com/football",
+  "Sky Bet": "https://m.skybet.com/football",
+  "William Hill": "https://sports.williamhill.com/",
+  "Ladbrokes": "https://sports.ladbrokes.com/",
+  "Interwetten": "https://www.interwetten.com/",
+};
+function bookLink(name, cls) {
+  const u = BOOK_LINKS[name];
+  return u ? `<a class="${cls}" href="${u}" target="_blank" rel="noopener">${esc(name)} ↗</a>` : `<span class="${cls}">${esc(name || "")}</span>`;
+}
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
@@ -173,6 +193,7 @@ function render() {
             <div class="bet">${esc(p.bet)}<small>at ${esc(p.bookmaker)} · fair ${p.fair_odds.toFixed(2)}</small></div>
             <div class="odds"><b>${p.odds.toFixed(2)}</b><br><span class="edge">+${p.edge_pct.toFixed(1)}%</span></div>
           </div>
+          ${BOOK_LINKS[p.bookmaker] ? `<a class="go" href="${BOOK_LINKS[p.bookmaker]}" target="_blank" rel="noopener">Open ${esc(p.bookmaker)} ↗</a>` : ""}
         </div>`;
       }
     }
@@ -194,7 +215,7 @@ function render() {
         for (const k of m.markets) {
           const e = k.edge_pct;
           html += `<div class="mk"><span>${esc(k.bet)}</span><span class="od" style="font-weight:400">${k.fair_odds.toFixed(2)}</span>` +
-            `<span class="od">${k.odds != null ? k.odds.toFixed(2) : "–"}<div class="bk">${esc(k.bookmaker || "")}</div></span>` +
+            `<span class="od">${k.odds != null ? k.odds.toFixed(2) : "–"}<div>${bookLink(k.bookmaker, "bk")}</div></span>` +
             `<span class="ed ${k.value ? "pos" : "neg"}">${e == null ? "–" : (e > 0 ? "+" : "") + e.toFixed(1) + "%"}</span></div>`;
         }
       }
@@ -203,7 +224,7 @@ function render() {
   }
   html += `<div class="note"><b>Check the price before betting.</b> Odds are from when the fixtures file was made and may have moved. ` +
     `"Fair" is the sharp bookmaker's price with its margin removed; "Best" is the highest price among normal bookmakers; edge is how much better Best is than Fair, and green means it passes the value line. ` +
-    `Times are UK time.</div>`;
+    `Times are UK time. The bookmaker buttons open the bookmaker's site; find the match there and check the price before you bet.</div>`;
   list.innerHTML = html;
 }
 
