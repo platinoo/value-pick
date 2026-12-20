@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-20T22:49:42+00:00",
+ "generated_at": "2026-12-20T23:08:52+00:00",
  "status": "ok",
  "min_edge_pct": 2.0,
- "fixtures_checked": 114,
+ "fixtures_checked": 164,
  "matches_by_league": {
   "Premier League": 31,
   "La Liga": 20,
@@ -10,7 +10,10 @@
   "Bundesliga": 17,
   "Ligue 1": 9,
   "Scottish Premiership": 12,
-  "Turkish Super Lig": 7
+  "Turkish Super Lig": 7,
+  "Championship": 23,
+  "Eredivisie": 17,
+  "Primeira Liga": 10
  },
  "sharp_prices": [
   "Betfair Exchange"
@@ -175,6 +178,261 @@
      "odds": 2.3,
      "bookmaker": "Bet365",
      "edge_pct": -7.0,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-19",
+   "time": "12:30",
+   "league": "Championship",
+   "home": "Birmingham",
+   "away": "West Ham",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 3.0,
+     "odds": 2.88,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.9,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.72,
+     "odds": 3.6,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.3,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 2.51,
+     "odds": 2.38,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -5.4,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.86,
+     "odds": 1.8,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.4,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.16,
+     "odds": 2.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.3,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-19",
+   "time": "12:30",
+   "league": "Championship",
+   "home": "Bristol City",
+   "away": "Cardiff",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.82,
+     "odds": 2.65,
+     "bookmaker": "bwin",
+     "edge_pct": -5.9,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.95,
+     "odds": 3.8,
+     "bookmaker": "Sky Bet",
+     "edge_pct": -3.8,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 2.55,
+     "odds": 2.45,
+     "bookmaker": "bwin",
+     "edge_pct": -4.0,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.61,
+     "odds": 1.53,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.8,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.65,
+     "odds": 2.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.5,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-19",
+   "time": "12:30",
+   "league": "Championship",
+   "home": "Millwall",
+   "away": "Charlton",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.88,
+     "odds": 1.83,
+     "bookmaker": "bwin",
+     "edge_pct": -2.9,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.0,
+     "odds": 3.8,
+     "bookmaker": "Sky Bet",
+     "edge_pct": -5.0,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 4.56,
+     "odds": 4.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.9,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.9,
+     "odds": 1.8,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.2,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.11,
+     "odds": 2.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.3,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-19",
+   "time": "12:30",
+   "league": "Championship",
+   "home": "Swansea",
+   "away": "Preston",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.61,
+     "odds": 1.55,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.0,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.49,
+     "odds": 4.5,
+     "bookmaker": "Sky Bet",
+     "edge_pct": 0.1,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 6.33,
+     "odds": 5.75,
+     "bookmaker": "bwin",
+     "edge_pct": -9.2,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.78,
+     "odds": 1.73,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.9,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.28,
+     "odds": 2.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.9,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-19",
+   "time": "12:30",
+   "league": "Championship",
+   "home": "Watford",
+   "away": "Bolton",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.46,
+     "odds": 2.35,
+     "bookmaker": "bwin",
+     "edge_pct": -4.5,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.76,
+     "odds": 3.6,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.3,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.05,
+     "odds": 2.9,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.9,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.85,
+     "odds": 1.8,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.5,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.18,
+     "odds": 2.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -8.4,
      "value": false
     }
    ],
@@ -693,6 +951,312 @@
   {
    "date": "2026-12-19",
    "time": "15:00",
+   "league": "Championship",
+   "home": "Burnley",
+   "away": "Stoke",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.76,
+     "odds": 2.55,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.6,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.63,
+     "odds": 3.4,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.3,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 2.76,
+     "odds": 2.7,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.2,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.99,
+     "odds": 1.91,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.3,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.01,
+     "odds": 1.91,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.7,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-19",
+   "time": "15:00",
+   "league": "Championship",
+   "home": "Derby",
+   "away": "Lincoln",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.46,
+     "odds": 2.3,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.4,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.5,
+     "odds": 3.4,
+     "bookmaker": "bwin",
+     "edge_pct": -3.0,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.25,
+     "odds": 3.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.6,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 2.18,
+     "odds": 2.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.8,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 1.85,
+     "odds": 1.73,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.3,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-19",
+   "time": "15:00",
+   "league": "Championship",
+   "home": "Middlesbrough",
+   "away": "Portsmouth",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.49,
+     "odds": 1.44,
+     "bookmaker": "bwin",
+     "edge_pct": -3.1,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.89,
+     "odds": 4.75,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -2.8,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 8.15,
+     "odds": 7.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.9,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.84,
+     "odds": 1.8,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.1,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.19,
+     "odds": 2.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -8.8,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-19",
+   "time": "15:00",
+   "league": "Championship",
+   "home": "Norwich",
+   "away": "Wolves",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 3.28,
+     "odds": 3.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.5,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.78,
+     "odds": 3.6,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.9,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 2.32,
+     "odds": 2.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.2,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.85,
+     "odds": 1.8,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.7,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.18,
+     "odds": 2.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -8.1,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-19",
+   "time": "15:00",
+   "league": "Championship",
+   "home": "Southampton",
+   "away": "Blackburn",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.71,
+     "odds": 1.65,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.5,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.45,
+     "odds": 4.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.6,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 5.26,
+     "odds": 4.8,
+     "bookmaker": "bwin",
+     "edge_pct": -8.7,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.64,
+     "odds": 1.57,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.1,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.57,
+     "odds": 2.38,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.3,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-19",
+   "time": "15:00",
+   "league": "Championship",
+   "home": "Wrexham",
+   "away": "QPR",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.46,
+     "odds": 2.3,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.4,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.37,
+     "odds": 3.3,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -2.2,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.37,
+     "odds": 3.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.1,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 2.29,
+     "odds": 2.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.0,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 1.77,
+     "odds": 1.67,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.9,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-19",
+   "time": "15:00",
    "league": "Scottish Premiership",
    "home": "Dundee United",
    "away": "Kilmarnock",
@@ -940,6 +1504,57 @@
      "odds": 1.73,
      "bookmaker": "Bet365",
      "edge_pct": -4.6,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-19",
+   "time": "15:30",
+   "league": "Eredivisie",
+   "home": "Excelsior",
+   "away": "AZ Alkmaar",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 4.3,
+     "odds": 4.1,
+     "bookmaker": "BetVictor",
+     "edge_pct": -4.5,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.3,
+     "odds": 4.0,
+     "bookmaker": "bwin",
+     "edge_pct": -6.9,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 1.87,
+     "odds": 1.8,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.8,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.63,
+     "odds": 1.57,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.7,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.58,
+     "odds": 2.35,
+     "bookmaker": "Bet365",
+     "edge_pct": -9.1,
      "value": false
     }
    ],
@@ -1202,6 +1817,108 @@
   },
   {
    "date": "2026-12-19",
+   "time": "17:45",
+   "league": "Eredivisie",
+   "home": "For Sittard",
+   "away": "Sparta Rotterdam",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.77,
+     "odds": 2.63,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.1,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.82,
+     "odds": 3.6,
+     "bookmaker": "bwin",
+     "edge_pct": -5.8,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 2.65,
+     "odds": 2.63,
+     "bookmaker": "Bet365",
+     "edge_pct": -0.7,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.72,
+     "odds": 1.6,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.1,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.38,
+     "odds": 2.3,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.5,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-19",
+   "time": "18:00",
+   "league": "Primeira Liga",
+   "home": "Alverca",
+   "away": "Gil Vicente",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.74,
+     "odds": 2.63,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -4.1,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.28,
+     "odds": 3.25,
+     "bookmaker": "Bet365",
+     "edge_pct": -0.8,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.03,
+     "odds": 2.75,
+     "bookmaker": "Betfred",
+     "edge_pct": -9.2,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 2.24,
+     "odds": 2.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.2,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 1.81,
+     "odds": 1.7,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.9,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-19",
    "time": "19:45",
    "league": "Serie A",
    "home": "Roma",
@@ -1246,6 +1963,57 @@
      "odds": 2.1,
      "bookmaker": "Bet365",
      "edge_pct": -7.6,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-19",
+   "time": "20:00",
+   "league": "Eredivisie",
+   "home": "Utrecht",
+   "away": "Heerenveen",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 3.12,
+     "odds": 3.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.0,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.1,
+     "odds": 3.9,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.8,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 2.29,
+     "odds": 2.2,
+     "bookmaker": "bwin",
+     "edge_pct": -4.1,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.54,
+     "odds": 1.48,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.1,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.84,
+     "odds": 2.6,
+     "bookmaker": "Bet365",
+     "edge_pct": -8.5,
      "value": false
     }
    ],
@@ -1303,6 +2071,57 @@
    "source": "football-data.co.uk"
   },
   {
+   "date": "2026-12-19",
+   "time": "20:30",
+   "league": "Primeira Liga",
+   "home": "Arouca",
+   "away": "Casa Pia",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.99,
+     "odds": 1.87,
+     "bookmaker": "bwin",
+     "edge_pct": -6.0,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.47,
+     "odds": 3.4,
+     "bookmaker": "bwin",
+     "edge_pct": -1.9,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 4.79,
+     "odds": 4.33,
+     "bookmaker": "Bet365",
+     "edge_pct": -9.7,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 2.29,
+     "odds": 2.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -8.2,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 1.78,
+     "odds": 1.7,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.3,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
    "date": "2026-12-20",
    "time": "10:30",
    "league": "Turkish Super Lig",
@@ -1348,6 +2167,57 @@
      "odds": 1.95,
      "bookmaker": "Bet365",
      "edge_pct": -4.5,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "11:15",
+   "league": "Eredivisie",
+   "home": "Nijmegen",
+   "away": "Den Haag",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.52,
+     "odds": 1.49,
+     "bookmaker": "bwin",
+     "edge_pct": -2.0,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 5.38,
+     "odds": 5.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.0,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 6.41,
+     "odds": 6.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.4,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.45,
+     "odds": 1.4,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.3,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 3.23,
+     "odds": 2.88,
+     "bookmaker": "Bet365",
+     "edge_pct": -10.9,
      "value": false
     }
    ],
@@ -1536,6 +2406,108 @@
      "odds": 3.4,
      "bookmaker": "Bet365",
      "edge_pct": -7.4,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "13:30",
+   "league": "Eredivisie",
+   "home": "Cambuur",
+   "away": "Groningen",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.72,
+     "odds": 2.6,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.3,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.06,
+     "odds": 3.9,
+     "bookmaker": "bwin",
+     "edge_pct": -4.0,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 2.59,
+     "odds": 2.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.6,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.47,
+     "odds": 1.4,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.0,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 3.11,
+     "odds": 2.88,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.5,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "13:30",
+   "league": "Eredivisie",
+   "home": "Feyenoord",
+   "away": "Twente",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.31,
+     "odds": 2.15,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.8,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.08,
+     "odds": 4.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.0,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.11,
+     "odds": 3.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.6,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.49,
+     "odds": 1.4,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.8,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 3.06,
+     "odds": 2.88,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.8,
      "value": false
     }
    ],
@@ -1951,6 +2923,108 @@
   },
   {
    "date": "2026-12-20",
+   "time": "15:30",
+   "league": "Primeira Liga",
+   "home": "Nacional",
+   "away": "Moreirense",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.82,
+     "odds": 2.6,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.7,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.19,
+     "odds": 3.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.7,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.02,
+     "odds": 2.8,
+     "bookmaker": "bwin",
+     "edge_pct": -7.3,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 2.45,
+     "odds": 2.3,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.3,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 1.69,
+     "odds": 1.6,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.2,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "15:45",
+   "league": "Eredivisie",
+   "home": "Go Ahead Eagles",
+   "away": "Ajax",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 4.76,
+     "odds": 4.75,
+     "bookmaker": "Bet365",
+     "edge_pct": -0.3,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.97,
+     "odds": 4.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -9.5,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 1.7,
+     "odds": 1.62,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.6,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.44,
+     "odds": 1.36,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.6,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 3.27,
+     "odds": 3.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.1,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-20",
    "time": "16:00",
    "league": "Turkish Super Lig",
    "home": "Besiktas",
@@ -2257,6 +3331,57 @@
   },
   {
    "date": "2026-12-20",
+   "time": "18:00",
+   "league": "Primeira Liga",
+   "home": "Estrela",
+   "away": "Maritimo",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.12,
+     "odds": 2.0,
+     "bookmaker": "bwin",
+     "edge_pct": -5.8,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.52,
+     "odds": 3.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -0.6,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 4.08,
+     "odds": 3.7,
+     "bookmaker": "Bet365",
+     "edge_pct": -9.4,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 2.05,
+     "odds": 1.95,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.1,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 1.95,
+     "odds": 1.85,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.1,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-20",
    "time": "18:30",
    "league": "Bundesliga",
    "home": "Schalke 04",
@@ -2301,6 +3426,57 @@
      "odds": 2.3,
      "bookmaker": "Bet365",
      "edge_pct": -8.0,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "19:00",
+   "league": "Eredivisie",
+   "home": "PSV Eindhoven",
+   "away": "Zwolle",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.17,
+     "odds": 1.15,
+     "bookmaker": "bwin",
+     "edge_pct": -1.6,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 11.18,
+     "odds": 10.0,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -10.5,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 18.29,
+     "odds": 18.0,
+     "bookmaker": "BetVictor",
+     "edge_pct": -1.6,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.24,
+     "odds": 1.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.4,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 5.13,
+     "odds": 4.33,
+     "bookmaker": "Bet365",
+     "edge_pct": -15.6,
      "value": false
     }
    ],
@@ -2409,6 +3585,57 @@
    "source": "football-data.co.uk"
   },
   {
+   "date": "2026-12-20",
+   "time": "20:30",
+   "league": "Primeira Liga",
+   "home": "Santa Clara",
+   "away": "Guimaraes",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.58,
+     "odds": 2.38,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -7.6,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.38,
+     "odds": 3.3,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.3,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.17,
+     "odds": 3.0,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -5.3,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 2.31,
+     "odds": 2.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -9.1,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 1.76,
+     "odds": 1.7,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.6,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
    "date": "2026-12-21",
    "time": "17:00",
    "league": "Turkish Super Lig",
@@ -2430,6 +3657,41 @@
      "odds": 2.3,
      "bookmaker": "Bet365",
      "edge_pct": -6.3,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-21",
+   "time": "18:45",
+   "league": "Primeira Liga",
+   "home": "Rio Ave",
+   "away": "Benfica",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 20.3,
+     "odds": 19.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.4,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 10.66,
+     "odds": 10.0,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -6.2,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 1.17,
+     "odds": 1.14,
+     "bookmaker": "bwin",
+     "edge_pct": -2.3,
      "value": false
     }
    ],
@@ -2538,6 +3800,111 @@
    "source": "football-data.co.uk"
   },
   {
+   "date": "2026-12-21",
+   "time": "20:45",
+   "league": "Primeira Liga",
+   "home": "Famalicao",
+   "away": "Porto",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 7.98,
+     "odds": 7.0,
+     "bookmaker": "BetVictor",
+     "edge_pct": -12.2,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 5.11,
+     "odds": 4.5,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -12.0,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 1.47,
+     "odds": 1.46,
+     "bookmaker": "bwin",
+     "edge_pct": -0.9,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk"
+  },
+  {
+   "date": "2026-12-22",
+   "time": "18:45",
+   "league": "Primeira Liga",
+   "home": "Braga",
+   "away": "Acad\u00e9mico de Viseu",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.47,
+     "odds": 1.44,
+     "bookmaker": "Ladbrokes",
+     "edge_pct": -1.8,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 5.06,
+     "odds": 4.8,
+     "bookmaker": "Ladbrokes",
+     "edge_pct": -5.1,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 8.3,
+     "odds": 8.0,
+     "bookmaker": "Virgin Bet",
+     "edge_pct": -3.6,
+     "value": false
+    }
+   ],
+   "source": "The Odds API"
+  },
+  {
+   "date": "2026-12-22",
+   "time": "20:45",
+   "league": "Primeira Liga",
+   "home": "Sporting Lisbon",
+   "away": "Estoril",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.22,
+     "odds": 1.22,
+     "bookmaker": "Ladbrokes",
+     "edge_pct": 0.1,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 9.14,
+     "odds": 8.0,
+     "bookmaker": "Grosvenor",
+     "edge_pct": -12.5,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 14.22,
+     "odds": 15.0,
+     "bookmaker": "Grosvenor",
+     "edge_pct": 5.5,
+     "value": false
+    }
+   ],
+   "source": "The Odds API"
+  },
+  {
    "date": "2026-12-26",
    "time": "12:30",
    "league": "Premier League",
@@ -2567,6 +3934,76 @@
      "odds": 3.1,
      "bookmaker": "Grosvenor",
      "edge_pct": -3.9,
+     "value": false
+    }
+   ],
+   "source": "The Odds API"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "12:30",
+   "league": "Championship",
+   "home": "Bolton Wanderers",
+   "away": "Burnley",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.44,
+     "odds": 2.3,
+     "bookmaker": "Grosvenor",
+     "edge_pct": -5.6,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.79,
+     "odds": 3.7,
+     "bookmaker": "Coral",
+     "edge_pct": -2.3,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.07,
+     "odds": 3.0,
+     "bookmaker": "Coral",
+     "edge_pct": -2.3,
+     "value": false
+    }
+   ],
+   "source": "The Odds API"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "12:30",
+   "league": "Championship",
+   "home": "Sheffield United",
+   "away": "Middlesbrough",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 3.44,
+     "odds": 3.25,
+     "bookmaker": "Unibet",
+     "edge_pct": -5.6,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.8,
+     "odds": 3.6,
+     "bookmaker": "Coral",
+     "edge_pct": -5.3,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 2.24,
+     "odds": 2.15,
+     "bookmaker": "LeoVegas",
+     "edge_pct": -4.0,
      "value": false
     }
    ],
@@ -2829,6 +4266,356 @@
   },
   {
    "date": "2026-12-26",
+   "time": "15:00",
+   "league": "Championship",
+   "home": "Blackburn Rovers",
+   "away": "Birmingham City",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 3.58,
+     "odds": 3.4,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -5.0,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.68,
+     "odds": 3.6,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -2.2,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 2.23,
+     "odds": 2.1,
+     "bookmaker": "Grosvenor",
+     "edge_pct": -5.8,
+     "value": false
+    }
+   ],
+   "source": "The Odds API"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:00",
+   "league": "Championship",
+   "home": "Queens Park Rangers",
+   "away": "Bristol City",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.71,
+     "odds": 1.7,
+     "bookmaker": "Coral",
+     "edge_pct": -0.6,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.35,
+     "odds": 4.0,
+     "bookmaker": "Unibet",
+     "edge_pct": -8.1,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 5.39,
+     "odds": 4.75,
+     "bookmaker": "Unibet",
+     "edge_pct": -11.9,
+     "value": false
+    }
+   ],
+   "source": "The Odds API"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:00",
+   "league": "Championship",
+   "home": "Cardiff City",
+   "away": "Millwall",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.18,
+     "odds": 2.1,
+     "bookmaker": "Coral",
+     "edge_pct": -3.7,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.15,
+     "odds": 3.9,
+     "bookmaker": "Unibet",
+     "edge_pct": -6.1,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.32,
+     "odds": 3.2,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -3.7,
+     "value": false
+    }
+   ],
+   "source": "The Odds API"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:00",
+   "league": "Championship",
+   "home": "Charlton Athletic",
+   "away": "Southampton",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 4.01,
+     "odds": 3.8,
+     "bookmaker": "Grosvenor",
+     "edge_pct": -5.2,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.01,
+     "odds": 3.75,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -6.5,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 1.99,
+     "odds": 1.95,
+     "bookmaker": "Ladbrokes",
+     "edge_pct": -2.2,
+     "value": false
+    }
+   ],
+   "source": "The Odds API"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:00",
+   "league": "Championship",
+   "home": "Preston North End",
+   "away": "Derby County",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.56,
+     "odds": 2.45,
+     "bookmaker": "Ladbrokes",
+     "edge_pct": -4.4,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.56,
+     "odds": 3.4,
+     "bookmaker": "Unibet",
+     "edge_pct": -4.6,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.04,
+     "odds": 2.8,
+     "bookmaker": "Virgin Bet",
+     "edge_pct": -7.8,
+     "value": false
+    }
+   ],
+   "source": "The Odds API"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:00",
+   "league": "Championship",
+   "home": "Lincoln City",
+   "away": "West Bromwich Albion",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 4.24,
+     "odds": 3.8,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -10.3,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.67,
+     "odds": 3.4,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -7.3,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 2.04,
+     "odds": 2.02,
+     "bookmaker": "Grosvenor",
+     "edge_pct": -0.8,
+     "value": false
+    }
+   ],
+   "source": "The Odds API"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:00",
+   "league": "Championship",
+   "home": "West Ham United",
+   "away": "Norwich City",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.81,
+     "odds": 1.75,
+     "bookmaker": "Ladbrokes",
+     "edge_pct": -3.1,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.29,
+     "odds": 4.0,
+     "bookmaker": "Grosvenor",
+     "edge_pct": -6.7,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 4.69,
+     "odds": 4.33,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -7.8,
+     "value": false
+    }
+   ],
+   "source": "The Odds API"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:00",
+   "league": "Championship",
+   "home": "Portsmouth",
+   "away": "Watford",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.13,
+     "odds": 2.0,
+     "bookmaker": "Ladbrokes",
+     "edge_pct": -6.3,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.59,
+     "odds": 3.5,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -2.6,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.95,
+     "odds": 3.8,
+     "bookmaker": "Grosvenor",
+     "edge_pct": -3.8,
+     "value": false
+    }
+   ],
+   "source": "The Odds API"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:00",
+   "league": "Championship",
+   "home": "Stoke City",
+   "away": "Wrexham AFC",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 2.33,
+     "odds": 2.25,
+     "bookmaker": "888sport",
+     "edge_pct": -3.5,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 3.24,
+     "odds": 3.1,
+     "bookmaker": "Virgin Bet",
+     "edge_pct": -4.5,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 3.8,
+     "odds": 3.5,
+     "bookmaker": "Unibet",
+     "edge_pct": -8.0,
+     "value": false
+    }
+   ],
+   "source": "The Odds API"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:00",
+   "league": "Championship",
+   "home": "Wolverhampton Wanderers",
+   "away": "Swansea City",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "bet": "Home win",
+     "fair_odds": 1.58,
+     "odds": 1.54,
+     "bookmaker": "Grosvenor",
+     "edge_pct": -2.7,
+     "value": false
+    },
+    {
+     "bet": "Draw",
+     "fair_odds": 4.63,
+     "odds": 4.4,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -4.9,
+     "value": false
+    },
+    {
+     "bet": "Away win",
+     "fair_odds": 6.58,
+     "odds": 6.0,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -8.8,
+     "value": false
+    }
+   ],
+   "source": "The Odds API"
+  },
+  {
+   "date": "2026-12-26",
    "time": "17:30",
    "league": "Premier League",
    "home": "Hull City",
@@ -2975,6 +4762,16 @@
      "value": false
     }
    ],
+   "source": "The Odds API"
+  },
+  {
+   "date": "2026-12-27",
+   "time": "15:30",
+   "league": "Primeira Liga",
+   "home": "Santa Clara",
+   "away": "CF Estrela",
+   "vs": null,
+   "markets": [],
    "source": "The Odds API"
   },
   {
@@ -4049,6 +5846,16 @@
   },
   {
    "date": "2027-01-08",
+   "time": "19:00",
+   "league": "Eredivisie",
+   "home": "FC Twente Enschede",
+   "away": "Fortuna Sittard",
+   "vs": null,
+   "markets": [],
+   "source": "The Odds API"
+  },
+  {
+   "date": "2027-01-08",
    "time": "19:30",
    "league": "Bundesliga",
    "home": "Borussia Dortmund",
@@ -4209,10 +6016,80 @@
   },
   {
    "date": "2027-01-09",
+   "time": "15:30",
+   "league": "Eredivisie",
+   "home": "Sparta Rotterdam",
+   "away": "Excelsior",
+   "vs": null,
+   "markets": [],
+   "source": "The Odds API"
+  },
+  {
+   "date": "2027-01-09",
    "time": "17:30",
    "league": "Bundesliga",
    "home": "Borussia Monchengladbach",
    "away": "Bayern Munich",
+   "vs": null,
+   "markets": [],
+   "source": "The Odds API"
+  },
+  {
+   "date": "2027-01-09",
+   "time": "17:45",
+   "league": "Eredivisie",
+   "home": "FC Zwolle",
+   "away": "FC Utrecht",
+   "vs": null,
+   "markets": [],
+   "source": "The Odds API"
+  },
+  {
+   "date": "2027-01-09",
+   "time": "19:00",
+   "league": "Eredivisie",
+   "home": "Willem II",
+   "away": "Ajax",
+   "vs": null,
+   "markets": [],
+   "source": "The Odds API"
+  },
+  {
+   "date": "2027-01-09",
+   "time": "20:00",
+   "league": "Eredivisie",
+   "home": "AZ Alkmaar",
+   "away": "Heerenveen",
+   "vs": null,
+   "markets": [],
+   "source": "The Odds API"
+  },
+  {
+   "date": "2027-01-10",
+   "time": "11:15",
+   "league": "Eredivisie",
+   "home": "NEC Nijmegen",
+   "away": "SC Cambuur",
+   "vs": null,
+   "markets": [],
+   "source": "The Odds API"
+  },
+  {
+   "date": "2027-01-10",
+   "time": "13:30",
+   "league": "Eredivisie",
+   "home": "ADO Den Haag",
+   "away": "SC Telstar",
+   "vs": null,
+   "markets": [],
+   "source": "The Odds API"
+  },
+  {
+   "date": "2027-01-10",
+   "time": "13:30",
+   "league": "Eredivisie",
+   "home": "Feyenoord",
+   "away": "PSV Eindhoven",
    "vs": null,
    "markets": [],
    "source": "The Odds API"
@@ -4254,6 +6131,16 @@
   },
   {
    "date": "2027-01-10",
+   "time": "15:45",
+   "league": "Eredivisie",
+   "home": "Groningen",
+   "away": "Go Ahead Eagles",
+   "vs": null,
+   "markets": [],
+   "source": "The Odds API"
+  },
+  {
+   "date": "2027-01-10",
    "time": "16:30",
    "league": "Bundesliga",
    "home": "Hamburger SV",
@@ -4290,9 +6177,9 @@
  ],
  "odds_api": {
   "fetched_at": "2026-12-20T22:47:18+00:00",
-  "credits_left": "486",
-  "events": 68,
-  "added": 65,
+  "credits_left": "480",
+  "events": 94,
+  "added": 89,
   "errors": []
  }
 }
