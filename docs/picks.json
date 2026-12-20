@@ -1,8 +1,17 @@
 {
- "generated_at": "2026-12-20T19:03:57+00:00",
+ "generated_at": "2026-12-20T20:31:17+00:00",
  "status": "ok",
  "min_edge_pct": 2.0,
  "fixtures_checked": 49,
+ "matches_by_league": {
+  "Premier League": 10,
+  "La Liga": 10,
+  "Serie A": 8,
+  "Bundesliga": 8,
+  "Ligue 1": 0,
+  "Scottish Premiership": 6,
+  "Turkish Super Lig": 7
+ },
  "sharp_prices": [
   "Betfair Exchange"
  ],
