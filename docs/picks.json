@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-19T21:48:25+00:00",
+ "generated_at": "2026-12-20T01:17:28+00:00",
  "status": "ok",
  "min_edge_pct": 2.0,
- "fixtures_checked": 54,
+ "fixtures_checked": 49,
  "sharp_prices": [
   "Betfair Exchange"
  ],
