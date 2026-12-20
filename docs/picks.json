@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T22:47:18+00:00",
+ "generated_at": "2026-12-20T22:49:42+00:00",
  "status": "ok",
  "min_edge_pct": 2.0,
  "fixtures_checked": 114,
@@ -62,186 +62,6 @@
    "source": "The Odds API"
   },
   {
-   "date": "2026-12-27",
-   "time": "12:00",
-   "league": "Scottish Premiership",
-   "league_code": "SC0",
-   "home": "Hearts",
-   "away": "Hibernian",
-   "bet": "Away win",
-   "bookmaker": "Virgin Bet",
-   "odds": 5.8,
-   "fair_odds": 5.15,
-   "edge_pct": 12.7,
-   "vs": "Betfair Exchange",
-   "source": "The Odds API"
-  },
-  {
-   "date": "2026-12-29",
-   "time": "19:30",
-   "league": "Premier League",
-   "league_code": "E0",
-   "home": "Hull City",
-   "away": "Leeds United",
-   "bet": "Home win",
-   "bookmaker": "BoyleSports",
-   "odds": 4.75,
-   "fair_odds": 2.03,
-   "edge_pct": 134.0,
-   "vs": "Betfair Exchange",
-   "source": "The Odds API"
-  },
-  {
-   "date": "2026-12-29",
-   "time": "19:30",
-   "league": "Premier League",
-   "league_code": "E0",
-   "home": "Tottenham Hotspur",
-   "away": "Brighton and Hove Albion",
-   "bet": "Draw",
-   "bookmaker": "BoyleSports",
-   "odds": 3.6,
-   "fair_odds": 3.13,
-   "edge_pct": 14.9,
-   "vs": "Betfair Exchange",
-   "source": "The Odds API"
-  },
-  {
-   "date": "2026-12-29",
-   "time": "20:15",
-   "league": "Premier League",
-   "league_code": "E0",
-   "home": "Everton",
-   "away": "Manchester City",
-   "bet": "Home win",
-   "bookmaker": "Betfred (UK)",
-   "odds": 5.0,
-   "fair_odds": 2.02,
-   "edge_pct": 147.9,
-   "vs": "Betfair Exchange",
-   "source": "The Odds API"
-  },
-  {
-   "date": "2026-12-30",
-   "time": "19:30",
-   "league": "Premier League",
-   "league_code": "E0",
-   "home": "Fulham",
-   "away": "Arsenal",
-   "bet": "Home win",
-   "bookmaker": "Unibet (UK)",
-   "odds": 5.5,
-   "fair_odds": 2.06,
-   "edge_pct": 167.1,
-   "vs": "Betfair Exchange",
-   "source": "The Odds API"
-  },
-  {
-   "date": "2026-12-30",
-   "time": "19:30",
-   "league": "Premier League",
-   "league_code": "E0",
-   "home": "Manchester United",
-   "away": "Sunderland",
-   "bet": "Away win",
-   "bookmaker": "Betfred (UK)",
-   "odds": 5.0,
-   "fair_odds": 2.05,
-   "edge_pct": 144.5,
-   "vs": "Betfair Exchange",
-   "source": "The Odds API"
-  },
-  {
-   "date": "2026-12-30",
-   "time": "19:30",
-   "league": "Premier League",
-   "league_code": "E0",
-   "home": "Coventry City",
-   "away": "Brentford",
-   "bet": "Home win",
-   "bookmaker": "Betfred (UK)",
-   "odds": 4.0,
-   "fair_odds": 1.98,
-   "edge_pct": 102.4,
-   "vs": "Betfair Exchange",
-   "source": "The Odds API"
-  },
-  {
-   "date": "2026-12-30",
-   "time": "19:30",
-   "league": "Premier League",
-   "league_code": "E0",
-   "home": "Newcastle United",
-   "away": "Nottingham Forest",
-   "bet": "Draw",
-   "bookmaker": "Unibet (UK)",
-   "odds": 3.6,
-   "fair_odds": 3.25,
-   "edge_pct": 10.7,
-   "vs": "Betfair Exchange",
-   "source": "The Odds API"
-  },
-  {
-   "date": "2026-12-30",
-   "time": "20:15",
-   "league": "Premier League",
-   "league_code": "E0",
-   "home": "Ipswich Town",
-   "away": "Chelsea",
-   "bet": "Home win",
-   "bookmaker": "Unibet (UK)",
-   "odds": 4.75,
-   "fair_odds": 2.36,
-   "edge_pct": 100.8,
-   "vs": "Betfair Exchange",
-   "source": "The Odds API"
-  },
-  {
-   "date": "2026-12-30",
-   "time": "20:15",
-   "league": "Premier League",
-   "league_code": "E0",
-   "home": "Aston Villa",
-   "away": "Liverpool",
-   "bet": "Draw",
-   "bookmaker": "Betfred (UK)",
-   "odds": 4.0,
-   "fair_odds": 3.33,
-   "edge_pct": 20.1,
-   "vs": "Betfair Exchange",
-   "source": "The Odds API"
-  },
-  {
-   "date": "2027-01-02",
-   "time": "15:00",
-   "league": "Premier League",
-   "league_code": "E0",
-   "home": "Sunderland",
-   "away": "Hull City",
-   "bet": "Draw",
-   "bookmaker": "Betfred (UK)",
-   "odds": 3.4,
-   "fair_odds": 2.52,
-   "edge_pct": 34.8,
-   "vs": "Betfair Exchange",
-   "source": "The Odds API"
-  },
-  {
-   "date": "2027-01-02",
-   "time": "15:00",
-   "league": "Premier League",
-   "league_code": "E0",
-   "home": "Sunderland",
-   "away": "Hull City",
-   "bet": "Away win",
-   "bookmaker": "BoyleSports",
-   "odds": 4.0,
-   "fair_odds": 3.31,
-   "edge_pct": 20.7,
-   "vs": "Betfair Exchange",
-   "source": "The Odds API"
-  },
-  {
    "date": "2027-01-02",
    "time": "17:00",
    "league": "Serie A",
@@ -249,25 +69,10 @@
    "home": "AS Roma",
    "away": "Frosinone",
    "bet": "Away win",
-   "bookmaker": "Betfred (UK)",
+   "bookmaker": "Betfred",
    "odds": 7.0,
    "fair_odds": 6.71,
    "edge_pct": 4.3,
-   "vs": "Betfair Exchange",
-   "source": "The Odds API"
-  },
-  {
-   "date": "2027-01-03",
-   "time": "16:15",
-   "league": "Ligue 1",
-   "league_code": "F1",
-   "home": "Lille",
-   "away": "Strasbourg",
-   "bet": "Draw",
-   "bookmaker": "Grosvenor",
-   "odds": 3.6,
-   "fair_odds": 3.32,
-   "edge_pct": 8.4,
    "vs": "Betfair Exchange",
    "source": "The Odds API"
   }
@@ -1732,22 +1537,6 @@
      "bookmaker": "Bet365",
      "edge_pct": -7.4,
      "value": false
-    },
-    {
-     "bet": "Over 2.5 goals",
-     "fair_odds": 1.83,
-     "odds": 1.73,
-     "bookmaker": "Bet365",
-     "edge_pct": -5.4,
-     "value": false
-    },
-    {
-     "bet": "Under 2.5 goals",
-     "fair_odds": 2.21,
-     "odds": 2.08,
-     "bookmaker": "Bet365",
-     "edge_pct": -5.8,
-     "value": false
     }
    ],
    "source": "football-data.co.uk"
@@ -2628,30 +2417,6 @@
    "vs": "Betfair Exchange",
    "markets": [
     {
-     "bet": "Home win",
-     "fair_odds": 1.56,
-     "odds": 1.46,
-     "bookmaker": "bwin",
-     "edge_pct": -6.6,
-     "value": false
-    },
-    {
-     "bet": "Draw",
-     "fair_odds": 5.07,
-     "odds": 4.6,
-     "bookmaker": "bwin",
-     "edge_pct": -9.3,
-     "value": false
-    },
-    {
-     "bet": "Away win",
-     "fair_odds": 6.13,
-     "odds": 6.0,
-     "bookmaker": "Bet365",
-     "edge_pct": -2.1,
-     "value": false
-    },
-    {
      "bet": "Over 2.5 goals",
      "fair_odds": 1.69,
      "odds": 1.6,
@@ -2784,7 +2549,7 @@
      "bet": "Home win",
      "fair_odds": 2.46,
      "odds": 2.3,
-     "bookmaker": "Unibet (UK)",
+     "bookmaker": "Unibet",
      "edge_pct": -6.5,
      "value": false
     },
@@ -2819,7 +2584,7 @@
      "bet": "Home win",
      "fair_odds": 2.28,
      "odds": 2.2,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -3.7,
      "value": false
     },
@@ -2835,7 +2600,7 @@
      "bet": "Away win",
      "fair_odds": 3.44,
      "odds": 3.2,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -6.9,
      "value": false
     }
@@ -2854,7 +2619,7 @@
      "bet": "Home win",
      "fair_odds": 4.87,
      "odds": 4.35,
-     "bookmaker": "Unibet (UK)",
+     "bookmaker": "Unibet",
      "edge_pct": -10.8,
      "value": false
     },
@@ -2862,7 +2627,7 @@
      "bet": "Draw",
      "fair_odds": 4.37,
      "odds": 4.0,
-     "bookmaker": "Unibet (UK)",
+     "bookmaker": "Unibet",
      "edge_pct": -8.4,
      "value": false
     },
@@ -2870,7 +2635,7 @@
      "bet": "Away win",
      "fair_odds": 1.77,
      "odds": 1.8,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": 1.9,
      "value": false
     }
@@ -2897,7 +2662,7 @@
      "bet": "Draw",
      "fair_odds": 3.75,
      "odds": 3.6,
-     "bookmaker": "Unibet (UK)",
+     "bookmaker": "Unibet",
      "edge_pct": -4.0,
      "value": false
     },
@@ -2932,7 +2697,7 @@
      "bet": "Draw",
      "fair_odds": 3.64,
      "odds": 3.5,
-     "bookmaker": "Unibet (UK)",
+     "bookmaker": "Unibet",
      "edge_pct": -3.8,
      "value": false
     },
@@ -2953,33 +2718,8 @@
    "league": "Scottish Premiership",
    "home": "St Johnstone",
    "away": "Aberdeen",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "bet": "Home win",
-     "fair_odds": 2.53,
-     "odds": 2.45,
-     "bookmaker": "Virgin Bet",
-     "edge_pct": -3.3,
-     "value": false
-    },
-    {
-     "bet": "Draw",
-     "fair_odds": 3.75,
-     "odds": 3.65,
-     "bookmaker": "LeoVegas",
-     "edge_pct": -2.6,
-     "value": false
-    },
-    {
-     "bet": "Away win",
-     "fair_odds": 2.96,
-     "odds": 2.8,
-     "bookmaker": "Paddy Power",
-     "edge_pct": -5.3,
-     "value": false
-    }
-   ],
+   "vs": null,
+   "markets": [],
    "source": "The Odds API"
   },
   {
@@ -3010,7 +2750,7 @@
      "bet": "Away win",
      "fair_odds": 11.3,
      "odds": 10.0,
-     "bookmaker": "Unibet (UK)",
+     "bookmaker": "Unibet",
      "edge_pct": -11.5,
      "value": false
     }
@@ -3099,7 +2839,7 @@
      "bet": "Home win",
      "fair_odds": 6.47,
      "odds": 5.5,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -15.0,
      "value": false
     },
@@ -3198,33 +2938,8 @@
    "league": "Scottish Premiership",
    "home": "Hearts",
    "away": "Hibernian",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "bet": "Home win",
-     "fair_odds": 1.68,
-     "odds": 1.57,
-     "bookmaker": "888sport",
-     "edge_pct": -6.8,
-     "value": false
-    },
-    {
-     "bet": "Draw",
-     "fair_odds": 4.72,
-     "odds": 4.5,
-     "bookmaker": "Virgin Bet",
-     "edge_pct": -4.6,
-     "value": false
-    },
-    {
-     "bet": "Away win",
-     "fair_odds": 5.15,
-     "odds": 5.8,
-     "bookmaker": "Virgin Bet",
-     "edge_pct": 12.7,
-     "value": true
-    }
-   ],
+   "vs": null,
+   "markets": [],
    "source": "The Odds API"
   },
   {
@@ -3338,33 +3053,8 @@
    "league": "Premier League",
    "home": "Tottenham Hotspur",
    "away": "Brighton and Hove Albion",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "bet": "Home win",
-     "fair_odds": 2.86,
-     "odds": 2.62,
-     "bookmaker": "William Hill",
-     "edge_pct": -8.4,
-     "value": false
-    },
-    {
-     "bet": "Draw",
-     "fair_odds": 3.13,
-     "odds": 3.6,
-     "bookmaker": "BoyleSports",
-     "edge_pct": 14.9,
-     "value": true
-    },
-    {
-     "bet": "Away win",
-     "fair_odds": 3.02,
-     "odds": 2.62,
-     "bookmaker": "Betfred (UK)",
-     "edge_pct": -13.2,
-     "value": false
-    }
-   ],
+   "vs": null,
+   "markets": [],
    "source": "The Odds API"
   },
   {
@@ -3373,33 +3063,8 @@
    "league": "Premier League",
    "home": "Hull City",
    "away": "Leeds United",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "bet": "Home win",
-     "fair_odds": 2.03,
-     "odds": 4.75,
-     "bookmaker": "BoyleSports",
-     "edge_pct": 134.0,
-     "value": true
-    },
-    {
-     "bet": "Draw",
-     "fair_odds": 5.36,
-     "odds": 3.6,
-     "bookmaker": "Unibet (UK)",
-     "edge_pct": -32.9,
-     "value": false
-    },
-    {
-     "bet": "Away win",
-     "fair_odds": 3.12,
-     "odds": 1.8,
-     "bookmaker": "Betfred (UK)",
-     "edge_pct": -42.2,
-     "value": false
-    }
-   ],
+   "vs": null,
+   "markets": [],
    "source": "The Odds API"
   },
   {
@@ -3408,33 +3073,8 @@
    "league": "Premier League",
    "home": "Everton",
    "away": "Manchester City",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "bet": "Home win",
-     "fair_odds": 2.02,
-     "odds": 5.0,
-     "bookmaker": "Betfred (UK)",
-     "edge_pct": 147.9,
-     "value": true
-    },
-    {
-     "bet": "Draw",
-     "fair_odds": 5.76,
-     "odds": 4.0,
-     "bookmaker": "Casumo",
-     "edge_pct": -30.6,
-     "value": false
-    },
-    {
-     "bet": "Away win",
-     "fair_odds": 3.02,
-     "odds": 1.67,
-     "bookmaker": "Unibet (UK)",
-     "edge_pct": -44.8,
-     "value": false
-    }
-   ],
+   "vs": null,
+   "markets": [],
    "source": "The Odds API"
   },
   {
@@ -3443,33 +3083,8 @@
    "league": "Premier League",
    "home": "Fulham",
    "away": "Arsenal",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "bet": "Home win",
-     "fair_odds": 2.06,
-     "odds": 5.5,
-     "bookmaker": "Unibet (UK)",
-     "edge_pct": 167.1,
-     "value": true
-    },
-    {
-     "bet": "Draw",
-     "fair_odds": 5.88,
-     "odds": 4.0,
-     "bookmaker": "Unibet (UK)",
-     "edge_pct": -32.0,
-     "value": false
-    },
-    {
-     "bet": "Away win",
-     "fair_odds": 2.9,
-     "odds": 1.62,
-     "bookmaker": "William Hill",
-     "edge_pct": -44.2,
-     "value": false
-    }
-   ],
+   "vs": null,
+   "markets": [],
    "source": "The Odds API"
   },
   {
@@ -3484,7 +3099,7 @@
      "bet": "Home win",
      "fair_odds": 3.53,
      "odds": 3.4,
-     "bookmaker": "Unibet (UK)",
+     "bookmaker": "Unibet",
      "edge_pct": -3.7,
      "value": false
     },
@@ -3492,7 +3107,7 @@
      "bet": "Draw",
      "fair_odds": 3.94,
      "odds": 3.75,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -4.9,
      "value": false
     },
@@ -3500,7 +3115,7 @@
      "bet": "Away win",
      "fair_odds": 2.16,
      "odds": 2.05,
-     "bookmaker": "Unibet (UK)",
+     "bookmaker": "Unibet",
      "edge_pct": -5.1,
      "value": false
     }
@@ -3513,33 +3128,8 @@
    "league": "Premier League",
    "home": "Coventry City",
    "away": "Brentford",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "bet": "Home win",
-     "fair_odds": 1.98,
-     "odds": 4.0,
-     "bookmaker": "Betfred (UK)",
-     "edge_pct": 102.4,
-     "value": true
-    },
-    {
-     "bet": "Draw",
-     "fair_odds": 5.38,
-     "odds": 4.0,
-     "bookmaker": "Betfred (UK)",
-     "edge_pct": -25.7,
-     "value": false
-    },
-    {
-     "bet": "Away win",
-     "fair_odds": 3.25,
-     "odds": 1.84,
-     "bookmaker": "Unibet (UK)",
-     "edge_pct": -43.3,
-     "value": false
-    }
-   ],
+   "vs": null,
+   "markets": [],
    "source": "The Odds API"
   },
   {
@@ -3548,33 +3138,8 @@
    "league": "Premier League",
    "home": "Manchester United",
    "away": "Sunderland",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "bet": "Home win",
-     "fair_odds": 3.07,
-     "odds": 1.7,
-     "bookmaker": "Unibet (UK)",
-     "edge_pct": -44.6,
-     "value": false
-    },
-    {
-     "bet": "Draw",
-     "fair_odds": 5.4,
-     "odds": 3.9,
-     "bookmaker": "Unibet (UK)",
-     "edge_pct": -27.8,
-     "value": false
-    },
-    {
-     "bet": "Away win",
-     "fair_odds": 2.05,
-     "odds": 5.0,
-     "bookmaker": "Betfred (UK)",
-     "edge_pct": 144.5,
-     "value": true
-    }
-   ],
+   "vs": null,
+   "markets": [],
    "source": "The Odds API"
   },
   {
@@ -3583,33 +3148,8 @@
    "league": "Premier League",
    "home": "Newcastle United",
    "away": "Nottingham Forest",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "bet": "Home win",
-     "fair_odds": 2.38,
-     "odds": 2.15,
-     "bookmaker": "William Hill",
-     "edge_pct": -9.8,
-     "value": false
-    },
-    {
-     "bet": "Draw",
-     "fair_odds": 3.25,
-     "odds": 3.6,
-     "bookmaker": "Unibet (UK)",
-     "edge_pct": 10.7,
-     "value": true
-    },
-    {
-     "bet": "Away win",
-     "fair_odds": 3.67,
-     "odds": 3.3,
-     "bookmaker": "BoyleSports",
-     "edge_pct": -10.0,
-     "value": false
-    }
-   ],
+   "vs": null,
+   "markets": [],
    "source": "The Odds API"
   },
   {
@@ -3618,33 +3158,8 @@
    "league": "Premier League",
    "home": "Aston Villa",
    "away": "Liverpool",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "bet": "Home win",
-     "fair_odds": 3.1,
-     "odds": 2.8,
-     "bookmaker": "Unibet (UK)",
-     "edge_pct": -9.6,
-     "value": false
-    },
-    {
-     "bet": "Draw",
-     "fair_odds": 3.33,
-     "odds": 4.0,
-     "bookmaker": "Betfred (UK)",
-     "edge_pct": 20.1,
-     "value": true
-    },
-    {
-     "bet": "Away win",
-     "fair_odds": 2.65,
-     "odds": 2.38,
-     "bookmaker": "William Hill",
-     "edge_pct": -10.3,
-     "value": false
-    }
-   ],
+   "vs": null,
+   "markets": [],
    "source": "The Odds API"
   },
   {
@@ -3653,33 +3168,8 @@
    "league": "Premier League",
    "home": "Ipswich Town",
    "away": "Chelsea",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "bet": "Home win",
-     "fair_odds": 2.36,
-     "odds": 4.75,
-     "bookmaker": "Unibet (UK)",
-     "edge_pct": 100.8,
-     "value": true
-    },
-    {
-     "bet": "Draw",
-     "fair_odds": 4.84,
-     "odds": 4.25,
-     "bookmaker": "Unibet (UK)",
-     "edge_pct": -12.2,
-     "value": false
-    },
-    {
-     "bet": "Away win",
-     "fair_odds": 2.7,
-     "odds": 1.7,
-     "bookmaker": "Betfred (UK)",
-     "edge_pct": -37.0,
-     "value": false
-    }
-   ],
+   "vs": null,
+   "markets": [],
    "source": "The Odds API"
   },
   {
@@ -3694,7 +3184,7 @@
      "bet": "Home win",
      "fair_odds": 2.96,
      "odds": 2.8,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -5.5,
      "value": false
     },
@@ -3710,7 +3200,7 @@
      "bet": "Away win",
      "fair_odds": 2.94,
      "odds": 2.8,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -4.9,
      "value": false
     }
@@ -3729,7 +3219,7 @@
      "bet": "Home win",
      "fair_odds": 4.82,
      "odds": 4.5,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -6.6,
      "value": false
     },
@@ -3737,7 +3227,7 @@
      "bet": "Draw",
      "fair_odds": 4.1,
      "odds": 4.0,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -2.4,
      "value": false
     },
@@ -3772,7 +3262,7 @@
      "bet": "Draw",
      "fair_odds": 3.9,
      "odds": 3.75,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -3.8,
      "value": false
     },
@@ -3799,7 +3289,7 @@
      "bet": "Home win",
      "fair_odds": 2.45,
      "odds": 2.3,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -6.3,
      "value": false
     },
@@ -3807,7 +3297,7 @@
      "bet": "Draw",
      "fair_odds": 3.48,
      "odds": 3.4,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -2.4,
      "value": false
     },
@@ -3815,7 +3305,7 @@
      "bet": "Away win",
      "fair_odds": 3.28,
      "odds": 3.1,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -5.3,
      "value": false
     }
@@ -3828,33 +3318,8 @@
    "league": "Premier League",
    "home": "Sunderland",
    "away": "Hull City",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "bet": "Home win",
-     "fair_odds": 3.31,
-     "odds": 2.0,
-     "bookmaker": "Betfred (UK)",
-     "edge_pct": -39.6,
-     "value": false
-    },
-    {
-     "bet": "Draw",
-     "fair_odds": 2.52,
-     "odds": 3.4,
-     "bookmaker": "Betfred (UK)",
-     "edge_pct": 34.8,
-     "value": true
-    },
-    {
-     "bet": "Away win",
-     "fair_odds": 3.31,
-     "odds": 4.0,
-     "bookmaker": "BoyleSports",
-     "edge_pct": 20.7,
-     "value": true
-    }
-   ],
+   "vs": null,
+   "markets": [],
    "source": "The Odds API"
   },
   {
@@ -3869,7 +3334,7 @@
      "bet": "Home win",
      "fair_odds": 2.75,
      "odds": 2.6,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -5.3,
      "value": false
     },
@@ -3877,7 +3342,7 @@
      "bet": "Draw",
      "fair_odds": 3.51,
      "odds": 3.4,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -3.1,
      "value": false
     },
@@ -3920,7 +3385,7 @@
      "bet": "Away win",
      "fair_odds": 2.67,
      "odds": 2.5,
-     "bookmaker": "Unibet (UK)",
+     "bookmaker": "Unibet",
      "edge_pct": -6.2,
      "value": false
     }
@@ -3955,7 +3420,7 @@
      "bet": "Away win",
      "fair_odds": 6.71,
      "odds": 7.0,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": 4.3,
      "value": true
     }
@@ -3982,7 +3447,7 @@
      "bet": "Draw",
      "fair_odds": 4.39,
      "odds": 4.2,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -4.3,
      "value": false
     },
@@ -3990,7 +3455,7 @@
      "bet": "Away win",
      "fair_odds": 5.1,
      "odds": 4.6,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -9.9,
      "value": false
     }
@@ -4044,7 +3509,7 @@
      "bet": "Home win",
      "fair_odds": 11.8,
      "odds": 10.0,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -15.2,
      "value": false
     },
@@ -4052,7 +3517,7 @@
      "bet": "Draw",
      "fair_odds": 7.39,
      "odds": 6.5,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -12.0,
      "value": false
     },
@@ -4122,7 +3587,7 @@
      "bet": "Draw",
      "fair_odds": 4.79,
      "odds": 4.5,
-     "bookmaker": "Unibet (UK)",
+     "bookmaker": "Unibet",
      "edge_pct": -6.0,
      "value": false
     },
@@ -4235,7 +3700,7 @@
      "bet": "Away win",
      "fair_odds": 12.3,
      "odds": 11.0,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -10.6,
      "value": false
     }
@@ -4270,7 +3735,7 @@
      "bet": "Away win",
      "fair_odds": 3.79,
      "odds": 3.75,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -1.1,
      "value": false
     }
@@ -4360,7 +3825,7 @@
      "bet": "Away win",
      "fair_odds": 30.33,
      "odds": 23.0,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -24.2,
      "value": false
     }
@@ -4408,33 +3873,8 @@
    "league": "Ligue 1",
    "home": "Lille",
    "away": "Strasbourg",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "bet": "Home win",
-     "fair_odds": 2.14,
-     "odds": 2.0,
-     "bookmaker": "Coral",
-     "edge_pct": -6.7,
-     "value": false
-    },
-    {
-     "bet": "Draw",
-     "fair_odds": 3.32,
-     "odds": 3.6,
-     "bookmaker": "Grosvenor",
-     "edge_pct": 8.4,
-     "value": true
-    },
-    {
-     "bet": "Away win",
-     "fair_odds": 4.3,
-     "odds": 4.1,
-     "bookmaker": "Grosvenor",
-     "edge_pct": -4.7,
-     "value": false
-    }
-   ],
+   "vs": null,
+   "markets": [],
    "source": "The Odds API"
   },
   {
@@ -4449,7 +3889,7 @@
      "bet": "Home win",
      "fair_odds": 8.27,
      "odds": 8.0,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -3.2,
      "value": false
     },
@@ -4457,7 +3897,7 @@
      "bet": "Draw",
      "fair_odds": 5.06,
      "odds": 5.0,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -1.2,
      "value": false
     },
@@ -4465,7 +3905,7 @@
      "bet": "Away win",
      "fair_odds": 1.47,
      "odds": 1.4,
-     "bookmaker": "Unibet (UK)",
+     "bookmaker": "Unibet",
      "edge_pct": -4.6,
      "value": false
     }
@@ -4484,7 +3924,7 @@
      "bet": "Home win",
      "fair_odds": 4.51,
      "odds": 4.33,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -4.0,
      "value": false
     },
@@ -4492,7 +3932,7 @@
      "bet": "Draw",
      "fair_odds": 4.41,
      "odds": 4.0,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -9.2,
      "value": false
     },
@@ -4513,33 +3953,8 @@
    "league": "La Liga",
    "home": "M\u00e1laga",
    "away": "Elche CF",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "bet": "Home win",
-     "fair_odds": 2.73,
-     "odds": 2.6,
-     "bookmaker": "Betfred (UK)",
-     "edge_pct": -4.8,
-     "value": false
-    },
-    {
-     "bet": "Draw",
-     "fair_odds": 3.73,
-     "odds": 3.5,
-     "bookmaker": "Betfred (UK)",
-     "edge_pct": -6.2,
-     "value": false
-    },
-    {
-     "bet": "Away win",
-     "fair_odds": 2.73,
-     "odds": 2.65,
-     "bookmaker": "Grosvenor",
-     "edge_pct": -3.0,
-     "value": false
-    }
-   ],
+   "vs": null,
+   "markets": [],
    "source": "The Odds API"
   },
   {
@@ -4558,33 +3973,8 @@
    "league": "Ligue 1",
    "home": "RC Lens",
    "away": "Paris Saint Germain",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "bet": "Home win",
-     "fair_odds": 5.0,
-     "odds": 4.6,
-     "bookmaker": "Grosvenor",
-     "edge_pct": -7.9,
-     "value": false
-    },
-    {
-     "bet": "Draw",
-     "fair_odds": 4.45,
-     "odds": 4.4,
-     "bookmaker": "Coral",
-     "edge_pct": -1.2,
-     "value": false
-    },
-    {
-     "bet": "Away win",
-     "fair_odds": 1.74,
-     "odds": 1.65,
-     "bookmaker": "William Hill",
-     "edge_pct": -5.1,
-     "value": false
-    }
-   ],
+   "vs": null,
+   "markets": [],
    "source": "The Odds API"
   },
   {
@@ -4615,7 +4005,7 @@
      "bet": "Away win",
      "fair_odds": 4.56,
      "odds": 4.33,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -5.0,
      "value": false
     }
@@ -4642,7 +4032,7 @@
      "bet": "Draw",
      "fair_odds": 4.39,
      "odds": 4.2,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -4.3,
      "value": false
     },
@@ -4679,7 +4069,7 @@
      "bet": "Home win",
      "fair_odds": 3.15,
      "odds": 3.0,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -4.8,
      "value": false
     },
@@ -4687,7 +4077,7 @@
      "bet": "Draw",
      "fair_odds": 3.77,
      "odds": 3.6,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -4.5,
      "value": false
     },
@@ -4695,7 +4085,7 @@
      "bet": "Away win",
      "fair_odds": 2.4,
      "odds": 2.25,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -6.1,
      "value": false
     }
@@ -4732,7 +4122,7 @@
      "bet": "Draw",
      "fair_odds": 4.82,
      "odds": 4.5,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -6.7,
      "value": false
     },
@@ -4740,7 +4130,7 @@
      "bet": "Away win",
      "fair_odds": 5.13,
      "odds": 5.0,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -2.6,
      "value": false
     }
@@ -4767,7 +4157,7 @@
      "bet": "Draw",
      "fair_odds": 4.89,
      "odds": 4.5,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -7.9,
      "value": false
     },
@@ -4775,7 +4165,7 @@
      "bet": "Away win",
      "fair_odds": 4.27,
      "odds": 4.33,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": 1.3,
      "value": false
     }
@@ -4794,7 +4184,7 @@
      "bet": "Home win",
      "fair_odds": 5.13,
      "odds": 5.0,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -2.5,
      "value": false
     },
@@ -4802,7 +4192,7 @@
      "bet": "Draw",
      "fair_odds": 5.33,
      "odds": 5.0,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -6.2,
      "value": false
     },
@@ -4839,7 +4229,7 @@
      "bet": "Home win",
      "fair_odds": 1.64,
      "odds": 1.6,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -2.2,
      "value": false
     },
@@ -4855,7 +4245,7 @@
      "bet": "Away win",
      "fair_odds": 5.52,
      "odds": 5.0,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -9.5,
      "value": false
     }
@@ -4882,7 +4272,7 @@
      "bet": "Draw",
      "fair_odds": 5.58,
      "odds": 5.0,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -10.4,
      "value": false
     },
@@ -4890,7 +4280,7 @@
      "bet": "Away win",
      "fair_odds": 1.51,
      "odds": 1.5,
-     "bookmaker": "Betfred (UK)",
+     "bookmaker": "Betfred",
      "edge_pct": -0.7,
      "value": false
     }
