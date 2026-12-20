@@ -25,7 +25,11 @@ Options: `--leagues E0 SP1 T1`, `--edge 0.05`, `--offline`, `--season 2627`, `--
 
 `sharp` mode treats a sharp bookmaker's odds (margin removed) as the true probability and flags normal bookmakers offering more. football-data.co.uk dropped Pinnacle's odds from the 2026/27 files, so the script uses Pinnacle when it's there and falls back to the Betfair Exchange price otherwise. Each pick says which one it was compared against.
 
-## Phone app
+### Early odds from The Odds API
+
+football-data.co.uk only posts the next round of fixtures. If the `ODDS_API_KEY` secret is set, `odds_api.py` also pulls matches and odds from The Odds API about once a day (free plan: 500 credits a month, about 14 per update) and adds the ones football-data doesn't have yet. The last response is saved in `docs/odds_api.json`.
+
+## Phone app (Platino Pick)
 
 The `docs/` folder is a small web app that shows the latest sharp picks. It's served by GitHub Pages at https://platinoo.github.io/value-pick/ and can be added to a phone's home screen.
 
