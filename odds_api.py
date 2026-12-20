@@ -7,7 +7,7 @@ The free plan has 500 credits a month and each league costs 2 credits per update
 result is saved in docs/odds_api.json and reused in between.
 
 Needs the ODDS_API_KEY environment variable (a GitHub Actions secret). Without it,
-this does nothing.
+this does nothing and the app just uses football-data.co.uk.
 """
 import json
 import os
