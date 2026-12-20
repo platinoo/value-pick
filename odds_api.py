@@ -108,7 +108,7 @@ def to_rows(data, book_names):
                 if key in EXCHANGES:
                     continue
                 prefix = "OA_" + key
-                book_names[prefix] = bm.get("title", key)
+                book_names[prefix] = re.sub(r"\s*\((UK|EU)\)$", "", bm.get("title", key))
                 cols.append(prefix)
             row[prefix + "H"] = _odds(bm, "h2h", ev["home_team"])
             row[prefix + "D"] = _odds(bm, "h2h", "Draw")

@@ -401,10 +401,25 @@ def best_soft_price(row, market, use_max=False):
     return best, book
 
 
+# An exchange's back prices add up to about 101% when the market is properly traded.
+# Far ahead of kick-off almost nobody has bet yet and the prices are placeholders
+# (e.g. 1.12 on a 4.60 outsider), so markets above this are ignored.
+MAX_OVERROUND = {"Pinnacle": 1.08, "Betfair Exchange": 1.05}
+
+
+def overround(row, cols):
+    odds = [_num(row, c) for c in cols.values()]
+    return None if any(o is None for o in odds) else sum(1 / o for o in odds)
+
+
 def sharp_source(row, group):
-    """First sharp bookmaker (Pinnacle, then Betfair Exchange) with full odds for this market group."""
+    """First sharp bookmaker (Pinnacle, then Betfair Exchange) with full, sensible odds for this market group."""
     for name, src in SHARP_SOURCES.items():
-        fair = fair_probs(row, src["groups"][group])
+        cols = src["groups"][group]
+        ov = overround(row, cols)
+        if ov is None or ov > MAX_OVERROUND[name]:
+            continue
+        fair = fair_probs(row, cols)
         if fair:
             return name, fair
     return None, None

@@ -131,6 +131,11 @@ const BOOK_LINKS = {
   "William Hill": "https://sports.williamhill.com/",
   "Ladbrokes": "https://sports.ladbrokes.com/",
   "Interwetten": "https://www.interwetten.com/",
+  "Grosvenor": "https://www.grosvenorcasinos.com/sport",
+  "888sport": "https://www.888sport.com/",
+  "Betano": "https://www.betano.co.uk/",
+  "LeoVegas": "https://www.leovegas.com/en-gb/betting",
+  "Casumo": "https://www.casumo.com/en-gb/sports/",
   "Coral": "https://sports.coral.co.uk/",
   "Unibet": "https://www.unibet.co.uk/betting/sports/filter/football",
   "BoyleSports": "https://www.boylesports.com/sports/football",
@@ -265,7 +270,7 @@ function render() {
         <div class="meta"><span>${esc(m.time || "")} · ${esc(m.league)}</span><span>${m.vs ? "vs " + esc(m.vs) : ""}</span></div>
         <div class="match">${esc(m.home)} v ${esc(m.away)}</div>`;
       if (!m.markets.length) {
-        html += `<div class="nodata">No sharp price for this match yet, so it can't be analysed.</div>`;
+        html += `<div class="nodata">Not enough betting on Betfair yet to get a fair price. It'll be analysed nearer kick-off.</div>`;
       } else {
         html += verdict(m, data.min_edge_pct) + probBars(m) +
           `<details class="mkts"><summary><span class="arr">›</span> All prices for this match</summary>`;
