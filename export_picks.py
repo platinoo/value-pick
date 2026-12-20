@@ -53,7 +53,8 @@ def build(fixtures, edge, use_max, today):
                 "vs": vb["ref"],
             })
     picks.sort(key=lambda p: (p["date"], p["time"] or "", -p["edge_pct"]))
-    return picks, len(fixtures)
+    by_league = {fvb.LEAGUES[d]: int((fixtures["Div"] == d).sum()) for d in fvb.LEAGUES}
+    return picks, len(fixtures), by_league
 
 
 def main():
@@ -74,7 +75,8 @@ def main():
     else:
         fixtures = fvb.load_fixtures(args.offline)
     downloaded = not (fvb.DOWNLOAD_ERRORS and fixtures.empty)
-    picks, checked = build(fixtures, args.edge, args.use_max, today) if not fixtures.empty else ([], 0)
+    picks, checked, by_league = (build(fixtures, args.edge, args.use_max, today) if not fixtures.empty
+                                 else ([], 0, {name: 0 for name in fvb.LEAGUES.values()}))
     raw_cols = []
     if not args.fixtures:
         try:
@@ -88,6 +90,7 @@ def main():
         "status": "ok" if downloaded else "download_failed",
         "min_edge_pct": round(args.edge * 100, 1),
         "fixtures_checked": checked,
+        "matches_by_league": by_league,
         "sharp_prices": [n for n, c in (("Pinnacle", "PSH"), ("Betfair Exchange", "BFEH")) if c in raw_cols],
         "picks": picks,
     }

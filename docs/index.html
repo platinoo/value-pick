@@ -56,6 +56,13 @@
     margin-top: 22px; padding-top: 12px; }
   .note b { color: var(--warn); font-weight: 600; }
   .stale { color: var(--warn); }
+  .leagues { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 6px 14px; margin-top: 18px; }
+  .leagues h3 { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px;
+    margin: 8px 0 4px; }
+  .lg { display: flex; justify-content: space-between; padding: 7px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .lg:first-of-type { border-top: 0; }
+  .lg span:last-child { color: var(--muted); }
 </style>
 </head>
 <body>
@@ -145,6 +152,14 @@ function render() {
         </div>
       </div>`;
     }
+  }
+  const bl = data.matches_by_league;
+  if (bl && league === "All") {
+    const counts = {};
+    data.picks.forEach(p => { counts[p.league] = (counts[p.league] || 0) + 1; });
+    html += `<div class="leagues"><h3>Matches checked</h3>` + Object.entries(bl).map(([name, n]) =>
+      `<div class="lg"><span>${esc(name)}</span><span>${n ? n + (n === 1 ? " match" : " matches") : "no odds yet"}` +
+      `${counts[name] ? " · " + counts[name] + (counts[name] === 1 ? " pick" : " picks") : ""}</span></div>`).join("") + `</div>`;
   }
   html += `<div class="note"><b>Check the price before betting.</b> Odds are from when the fixtures file was made and may have moved. ` +
     `"Fair" is the sharp bookmaker's price with its margin removed; the edge is how much better the bookmaker's odds are. ` +
