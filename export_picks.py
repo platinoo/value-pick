@@ -53,8 +53,32 @@ def build(fixtures, edge, use_max, today):
                 "vs": vb["ref"],
             })
     picks.sort(key=lambda p: (p["date"], p["time"] or "", -p["edge_pct"]))
+    matches = []
+    for _, r in fixtures.iterrows():
+        markets, refs = [], set()
+        for group in fvb.SHARP_GROUPS:
+            ref, fair = fvb.sharp_source(r, group)
+            if not fair:
+                continue
+            refs.add(ref)
+            for mkt, p in fair.items():
+                o, book = fvb.best_soft_price(r, mkt, use_max)
+                markets.append({
+                    "bet": fvb.LABEL[mkt],
+                    "fair_odds": round(1 / p, 2),
+                    "odds": round(float(o), 2) if o else None,
+                    "bookmaker": BOOK_NAMES.get(book, book) if book else None,
+                    "edge_pct": round((p * o - 1) * 100, 1) if o else None,
+                    "value": bool(o and o <= fvb.SHARP_MAX_ODDS and p * o - 1 >= edge),
+                })
+        matches.append({
+            "date": r.Date.date().isoformat(), "time": _clean_time(r.get("Time")),
+            "league": fvb.LEAGUES.get(r.Div, r.Div), "home": r.HomeTeam, "away": r.AwayTeam,
+            "vs": ", ".join(sorted(refs)) or None, "markets": markets,
+        })
+    matches.sort(key=lambda m: (m["date"], m["time"] or ""))
     by_league = {fvb.LEAGUES[d]: int((fixtures["Div"] == d).sum()) for d in fvb.LEAGUES}
-    return picks, len(fixtures), by_league
+    return picks, len(fixtures), by_league, matches
 
 
 def main():
@@ -75,8 +99,8 @@ def main():
     else:
         fixtures = fvb.load_fixtures(args.offline)
     downloaded = not (fvb.DOWNLOAD_ERRORS and fixtures.empty)
-    picks, checked, by_league = (build(fixtures, args.edge, args.use_max, today) if not fixtures.empty
-                                 else ([], 0, {name: 0 for name in fvb.LEAGUES.values()}))
+    picks, checked, by_league, matches = (build(fixtures, args.edge, args.use_max, today) if not fixtures.empty
+                                          else ([], 0, {name: 0 for name in fvb.LEAGUES.values()}, []))
     raw_cols = []
     if not args.fixtures:
         try:
@@ -93,6 +117,7 @@ def main():
         "matches_by_league": by_league,
         "sharp_prices": [n for n, c in (("Pinnacle", "PSH"), ("Betfair Exchange", "BFEH")) if c in raw_cols],
         "picks": picks,
+        "matches": matches,
     }
     if fvb.DOWNLOAD_ERRORS:
         data["errors"] = fvb.DOWNLOAD_ERRORS

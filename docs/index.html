@@ -56,6 +56,22 @@
     margin-top: 22px; padding-top: 12px; }
   .note b { color: var(--warn); font-weight: 600; }
   .stale { color: var(--warn); }
+  .section { font-size: 17px; font-weight: 700; margin: 22px 4px 4px; }
+  .section small { color: var(--muted); font-weight: 400; font-size: 13px; }
+  .mcard { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 10px 14px; margin-bottom: 10px; }
+  .mcard.past { opacity: .5; }
+  .mcard .match { margin: 3px 0 6px; font-size: 15px; }
+  .mk { display: grid; grid-template-columns: 1fr 46px 78px 62px; gap: 10px; align-items: center;
+    padding: 6px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+  .mk .bk { color: var(--muted); font-size: 12px; text-align: right; font-weight: 400; }
+  .mk .od { font-weight: 600; text-align: right; min-width: 38px; }
+  .mk .ed { text-align: right; font-weight: 600; font-size: 12.5px; border-radius: 7px; padding: 2px 6px; }
+  .ed.pos { background: var(--accent-dim); color: var(--accent); }
+  .ed.neg { color: var(--muted); }
+  .mk.head { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .4px; border-top: 0; padding-bottom: 2px; }
+  .nodata { color: var(--muted); font-size: 13px; padding: 4px 0 2px; }
+  .chip .n { opacity: .7; margin-left: 4px; }
   .leagues { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
     padding: 6px 14px; margin-top: 18px; }
   .leagues h3 { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px;
@@ -109,10 +125,15 @@ function ago(iso) {
 }
 
 function renderChips() {
-  const leagues = ["All", ...new Set((data?.picks || []).map(p => p.league))];
+  const bl = data?.matches_by_league || {};
+  const names = Object.keys(bl).length ? Object.keys(bl) : [...new Set((data?.picks || []).map(p => p.league))];
+  const leagues = ["All", ...names];
   if (!leagues.includes(league)) league = "All";
-  chipsEl.innerHTML = leagues.map(l =>
-    `<button class="chip ${l === league ? "on" : ""}" data-l="${esc(l)}">${esc(l)}</button>`).join("");
+  chipsEl.innerHTML = leagues.map(l => {
+    const n = l === "All" ? data?.fixtures_checked : bl[l];
+    return `<button class="chip ${l === league ? "on" : ""}" data-l="${esc(l)}">${esc(l)}` +
+      (n != null ? `<span class="n">${n}</span>` : "") + `</button>`;
+  }).join("");
 }
 chipsEl.addEventListener("click", e => {
   const b = e.target.closest(".chip");
@@ -131,38 +152,57 @@ function render() {
     ` · ${data.fixtures_checked} matches checked`;
 
   const picks = data.picks.filter(p => league === "All" || p.league === league);
+  const matches = (data.matches || []).filter(m => league === "All" || m.league === league);
   const t = todayISO();
   let html = "";
   if (data.status !== "ok") {
     html = `<div class="empty"><b>Couldn't get the odds</b>The fixtures file couldn't be downloaded. It will try again at the next update.</div>`;
-  } else if (!data.fixtures_checked) {
-    html = `<div class="empty"><b>No upcoming matches yet</b>football-data.co.uk hasn't posted odds for upcoming games in your leagues. Weekend games usually appear by Friday, midweek ones by Tuesday.</div>`;
-  } else if (!picks.length) {
-    html = `<div class="empty"><b>No value bets right now</b>No bookmaker is beating the sharp fair price by ${data.min_edge_pct}% or more. New odds come in a few times a week.</div>`;
   } else {
+    html += `<div class="section">Value bets <small>edge ${data.min_edge_pct}% or more</small></div>`;
+    if (!picks.length) {
+      html += `<div class="empty" style="padding:18px 10px"><b>None right now</b>No bookmaker is beating the fair price by ${data.min_edge_pct}% or more` +
+        (league === "All" ? "" : ` in ${esc(league)}`) + `.</div>`;
+    } else {
+      let day = null;
+      for (const p of picks) {
+        if (p.date !== day) { day = p.date; html += `<div class="day">${esc(dayLabel(day))}</div>`; }
+        html += `<div class="card ${p.date < t ? "past" : ""}">
+          <div class="meta"><span>${esc(p.time || "")} · ${esc(p.league)}</span><span>vs ${esc(p.vs)}</span></div>
+          <div class="match">${esc(p.home)} v ${esc(p.away)}</div>
+          <div class="row">
+            <div class="bet">${esc(p.bet)}<small>at ${esc(p.bookmaker)} · fair ${p.fair_odds.toFixed(2)}</small></div>
+            <div class="odds"><b>${p.odds.toFixed(2)}</b><br><span class="edge">+${p.edge_pct.toFixed(1)}%</span></div>
+          </div>
+        </div>`;
+      }
+    }
+    html += `<div class="section">All matches analysed <small>${matches.length}</small></div>`;
+    if (!matches.length) {
+      html += `<div class="empty" style="padding:18px 10px"><b>No upcoming matches</b>football-data.co.uk hasn't posted odds for ` +
+        (league === "All" ? "upcoming games yet" : esc(league) + "'s next games yet") + `. Weekend games usually appear by Friday, midweek ones by Tuesday.</div>`;
+    }
     let day = null;
-    for (const p of picks) {
-      if (p.date !== day) { day = p.date; html += `<div class="day">${esc(dayLabel(day))}</div>`; }
-      html += `<div class="card ${p.date < t ? "past" : ""}">
-        <div class="meta"><span>${esc(p.time || "")} · ${esc(p.league)}</span><span>vs ${esc(p.vs)}</span></div>
-        <div class="match">${esc(p.home)} v ${esc(p.away)}</div>
-        <div class="row">
-          <div class="bet">${esc(p.bet)}<small>at ${esc(p.bookmaker)} · fair ${p.fair_odds.toFixed(2)}</small></div>
-          <div class="odds"><b>${p.odds.toFixed(2)}</b><br><span class="edge">+${p.edge_pct.toFixed(1)}%</span></div>
-        </div>
-      </div>`;
+    for (const m of matches) {
+      if (m.date !== day) { day = m.date; html += `<div class="day">${esc(dayLabel(day))}</div>`; }
+      html += `<div class="mcard ${m.date < t ? "past" : ""}">
+        <div class="meta"><span>${esc(m.time || "")} · ${esc(m.league)}</span><span>${m.vs ? "vs " + esc(m.vs) : ""}</span></div>
+        <div class="match">${esc(m.home)} v ${esc(m.away)}</div>`;
+      if (!m.markets.length) {
+        html += `<div class="nodata">No sharp price for this match yet, so it can't be analysed.</div>`;
+      } else {
+        html += `<div class="mk head"><span>Bet</span><span>Fair</span><span>Best</span><span style="text-align:right">Edge</span></div>`;
+        for (const k of m.markets) {
+          const e = k.edge_pct;
+          html += `<div class="mk"><span>${esc(k.bet)}</span><span class="od" style="font-weight:400">${k.fair_odds.toFixed(2)}</span>` +
+            `<span class="od">${k.odds != null ? k.odds.toFixed(2) : "–"}<div class="bk">${esc(k.bookmaker || "")}</div></span>` +
+            `<span class="ed ${k.value ? "pos" : "neg"}">${e == null ? "–" : (e > 0 ? "+" : "") + e.toFixed(1) + "%"}</span></div>`;
+        }
+      }
+      html += `</div>`;
     }
   }
-  const bl = data.matches_by_league;
-  if (bl && league === "All") {
-    const counts = {};
-    data.picks.forEach(p => { counts[p.league] = (counts[p.league] || 0) + 1; });
-    html += `<div class="leagues"><h3>Matches checked</h3>` + Object.entries(bl).map(([name, n]) =>
-      `<div class="lg"><span>${esc(name)}</span><span>${n ? n + (n === 1 ? " match" : " matches") : "no odds yet"}` +
-      `${counts[name] ? " · " + counts[name] + (counts[name] === 1 ? " pick" : " picks") : ""}</span></div>`).join("") + `</div>`;
-  }
   html += `<div class="note"><b>Check the price before betting.</b> Odds are from when the fixtures file was made and may have moved. ` +
-    `"Fair" is the sharp bookmaker's price with its margin removed; the edge is how much better the bookmaker's odds are. ` +
+    `"Fair" is the sharp bookmaker's price with its margin removed; "Best" is the highest price among normal bookmakers; edge is how much better Best is than Fair, and green means it passes the value line. ` +
     `Times are UK time.</div>`;
   list.innerHTML = html;
 }
