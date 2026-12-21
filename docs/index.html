@@ -29,7 +29,9 @@
   h1 span { color: var(--accent); }
   #refresh { background: var(--card); color: var(--text); border: 1px solid var(--line);
     border-radius: 20px; padding: 7px 14px; font-size: 14px; }
-  .lbtn { background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 20px; padding: 7px 11px; font-size: 13px; font-weight: 700; }
+  .lsw { display: flex; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 3px; }
+  .lsw button { background: none; border: 0; color: var(--muted); font-size: 13px; font-weight: 700; padding: 5px 10px; border-radius: 16px; }
+  .lsw button.on { background: var(--accent-dim); color: var(--text); box-shadow: inset 0 0 0 1px var(--accent); }
   #refresh:active { transform: scale(.96); }
   #updated { color: var(--muted); font-size: 13px; margin-top: 4px; }
   .chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 2px; scrollbar-width: none; }
@@ -154,7 +156,7 @@
 <header>
   <div class="top">
     <h1>Platino<span>Pick</span></h1>
-    <div style="display:flex;gap:6px"><button id="lang" class="lbtn">TR</button><button id="refresh">Refresh</button></div>
+    <div style="display:flex;gap:6px"><div class="lsw" id="lang"><button data-l="tr">TR</button><button data-l="en">EN</button></div><button id="refresh">Refresh</button></div>
   </div>
   <div id="updated">Loading…</div>
   <div class="tabs"><button class="tab" data-v="matches">Matches</button><button class="tab" data-v="acca">🎟️ Weekly Acca</button></div>
@@ -485,7 +487,7 @@ function renderAcca() {
 function render() {
   document.documentElement.lang = lang;
   document.getElementById("refresh").textContent = L().refresh;
-  document.getElementById("lang").textContent = lang === "tr" ? "EN" : "TR";
+  document.querySelectorAll("#lang button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
   document.querySelector('.tab[data-v="matches"]').textContent = L().matches;
   document.querySelector('.tab[data-v="acca"]').textContent = L().acca;
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.v === view));
@@ -575,8 +577,9 @@ async function load() {
   render();
 }
 document.getElementById("refresh").addEventListener("click", () => { checkVersion(); load(); });
-document.getElementById("lang").addEventListener("click", () => {
-  lang = lang === "tr" ? "en" : "tr";
+document.getElementById("lang").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.dataset.l === lang) return;
+  lang = b.dataset.l;
   try { localStorage.setItem("lang", lang); } catch (e) {}
   render();
 });
@@ -595,7 +598,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261221092611";
+const APP_VERSION = "20261221093004";
 async function checkVersion() {
   try {
     const v = (await (await fetch("version.txt?t=" + Date.now(), { cache: "no-store" })).text()).trim();
