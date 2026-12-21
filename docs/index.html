@@ -804,7 +804,7 @@ function onNow(i) { const k = kickoff(i).getTime(), now = Date.now(); return k <
 function isLive(i) { const s = live[remKey(i)]; return onNow(i) && !(s && s.state === "post"); }
 function finished(i) { const s = live[remKey(i)]; return started(i) && ((s && s.state === "post") || Date.now() - kickoff(i).getTime() >= LIVE_WINDOW); }
 function ymd(d) { return isoIn(d).replace(/-/g, ""); }
-let liveBusy = false;
+let liveBusy = false, lastLiveAt = 0;
 async function liveTick() {
   if (!data || liveBusy || document.hidden) return;
   const pool = [...(data.matches || []), ...(data.picks || []),
@@ -818,7 +818,7 @@ async function liveTick() {
   await Promise.all(Object.keys(jobs).map(async j => {
     const [slug, day] = j.split("|");
     try {
-      const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${day}`, { cache: "no-store" });
+      const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${day}&_=${Date.now()}`, { cache: "no-store" });
       if (!r.ok) return;
       const js = await r.json();
       for (const ev of js.events || []) {
@@ -846,6 +846,7 @@ async function liveTick() {
     if (best && bestScore >= 0.55) live[remKey(i)] = { id: best.id, slug: best.slug, hs: best.hs, as: best.as, state: best.state, name: best.name, detail: best.detail, at: Date.now() };
   }
   liveBusy = false;
+  if (events.length) lastLiveAt = Date.now();
   render();
 }
 // Is a bet winning right now? (market codes or bet labels)
@@ -884,7 +885,7 @@ function predCall(m) {
   return best && best.v >= 55 ? best : null;
 }
 function renderLive(list) {
-  let h = `<div class="section">🔴 ${L().liveNow} <small>${list.length}</small></div>`;
+  let h = `<div class="section">🔴 ${L().liveNow} <small>${list.length}${lastLiveAt ? " · " + new Date(lastLiveAt).toLocaleTimeString(L().locale || undefined, { timeZone: L().tz, hour: "2-digit", minute: "2-digit", second: "2-digit" }) : ""}</small></div>`;
   for (const m of list) {
     const s = live[remKey(m)], call = predCall(m);
     const ok = call && s && s.state !== "pre" ? betNow(call.code, s.hs, s.as) : null;
@@ -899,9 +900,17 @@ function renderLive(list) {
   }
   return h;
 }
-liveTick();
-setInterval(liveTick, 60 * 1000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) liveTick(); });
+// poll fast (every 10 s) while a match is on, slowly otherwise
+let liveTimer = null;
+function anyInPlay() { return Object.values(live).some(s => s.state === "in" && Date.now() - s.at < 3 * 3600000); }
+async function liveLoop() {
+  clearTimeout(liveTimer);
+  await liveTick();
+  liveTimer = setTimeout(liveLoop, anyInPlay() ? 10 * 1000 : 60 * 1000);
+}
+liveLoop();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) liveLoop(); });
+window.addEventListener("focus", () => liveLoop());
 
 // ---- Where to watch (2026-27 season) ----
 const TV = {
@@ -1227,7 +1236,7 @@ async function loadStats(k) {
   const c = statCache[k];
   if (c && Date.now() - c.at < 55000 && !c.err) return;
   try {
-    const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${s.slug}/summary?event=${s.id}`, { cache: "no-store" });
+    const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${s.slug}/summary?event=${s.id}&_=${Date.now()}`, { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
     const js = await r.json();
     const teams = (js.boxscore && js.boxscore.teams) || [];
@@ -1279,7 +1288,7 @@ document.addEventListener("click", e => {
   if (openStats.has(k)) openStats.delete(k); else { openStats.add(k); loadStats(k); }
   render();
 });
-setInterval(() => { if (!document.hidden) openStats.forEach(k => loadStats(k)); }, 60 * 1000);
+setInterval(() => { if (!document.hidden) openStats.forEach(k => loadStats(k)); }, 15 * 1000);
 setInterval(() => { if (!document.hidden && data) render(); }, 60 * 1000);
 lastLoad = Date.now();
 load();
@@ -1289,7 +1298,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261221210303";
+const APP_VERSION = "20261221212055";
 async function checkVersion() {
   if (NATIVE) return;   // the store app updates through the store
   try {
