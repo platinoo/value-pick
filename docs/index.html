@@ -900,17 +900,15 @@ function renderLive(list) {
   }
   return h;
 }
-// poll fast (every 10 s) while a match is on, slowly otherwise
-let liveTimer = null;
+// poll fast (every 10 s) while a match is on, slowly (every minute) otherwise
+let lastLiveTry = 0;
 function anyInPlay() { return Object.values(live).some(s => s.state === "in" && Date.now() - s.at < 3 * 3600000); }
-async function liveLoop() {
-  clearTimeout(liveTimer);
-  await liveTick();
-  liveTimer = setTimeout(liveLoop, anyInPlay() ? 10 * 1000 : 60 * 1000);
+function liveMaybe(force) {
+  if (force || anyInPlay() || Date.now() - lastLiveTry > 55 * 1000) { lastLiveTry = Date.now(); liveTick(); }
 }
-liveLoop();
-document.addEventListener("visibilitychange", () => { if (!document.hidden) liveLoop(); });
-window.addEventListener("focus", () => liveLoop());
+setInterval(() => liveMaybe(false), 10 * 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) liveMaybe(true); });
+window.addEventListener("focus", () => liveMaybe(true));
 
 // ---- Where to watch (2026-27 season) ----
 const TV = {
@@ -1298,7 +1296,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261221212055";
+const APP_VERSION = "20261221212332";
 async function checkVersion() {
   if (NATIVE) return;   // the store app updates through the store
   try {
