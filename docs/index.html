@@ -121,6 +121,19 @@
   .leg .o { text-align: right; } .leg .o b { font-size: 18px; } .leg .o small { display: block; color: var(--muted); font-size: 12px; }
   .leg.lost { border-color: #5a2a2a; } .leg.won { border-color: #2c5a41; }
   .livecard { border-color: #5a2a2a; }
+  [data-stats] { cursor: pointer; }
+  .sthint { color: var(--muted); font-size: 12.5px; text-align: center; padding: 7px 0 1px; border-top: 1px solid var(--line); margin-top: 4px; }
+  .stp { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 8px; }
+  .stp.muted { color: var(--muted); font-size: 13px; text-align: center; }
+  .st { margin: 7px 0; }
+  .stl { display: flex; justify-content: space-between; font-size: 13px; }
+  .stl span { color: var(--muted); } .stl b { min-width: 34px; } .stl b:last-child { text-align: right; }
+  .stb { display: flex; gap: 3px; height: 6px; margin-top: 3px; }
+  .stb div { border-radius: 3px; } .bh { background: #58a6ff; } .ba { background: #d2a8ff; }
+  .evs { margin-bottom: 8px; }
+  .ev { display: flex; gap: 8px; font-size: 13px; padding: 3px 0; }
+  .ev.a { flex-direction: row-reverse; text-align: right; }
+  .ev .mn { color: var(--muted); min-width: 34px; }
   .lv { color: #ff6b6b; font-weight: 700; font-size: 12.5px; } .lv.pre { color: var(--warn); }
   .score { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin: 8px 0 6px; }
   .score span { font-weight: 600; font-size: 15px; } .score span:last-child { text-align: right; }
@@ -185,6 +198,9 @@
 <script>
 const LANG_TEXT = {
   en: {
+    stTap: "Tap for match stats", stLoading: "Loading stats…", stNone: "No stats yet for this match.",
+    stats: { possession: "Possession", shots: "Shots", onTarget: "Shots on target", corners: "Corners", fouls: "Fouls",
+      yellows: "Yellow cards", reds: "Red cards", offsides: "Offsides", saves: "Saves", passes: "Completed passes" },
     valueBet: "Value bet", liveNow: "Live now", liveStarted: "Started", liveSoon: "Kicking off", winningNow: "winning now", losingNow: "losing now",
     remind: "Remind me", remTitle: "Kick-off in 30 minutes", share: "Share this coupon",
     adultTitle: "Platino Pick is for adults (18+)",
@@ -229,6 +245,9 @@ const LANG_TEXT = {
     accaNote: `<b>How they're picked.</b> One bet per match from Monday to Sunday, priced as close to fair as possible, all at the one bookmaker paying most for the whole coupon. Once a coupon is full it stays the same all week. <b>No coupon is guaranteed</b>: the more matches, the lower the chance (a 12-match coupon usually comes in only about 1–2 times in 100). <b>Accas lose more over time than single bets</b>, because each leg's bookmaker margin multiplies: "Price vs fair" shows how far below the fair price the whole acca is. Only stake what you're happy to lose.`,
   },
   tr: {
+    stTap: "Maç istatistikleri için dokun", stLoading: "İstatistikler yükleniyor…", stNone: "Bu maç için henüz istatistik yok.",
+    stats: { possession: "Topa sahip olma", shots: "Şut", onTarget: "İsabetli şut", corners: "Korner", fouls: "Faul",
+      yellows: "Sarı kart", reds: "Kırmızı kart", offsides: "Ofsayt", saves: "Kurtarış", passes: "İsabetli pas" },
     valueBet: "Değerli bahis", liveNow: "Canlı", liveStarted: "Başladı", liveSoon: "Başlamak üzere", winningNow: "şu an tutuyor", losingNow: "şu an tutmuyor",
     remind: "Hatırlat", remTitle: "Maç 30 dakika sonra başlıyor", share: "Kuponu paylaş",
     adultTitle: "Platino Pick 18 yaş ve üzeri içindir",
@@ -566,11 +585,13 @@ function renderAcca() {
     const liveLeg = !l.result && ls && ls.state !== "pre" && !isNaN(ls.hs)
       ? `<div class="lrow small"><span><b>${ls.hs} – ${ls.as}</b> · ${esc(ls.detail)}</span>${ls.state === "post" ? "" : statusChip(betNow(l.market || l.bet, ls.hs, ls.as))}</div>` : "";
     const price = a.bookmaker && l.prices[a.bookmaker] ? l.prices[a.bookmaker] : l.best_odds;
-    h += `<div class="leg ${l.result || ""}"><div class="ic">${icon}</div>
+    const legStats = ls && ls.id && ls.state !== "pre" && !l.result;
+    h += `<div class="leg ${l.result || ""}" ${legStats ? `data-stats="${esc(remKey(l))}"` : ""}><div class="ic">${icon}</div>
       <div><div class="meta"><span>${esc(dispDate(l))} · ${esc(dispTime(l))} · ${esc(leagueName(l.league))}</span></div>
       <div class="m">${esc(l.home)} v ${esc(l.away)}${remindBtn(l)}</div>
       <div class="b">${esc(betName(l.bet))}${l.score ? ` <span style="color:var(--muted);font-weight:400">· ${L().ft} ${esc(l.score)}</span>` : ""}</div>${liveLeg}</div>
-      <div class="o"><b>${Number(price).toFixed(2)}</b><small>${pct(Math.round(l.chance))} ${L().chance}</small></div></div>`;
+      <div class="o"><b>${Number(price).toFixed(2)}</b><small>${pct(Math.round(l.chance))} ${L().chance}</small></div>
+      ${legStats ? `<div style="grid-column:1/-1">${openStats.has(remKey(l)) ? statsPanel(remKey(l)) : `<div class="sthint">📊 ${L().stTap}</div>`}</div>` : ""}</div>`;
   }
   h += `<div class="note">${L().accaNote}</div>`;
   return h;
@@ -744,7 +765,7 @@ async function liveTick() {
         const h = c.competitors.find(x => x.homeAway === "home"), a = c.competitors.find(x => x.homeAway === "away");
         if (!h || !a) continue;
         const st = (ev.status || c.status || {}).type || {};
-        events.push({ slug, date: new Date(ev.date), home: h.team.displayName, away: a.team.displayName,
+        events.push({ id: ev.id, slug, date: new Date(ev.date), home: h.team.displayName, away: a.team.displayName,
           homeAlt: h.team.shortDisplayName, awayAlt: a.team.shortDisplayName,
           hs: parseInt(h.score, 10), as: parseInt(a.score, 10), state: st.state, detail: st.shortDetail || st.detail || "" });
       }
@@ -761,7 +782,7 @@ async function liveTick() {
       const sc = (h + a) / 2 >= 0.55 && Math.min(h, a) >= 0.3 ? (h + a) / 2 : close && Math.max(h, a) >= 0.95 ? 0.6 : 0;
       if (sc > bestScore) { bestScore = sc; best = ev; }
     }
-    if (best && bestScore >= 0.55) live[remKey(i)] = { hs: best.hs, as: best.as, state: best.state, detail: best.detail, at: Date.now() };
+    if (best && bestScore >= 0.55) live[remKey(i)] = { id: best.id, slug: best.slug, hs: best.hs, as: best.as, state: best.state, detail: best.detail, at: Date.now() };
   }
   liveBusy = false;
   render();
@@ -808,9 +829,11 @@ function renderLive(list) {
     const ok = call && s && s.state !== "pre" ? betNow(call.code, s.hs, s.as) : null;
     const pk = (data.picks || []).find(p => remKey(p) === remKey(m));
     const okPick = pk && s && s.state !== "pre" ? betNow(pk.bet, s.hs, s.as) : null;
-    h += `<div class="mcard livecard"><div class="meta"><span>${esc(leagueName(m.league))}</span>${liveBadge(m)}</div>${scoreLine(m)}`;
+    const sk = remKey(m), canStats = s && s.id && s.state !== "pre";
+    h += `<div class="mcard livecard" ${canStats ? `data-stats="${esc(sk)}"` : ""}><div class="meta"><span>${esc(leagueName(m.league))}</span>${liveBadge(m)}</div>${scoreLine(m)}`;
     if (call) h += `<div class="lrow"><span>🎯 ${L().prediction}: <b>${esc(call.label)}</b></span>${statusChip(ok)}</div>`;
     if (pk) h += `<div class="lrow"><span>✅ ${L().valueBet}: <b>${esc(betName(pk.bet))} @ ${pk.odds.toFixed(2)}</b></span>${statusChip(okPick)}</div>`;
+    if (canStats) h += openStats.has(sk) ? statsPanel(sk) : `<div class="sthint">📊 ${L().stTap}</div>`;
     h += `</div>`;
   }
   return h;
@@ -818,6 +841,64 @@ function renderLive(list) {
 liveTick();
 setInterval(liveTick, 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) liveTick(); });
+
+// ---- Live match statistics (tap a live match) ----
+const openStats = new Set();
+const statCache = {};          // remKey -> { at, stats: [[label, home, away, isPct]], events: [...] }
+const STAT_ROWS = [["possessionPct", "possession", true], ["totalShots", "shots"], ["shotsOnTarget", "onTarget"],
+  ["wonCorners", "corners"], ["foulsCommitted", "fouls"], ["yellowCards", "yellows"], ["redCards", "reds"],
+  ["offsides", "offsides"], ["saves", "saves"], ["accuratePasses", "passes"]];
+async function loadStats(k) {
+  const s = live[k]; if (!s || !s.id) return;
+  const c = statCache[k];
+  if (c && Date.now() - c.at < 55000 && !c.err) return;
+  try {
+    const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${s.slug}/summary?event=${s.id}`, { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const js = await r.json();
+    const teams = (js.boxscore && js.boxscore.teams) || [];
+    const H = teams.find(t => t.homeAway === "home") || teams[0], A = teams.find(t => t.homeAway === "away") || teams[1];
+    const val = (t, n) => { const x = t && (t.statistics || []).find(z => z.name === n); return x ? parseFloat(x.displayValue) : null; };
+    const stats = STAT_ROWS.map(([n, key, isPct]) => [key, val(H, n), val(A, n), !!isPct]).filter(r => r[1] != null || r[2] != null);
+    const homeName = H && H.team ? H.team.displayName : "";
+    const events = (js.keyEvents || []).filter(e => e.scoringPlay || /card/.test((e.type && e.type.type) || "")).map(e => ({
+      min: (e.clock && e.clock.displayValue) || "", goal: !!e.scoringPlay,
+      own: /own/.test((e.type && e.type.type) || ""), pen: /penalty/.test((e.type && e.type.type) || ""),
+      red: /red/.test((e.type && e.type.type) || ""),
+      home: e.team ? e.team.displayName === homeName : true,
+      who: ((e.participants || [])[0] || {}).athlete ? e.participants[0].athlete.displayName : "" }));
+    statCache[k] = { at: Date.now(), stats, events };
+  } catch (e) { statCache[k] = { at: Date.now(), err: true, stats: [], events: [] }; }
+  render();
+}
+function statsPanel(k) {
+  if (!openStats.has(k)) return "";
+  const c = statCache[k];
+  if (!c) return `<div class="stp muted">${L().stLoading}</div>`;
+  if (c.err || (!c.stats.length && !c.events.length)) return `<div class="stp muted">${L().stNone}</div>`;
+  let h = `<div class="stp">`;
+  if (c.events.length) {
+    h += `<div class="evs">` + c.events.map(e => {
+      const ic = e.goal ? (e.own ? "⚽ (o.g.)" : e.pen ? "⚽ (p)" : "⚽") : e.red ? "🟥" : "🟨";
+      return `<div class="ev ${e.home ? "h" : "a"}"><span class="mn">${esc(e.min)}</span><span>${ic} ${esc(e.who)}</span></div>`;
+    }).join("") + `</div>`;
+  }
+  for (const [key, hv, av, isPct] of c.stats) {
+    const a = hv || 0, b = av || 0, tot = a + b || 1;
+    const fmt = v => v == null ? "–" : isPct ? pct(Math.round(v)) : String(Math.round(v));
+    h += `<div class="st"><div class="stl"><b>${fmt(hv)}</b><span>${L().stats[key]}</span><b>${fmt(av)}</b></div>
+      <div class="stb"><div class="bh" style="width:${a / tot * 100}%"></div><div class="ba" style="width:${b / tot * 100}%"></div></div></div>`;
+  }
+  return h + `</div>`;
+}
+document.addEventListener("click", e => {
+  const card = e.target.closest("[data-stats]");
+  if (!card || e.target.closest("button,a")) return;
+  const k = card.dataset.stats;
+  if (openStats.has(k)) openStats.delete(k); else { openStats.add(k); loadStats(k); }
+  render();
+});
+setInterval(() => { if (!document.hidden) openStats.forEach(k => loadStats(k)); }, 60 * 1000);
 setInterval(() => { if (!document.hidden && data) render(); }, 60 * 1000);
 lastLoad = Date.now();
 load();
@@ -827,7 +908,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261221174353";
+const APP_VERSION = "20261221175059";
 async function checkVersion() {
   if (NATIVE) return;   // the store app updates through the store
   try {
