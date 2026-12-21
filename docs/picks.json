@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T05:33:48+00:00",
+ "generated_at": "2026-12-21T05:56:05+00:00",
  "status": "ok",
  "min_edge_pct": 2.0,
  "fixtures_checked": 94,
@@ -106,7 +106,18 @@
      "value": false
     }
    ],
-   "source": "football-data.co.uk"
+   "source": "football-data.co.uk",
+   "prediction": {
+    "home_xg": 2.11,
+    "away_xg": 0.95,
+    "home": 63.8,
+    "draw": 20.7,
+    "away": 15.6,
+    "over25": 59.2,
+    "btts": 54.0,
+    "likely_score": "2-0",
+    "based_on": "average of 6 bookmakers, Betfair Exchange"
+   }
   },
   {
    "date": "2026-12-21",
@@ -141,7 +152,18 @@
      "value": false
     }
    ],
-   "source": "football-data.co.uk"
+   "source": "football-data.co.uk",
+   "prediction": {
+    "home_xg": 0.66,
+    "away_xg": 3.18,
+    "home": 4.9,
+    "draw": 9.4,
+    "away": 85.7,
+    "over25": 73.6,
+    "btts": 46.3,
+    "likely_score": "0-3",
+    "based_on": "Betfair Exchange, 1 bookmaker"
+   }
   },
   {
    "date": "2026-12-21",
@@ -192,7 +214,18 @@
      "value": false
     }
    ],
-   "source": "football-data.co.uk"
+   "source": "football-data.co.uk",
+   "prediction": {
+    "home_xg": 1.83,
+    "away_xg": 1.35,
+    "home": 48.1,
+    "draw": 24.8,
+    "away": 27.1,
+    "over25": 62.2,
+    "btts": 62.2,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange"
+   }
   },
   {
    "date": "2026-12-21",
@@ -243,7 +276,18 @@
      "value": false
     }
    ],
-   "source": "football-data.co.uk"
+   "source": "football-data.co.uk",
+   "prediction": {
+    "home_xg": 1.75,
+    "away_xg": 1.2,
+    "home": 50.1,
+    "draw": 24.2,
+    "away": 25.8,
+    "over25": 56.7,
+    "btts": 57.7,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange"
+   }
   },
   {
    "date": "2026-12-21",
@@ -278,7 +322,18 @@
      "value": false
     }
    ],
-   "source": "football-data.co.uk"
+   "source": "football-data.co.uk",
+   "prediction": {
+    "home_xg": 0.74,
+    "away_xg": 2.05,
+    "home": 12.5,
+    "draw": 19.6,
+    "away": 67.9,
+    "over25": 52.6,
+    "btts": 45.5,
+    "likely_score": "0-2",
+    "based_on": "Betfair Exchange, 1 bookmaker"
+   }
   },
   {
    "date": "2026-12-22",
@@ -313,7 +368,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 2.15,
+    "away_xg": 0.81,
+    "home": 68.2,
+    "draw": 19.8,
+    "away": 12.1,
+    "over25": 57.0,
+    "btts": 48.9,
+    "likely_score": "2-0",
+    "based_on": "Betfair Exchange, 1 bookmaker"
+   }
   },
   {
    "date": "2026-12-22",
@@ -348,7 +414,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 3.28,
+    "away_xg": 0.93,
+    "home": 82.0,
+    "draw": 10.9,
+    "away": 7.0,
+    "over25": 79.1,
+    "btts": 58.3,
+    "likely_score": "3-0",
+    "based_on": "Betfair Exchange"
+   }
   },
   {
    "date": "2026-12-26",
@@ -383,7 +460,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.43,
+    "away_xg": 1.23,
+    "home": 40.7,
+    "draw": 28.3,
+    "away": 31.0,
+    "over25": 50.6,
+    "btts": 53.9,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 3 bookmakers"
+   }
   },
   {
    "date": "2026-12-26",
@@ -418,7 +506,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.58,
+    "away_xg": 1.39,
+    "home": 41.0,
+    "draw": 26.4,
+    "away": 32.6,
+    "over25": 57.5,
+    "btts": 59.5,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2026-12-26",
@@ -453,7 +552,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.22,
+    "away_xg": 1.56,
+    "home": 29.1,
+    "draw": 26.3,
+    "away": 44.6,
+    "over25": 53.1,
+    "btts": 55.7,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 3 bookmakers"
+   }
   },
   {
    "date": "2026-12-26",
@@ -488,7 +598,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.57,
+    "away_xg": 1.25,
+    "home": 43.8,
+    "draw": 27.1,
+    "away": 29.1,
+    "over25": 54.4,
+    "btts": 56.6,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2026-12-26",
@@ -523,7 +644,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.09,
+    "away_xg": 1.93,
+    "home": 20.5,
+    "draw": 22.9,
+    "away": 56.6,
+    "over25": 58.5,
+    "btts": 56.9,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2026-12-26",
@@ -558,7 +690,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.11,
+    "away_xg": 1.68,
+    "home": 23.5,
+    "draw": 26.7,
+    "away": 49.8,
+    "over25": 53.7,
+    "btts": 54.6,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2026-12-26",
@@ -593,7 +736,18 @@
      "value": true
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.55,
+    "away_xg": 0.93,
+    "home": 51.0,
+    "draw": 27.5,
+    "away": 21.5,
+    "over25": 45.8,
+    "btts": 47.8,
+    "likely_score": "1-0",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2026-12-26",
@@ -603,7 +757,18 @@
    "away": "Aberdeen",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.48,
+    "away_xg": 1.38,
+    "home": 39.0,
+    "draw": 27.0,
+    "away": 34.0,
+    "over25": 55.1,
+    "btts": 57.8,
+    "likely_score": "1-1",
+    "based_on": "average of 15 bookmakers, average of 2 bookmakers"
+   }
   },
   {
    "date": "2026-12-26",
@@ -638,7 +803,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 2.76,
+    "away_xg": 0.85,
+    "home": 77.2,
+    "draw": 13.9,
+    "away": 8.8,
+    "over25": 69.8,
+    "btts": 53.5,
+    "likely_score": "2-0",
+    "based_on": "Betfair Exchange"
+   }
   },
   {
    "date": "2026-12-26",
@@ -673,7 +849,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.48,
+    "away_xg": 1.29,
+    "home": 40.5,
+    "draw": 27.3,
+    "away": 32.1,
+    "over25": 53.0,
+    "btts": 56.0,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 3 bookmakers"
+   }
   },
   {
    "date": "2026-12-26",
@@ -708,7 +895,18 @@
      "value": true
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.49,
+    "away_xg": 1.58,
+    "home": 35.7,
+    "draw": 24.8,
+    "away": 39.5,
+    "over25": 59.6,
+    "btts": 61.6,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, 1 bookmaker"
+   }
   },
   {
    "date": "2026-12-26",
@@ -743,7 +941,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.18,
+    "away_xg": 1.54,
+    "home": 28.0,
+    "draw": 27.2,
+    "away": 44.9,
+    "over25": 51.7,
+    "btts": 54.4,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 3 bookmakers"
+   }
   },
   {
    "date": "2026-12-26",
@@ -778,7 +987,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.91,
+    "away_xg": 0.99,
+    "home": 58.5,
+    "draw": 23.0,
+    "away": 18.6,
+    "over25": 55.6,
+    "btts": 53.6,
+    "likely_score": "1-0",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2026-12-26",
@@ -813,7 +1033,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.66,
+    "away_xg": 1.3,
+    "home": 45.8,
+    "draw": 24.1,
+    "away": 30.1,
+    "over25": 56.7,
+    "btts": 58.9,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange"
+   }
   },
   {
    "date": "2026-12-26",
@@ -848,7 +1079,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.17,
+    "away_xg": 1.73,
+    "home": 24.9,
+    "draw": 24.9,
+    "away": 50.1,
+    "over25": 55.8,
+    "btts": 56.7,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2026-12-26",
@@ -883,7 +1125,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.39,
+    "away_xg": 1.26,
+    "home": 39.0,
+    "draw": 28.1,
+    "away": 32.9,
+    "over25": 50.0,
+    "btts": 53.7,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 3 bookmakers"
+   }
   },
   {
    "date": "2026-12-26",
@@ -918,7 +1171,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.0,
+    "away_xg": 1.53,
+    "home": 23.6,
+    "draw": 27.3,
+    "away": 49.1,
+    "over25": 47.0,
+    "btts": 49.5,
+    "likely_score": "0-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2026-12-26",
@@ -953,7 +1217,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.92,
+    "away_xg": 1.13,
+    "home": 55.4,
+    "draw": 23.3,
+    "away": 21.3,
+    "over25": 59.3,
+    "btts": 57.9,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, 1 bookmaker"
+   }
   },
   {
    "date": "2026-12-26",
@@ -988,7 +1263,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.5,
+    "away_xg": 1.05,
+    "home": 46.8,
+    "draw": 27.8,
+    "away": 25.3,
+    "over25": 47.4,
+    "btts": 50.4,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2026-12-26",
@@ -1023,7 +1309,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.3,
+    "away_xg": 0.97,
+    "home": 42.9,
+    "draw": 30.8,
+    "away": 26.3,
+    "over25": 40.6,
+    "btts": 45.1,
+    "likely_score": "1-0",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2026-12-26",
@@ -1058,7 +1355,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 2.04,
+    "away_xg": 0.91,
+    "home": 63.2,
+    "draw": 21.6,
+    "away": 15.2,
+    "over25": 56.9,
+    "btts": 52.1,
+    "likely_score": "2-0",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2026-12-26",
@@ -1093,7 +1401,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 0.94,
+    "away_xg": 2.07,
+    "home": 15.5,
+    "draw": 21.5,
+    "away": 63.0,
+    "over25": 58.2,
+    "btts": 53.3,
+    "likely_score": "0-2",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2026-12-26",
@@ -1128,7 +1447,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 0.95,
+    "away_xg": 2.45,
+    "home": 12.8,
+    "draw": 17.0,
+    "away": 70.2,
+    "over25": 66.0,
+    "btts": 56.1,
+    "likely_score": "0-2",
+    "based_on": "Betfair Exchange"
+   }
   },
   {
    "date": "2026-12-26",
@@ -1163,7 +1493,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.12,
+    "away_xg": 1.76,
+    "home": 24.1,
+    "draw": 23.5,
+    "away": 52.5,
+    "over25": 54.9,
+    "btts": 55.7,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange"
+   }
   },
   {
    "date": "2026-12-27",
@@ -1173,7 +1514,18 @@
    "away": "Hibernian",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 2.04,
+    "away_xg": 1.04,
+    "home": 60.1,
+    "draw": 21.9,
+    "away": 18.1,
+    "over25": 59.8,
+    "btts": 56.4,
+    "likely_score": "2-1",
+    "based_on": "average of 15 bookmakers, 1 bookmaker"
+   }
   },
   {
    "date": "2026-12-27",
@@ -1208,7 +1560,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.11,
+    "away_xg": 1.91,
+    "home": 21.7,
+    "draw": 22.2,
+    "away": 56.1,
+    "over25": 58.0,
+    "btts": 57.0,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange"
+   }
   },
   {
    "date": "2026-12-27",
@@ -1218,7 +1581,18 @@
    "away": "CF Estrela",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.45,
+    "away_xg": 1.02,
+    "home": 46.7,
+    "draw": 27.7,
+    "away": 25.7,
+    "over25": 45.2,
+    "btts": 48.8,
+    "likely_score": "1-1",
+    "based_on": "average of 11 bookmakers, 1 bookmaker"
+   }
   },
   {
    "date": "2026-12-27",
@@ -1253,7 +1627,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.66,
+    "away_xg": 1.19,
+    "home": 47.9,
+    "draw": 25.9,
+    "away": 26.2,
+    "over25": 54.8,
+    "btts": 56.3,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2026-12-27",
@@ -1288,7 +1673,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 0.91,
+    "away_xg": 2.18,
+    "home": 13.4,
+    "draw": 20.6,
+    "away": 66.0,
+    "over25": 60.2,
+    "btts": 53.1,
+    "likely_score": "0-2",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2026-12-29",
@@ -1298,7 +1694,18 @@
    "away": "Brighton and Hove Albion",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.38,
+    "away_xg": 1.37,
+    "home": 37.1,
+    "draw": 26.5,
+    "away": 36.5,
+    "over25": 52.3,
+    "btts": 55.9,
+    "likely_score": "1-1",
+    "based_on": "average of 12 bookmakers, 1 bookmaker"
+   }
   },
   {
    "date": "2026-12-29",
@@ -1308,7 +1715,18 @@
    "away": "Leeds United",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 0.93,
+    "away_xg": 1.63,
+    "home": 20.3,
+    "draw": 26.3,
+    "away": 53.4,
+    "over25": 47.7,
+    "btts": 48.6,
+    "likely_score": "0-1",
+    "based_on": "average of 12 bookmakers, 1 bookmaker"
+   }
   },
   {
    "date": "2026-12-29",
@@ -1318,7 +1736,18 @@
    "away": "Manchester City",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.11,
+    "away_xg": 1.94,
+    "home": 20.6,
+    "draw": 23.1,
+    "away": 56.3,
+    "over25": 59.2,
+    "btts": 57.5,
+    "likely_score": "1-1",
+    "based_on": "average of 12 bookmakers, 1 bookmaker"
+   }
   },
   {
    "date": "2026-12-30",
@@ -1328,7 +1757,18 @@
    "away": "Arsenal",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 0.95,
+    "away_xg": 1.87,
+    "home": 18.2,
+    "draw": 23.3,
+    "away": 58.5,
+    "over25": 53.8,
+    "btts": 51.9,
+    "likely_score": "0-1",
+    "based_on": "average of 12 bookmakers, 1 bookmaker"
+   }
   },
   {
    "date": "2026-12-30",
@@ -1363,7 +1803,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.25,
+    "away_xg": 1.65,
+    "home": 28.3,
+    "draw": 25.4,
+    "away": 46.3,
+    "over25": 55.9,
+    "btts": 57.8,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, 1 bookmaker"
+   }
   },
   {
    "date": "2026-12-30",
@@ -1373,7 +1824,18 @@
    "away": "Brentford",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.24,
+    "away_xg": 1.85,
+    "home": 24.7,
+    "draw": 24.1,
+    "away": 51.2,
+    "over25": 60.1,
+    "btts": 59.9,
+    "likely_score": "1-1",
+    "based_on": "average of 12 bookmakers, 1 bookmaker"
+   }
   },
   {
    "date": "2026-12-30",
@@ -1383,7 +1845,18 @@
    "away": "Sunderland",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.8,
+    "away_xg": 1.0,
+    "home": 55.6,
+    "draw": 24.3,
+    "away": 20.0,
+    "over25": 53.4,
+    "btts": 52.8,
+    "likely_score": "1-1",
+    "based_on": "average of 12 bookmakers, 1 bookmaker"
+   }
   },
   {
    "date": "2026-12-30",
@@ -1393,7 +1866,18 @@
    "away": "Nottingham Forest",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.59,
+    "away_xg": 1.26,
+    "home": 44.4,
+    "draw": 26.3,
+    "away": 29.3,
+    "over25": 54.6,
+    "btts": 56.9,
+    "likely_score": "1-1",
+    "based_on": "average of 12 bookmakers, 1 bookmaker"
+   }
   },
   {
    "date": "2026-12-30",
@@ -1403,7 +1887,18 @@
    "away": "Liverpool",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.44,
+    "away_xg": 1.57,
+    "home": 34.9,
+    "draw": 24.2,
+    "away": 40.9,
+    "over25": 57.9,
+    "btts": 60.4,
+    "likely_score": "1-1",
+    "based_on": "average of 12 bookmakers"
+   }
   },
   {
    "date": "2026-12-30",
@@ -1413,7 +1908,18 @@
    "away": "Chelsea",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.09,
+    "away_xg": 1.87,
+    "home": 21.8,
+    "draw": 22.5,
+    "away": 55.6,
+    "over25": 56.6,
+    "btts": 56.0,
+    "likely_score": "1-1",
+    "based_on": "average of 11 bookmakers"
+   }
   },
   {
    "date": "2027-01-02",
@@ -1448,7 +1954,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.09,
+    "away_xg": 1.1,
+    "home": 33.7,
+    "draw": 32.3,
+    "away": 34.0,
+    "over25": 38.7,
+    "btts": 44.2,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2027-01-02",
@@ -1483,7 +2000,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.07,
+    "away_xg": 1.83,
+    "home": 20.8,
+    "draw": 24.4,
+    "away": 54.8,
+    "over25": 55.9,
+    "btts": 55.1,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2027-01-02",
@@ -1518,7 +2046,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.3,
+    "away_xg": 1.65,
+    "home": 29.5,
+    "draw": 25.6,
+    "away": 44.9,
+    "over25": 57.1,
+    "btts": 58.8,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2027-01-02",
@@ -1553,7 +2092,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.4,
+    "away_xg": 1.18,
+    "home": 40.8,
+    "draw": 28.7,
+    "away": 30.5,
+    "over25": 48.5,
+    "btts": 52.2,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 3 bookmakers"
+   }
   },
   {
    "date": "2027-01-02",
@@ -1563,7 +2113,18 @@
    "away": "Hull City",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.43,
+    "away_xg": 0.97,
+    "home": 47.4,
+    "draw": 28.0,
+    "away": 24.6,
+    "over25": 43.5,
+    "btts": 47.2,
+    "likely_score": "1-0",
+    "based_on": "average of 8 bookmakers, average of 2 bookmakers"
+   }
   },
   {
    "date": "2027-01-02",
@@ -1598,7 +2159,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.32,
+    "away_xg": 1.29,
+    "home": 36.4,
+    "draw": 28.5,
+    "away": 35.1,
+    "over25": 49.2,
+    "btts": 53.2,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 3 bookmakers"
+   }
   },
   {
    "date": "2027-01-02",
@@ -1633,7 +2205,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.44,
+    "away_xg": 1.46,
+    "home": 36.4,
+    "draw": 26.1,
+    "away": 37.5,
+    "over25": 55.9,
+    "btts": 58.7,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2027-01-02",
@@ -1668,7 +2251,18 @@
      "value": true
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 2.8,
+    "away_xg": 1.27,
+    "home": 69.2,
+    "draw": 15.9,
+    "away": 14.9,
+    "over25": 77.3,
+    "btts": 67.7,
+    "likely_score": "2-1",
+    "based_on": "Betfair Exchange"
+   }
   },
   {
    "date": "2027-01-02",
@@ -1703,7 +2297,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.92,
+    "away_xg": 1.04,
+    "home": 57.6,
+    "draw": 22.8,
+    "away": 19.6,
+    "over25": 57.0,
+    "btts": 55.2,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2027-01-02",
@@ -1738,7 +2343,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.01,
+    "away_xg": 1.79,
+    "home": 19.8,
+    "draw": 24.9,
+    "away": 55.2,
+    "over25": 53.5,
+    "btts": 52.9,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2027-01-02",
@@ -1773,7 +2389,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 0.84,
+    "away_xg": 2.8,
+    "home": 8.5,
+    "draw": 13.5,
+    "away": 78.0,
+    "over25": 70.3,
+    "btts": 53.2,
+    "likely_score": "0-2",
+    "based_on": "Betfair Exchange"
+   }
   },
   {
    "date": "2027-01-02",
@@ -1808,7 +2435,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.71,
+    "away_xg": 1.19,
+    "home": 49.0,
+    "draw": 25.3,
+    "away": 25.7,
+    "over25": 56.0,
+    "btts": 57.1,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2027-01-02",
@@ -1843,7 +2481,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 2.12,
+    "away_xg": 0.94,
+    "home": 64.1,
+    "draw": 20.9,
+    "away": 15.0,
+    "over25": 59.3,
+    "btts": 53.7,
+    "likely_score": "2-0",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2027-01-02",
@@ -1878,7 +2527,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.67,
+    "away_xg": 0.89,
+    "home": 55.3,
+    "draw": 26.0,
+    "away": 18.7,
+    "over25": 47.7,
+    "btts": 47.8,
+    "likely_score": "1-0",
+    "based_on": "Betfair Exchange, average of 3 bookmakers"
+   }
   },
   {
    "date": "2027-01-02",
@@ -1913,7 +2573,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.27,
+    "away_xg": 1.74,
+    "home": 27.3,
+    "draw": 24.8,
+    "away": 47.9,
+    "over25": 58.3,
+    "btts": 59.3,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2027-01-03",
@@ -1948,7 +2619,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 2.84,
+    "away_xg": 0.83,
+    "home": 78.7,
+    "draw": 13.2,
+    "away": 8.1,
+    "over25": 70.9,
+    "btts": 53.1,
+    "likely_score": "2-0",
+    "based_on": "Betfair Exchange"
+   }
   },
   {
    "date": "2027-01-03",
@@ -1983,7 +2665,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.77,
+    "away_xg": 1.26,
+    "home": 48.6,
+    "draw": 25.0,
+    "away": 26.4,
+    "over25": 58.9,
+    "btts": 59.5,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2027-01-03",
@@ -1993,7 +2686,18 @@
    "away": "Atalanta BC",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.33,
+    "away_xg": 1.66,
+    "home": 29.6,
+    "draw": 26.1,
+    "away": 44.3,
+    "over25": 58.1,
+    "btts": 59.6,
+    "likely_score": "1-1",
+    "based_on": "average of 16 bookmakers, average of 2 bookmakers"
+   }
   },
   {
    "date": "2027-01-03",
@@ -2003,7 +2707,18 @@
    "away": "Lecce",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 2.39,
+    "away_xg": 0.78,
+    "home": 73.0,
+    "draw": 16.6,
+    "away": 10.4,
+    "over25": 61.4,
+    "btts": 49.3,
+    "likely_score": "2-0",
+    "based_on": "average of 16 bookmakers"
+   }
   },
   {
    "date": "2027-01-03",
@@ -2038,7 +2753,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.06,
+    "away_xg": 1.62,
+    "home": 23.5,
+    "draw": 27.1,
+    "away": 49.4,
+    "over25": 50.8,
+    "btts": 52.4,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 3 bookmakers"
+   }
   },
   {
    "date": "2027-01-03",
@@ -2073,7 +2799,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 3.49,
+    "away_xg": 0.61,
+    "home": 89.1,
+    "draw": 7.6,
+    "away": 3.3,
+    "over25": 77.7,
+    "btts": 44.5,
+    "likely_score": "3-0",
+    "based_on": "Betfair Exchange"
+   }
   },
   {
    "date": "2027-01-03",
@@ -2108,7 +2845,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 2.24,
+    "away_xg": 0.74,
+    "home": 71.4,
+    "draw": 17.7,
+    "away": 10.9,
+    "over25": 57.3,
+    "btts": 46.9,
+    "likely_score": "2-0",
+    "based_on": "Betfair Exchange"
+   }
   },
   {
    "date": "2027-01-03",
@@ -2118,7 +2866,18 @@
    "away": "Strasbourg",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.6,
+    "away_xg": 1.09,
+    "home": 48.4,
+    "draw": 26.8,
+    "away": 24.8,
+    "over25": 51.1,
+    "btts": 53.0,
+    "likely_score": "1-1",
+    "based_on": "average of 17 bookmakers, average of 3 bookmakers"
+   }
   },
   {
    "date": "2027-01-03",
@@ -2153,7 +2912,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 0.83,
+    "away_xg": 2.19,
+    "home": 12.1,
+    "draw": 19.8,
+    "away": 68.2,
+    "over25": 58.3,
+    "btts": 50.1,
+    "likely_score": "0-2",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2027-01-03",
@@ -2188,7 +2958,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.09,
+    "away_xg": 1.85,
+    "home": 22.2,
+    "draw": 22.7,
+    "away": 55.1,
+    "over25": 56.3,
+    "btts": 55.9,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange"
+   }
   },
   {
    "date": "2027-01-03",
@@ -2198,7 +2979,18 @@
    "away": "Elche CF",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.42,
+    "away_xg": 1.41,
+    "home": 36.9,
+    "draw": 26.8,
+    "away": 36.2,
+    "over25": 54.3,
+    "btts": 57.3,
+    "likely_score": "1-1",
+    "based_on": "average of 17 bookmakers, average of 2 bookmakers"
+   }
   },
   {
    "date": "2027-01-03",
@@ -2208,7 +3000,18 @@
    "away": "Juventus",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.02,
+    "away_xg": 1.38,
+    "home": 26.9,
+    "draw": 28.8,
+    "away": 44.3,
+    "over25": 43.7,
+    "btts": 47.9,
+    "likely_score": "1-1",
+    "based_on": "average of 15 bookmakers, average of 2 bookmakers"
+   }
   },
   {
    "date": "2027-01-03",
@@ -2218,7 +3021,18 @@
    "away": "Paris Saint Germain",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.12,
+    "away_xg": 1.99,
+    "home": 20.9,
+    "draw": 21.5,
+    "away": 57.6,
+    "over25": 60.1,
+    "btts": 58.1,
+    "likely_score": "1-1",
+    "based_on": "average of 17 bookmakers"
+   }
   },
   {
    "date": "2027-01-03",
@@ -2253,7 +3067,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.56,
+    "away_xg": 0.96,
+    "home": 50.6,
+    "draw": 27.4,
+    "away": 21.9,
+    "over25": 46.9,
+    "btts": 48.8,
+    "likely_score": "1-0",
+    "based_on": "Betfair Exchange, average of 3 bookmakers"
+   }
   },
   {
    "date": "2027-01-04",
@@ -2288,7 +3113,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.94,
+    "away_xg": 1.03,
+    "home": 58.4,
+    "draw": 22.8,
+    "away": 18.9,
+    "over25": 57.1,
+    "btts": 54.9,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
   },
   {
    "date": "2027-01-08",
@@ -2298,7 +3134,18 @@
    "away": "Fortuna Sittard",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 2.72,
+    "away_xg": 0.83,
+    "home": 77.1,
+    "draw": 14.1,
+    "away": 8.8,
+    "over25": 68.8,
+    "btts": 52.6,
+    "likely_score": "2-0",
+    "based_on": "average of 3 bookmakers"
+   }
   },
   {
    "date": "2027-01-08",
@@ -2308,7 +3155,18 @@
    "away": "FSV Mainz 05",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.95,
+    "away_xg": 1.11,
+    "home": 56.8,
+    "draw": 21.9,
+    "away": 21.3,
+    "over25": 59.0,
+    "btts": 57.5,
+    "likely_score": "1-1",
+    "based_on": "average of 10 bookmakers"
+   }
   },
   {
    "date": "2027-01-09",
@@ -2343,7 +3201,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.32,
+    "away_xg": 1.54,
+    "home": 31.7,
+    "draw": 26.5,
+    "away": 41.7,
+    "over25": 55.1,
+    "btts": 57.6,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, 1 bookmaker"
+   }
   },
   {
    "date": "2027-01-09",
@@ -2353,7 +3222,18 @@
    "away": "Augsburg",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 2.13,
+    "away_xg": 1.51,
+    "home": 51.8,
+    "draw": 20.9,
+    "away": 27.3,
+    "over25": 70.4,
+    "btts": 68.6,
+    "likely_score": "2-1",
+    "based_on": "average of 10 bookmakers"
+   }
   },
   {
    "date": "2027-01-09",
@@ -2388,7 +3268,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 2.08,
+    "away_xg": 1.1,
+    "home": 59.8,
+    "draw": 20.7,
+    "away": 19.5,
+    "over25": 61.7,
+    "btts": 58.5,
+    "likely_score": "2-1",
+    "based_on": "Betfair Exchange"
+   }
   },
   {
    "date": "2027-01-09",
@@ -2423,7 +3314,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 2.17,
+    "away_xg": 1.35,
+    "home": 56.1,
+    "draw": 20.5,
+    "away": 23.4,
+    "over25": 68.3,
+    "btts": 65.7,
+    "likely_score": "2-1",
+    "based_on": "Betfair Exchange"
+   }
   },
   {
    "date": "2027-01-09",
@@ -2458,7 +3360,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.3,
+    "away_xg": 2.4,
+    "home": 19.5,
+    "draw": 18.8,
+    "away": 61.7,
+    "over25": 71.4,
+    "btts": 66.1,
+    "likely_score": "1-2",
+    "based_on": "Betfair Exchange"
+   }
   },
   {
    "date": "2027-01-09",
@@ -2468,7 +3381,18 @@
    "away": "Excelsior",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.4,
+    "away_xg": 1.21,
+    "home": 41.4,
+    "draw": 26.2,
+    "away": 32.4,
+    "over25": 48.6,
+    "btts": 53.0,
+    "likely_score": "1-1",
+    "based_on": "average of 3 bookmakers"
+   }
   },
   {
    "date": "2027-01-09",
@@ -2478,7 +3402,18 @@
    "away": "Bayern Munich",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.08,
+    "away_xg": 2.7,
+    "home": 12.8,
+    "draw": 15.7,
+    "away": 71.4,
+    "over25": 72.8,
+    "btts": 61.7,
+    "likely_score": "1-2",
+    "based_on": "average of 10 bookmakers"
+   }
   },
   {
    "date": "2027-01-09",
@@ -2488,7 +3423,18 @@
    "away": "FC Utrecht",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.22,
+    "away_xg": 1.41,
+    "home": 32.5,
+    "draw": 26.1,
+    "away": 41.4,
+    "over25": 48.8,
+    "btts": 53.2,
+    "likely_score": "1-1",
+    "based_on": "average of 3 bookmakers"
+   }
   },
   {
    "date": "2027-01-09",
@@ -2498,7 +3444,18 @@
    "away": "Ajax",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 0.9,
+    "away_xg": 2.64,
+    "home": 10.4,
+    "draw": 15.1,
+    "away": 74.5,
+    "over25": 68.6,
+    "btts": 55.1,
+    "likely_score": "0-2",
+    "based_on": "average of 3 bookmakers"
+   }
   },
   {
    "date": "2027-01-09",
@@ -2508,7 +3465,18 @@
    "away": "Heerenveen",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.81,
+    "away_xg": 1.15,
+    "home": 52.9,
+    "draw": 23.1,
+    "away": 24.1,
+    "over25": 56.8,
+    "btts": 57.1,
+    "likely_score": "1-1",
+    "based_on": "average of 3 bookmakers"
+   }
   },
   {
    "date": "2027-01-10",
@@ -2518,7 +3486,18 @@
    "away": "SC Cambuur",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 2.16,
+    "away_xg": 1.19,
+    "home": 59.5,
+    "draw": 20.3,
+    "away": 20.2,
+    "over25": 64.9,
+    "btts": 61.4,
+    "likely_score": "2-1",
+    "based_on": "average of 3 bookmakers"
+   }
   },
   {
    "date": "2027-01-10",
@@ -2528,7 +3507,18 @@
    "away": "SC Telstar",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.49,
+    "away_xg": 1.14,
+    "home": 45.3,
+    "draw": 25.7,
+    "away": 29.0,
+    "over25": 49.1,
+    "btts": 52.8,
+    "likely_score": "1-1",
+    "based_on": "average of 3 bookmakers"
+   }
   },
   {
    "date": "2027-01-10",
@@ -2538,7 +3528,18 @@
    "away": "PSV Eindhoven",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.53,
+    "away_xg": 1.6,
+    "home": 36.5,
+    "draw": 23.7,
+    "away": 39.8,
+    "over25": 60.5,
+    "btts": 62.5,
+    "likely_score": "1-1",
+    "based_on": "average of 3 bookmakers"
+   }
   },
   {
    "date": "2027-01-10",
@@ -2573,7 +3574,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 2.05,
+    "away_xg": 1.02,
+    "home": 61.1,
+    "draw": 20.8,
+    "away": 18.1,
+    "over25": 59.1,
+    "btts": 55.6,
+    "likely_score": "2-1",
+    "based_on": "Betfair Exchange"
+   }
   },
   {
    "date": "2027-01-10",
@@ -2583,7 +3595,18 @@
    "away": "Go Ahead Eagles",
    "vs": null,
    "markets": [],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.74,
+    "away_xg": 1.29,
+    "home": 48.1,
+    "draw": 23.5,
+    "away": 28.4,
+    "over25": 58.4,
+    "btts": 59.8,
+    "likely_score": "1-1",
+    "based_on": "average of 3 bookmakers"
+   }
   },
   {
    "date": "2027-01-10",
@@ -2618,7 +3641,18 @@
      "value": false
     }
    ],
-   "source": "The Odds API"
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.12,
+    "away_xg": 2.43,
+    "home": 15.9,
+    "draw": 17.9,
+    "away": 66.2,
+    "over25": 68.9,
+    "btts": 61.5,
+    "likely_score": "1-2",
+    "based_on": "Betfair Exchange"
+   }
   }
  ],
  "odds_api": {
