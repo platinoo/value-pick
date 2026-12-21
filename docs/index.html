@@ -133,10 +133,20 @@
   .frow small { display: block; color: var(--muted); font-size: 11.5px; } .frow b { font-size: 14px; } .frow .hl { margin: 0; flex: none; }
   .pwrap { position: relative; margin-bottom: 4px; }
   .pitch { width: 100%; display: block; border-radius: 10px; }
-  .pitch .ball { transition: cx 2.2s ease-in-out, cy 2.2s ease-in-out; }
-  .plabel { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%) scale(.9); background: rgba(0,0,0,.72); color: #fff;
-    font-weight: 800; font-size: 14px; padding: 5px 12px; border-radius: 9px; opacity: 0; transition: opacity .3s, transform .3s; white-space: nowrap; pointer-events: none; }
-  .plabel.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .pitch .ball { transition: cx 1.2s ease-in-out, cy 1.2s ease-in-out; }
+  .pl { transition: transform 1.4s ease-in-out; }
+  .pl circle { stroke: #fff; stroke-width: 1.2; }
+  .pl.hm circle { fill: #2f6fe4; } .pl.aw circle { fill: #c2185b; }
+  .pl.gk.hm circle { fill: #f2b705; } .pl.gk.aw circle { fill: #10a37f; }
+  .pl text { fill: #fff; font-size: 7.5px; font-weight: 800; text-anchor: middle; }
+  .pl .nm { font-size: 6.5px; font-weight: 600; fill: #e6edf3; opacity: 0; transition: opacity .3s; paint-order: stroke; stroke: #0b2e17; stroke-width: 2px; }
+  .pl.hold .nm { opacity: 1; } .pl.hold circle { stroke: #ffe066; stroke-width: 2.2; }
+  .plabel.yc { background: #f2c200; color: #1a1400; } .plabel.rc { background: #d32f2f; color: #fff; }
+  .pteams { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-top: 5px; }
+  .pteams .hm { color: #6ea8ff; } .pteams .aw { color: #f06292; }
+  .plabel { min-height: 30px; margin-bottom: 6px; display: flex; align-items: center; justify-content: center; text-align: center;
+    background: #0f1520; color: var(--muted); font-weight: 800; font-size: 14px; padding: 5px 10px; border-radius: 9px; transition: background .3s, color .3s; }
+  .plabel.show { color: #fff; }
   .plabel.goal { background: #2ecc71; color: #062012; font-size: 20px; }
   .anote { color: var(--muted); font-size: 11px; text-align: center; margin-bottom: 8px; }
   .cm { background: #0f1520; border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; font-size: 12.5px; }
@@ -219,8 +229,9 @@
 const LANG_TEXT = {
   en: {
     watch: "Where to watch", tvNone: "no broadcaster", highlights: "Highlights", finishedTitle: "Finished matches & highlights",
-    commentary: "Live commentary", animNote: "Animation built from live stats and events, not the real ball position.",
-    ev: { shot: "Shot", onTarget: "Shot on target", goal: "GOAL!", corner: "Corner", offside: "Offside", foul: "Foul", yellow: "Yellow card", red: "Red card" },
+    commentary: "Live commentary", animNote: "Real line-ups and players. The movement is built from live stats, events and commentary, not the real ball position.",
+    ev: { shot: "Shot", onTarget: "Shot on target", save: "Save", goal: "GOAL!", corner: "Corner", offside: "Offside", foul: "Foul", yellow: "Yellow card", red: "Red card" },
+    noLineups: "Line-ups aren't available yet for this match.",
     stTap: "Tap for live stats and commentary", stLoading: "Loading stats…", stNone: "No stats yet for this match.",
     stats: { possession: "Possession", shots: "Shots", onTarget: "Shots on target", corners: "Corners", fouls: "Fouls",
       yellows: "Yellow cards", reds: "Red cards", offsides: "Offsides", saves: "Saves", passes: "Completed passes" },
@@ -269,8 +280,9 @@ const LANG_TEXT = {
   },
   tr: {
     watch: "Nereden izlenir", tvNone: "yayıncı yok", highlights: "Maç özeti", finishedTitle: "Biten maçlar ve özetler",
-    commentary: "Canlı anlatım", animNote: "Animasyon canlı istatistik ve olaylardan oluşturulur; topun gerçek konumu değildir.",
-    ev: { shot: "Şut", onTarget: "İsabetli şut", goal: "GOOOL!", corner: "Korner", offside: "Ofsayt", foul: "Faul", yellow: "Sarı kart", red: "Kırmızı kart" },
+    commentary: "Canlı anlatım", animNote: "Gerçek kadrolar ve oyuncular. Hareketler canlı istatistik, olay ve anlatımdan oluşturulur; topun gerçek konumu değildir.",
+    ev: { shot: "Şut", onTarget: "İsabetli şut", save: "Kurtarış", goal: "GOOOL!", corner: "Korner", offside: "Ofsayt", foul: "Faul", yellow: "Sarı kart", red: "Kırmızı kart" },
+    noLineups: "Bu maçın kadroları henüz yok.",
     stTap: "Maç istatistikleri ve canlı anlatım için dokun", stLoading: "İstatistikler yükleniyor…", stNone: "Bu maç için henüz istatistik yok.",
     stats: { possession: "Topa sahip olma", shots: "Şut", onTarget: "İsabetli şut", corners: "Korner", fouls: "Faul",
       yellows: "Sarı kart", reds: "Kırmızı kart", offsides: "Ofsayt", saves: "Kurtarış", passes: "İsabetli pas" },
@@ -904,70 +916,251 @@ function hlLink(m) {
   const q = encodeURIComponent(`${m.home} ${m.away} ${lang === "tr" ? "maç özeti" : "highlights"}`);
   return `<a class="hl" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">▶ ${L().highlights}</a>`;
 }
-// ---- Live animation (built from match events and stat changes; not the real ball position) ----
-const anim = {};      // key -> { x, y, label, until, queue: [] }
-const prevStats = {}; // key -> { stat: [home, away] }
-function animFor(k) { return anim[k] || (anim[k] = { x: 50, y: 50, label: "", until: 0, queue: [], poss: 50, home: "", away: "" }); }
-function queueFromStats(k, stats, homeName, awayName, score) {
-  const a = animFor(k); a.home = homeName; a.away = awayName;
+// ---- Live animation with real line-ups (built from live stats, events and commentary; not the real ball position) ----
+const anim = {};      // key -> state
+const prevStats = {}; // key -> { stat: [home, away], _score }
+function animFor(k) {
+  return anim[k] || (anim[k] = { teams: [[], []], names: ["", ""], poss: 50, side: 0, holder: 0, ball: [50, 50],
+    label: "", goal: false, steps: [], seen: new Set(), seenCm: new Set(), ready: false });
+}
+function lineOf(pos) {
+  const p = String(pos || "").toUpperCase();
+  if (p === "G" || p === "GK") return "G";
+  if (p.includes("DM")) return "DM";
+  if (p.includes("AM")) return "AM";
+  if (/^(LB|RB|LWB|RWB|CB|CD|SW)|^CD-|^D/.test(p) || /WB$/.test(p)) return "D";
+  if (/^(F|CF|ST|S|LW|RW|W|FW|CF-)/.test(p)) return "F";
+  return "M";
+}
+function sideOf(pos) {
+  // W = wide (full-back, winger, wide midfielder), I = inside (centre-back, central mid, striker pair), C = centre
+  const p = String(pos || "").toUpperCase();
+  const wide = /^(LB|RB|LWB|RWB|LM|RM|LW|RW)/.test(p);
+  const left = /-L$/.test(p) || /^L/.test(p), right = /-R$/.test(p) || /^R/.test(p);
+  if (left) return wide ? "WL" : "IL";
+  if (right) return wide ? "WR" : "IR";
+  return "C";
+}
+const LINE_X = { G: 4, D: 17, DM: 28, M: 36, AM: 44, F: 51 };
+const SIDE_Y = { WL: 12, IL: 34, C: 50, IR: 66, WR: 88 };
+function placeTeam(players, side) {
+  const groups = {};
+  for (const p of players) { const key = p.line + "|" + p.side; (groups[key] = groups[key] || []).push(p); }
+  for (const [key, g] of Object.entries(groups)) {
+    const sd = key.split("|")[1], base = SIDE_Y[sd] != null ? SIDE_Y[sd] : 50;
+    const spread = sd === "C" ? Math.min(40, 22 * (g.length - 1)) : Math.min(14, 9 * (g.length - 1));
+    g.forEach((p, i) => {
+      const y = g.length === 1 ? base : base - spread / 2 + spread * i / (g.length - 1);
+      p.bx = side === 0 ? LINE_X[p.line] : 100 - LINE_X[p.line];
+      p.by = side === 0 ? y : 100 - y;      // a team's left is the top when attacking right
+    });
+  }
+  return players;
+}
+function setLineups(k, js) {
+  const a = animFor(k), ros = js.rosters || [];
+  for (const r of ros) {
+    const side = r.homeAway === "away" ? 1 : 0;
+    a.names[side] = (r.team && (r.team.shortDisplayName || r.team.displayName)) || a.names[side];
+    const list = r.roster || [];
+    const outs = list.filter(p => p.starter && p.subbedOut);
+    const ins = list.filter(p => !p.starter && p.subbedIn);
+    const on = list.filter(p => p.starter && !p.subbedOut).map(p => ({ p, pos: (p.position || {}).abbreviation }));
+    ins.forEach((p, i) => { const o = outs[i]; on.push({ p, pos: o ? (o.position || {}).abbreviation : (p.position || {}).abbreviation }); });
+    const players = on.slice(0, 11).map(({ p, pos }) => {
+      const at = p.athlete || {};
+      return { name: at.lastName || at.shortName || at.displayName || "", full: at.displayName || "", num: p.jersey || "",
+        line: lineOf(pos), side: sideOf(pos) };
+    });
+    if (players.length >= 7) a.teams[side] = placeTeam(players, side);
+  }
+  if (a.teams[0].length && a.teams[1].length) a.ready = true;
+}
+function findPlayer(a, side, name) {
+  if (!name) return -1;
+  const n = normTeam(name);
+  const t = a.teams[side];
+  let i = t.findIndex(p => normTeam(p.full) === n || normTeam(p.name) === n);
+  if (i < 0) i = t.findIndex(p => n.endsWith(normTeam(p.name)) || normTeam(p.full).includes(n));
+  return i;
+}
+function pickPlayer(a, side, lines) {
+  const t = a.teams[side]; if (!t.length) return 0;
+  const idx = t.map((p, i) => i).filter(i => lines.includes(t[i].line));
+  const pool = idx.length ? idx : t.map((p, i) => i).filter(i => t[i].line !== "G");
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+function sideByTeam(a, team) {
+  if (!team) return -1;
+  const s0 = sameTeam(team, a.names[0]), s1 = sameTeam(team, a.names[1]);
+  return s0 >= s1 ? 0 : 1;
+}
+// turn one event into animation steps
+function queueEvent(a, ev) {
+  const s = ev.side, o = 1 - s, goalX = s === 0 ? 99 : 1;
+  const who = i => a.teams[s][i] ? a.teams[s][i].name : "";
+  let i = findPlayer(a, s, ev.who);
+  const lbl = (t, n) => `${L().ev[t]}${n ? " · " + n : ""}`;
+  if (ev.type === "goal") {
+    if (i < 0) i = pickPlayer(a, s, ["F", "AM"]);
+    a.steps.push({ side: s, holder: i, label: who(i) });
+    a.steps.push({ ball: [s === 0 ? 101 : -1, 48 + Math.random() * 4], label: lbl("goal", who(i)), goal: true, hold: 2 });
+    a.steps.push({ side: o, holder: pickPlayer(a, o, ["M"]), label: "", center: true });
+  } else if (ev.type === "shot" || ev.type === "onTarget") {
+    if (i < 0) i = pickPlayer(a, s, ["F", "AM", "M"]);
+    a.steps.push({ side: s, holder: i, label: who(i) });
+    if (ev.type === "onTarget") {
+      a.steps.push({ ball: [s === 0 ? 96 : 4, 44 + Math.random() * 12], label: lbl("onTarget", who(i)) });
+      const gk = a.teams[o].findIndex(p => p.line === "G");
+      a.steps.push({ side: o, holder: gk >= 0 ? gk : 0, label: lbl("save", gk >= 0 ? a.teams[o][gk].name : "") });
+    } else {
+      a.steps.push({ ball: [s === 0 ? 100 : 0, Math.random() < .5 ? 30 + Math.random() * 12 : 58 + Math.random() * 12], label: lbl("shot", who(i)) });
+      const gk = a.teams[o].findIndex(p => p.line === "G");
+      a.steps.push({ side: o, holder: gk >= 0 ? gk : 0, label: "" });
+    }
+  } else if (ev.type === "corner") {
+    const top = Math.random() < .5;
+    a.steps.push({ ball: [goalX, top ? 1 : 99], label: lbl("corner", a.names[s]) });
+    const t = i >= 0 ? i : pickPlayer(a, s, ["F", "D"]);
+    a.steps.push({ side: s, holder: t, label: who(t), box: true });
+  } else if (ev.type === "foul") {
+    if (i < 0) i = pickPlayer(a, s, ["D", "DM", "M"]);
+    const v = pickPlayer(a, o, ["M", "AM", "F"]);
+    a.steps.push({ side: o, holder: v, label: lbl("foul", who(i)) });
+  } else if (ev.type === "offside") {
+    if (i < 0) i = pickPlayer(a, s, ["F"]);
+    a.steps.push({ side: s, holder: i, label: lbl("offside", who(i)) });
+    const d = pickPlayer(a, o, ["D"]);
+    a.steps.push({ side: o, holder: d, label: "" });
+  } else if (ev.type === "yellow" || ev.type === "red") {
+    if (i < 0) i = pickPlayer(a, s, ["D", "M"]);
+    a.steps.push({ side: a.side, holder: a.holder, label: lbl(ev.type, who(i)), card: ev.type, cardOn: [s, i], hold: 1 });
+  }
+}
+// read new commentary lines with player names (detailed leagues)
+function parseCommentary(a, list) {
+  const out = [];
+  for (const c of list) {
+    const id = (c.sequence != null ? c.sequence : "") + "|" + c.text;
+    if (a.seenCm.has(id)) continue; a.seenCm.add(id);
+    const t = c.text || ""; let m;
+    if ((m = t.match(/^Attempt (saved|missed|blocked)\. ([^(]+) \(([^)]+)\)/))) out.push({ type: m[1] === "saved" ? "onTarget" : "shot", who: m[2].trim(), side: sideByTeam(a, m[3]) });
+    else if ((m = t.match(/^Corner,\s+([^.]+)\./))) out.push({ type: "corner", side: sideByTeam(a, m[1]) });
+    else if ((m = t.match(/^Foul by ([^(]+) \(([^)]+)\)/))) out.push({ type: "foul", who: m[1].trim(), side: sideByTeam(a, m[2]) });
+    else if ((m = t.match(/^Offside,\s+([^.]+)\.\s+(.+?) is caught offside/))) out.push({ type: "offside", who: m[2].trim(), side: sideByTeam(a, m[1]) });
+  }
+  return out.filter(e => e.side >= 0);
+}
+function queueFromStats(k, stats, homeName, awayName, score, js, keyEvents) {
+  const a = animFor(k);
+  a.names = [a.names[0] || homeName, a.names[1] || awayName];
+  setLineups(k, js);
   const cur = {}; for (const [key, h, w] of stats) cur[key] = [h || 0, w || 0];
   if (cur.possession) a.poss = cur.possession[0];
+  const first = !prevStats[k];
+  const named = [];
+  // goals and cards with real names (new key events only)
+  for (const e of keyEvents) {
+    const id = e.min + "|" + e.who + "|" + (e.goal ? "g" : e.red ? "r" : "y");
+    if (a.seen.has(id)) continue; a.seen.add(id);
+    if (!first) named.push({ type: e.goal ? "goal" : e.red ? "red" : "yellow", who: e.who, side: e.home ? 0 : 1 });
+  }
+  const cm = parseCommentary(a, (js.commentary || []).filter(c => c.text));
+  if (!first) named.push(...cm);
   const p = prevStats[k];
+  const evs = [...named];
   if (p) {
-    const add = (key, type) => { for (const side of [0, 1]) { const n = Math.max(0, Math.min(3, (cur[key] ? cur[key][side] : 0) - (p[key] ? p[key][side] : 0))); for (let i = 0; i < n; i++) a.queue.push({ type, side }); } };
-    add("fouls", "foul"); add("offsides", "offside"); add("corners", "corner"); add("shots", "shot"); add("onTarget", "onTarget");
-    add("yellows", "yellow"); add("reds", "red");
-    if (p._score && score) for (const side of [0, 1]) for (let i = 0; i < Math.min(3, score[side] - p._score[side]); i++) a.queue.push({ type: "goal", side });
-    // a shot on target also counts as a shot: drop one plain shot per on-target shot
-    for (const side of [0, 1]) {
-      let on = a.queue.filter(e => e.type === "onTarget" && e.side === side).length;
-      a.queue = a.queue.filter(e => !(e.type === "shot" && e.side === side && on-- > 0));
+    const has = type => named.some(e => e.type === type || (type === "shot" && e.type === "onTarget"));
+    const add = (key, type) => { if (has(type)) return; for (const side of [0, 1]) { const n = Math.max(0, Math.min(3, (cur[key] ? cur[key][side] : 0) - (p[key] ? p[key][side] : 0))); for (let i = 0; i < n; i++) evs.push({ type, side }); } };
+    add("fouls", "foul"); add("offsides", "offside"); add("corners", "corner");
+    if (!has("shot")) {
+      for (const side of [0, 1]) {
+        const on = Math.max(0, (cur.onTarget ? cur.onTarget[side] : 0) - (p.onTarget ? p.onTarget[side] : 0));
+        const all = Math.max(0, (cur.shots ? cur.shots[side] : 0) - (p.shots ? p.shots[side] : 0));
+        for (let i = 0; i < Math.min(3, on); i++) evs.push({ type: "onTarget", side });
+        for (let i = 0; i < Math.min(3, all - on); i++) evs.push({ type: "shot", side });
+      }
     }
-    a.queue.sort(() => Math.random() - .5);
-    const goals = a.queue.filter(e => e.type === "goal"); a.queue = a.queue.filter(e => e.type !== "goal").concat(goals);
   }
   cur._score = score; prevStats[k] = cur;
+  // goals last, the rest in random order through the minute
+  const goals = evs.filter(e => e.type === "goal"), rest = evs.filter(e => e.type !== "goal").sort(() => Math.random() - .5);
+  for (const e of [...rest, ...goals]) queueEvent(a, e);
 }
 function animStep() {
   for (const [k, a] of Object.entries(anim)) {
-    if (!openStats.has(k)) continue;
-    const ev = a.queue.shift();
-    const r = (lo, hi) => lo + Math.random() * (hi - lo);
-    if (ev) {
-      const fwd = x => ev.side === 0 ? x : 100 - x;     // home attacks to the right
-      const spots = { shot: [r(80, 90), r(30, 70)], onTarget: [r(90, 96), r(40, 60)], goal: [99, 50], corner: [99, Math.random() < .5 ? 3 : 97],
-        offside: [r(78, 88), r(20, 80)], foul: [r(25, 55), r(20, 80)], yellow: [r(30, 60), r(25, 75)], red: [r(30, 60), r(25, 75)] };
-      const [x, y] = spots[ev.type] || [50, 50];
-      // a foul or card by a team happens while the other team has the ball
-      const attacking = ["foul", "yellow", "red"].includes(ev.type) ? 1 - ev.side : ev.side;
-      a.x = ["foul", "yellow", "red"].includes(ev.type) ? (attacking === 0 ? x + 20 : 100 - x - 20) : fwd(x); a.y = y;
-      a.label = `${L().ev[ev.type]} · ${ev.side === 0 ? a.home : a.away}`; a.until = Date.now() + (ev.type === "goal" ? 6000 : 3000);
-      a.goal = ev.type === "goal";
-    } else if (Date.now() > a.until) {
-      const bias = (a.poss - 50) * 0.6;
-      a.x = Math.max(12, Math.min(88, 50 + bias + r(-22, 22))); a.y = r(18, 82); a.label = ""; a.goal = false;
+    if (!openStats.has(k) || !a.ready) continue;
+    if (a.wait > 0) { a.wait--; continue; }
+    const st = a.steps.shift();
+    a.goal = false; a.card = null;
+    if (st) {
+      if (st.ball) { a.ball = st.ball; a.holder = -1; }
+      if (st.side != null) { a.side = st.side; a.holder = st.holder; }
+      a.label = st.label || ""; a.goal = !!st.goal; a.card = st.card ? st : null;
+      if (st.center) a.ball = [50, 50];
+      a.wait = st.hold || 0;
+    } else {
+      // keep possession or lose it, based on possession share; pass forward more often than back
+      const keepP = 0.78 + 0.18 * ((a.side === 0 ? a.poss : 100 - a.poss) - 50) / 50;
+      if (Math.random() > keepP) {
+        a.side = 1 - a.side; a.holder = pickPlayer(a, a.side, ["D", "DM", "M"]);
+      } else {
+        const t = a.teams[a.side], cur = t[a.holder] || t[0], dir = a.side === 0 ? 1 : -1;
+        const opts = t.map((p, i) => i).filter(i => i !== a.holder && t[i].line !== "G");
+        const w = opts.map(i => Math.max(0.2, 1 + dir * (t[i].bx - cur.bx) / 25 + (Math.random() - .5)));
+        let r = Math.random() * w.reduce((x, y) => x + y, 0), pick = opts[0];
+        for (let j = 0; j < opts.length; j++) { r -= w[j]; if (r <= 0) { pick = opts[j]; break; } }
+        a.holder = pick;
+      }
+      const h = a.teams[a.side][a.holder]; a.label = h ? `${h.name}${h.num ? " (" + h.num + ")" : ""}` : "";
     }
-    const el = document.querySelector(`[data-pitch="${CSS.escape(k)}"]`);
-    if (el) {
-      const b = el.querySelector(".ball"); b.setAttribute("cx", a.x * 3); b.setAttribute("cy", a.y * 1.9);
-      const lb = el.parentElement.querySelector(".plabel");
-      if (lb) { lb.textContent = a.label; lb.classList.toggle("show", !!a.label); lb.classList.toggle("goal", !!a.goal); }
-    }
+    drawPitch(k);
   }
 }
-setInterval(animStep, 2500);
+setInterval(animStep, 1500);
+function playerXY(a, side, p) {
+  // the team with the ball pushes up, the other team drops back
+  const push = side === a.side ? 10 : -3, dir = side === 0 ? 1 : -1;
+  const x = p.line === "G" ? p.bx : Math.max(3, Math.min(97, p.bx + push * dir));
+  // nudge the two teams apart so opponents on the same spot don't hide each other
+  const y = p.line === "G" ? p.by : Math.max(4, Math.min(96, p.by + (side === 0 ? -4.5 : 4.5)));
+  return [x, y];
+}
+function drawPitch(k) {
+  const a = anim[k]; const svg = document.querySelector(`[data-pitch="${CSS.escape(k)}"]`);
+  if (!a || !svg) return;
+  for (const side of [0, 1]) a.teams[side].forEach((p, i) => {
+    const g = svg.querySelector(`[data-p="${side}-${i}"]`); if (!g) return;
+    const [x, y] = playerXY(a, side, p);
+    g.setAttribute("transform", `translate(${x * 3},${y * 1.9})`);
+    g.classList.toggle("hold", side === a.side && i === a.holder);
+  });
+  let bx, by;
+  if (a.holder >= 0 && a.teams[a.side][a.holder]) { const [x, y] = playerXY(a, a.side, a.teams[a.side][a.holder]); bx = x + (a.side === 0 ? 2.2 : -2.2); by = y + 2.5; }
+  else [bx, by] = a.ball;
+  const b = svg.querySelector(".ball"); b.setAttribute("cx", Math.max(0, Math.min(300, bx * 3))); b.setAttribute("cy", by * 1.9);
+  const lb = svg.parentElement.querySelector(".plabel");
+  lb.textContent = a.label; lb.classList.toggle("show", !!a.label);
+  lb.classList.toggle("goal", a.goal); lb.classList.toggle("yc", !!a.card && a.card.card === "yellow"); lb.classList.toggle("rc", !!a.card && a.card.card === "red");
+}
 function pitchSvg(k) {
   const a = animFor(k);
-  return `<div class="pwrap"><svg class="pitch" data-pitch="${esc(k)}" viewBox="0 0 300 190">
+  if (!a.ready) return `<div class="anote">${L().noLineups}</div>`;
+  const dots = [0, 1].map(side => a.teams[side].map((p, i) => {
+    const [x, y] = playerXY(a, side, p);
+    return `<g class="pl ${side ? "aw" : "hm"} ${p.line === "G" ? "gk" : ""}" data-p="${side}-${i}" transform="translate(${x * 3},${y * 1.9})">
+      <circle r="7.5"/><text y="2.8">${esc(p.num)}</text><text class="nm" y="16">${esc(p.name)}</text></g>`;
+  }).join("")).join("");
+  return `<div class="pwrap"><div class="plabel"></div><svg class="pitch" data-pitch="${esc(k)}" viewBox="0 0 300 190">
     <rect x="1" y="1" width="298" height="188" rx="6" fill="#14532d" stroke="#3f8f5b"/>
     ${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${i * 50 + 1}" y="1" width="25" height="188" fill="#166534" opacity=".55"/>`).join("")}
-    <line x1="150" y1="1" x2="150" y2="189" stroke="#6fbf8a" stroke-width="1.2"/><circle cx="150" cy="95" r="24" fill="none" stroke="#6fbf8a" stroke-width="1.2"/>
-    <rect x="1" y="48" width="40" height="94" fill="none" stroke="#6fbf8a" stroke-width="1.2"/><rect x="259" y="48" width="40" height="94" fill="none" stroke="#6fbf8a" stroke-width="1.2"/>
-    <rect x="1" y="76" width="14" height="38" fill="none" stroke="#6fbf8a" stroke-width="1.2"/><rect x="285" y="76" width="14" height="38" fill="none" stroke="#6fbf8a" stroke-width="1.2"/>
-    <text x="8" y="16" fill="#cfe8d6" font-size="10" font-weight="700">${esc(a.home || "")} →</text>
-    <text x="292" y="184" fill="#cfe8d6" font-size="10" font-weight="700" text-anchor="end">← ${esc(a.away || "")}</text>
-    <circle class="ball" cx="${a.x * 3}" cy="${a.y * 1.9}" r="6" fill="#fff" stroke="#111" stroke-width="1.5"/>
-  </svg><div class="plabel ${a.label ? "show" : ""} ${a.goal ? "goal" : ""}">${esc(a.label)}</div></div>`;
+    <line x1="150" y1="1" x2="150" y2="189" stroke="#6fbf8a" stroke-width="1"/><circle cx="150" cy="95" r="22" fill="none" stroke="#6fbf8a" stroke-width="1"/>
+    <rect x="1" y="50" width="38" height="90" fill="none" stroke="#6fbf8a" stroke-width="1"/><rect x="261" y="50" width="38" height="90" fill="none" stroke="#6fbf8a" stroke-width="1"/>
+    <rect x="1" y="77" width="12" height="36" fill="none" stroke="#6fbf8a" stroke-width="1"/><rect x="287" y="77" width="12" height="36" fill="none" stroke="#6fbf8a" stroke-width="1"/>
+    ${dots}
+    <circle class="ball" cx="${a.ball[0] * 3}" cy="${a.ball[1] * 1.9}" r="3.6" fill="#fff" stroke="#111" stroke-width="1"/>
+  </svg>
+  <div class="pteams"><span class="hm">● ${esc(a.names[0])} →</span><span class="aw">← ${esc(a.names[1])} ●</span></div></div>`;
 }
 // ---- Live match statistics (tap a live match) ----
 const openStats = new Set();
@@ -995,7 +1188,7 @@ async function loadStats(k) {
       home: e.team ? e.team.displayName === homeName : true,
       who: ((e.participants || [])[0] || {}).athlete ? e.participants[0].athlete.displayName : "" }));
     const awayName = A && A.team ? A.team.displayName : "";
-    queueFromStats(k, stats, homeName, awayName, [s.hs, s.as]);
+    queueFromStats(k, stats, homeName, awayName, [s.hs, s.as], js, events);
     const commentary = (js.commentary || []).filter(c => c.text).slice(-6).reverse()
       .map(c => ({ min: (c.time && c.time.displayValue) || "", text: c.text }));
     statCache[k] = { at: Date.now(), stats, events, commentary };
@@ -1042,7 +1235,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261221180111";
+const APP_VERSION = "20261221180655";
 async function checkVersion() {
   if (NATIVE) return;   // the store app updates through the store
   try {
