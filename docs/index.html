@@ -220,6 +220,37 @@
   .lg { display: flex; justify-content: space-between; padding: 7px 0; border-top: 1px solid var(--line); font-size: 14px; }
   .lg:first-of-type { border-top: 0; }
   .lg span:last-child { color: var(--muted); }
+  /* ---- GOAL celebration ---- */
+  .goalfx { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 45%, rgba(120,0,10,.92), rgba(10,0,2,.96) 70%); animation: gfxIn .25s ease-out, gfxBg .18s steps(2) 14; cursor: pointer; overflow: hidden; text-align: center; padding: 20px; }
+  .goalfx.out { animation: gfxOut .4s ease-in forwards; }
+  .goalfx .gtxt { font-family: Impact, "Arial Black", system-ui, sans-serif; font-weight: 900; font-size: clamp(54px, 17vw, 150px); letter-spacing: 2px; color: #fff5f5; line-height: 1;
+    text-shadow: 0 0 4px #fff, 0 0 10px #ff2a2a, 0 0 22px #ff0000, 0 0 44px #ff0000, 0 0 80px #ff0000, 0 0 120px #b30000;
+    animation: neonFlick 1.1s infinite, gZoom .6s cubic-bezier(.2,1.6,.4,1) both; position: relative; z-index: 2; }
+  .goalfx .gteam { margin-top: 18px; font-size: clamp(20px, 6vw, 34px); font-weight: 800; color: #fff; text-shadow: 0 0 10px #ff2a2a, 0 0 24px #ff0000; z-index: 2; position: relative; animation: gUp .5s .25s both; }
+  .goalfx .gscore { margin-top: 10px; font-size: clamp(26px, 9vw, 52px); font-weight: 900; color: #fff; padding: 6px 22px; border: 3px solid #ff2a2a; border-radius: 14px;
+    box-shadow: 0 0 14px #ff0000, inset 0 0 14px #ff0000; text-shadow: 0 0 10px #ff2a2a; z-index: 2; position: relative; animation: gUp .5s .4s both, neonBox 1.2s infinite; }
+  .goalfx .gscorer { margin-top: 12px; font-size: clamp(16px, 4.6vw, 22px); color: #ffd6d6; z-index: 2; position: relative; animation: gUp .5s .55s both; }
+  .goalfx .gtap { position: absolute; bottom: 22px; font-size: 13px; color: rgba(255,255,255,.55); z-index: 2; }
+  .goalfx svg.bolt { position: absolute; width: 22vw; max-width: 170px; filter: drop-shadow(0 0 8px #ff0000) drop-shadow(0 0 22px #ff0000); opacity: 0; z-index: 1; }
+  .goalfx svg.bolt path { fill: #fff0f0; stroke: #ff1a1a; stroke-width: 3; }
+  .goalfx svg.b1 { left: 2%; top: 4%; transform: rotate(-12deg); animation: boltFlash 0.9s .05s infinite; }
+  .goalfx svg.b2 { right: 2%; top: 8%; transform: rotate(14deg) scaleX(-1); animation: boltFlash 0.9s .35s infinite; }
+  .goalfx svg.b3 { left: 8%; bottom: 6%; transform: rotate(168deg); animation: boltFlash 1.1s .6s infinite; }
+  .goalfx svg.b4 { right: 6%; bottom: 4%; transform: rotate(-170deg) scaleX(-1); animation: boltFlash 1.1s .2s infinite; }
+  .goalfx .flash { position: absolute; inset: 0; background: #ff1a1a; mix-blend-mode: screen; opacity: 0; animation: bigFlash 1.8s infinite; z-index: 0; }
+  @keyframes gfxIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes gfxOut { to { opacity: 0; transform: scale(1.06); } }
+  @keyframes gfxBg { 50% { filter: brightness(1.5); } }
+  @keyframes neonFlick { 0%,18%,22%,25%,53%,57%,100% { opacity: 1; } 20%,24%,55% { opacity: .35; } }
+  @keyframes gZoom { 0% { transform: scale(.2) rotate(-6deg); } 100% { transform: scale(1) rotate(0); } }
+  @keyframes gUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes neonBox { 50% { box-shadow: 0 0 26px #ff0000, inset 0 0 22px #ff0000; } }
+  @keyframes boltFlash { 0%,8%,100% { opacity: 0; } 2%,6% { opacity: 1; } 4% { opacity: .2; } }
+  @keyframes bigFlash { 0%,6%,100% { opacity: 0; } 2% { opacity: .55; } 4% { opacity: .1; } 5% { opacity: .4; } }
+  .livecard.justscored { border-color: #ff2a2a !important; box-shadow: 0 0 12px #ff0000, 0 0 28px rgba(255,0,0,.45); animation: neonCard 1.2s infinite; }
+  .livecard.justscored .score b { color: #fff; text-shadow: 0 0 8px #ff2a2a, 0 0 18px #ff0000; }
+  @keyframes neonCard { 50% { box-shadow: 0 0 20px #ff0000, 0 0 44px rgba(255,0,0,.6); } }
 </style>
 </head>
 <body>
@@ -239,7 +270,7 @@ const LANG_TEXT = {
   en: {
     watch: "Where to watch", tvNone: "no broadcaster", highlights: "Highlights", finishedTitle: "Finished matches & highlights",
     commentary: "Live commentary", animNote: "Real line-ups and players. The movement is built from live stats, events and commentary, not the real ball position.",
-    ev: { shot: "Shot", onTarget: "Shot on target", save: "Save", goal: "GOAL!", corner: "Corner", offside: "Offside", foul: "Foul", yellow: "Yellow card", red: "Red card" },
+    goalBig: "GOAAAALLL!", tapClose: "tap to close", ev: { shot: "Shot", onTarget: "Shot on target", save: "Save", goal: "GOAL!", corner: "Corner", offside: "Offside", foul: "Foul", yellow: "Yellow card", red: "Red card" },
     noLineups: "Line-ups aren't available yet for this match.",
     danger: "Dangerous attack", cleared: "Cleared", pPre: "Not started yet", pHalf: "Half-time", pFull: "Full-time", pBreak: "Break", pStop: "Play stopped",
     stTap: "Tap for live stats and commentary", stLoading: "Loading stats…", stNone: "No stats yet for this match.",
@@ -291,7 +322,7 @@ const LANG_TEXT = {
   tr: {
     watch: "Nereden izlenir", tvNone: "yayıncı yok", highlights: "Maç özeti", finishedTitle: "Biten maçlar ve özetler",
     commentary: "Canlı anlatım", animNote: "Gerçek kadrolar ve oyuncular. Hareketler canlı istatistik, olay ve anlatımdan oluşturulur; topun gerçek konumu değildir.",
-    ev: { shot: "Şut", onTarget: "İsabetli şut", save: "Kurtarış", goal: "GOOOL!", corner: "Korner", offside: "Ofsayt", foul: "Faul", yellow: "Sarı kart", red: "Kırmızı kart" },
+    goalBig: "GOOOOOOL!", tapClose: "kapatmak için dokun", ev: { shot: "Şut", onTarget: "İsabetli şut", save: "Kurtarış", goal: "GOOOL!", corner: "Korner", offside: "Ofsayt", foul: "Faul", yellow: "Sarı kart", red: "Kırmızı kart" },
     noLineups: "Bu maçın kadroları henüz yok.",
     danger: "Tehlikeli atak", cleared: "Uzaklaştırdı", pPre: "Maç henüz başlamadı", pHalf: "Devre arası", pFull: "Maç sona erdi", pBreak: "Ara", pStop: "Oyun durdu",
     stTap: "Maç istatistikleri ve canlı anlatım için dokun", stLoading: "İstatistikler yükleniyor…", stNone: "Bu maç için henüz istatistik yok.",
@@ -805,6 +836,27 @@ function isLive(i) { const s = live[remKey(i)]; return onNow(i) && !(s && s.stat
 function finished(i) { const s = live[remKey(i)]; return started(i) && ((s && s.state === "post") || Date.now() - kickoff(i).getTime() >= LIVE_WINDOW); }
 function ymd(d) { return isoIn(d).replace(/-/g, ""); }
 let liveBusy = false, lastLiveAt = 0;
+const goalAt = {};
+const goalQueue = []; let goalShowing = false;
+const BOLT = `<path d="M60 0 L18 70 L46 70 L30 140 L88 52 L58 52 L80 0 Z"/>`;
+function celebrateGoal(team, m, hs, as, g) { goalQueue.push({ team, m, hs, as, g }); if (!goalShowing) nextGoal(); }
+function nextGoal() {
+  const x = goalQueue.shift(); if (!x) { goalShowing = false; return; }
+  goalShowing = true;
+  const el = document.createElement("div"); el.className = "goalfx";
+  const sc = x.g && x.g.who ? `⚽ ${esc(x.g.who)}${x.g.min ? " " + esc(x.g.min) : ""}${x.g.own ? " (OG)" : ""}` : "";
+  el.innerHTML = `<div class="flash"></div>` + ["b1","b2","b3","b4"].map(b => `<svg class="bolt ${b}" viewBox="0 0 100 140">${BOLT}</svg>`).join("") +
+    `<div class="gtxt">${L().goalBig}</div><div class="gteam">${esc(x.team)}</div>` +
+    `<div class="gscore">${esc(x.m.home)} ${x.hs} – ${x.as} ${esc(x.m.away)}</div>` + (sc ? `<div class="gscorer">${sc}</div>` : "") +
+    `<div class="gtap">${L().tapClose}</div>`;
+  document.body.appendChild(el);
+  try { navigator.vibrate && navigator.vibrate([200, 80, 200, 80, 400]); } catch (e) {}
+  let done = false;
+  const close = () => { if (done) return; done = true; el.classList.add("out"); setTimeout(() => { el.remove(); nextGoal(); }, 400); };
+  el.addEventListener("click", close);
+  setTimeout(close, 6000);
+}
+window.testGoal = () => celebrateGoal("Porto", { home: "Famalicao", away: "Porto" }, 1, 3, { who: "Samu Aghehowa", min: "41'" });
 async function liveTick() {
   if (!data || liveBusy || document.hidden) return;
   const pool = [...(data.matches || []), ...(data.picks || []),
@@ -828,7 +880,9 @@ async function liveTick() {
         const st = (ev.status || c.status || {}).type || {};
         events.push({ id: ev.id, slug, date: new Date(ev.date), home: h.team.displayName, away: a.team.displayName,
           homeAlt: h.team.shortDisplayName, awayAlt: a.team.shortDisplayName,
-          hs: parseInt(h.score, 10), as: parseInt(a.score, 10), state: st.state, name: st.name || "", detail: st.shortDetail || st.detail || "" });
+          hs: parseInt(h.score, 10), as: parseInt(a.score, 10), state: st.state, name: st.name || "", detail: st.shortDetail || st.detail || "",
+          lastGoal: (() => { const g = (c.details || []).filter(d => d.scoringPlay).pop(); if (!g) return null;
+            const p = (g.athletesInvolved || [])[0]; return { who: p ? p.displayName : "", min: (g.clock && g.clock.displayValue) || "", side: g.team && g.team.id === a.team.id ? 1 : 0, own: !!g.ownGoal }; })() });
       }
     } catch (e) {}
   }));
@@ -842,6 +896,14 @@ async function liveTick() {
       // both names roughly match, or one matches exactly and kick-off time agrees
       const sc = (h + a) / 2 >= 0.55 && Math.min(h, a) >= 0.3 ? (h + a) / 2 : close && Math.max(h, a) >= 0.95 ? 0.6 : 0;
       if (sc > bestScore) { bestScore = sc; best = ev; }
+    }
+    if (best && bestScore >= 0.55) {
+      const key = remKey(i), prev = live[key];
+      if (prev && !isNaN(prev.hs) && !isNaN(best.hs) && best.hs + best.as > prev.hs + prev.as && best.state !== "pre") {
+        const homeScored = best.hs > prev.hs;
+        goalAt[key] = Date.now();
+        celebrateGoal(homeScored ? i.home : i.away, i, best.hs, best.as, best.lastGoal);
+      }
     }
     if (best && bestScore >= 0.55) live[remKey(i)] = { id: best.id, slug: best.slug, hs: best.hs, as: best.as, state: best.state, name: best.name, detail: best.detail, at: Date.now() };
   }
@@ -892,7 +954,7 @@ function renderLive(list) {
     const pk = (data.picks || []).find(p => remKey(p) === remKey(m));
     const okPick = pk && s && s.state !== "pre" ? betNow(pk.bet, s.hs, s.as) : null;
     const sk = remKey(m), canStats = s && s.id && s.state !== "pre";
-    h += `<div class="mcard livecard" ${canStats ? `data-stats="${esc(sk)}"` : ""}><div class="meta"><span>${esc(leagueName(m.league))}</span>${liveBadge(m)}</div>${scoreLine(m)}${tvLine(m)}`;
+    h += `<div class="mcard livecard${goalAt[sk] && Date.now() - goalAt[sk] < 90000 ? " justscored" : ""}" ${canStats ? `data-stats="${esc(sk)}"` : ""}><div class="meta"><span>${esc(leagueName(m.league))}</span>${liveBadge(m)}</div>${scoreLine(m)}${tvLine(m)}`;
     if (call) h += `<div class="lrow"><span>🎯 ${L().prediction}: <b>${esc(call.label)}</b></span>${statusChip(ok)}</div>`;
     if (pk) h += `<div class="lrow"><span>✅ ${L().valueBet}: <b>${esc(betName(pk.bet))} @ ${pk.odds.toFixed(2)}</b></span>${statusChip(okPick)}</div>`;
     if (canStats) h += openStats.has(sk) ? statsPanel(sk) : `<div class="sthint">📊 ${L().stTap}</div>`;
@@ -1296,7 +1358,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261221212332";
+const APP_VERSION = "20261221213151";
 async function checkVersion() {
   if (NATIVE) return;   // the store app updates through the store
   try {
