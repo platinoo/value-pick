@@ -121,6 +121,26 @@
   .leg .o { text-align: right; } .leg .o b { font-size: 18px; } .leg .o small { display: block; color: var(--muted); font-size: 12px; }
   .leg.lost { border-color: #5a2a2a; } .leg.won { border-color: #2c5a41; }
   .livecard { border-color: #5a2a2a; }
+  .tv { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; font-size: 12px; margin: 2px 0 8px; }
+  .tvl { color: var(--muted); } .tvr { display: inline-flex; gap: 4px; align-items: center; }
+  .tvc { background: #1c2333; border: 1px solid #2d3a55; color: #9ecbff; border-radius: 7px; padding: 1px 7px; text-decoration: none; }
+  .tvn { color: var(--muted); font-style: italic; }
+  .hl { display: inline-block; margin-top: 6px; background: #2a1215; border: 1px solid #5a2a2a; color: #ff8a8a; border-radius: 8px;
+    padding: 3px 10px; font-size: 12.5px; font-weight: 700; text-decoration: none; }
+  .fin { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin-top: 18px; }
+  .fin summary { font-weight: 700; cursor: pointer; } .fin summary small { color: var(--muted); font-weight: 400; }
+  .frow { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); margin-top: 6px; }
+  .frow small { display: block; color: var(--muted); font-size: 11.5px; } .frow b { font-size: 14px; } .frow .hl { margin: 0; flex: none; }
+  .pwrap { position: relative; margin-bottom: 4px; }
+  .pitch { width: 100%; display: block; border-radius: 10px; }
+  .pitch .ball { transition: cx 2.2s ease-in-out, cy 2.2s ease-in-out; }
+  .plabel { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%) scale(.9); background: rgba(0,0,0,.72); color: #fff;
+    font-weight: 800; font-size: 14px; padding: 5px 12px; border-radius: 9px; opacity: 0; transition: opacity .3s, transform .3s; white-space: nowrap; pointer-events: none; }
+  .plabel.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .plabel.goal { background: #2ecc71; color: #062012; font-size: 20px; }
+  .anote { color: var(--muted); font-size: 11px; text-align: center; margin-bottom: 8px; }
+  .cm { background: #0f1520; border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; font-size: 12.5px; }
+  .cm b { display: block; margin-bottom: 4px; font-size: 13px; } .cm div { padding: 3px 0; color: #c9d1d9; } .cm .mn { color: var(--muted); }
   [data-stats] { cursor: pointer; }
   .sthint { color: var(--muted); font-size: 12.5px; text-align: center; padding: 7px 0 1px; border-top: 1px solid var(--line); margin-top: 4px; }
   .stp { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 8px; }
@@ -198,7 +218,10 @@
 <script>
 const LANG_TEXT = {
   en: {
-    stTap: "Tap for match stats", stLoading: "Loading stats…", stNone: "No stats yet for this match.",
+    watch: "Where to watch", tvNone: "no broadcaster", highlights: "Highlights", finishedTitle: "Finished matches & highlights",
+    commentary: "Live commentary", animNote: "Animation built from live stats and events, not the real ball position.",
+    ev: { shot: "Shot", onTarget: "Shot on target", goal: "GOAL!", corner: "Corner", offside: "Offside", foul: "Foul", yellow: "Yellow card", red: "Red card" },
+    stTap: "Tap for live stats and commentary", stLoading: "Loading stats…", stNone: "No stats yet for this match.",
     stats: { possession: "Possession", shots: "Shots", onTarget: "Shots on target", corners: "Corners", fouls: "Fouls",
       yellows: "Yellow cards", reds: "Red cards", offsides: "Offsides", saves: "Saves", passes: "Completed passes" },
     valueBet: "Value bet", liveNow: "Live now", liveStarted: "Started", liveSoon: "Kicking off", winningNow: "winning now", losingNow: "losing now",
@@ -245,7 +268,10 @@ const LANG_TEXT = {
     accaNote: `<b>How they're picked.</b> One bet per match from Monday to Sunday, priced as close to fair as possible, all at the one bookmaker paying most for the whole coupon. Once a coupon is full it stays the same all week. <b>No coupon is guaranteed</b>: the more matches, the lower the chance (a 12-match coupon usually comes in only about 1–2 times in 100). <b>Accas lose more over time than single bets</b>, because each leg's bookmaker margin multiplies: "Price vs fair" shows how far below the fair price the whole acca is. Only stake what you're happy to lose.`,
   },
   tr: {
-    stTap: "Maç istatistikleri için dokun", stLoading: "İstatistikler yükleniyor…", stNone: "Bu maç için henüz istatistik yok.",
+    watch: "Nereden izlenir", tvNone: "yayıncı yok", highlights: "Maç özeti", finishedTitle: "Biten maçlar ve özetler",
+    commentary: "Canlı anlatım", animNote: "Animasyon canlı istatistik ve olaylardan oluşturulur; topun gerçek konumu değildir.",
+    ev: { shot: "Şut", onTarget: "İsabetli şut", goal: "GOOOL!", corner: "Korner", offside: "Ofsayt", foul: "Faul", yellow: "Sarı kart", red: "Kırmızı kart" },
+    stTap: "Maç istatistikleri ve canlı anlatım için dokun", stLoading: "İstatistikler yükleniyor…", stNone: "Bu maç için henüz istatistik yok.",
     stats: { possession: "Topa sahip olma", shots: "Şut", onTarget: "İsabetli şut", corners: "Korner", fouls: "Faul",
       yellows: "Sarı kart", reds: "Kırmızı kart", offsides: "Ofsayt", saves: "Kurtarış", passes: "İsabetli pas" },
     valueBet: "Değerli bahis", liveNow: "Canlı", liveStarted: "Başladı", liveSoon: "Başlamak üzere", winningNow: "şu an tutuyor", losingNow: "şu an tutmuyor",
@@ -589,7 +615,7 @@ function renderAcca() {
     h += `<div class="leg ${l.result || ""}" ${legStats ? `data-stats="${esc(remKey(l))}"` : ""}><div class="ic">${icon}</div>
       <div><div class="meta"><span>${esc(dispDate(l))} · ${esc(dispTime(l))} · ${esc(leagueName(l.league))}</span></div>
       <div class="m">${esc(l.home)} v ${esc(l.away)}${remindBtn(l)}</div>
-      <div class="b">${esc(betName(l.bet))}${l.score ? ` <span style="color:var(--muted);font-weight:400">· ${L().ft} ${esc(l.score)}</span>` : ""}</div>${liveLeg}</div>
+      <div class="b">${esc(betName(l.bet))}${l.score ? ` <span style="color:var(--muted);font-weight:400">· ${L().ft} ${esc(l.score)}</span>` : ""}</div>${liveLeg}${l.result ? hlLink(l) : ""}</div>
       <div class="o"><b>${Number(price).toFixed(2)}</b><small>${pct(Math.round(l.chance))} ${L().chance}</small></div>
       ${legStats ? `<div style="grid-column:1/-1">${openStats.has(remKey(l)) ? statsPanel(remKey(l)) : `<div class="sthint">📊 ${L().stTap}</div>`}</div>` : ""}</div>`;
   }
@@ -655,7 +681,7 @@ function render() {
       if (dispDay(m) !== day) { day = dispDay(m); html += `<div class="day">${esc(dayLabel(day))}</div>`; }
       html += `<div class="mcard">
         <div class="meta"><span>${esc(dispDate(m))}${m.time ? " · " + esc(dispTime(m)) : ""} · ${esc(leagueName(m.league))}</span><span>${m.vs ? (L().vs ? L().vs + " " : "") + esc(String(m.vs).replace(" Exchange", "")) : ""}</span></div>
-        <div class="match">${esc(m.home)} v ${esc(m.away)}${remindBtn(m)}</div>`;
+        <div class="match">${esc(m.home)} v ${esc(m.away)}${remindBtn(m)}</div>${tvLine(m)}`;
       if (!m.markets.length) {
         html += prediction(m) + `<div class="nodata">${L().noData}</div>`;
       } else {
@@ -671,6 +697,18 @@ function render() {
         html += `</details>`;
       }
       html += `</div>`;
+    }
+  }
+  if (data.status === "ok") {
+    const seenF = new Set();
+    const fin = (data.matches || []).filter(m => (league === "All" || m.league === league) && finished(m) && Date.now() - kickoff(m) < 36 * 3600000)
+      .filter(m => !seenF.has(remKey(m)) && seenF.add(remKey(m))).sort((a, b) => kickoff(b) - kickoff(a));
+    if (fin.length) {
+      html += `<details class="fin"><summary>📺 ${L().finishedTitle} <small>${fin.length}</small></summary>` + fin.map(m => {
+        const s = live[remKey(m)];
+        const sc = s && !isNaN(s.hs) ? `${s.hs} – ${s.as}` : L().ft;
+        return `<div class="frow"><div><small>${esc(leagueName(m.league))}</small><b>${esc(m.home)} ${esc(sc)} ${esc(m.away)}</b></div>${hlLink(m)}</div>`;
+      }).join("") + `</details>`;
     }
   }
   html += `<div class="note">${L().note}</div>`;
@@ -830,7 +868,7 @@ function renderLive(list) {
     const pk = (data.picks || []).find(p => remKey(p) === remKey(m));
     const okPick = pk && s && s.state !== "pre" ? betNow(pk.bet, s.hs, s.as) : null;
     const sk = remKey(m), canStats = s && s.id && s.state !== "pre";
-    h += `<div class="mcard livecard" ${canStats ? `data-stats="${esc(sk)}"` : ""}><div class="meta"><span>${esc(leagueName(m.league))}</span>${liveBadge(m)}</div>${scoreLine(m)}`;
+    h += `<div class="mcard livecard" ${canStats ? `data-stats="${esc(sk)}"` : ""}><div class="meta"><span>${esc(leagueName(m.league))}</span>${liveBadge(m)}</div>${scoreLine(m)}${tvLine(m)}`;
     if (call) h += `<div class="lrow"><span>🎯 ${L().prediction}: <b>${esc(call.label)}</b></span>${statusChip(ok)}</div>`;
     if (pk) h += `<div class="lrow"><span>✅ ${L().valueBet}: <b>${esc(betName(pk.bet))} @ ${pk.odds.toFixed(2)}</b></span>${statusChip(okPick)}</div>`;
     if (canStats) h += openStats.has(sk) ? statsPanel(sk) : `<div class="sthint">📊 ${L().stTap}</div>`;
@@ -842,6 +880,95 @@ liveTick();
 setInterval(liveTick, 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) liveTick(); });
 
+// ---- Where to watch (2026-27 season) ----
+const TV = {
+  "Premier League": { tr: [["beIN SPORTS", "https://www.todtv.com.tr"]], uk: [["Sky Sports", "https://www.skysports.com/watch"], ["TNT Sports", "https://www.tntsports.co.uk"]] },
+  "Championship": { tr: [["beIN SPORTS", "https://www.todtv.com.tr"]], uk: [["Sky Sports", "https://www.skysports.com/watch"]] },
+  "La Liga": { tr: [["S Sport Plus", "https://www.ssportplus.com"]], uk: [["Premier Sports", "https://www.premiersports.com"], ["Disney+", "https://www.disneyplus.com"]] },
+  "Serie A": { tr: [["S Sport Plus", "https://www.ssportplus.com"]], uk: [["DAZN", "https://www.dazn.com"], ["TNT Sports", "https://www.tntsports.co.uk"], ["BBC iPlayer", "https://www.bbc.co.uk/iplayer"]] },
+  "Bundesliga": { tr: [["S Sport Plus", "https://www.ssportplus.com"]], uk: [["Sky Sports", "https://www.skysports.com/watch"], ["BBC iPlayer", "https://www.bbc.co.uk/iplayer"], ["Prime Video", "https://www.primevideo.com"]] },
+  "Ligue 1": { tr: [["beIN SPORTS", "https://www.todtv.com.tr"]], uk: [["Ligue 1+", "https://www.ligue1.com"]] },
+  "Eredivisie": { tr: [["S Sport Plus", "https://www.ssportplus.com"]], uk: [["Premier Sports", "https://www.premiersports.com"]] },
+  "Primeira Liga": { tr: [["S Sport Plus", "https://www.ssportplus.com"]], uk: [] },
+  "Scottish Premiership": { tr: [["S Sport Plus", "https://www.ssportplus.com"]], uk: [["Sky Sports", "https://www.skysports.com/watch"]] },
+  "Turkish Super Lig": { tr: [["beIN SPORTS", "https://www.todtv.com.tr"]], uk: [] },
+};
+function tvLine(m) {
+  const t = TV[m.league]; if (!t) return "";
+  const chips = list => list.length ? list.map(([n, u]) => `<a class="tvc" href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join("") : `<span class="tvn">${L().tvNone}</span>`;
+  const rows = lang === "tr" ? [["🇹🇷", t.tr], ["🇬🇧", t.uk]] : [["🇬🇧", t.uk], ["🇹🇷", t.tr]];
+  return `<div class="tv"><span class="tvl">📺 ${L().watch}</span>` + rows.map(([f, l]) => `<span class="tvr">${f} ${chips(l)}</span>`).join("") + `</div>`;
+}
+// ---- Highlights (official clips on YouTube, after the match) ----
+function hlLink(m) {
+  const q = encodeURIComponent(`${m.home} ${m.away} ${lang === "tr" ? "maç özeti" : "highlights"}`);
+  return `<a class="hl" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">▶ ${L().highlights}</a>`;
+}
+// ---- Live animation (built from match events and stat changes; not the real ball position) ----
+const anim = {};      // key -> { x, y, label, until, queue: [] }
+const prevStats = {}; // key -> { stat: [home, away] }
+function animFor(k) { return anim[k] || (anim[k] = { x: 50, y: 50, label: "", until: 0, queue: [], poss: 50, home: "", away: "" }); }
+function queueFromStats(k, stats, homeName, awayName, score) {
+  const a = animFor(k); a.home = homeName; a.away = awayName;
+  const cur = {}; for (const [key, h, w] of stats) cur[key] = [h || 0, w || 0];
+  if (cur.possession) a.poss = cur.possession[0];
+  const p = prevStats[k];
+  if (p) {
+    const add = (key, type) => { for (const side of [0, 1]) { const n = Math.max(0, Math.min(3, (cur[key] ? cur[key][side] : 0) - (p[key] ? p[key][side] : 0))); for (let i = 0; i < n; i++) a.queue.push({ type, side }); } };
+    add("fouls", "foul"); add("offsides", "offside"); add("corners", "corner"); add("shots", "shot"); add("onTarget", "onTarget");
+    add("yellows", "yellow"); add("reds", "red");
+    if (p._score && score) for (const side of [0, 1]) for (let i = 0; i < Math.min(3, score[side] - p._score[side]); i++) a.queue.push({ type: "goal", side });
+    // a shot on target also counts as a shot: drop one plain shot per on-target shot
+    for (const side of [0, 1]) {
+      let on = a.queue.filter(e => e.type === "onTarget" && e.side === side).length;
+      a.queue = a.queue.filter(e => !(e.type === "shot" && e.side === side && on-- > 0));
+    }
+    a.queue.sort(() => Math.random() - .5);
+    const goals = a.queue.filter(e => e.type === "goal"); a.queue = a.queue.filter(e => e.type !== "goal").concat(goals);
+  }
+  cur._score = score; prevStats[k] = cur;
+}
+function animStep() {
+  for (const [k, a] of Object.entries(anim)) {
+    if (!openStats.has(k)) continue;
+    const ev = a.queue.shift();
+    const r = (lo, hi) => lo + Math.random() * (hi - lo);
+    if (ev) {
+      const fwd = x => ev.side === 0 ? x : 100 - x;     // home attacks to the right
+      const spots = { shot: [r(80, 90), r(30, 70)], onTarget: [r(90, 96), r(40, 60)], goal: [99, 50], corner: [99, Math.random() < .5 ? 3 : 97],
+        offside: [r(78, 88), r(20, 80)], foul: [r(25, 55), r(20, 80)], yellow: [r(30, 60), r(25, 75)], red: [r(30, 60), r(25, 75)] };
+      const [x, y] = spots[ev.type] || [50, 50];
+      // a foul or card by a team happens while the other team has the ball
+      const attacking = ["foul", "yellow", "red"].includes(ev.type) ? 1 - ev.side : ev.side;
+      a.x = ["foul", "yellow", "red"].includes(ev.type) ? (attacking === 0 ? x + 20 : 100 - x - 20) : fwd(x); a.y = y;
+      a.label = `${L().ev[ev.type]} · ${ev.side === 0 ? a.home : a.away}`; a.until = Date.now() + (ev.type === "goal" ? 6000 : 3000);
+      a.goal = ev.type === "goal";
+    } else if (Date.now() > a.until) {
+      const bias = (a.poss - 50) * 0.6;
+      a.x = Math.max(12, Math.min(88, 50 + bias + r(-22, 22))); a.y = r(18, 82); a.label = ""; a.goal = false;
+    }
+    const el = document.querySelector(`[data-pitch="${CSS.escape(k)}"]`);
+    if (el) {
+      const b = el.querySelector(".ball"); b.setAttribute("cx", a.x * 3); b.setAttribute("cy", a.y * 1.9);
+      const lb = el.parentElement.querySelector(".plabel");
+      if (lb) { lb.textContent = a.label; lb.classList.toggle("show", !!a.label); lb.classList.toggle("goal", !!a.goal); }
+    }
+  }
+}
+setInterval(animStep, 2500);
+function pitchSvg(k) {
+  const a = animFor(k);
+  return `<div class="pwrap"><svg class="pitch" data-pitch="${esc(k)}" viewBox="0 0 300 190">
+    <rect x="1" y="1" width="298" height="188" rx="6" fill="#14532d" stroke="#3f8f5b"/>
+    ${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${i * 50 + 1}" y="1" width="25" height="188" fill="#166534" opacity=".55"/>`).join("")}
+    <line x1="150" y1="1" x2="150" y2="189" stroke="#6fbf8a" stroke-width="1.2"/><circle cx="150" cy="95" r="24" fill="none" stroke="#6fbf8a" stroke-width="1.2"/>
+    <rect x="1" y="48" width="40" height="94" fill="none" stroke="#6fbf8a" stroke-width="1.2"/><rect x="259" y="48" width="40" height="94" fill="none" stroke="#6fbf8a" stroke-width="1.2"/>
+    <rect x="1" y="76" width="14" height="38" fill="none" stroke="#6fbf8a" stroke-width="1.2"/><rect x="285" y="76" width="14" height="38" fill="none" stroke="#6fbf8a" stroke-width="1.2"/>
+    <text x="8" y="16" fill="#cfe8d6" font-size="10" font-weight="700">${esc(a.home || "")} →</text>
+    <text x="292" y="184" fill="#cfe8d6" font-size="10" font-weight="700" text-anchor="end">← ${esc(a.away || "")}</text>
+    <circle class="ball" cx="${a.x * 3}" cy="${a.y * 1.9}" r="6" fill="#fff" stroke="#111" stroke-width="1.5"/>
+  </svg><div class="plabel ${a.label ? "show" : ""} ${a.goal ? "goal" : ""}">${esc(a.label)}</div></div>`;
+}
 // ---- Live match statistics (tap a live match) ----
 const openStats = new Set();
 const statCache = {};          // remKey -> { at, stats: [[label, home, away, isPct]], events: [...] }
@@ -867,7 +994,11 @@ async function loadStats(k) {
       red: /red/.test((e.type && e.type.type) || ""),
       home: e.team ? e.team.displayName === homeName : true,
       who: ((e.participants || [])[0] || {}).athlete ? e.participants[0].athlete.displayName : "" }));
-    statCache[k] = { at: Date.now(), stats, events };
+    const awayName = A && A.team ? A.team.displayName : "";
+    queueFromStats(k, stats, homeName, awayName, [s.hs, s.as]);
+    const commentary = (js.commentary || []).filter(c => c.text).slice(-6).reverse()
+      .map(c => ({ min: (c.time && c.time.displayValue) || "", text: c.text }));
+    statCache[k] = { at: Date.now(), stats, events, commentary };
   } catch (e) { statCache[k] = { at: Date.now(), err: true, stats: [], events: [] }; }
   render();
 }
@@ -876,12 +1007,15 @@ function statsPanel(k) {
   const c = statCache[k];
   if (!c) return `<div class="stp muted">${L().stLoading}</div>`;
   if (c.err || (!c.stats.length && !c.events.length)) return `<div class="stp muted">${L().stNone}</div>`;
-  let h = `<div class="stp">`;
+  let h = `<div class="stp">${pitchSvg(k)}<div class="anote">${L().animNote}</div>`;
   if (c.events.length) {
     h += `<div class="evs">` + c.events.map(e => {
       const ic = e.goal ? (e.own ? "⚽ (o.g.)" : e.pen ? "⚽ (p)" : "⚽") : e.red ? "🟥" : "🟨";
       return `<div class="ev ${e.home ? "h" : "a"}"><span class="mn">${esc(e.min)}</span><span>${ic} ${esc(e.who)}</span></div>`;
     }).join("") + `</div>`;
+  }
+  if (c.commentary && c.commentary.length) {
+    h += `<div class="cm"><b>🎙️ ${L().commentary}</b>` + c.commentary.map(x => `<div><span class="mn">${esc(x.min)}</span> ${esc(x.text)}</div>`).join("") + `</div>`;
   }
   for (const [key, hv, av, isPct] of c.stats) {
     const a = hv || 0, b = av || 0, tot = a + b || 1;
@@ -908,7 +1042,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261221175059";
+const APP_VERSION = "20261221180111";
 async function checkVersion() {
   if (NATIVE) return;   // the store app updates through the store
   try {
