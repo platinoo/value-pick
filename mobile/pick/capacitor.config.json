@@ -1,0 +1,12 @@
+{
+  "appId": "com.platinoo.pick",
+  "appName": "Platino Pick",
+  "webDir": "www",
+  "backgroundColor": "#0d1117",
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 600, "backgroundColor": "#0d1117", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#2ecc71" }
+  },
+  "ios": { "contentInset": "never", "backgroundColor": "#0d1117" },
+  "android": { "backgroundColor": "#0d1117" }
+}

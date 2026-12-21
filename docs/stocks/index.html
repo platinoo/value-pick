@@ -68,6 +68,8 @@
   .row .px { text-align: right; font-weight: 600; font-size: 14.5px; }
   .tr { font-size: 11px; font-weight: 700; border-radius: 6px; padding: 1px 6px; margin-left: 4px; }
   .tr.up { background: var(--up-dim); color: var(--up); } .tr.down { background: var(--down-dim); color: var(--down); } .tr.mix { background: #2b2a14; color: var(--warn); }
+  .star { background: none; border: 0; color: var(--muted); font-size: 18px; padding: 0 6px 0 0; line-height: 1; vertical-align: -1px; }
+  .star.on { color: #f5c542; }
   .det { display: none; margin-top: 8px; } .row.open .det { display: block; }
   .det .kv { display: flex; justify-content: space-between; padding: 4px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
   .det .kv span:first-child { color: var(--muted); }
@@ -114,6 +116,7 @@ const TEXT = {
     sortName: "Name", sortD1: "Today %", sortM1: "1 month %", sortM3: "3 months %",
     trUp: "Uptrend", trDown: "Downtrend", trMix: "Mixed",
     fromHigh: "From 52-week high", range: "52-week range", ma50: "50-day average", ma200: "200-day average",
+    myList: "⭐ My list", myEmpty: "Your list is empty", myEmptyWhy: "Tap the ☆ next to any stock to add it here. Your list is saved on this phone.",
     noData: "No prices yet", noDataWhy: "The first price update hasn't run yet. Try again in a few minutes.",
     week: (a) => `Week of ${a}`, rules: "Rules: price above its 200-day average, 50-day average above the 200-day, and up over 3 months. The 5 biggest 3-month risers per market, fixed on Monday.",
     entry: "Monday", nowP: "Now", since: "This week",
@@ -138,6 +141,7 @@ const TEXT = {
     sortName: "İsim", sortD1: "Bugün %", sortM1: "1 ay %", sortM3: "3 ay %",
     trUp: "Yükseliş trendi", trDown: "Düşüş trendi", trMix: "Karışık",
     fromHigh: "52 haftalık zirveden", range: "52 haftalık aralık", ma50: "50 günlük ortalama", ma200: "200 günlük ortalama",
+    myList: "⭐ Listem", myEmpty: "Listen boş", myEmptyWhy: "Bir hisseyi buraya eklemek için yanındaki ☆ işaretine dokun. Listen bu telefonda saklanır.",
     noData: "Henüz fiyat yok", noDataWhy: "İlk fiyat güncellemesi henüz yapılmadı. Birkaç dakika sonra tekrar dene.",
     week: (a) => `${a} haftası`, rules: "Kurallar: fiyat 200 günlük ortalamanın üstünde, 50 günlük ortalama 200 günlüğün üstünde ve son 3 ayda yükselmiş. Her piyasada son 3 ayda en çok yükselen 5 hisse, pazartesi sabitlenir.",
     entry: "Pazartesi", nowP: "Şimdi", since: "Bu hafta",
@@ -151,6 +155,11 @@ const TEXT = {
     offline: "Yüklenemedi", offlineWhy: "Sunucuya ulaşılamadı. İnternete bağlanınca Yenile'ye dokun.",
   },
 };
+const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+const BASE = NATIVE ? "https://platinoo.github.io/value-pick/stocks/" : "";
+let watch = new Set();
+try { watch = new Set(JSON.parse(localStorage.getItem("watch") || "[]")); } catch (e) {}
+function saveWatch() { try { localStorage.setItem("watch", JSON.stringify([...watch])); } catch (e) {} }
 let lang = "en";
 try { lang = localStorage.getItem("lang") || ((navigator.language || "").toLowerCase().startsWith("tr") ? "tr" : "en"); } catch (e) {}
 const qp = new URLSearchParams(location.search);
@@ -194,7 +203,8 @@ function trend(s) {
 
 function renderChips() {
   chipsEl.style.display = view === "screen" ? "none" : "";
-  chipsEl.innerHTML = ORDER.filter(c => !data || data.markets[c]).map(c => {
+  chipsEl.innerHTML = `<button class="chip ${market === "FAV" ? "on" : ""}" data-m="FAV">${L().myList}${watch.size ? " " + watch.size : ""}</button>` +
+    ORDER.filter(c => !data || data.markets[c]).map(c => {
     const m = data && data.markets[c], d = m && m.index ? m.index.d1 : null;
     return `<button class="chip ${c === market ? "on" : ""}" data-m="${c}">${esc(L().cities[c])}${d != null ? " " + `<span style="color:${d >= 0 ? "var(--up)" : "var(--down)"}">${sgnTxt(d)}</span>` : ""}</button>`;
   }).join("");
@@ -210,6 +220,8 @@ document.querySelector(".tabs").addEventListener("click", e => {
   render(); window.scrollTo(0, 0);
 });
 list.addEventListener("click", e => {
+  const st = e.target.closest(".star");
+  if (st) { e.stopPropagation(); const k = st.dataset.s; watch.has(k) ? watch.delete(k) : watch.add(k); saveWatch(); renderChips(); renderStocks(); return; }
   const r = e.target.closest(".row"); if (r && !e.target.closest("input,select")) r.classList.toggle("open");
 });
 list.addEventListener("input", e => {
@@ -219,7 +231,19 @@ list.addEventListener("change", e => {
   if (e.target.id === "sort") { sortBy = e.target.value; renderStocks(); }
 });
 
+function favStocks() {
+  const out = [];
+  for (const c of ORDER) { const m = data.markets[c]; if (!m) continue;
+    for (const s of m.stocks) if (watch.has(s.symbol)) out.push(Object.assign({ _cur: m.currency, _mk: c }, s)); }
+  return out;
+}
 function renderMarkets() {
+  if (market === "FAV") {
+    if (!favStocks().length) return `<div class="empty"><b>${L().myEmpty}</b>${L().myEmptyWhy}</div>`;
+    return `<div class="tools"><input id="q" type="search" placeholder="${L().search}" value="${esc(query)}">
+      <select id="sort">${[["name", L().sortName], ["d1", L().sortD1], ["m1", L().sortM1], ["m3", L().sortM3]].map(([v, t]) =>
+      `<option value="${v}" ${v === sortBy ? "selected" : ""}>${t}</option>`).join("")}</select></div><div id="stocks"></div><div class="note">${L().noteMarkets}</div>`;
+  }
   const m = data.markets[market];
   if (!m || !m.stocks.length) return `<div class="empty"><b>${L().noData}</b>${L().noDataWhy}</div>`;
   const i = m.index, byT = Object.fromEntries(m.stocks.map(s => [s.ticker, s]));
@@ -245,18 +269,19 @@ function renderMarkets() {
 }
 function renderStocks() {
   const box = document.getElementById("stocks"); if (!box) return;
-  const m = data.markets[market], q = query.trim().toLowerCase();
+  const fav = market === "FAV";
+  const m = fav ? { stocks: favStocks() } : data.markets[market], q = query.trim().toLowerCase();
   let rows = m.stocks.filter(s => !q || s.name.toLowerCase().includes(q) || s.ticker.toLowerCase().includes(q));
   if (sortBy !== "name") rows = rows.slice().sort((a, b) => (b[sortBy] ?? -1e9) - (a[sortBy] ?? -1e9));
   box.innerHTML = rows.map(s => `<div class="row"><div class="h">
-      <div class="nm"><b>${esc(s.name)}</b><small>${esc(s.ticker)}${trend(s)}</small></div>
-      <div class="px">${num(s.price, m.currency)}</div>${chg(s.d1)}</div>
+      <div class="nm"><b><button class="star ${watch.has(s.symbol) ? "on" : ""}" data-s="${esc(s.symbol)}">${watch.has(s.symbol) ? "★" : "☆"}</button>${esc(s.name)}</b><small>${fav ? esc(L().cities[s._mk]) + " · " : ""}${esc(s.ticker)}${trend(s)}</small></div>
+      <div class="px">${num(s.price, s._cur || m.currency)}</div>${chg(s.d1)}</div>
       <div class="det">${spark(s.spark)}
         <div class="kv"><span>${L().w1} · ${L().m1} · ${L().m3}</span><span>${sgnTxt(s.w1)} · ${sgnTxt(s.m1)} · ${sgnTxt(s.m3)}</span></div>
         <div class="kv"><span>${L().y1}</span><span>${sgnTxt(s.y1)}</span></div>
         <div class="kv"><span>${L().fromHigh}</span><span>${sgnTxt(s.from_high)}</span></div>
-        <div class="kv"><span>${L().range}</span><span>${num(s.low52, m.currency)} – ${num(s.high52, m.currency)}</span></div>
-        <div class="kv"><span>${L().ma50} / ${L().ma200}</span><span>${num(s.ma50, m.currency)} / ${num(s.ma200, m.currency)}</span></div>
+        <div class="kv"><span>${L().range}</span><span>${num(s.low52, s._cur || m.currency)} – ${num(s.high52, s._cur || m.currency)}</span></div>
+        <div class="kv"><span>${L().ma50} / ${L().ma200}</span><span>${num(s.ma50, s._cur || m.currency)} / ${num(s.ma200, s._cur || m.currency)}</span></div>
       </div></div>`).join("");
 }
 function renderScreen() {
@@ -287,7 +312,7 @@ function render() {
   document.querySelector('.tab[data-v="screen"]').textContent = L().screen;
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.v === view));
   if (!data) { renderChips(); return; }
-  if (!data.markets[market]) market = ORDER[0];
+  if (market !== "FAV" && !data.markets[market]) market = ORDER[0];
   renderChips();
   const hrs = (Date.now() - new Date(data.generated_at)) / 3600000;
   updatedEl.innerHTML = L().updated(ago(data.generated_at)) + (hrs > 30 ? ` <span class="stale">· ${L().stale}</span>` : "");
@@ -297,7 +322,7 @@ function render() {
 async function load() {
   updatedEl.textContent = L().loading;
   try {
-    const r = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
+    const r = await fetch(BASE + "data.json?t=" + Date.now(), { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
     data = await r.json();
   } catch (e) {
@@ -320,8 +345,9 @@ setInterval(() => { if (!document.hidden) { lastLoad = Date.now(); load(); } }, 
 render();
 lastLoad = Date.now();
 load();
-const APP_VERSION = "20261221115039";
+const APP_VERSION = "20261221120059";
 async function checkVersion() {
+  if (NATIVE) return;
   try {
     const v = (await (await fetch("../version.txt?t=" + Date.now(), { cache: "no-store" })).text()).trim();
     if (v && v !== APP_VERSION) {

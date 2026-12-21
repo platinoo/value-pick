@@ -1,0 +1,123 @@
+# Store listings
+
+Copy these into App Store Connect and Google Play Console. Turkish versions are below each English one (add Turkish as an extra language in both stores).
+
+Privacy policy URL (both apps, both stores): https://platinoo.github.io/value-pick/privacy.html
+Support URL: https://github.com/platinoo/value-pick/issues
+
+---
+
+## Platino Pick
+
+| Field | Value |
+|---|---|
+| App ID / bundle ID | `com.platinoo.pick` |
+| Category | Sports |
+| Price | Free, no in-app purchases |
+| Age rating | 18+ (see answers below) |
+
+**App name (30 max):** Platino Pick – Football Odds
+**Subtitle, App Store (30 max):** Value bets & match predictions
+**Short description, Google Play (80 max):** Football odds analysis: value bets, predictions and weekly coupons for 10 leagues.
+
+**Full description:**
+
+Platino Pick compares bookmaker odds with the sharp market price to show where the odds are better than the true chance, and gives a clear prediction for every match.
+
+• Value bets: prices that beat the fair price by 2% or more, with the bookmaker and the edge
+• A prediction for every match: result, over/under 2.5 goals, both teams to score and the likely score, with the chance of each
+• A clear verdict for each match: bet, borderline, or no bet
+• Three weekly coupons (safe 6, big 12 and an over 2.5 coupon), with results ticked off as matches finish
+• Kick-off reminders
+• 10 leagues: Premier League, Championship, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Primeira Liga, Scottish Premiership and Süper Lig
+• English and Turkish
+
+Platino Pick does not take bets and no prediction is guaranteed. For adults 18+ only. Please gamble responsibly: BeGambleAware.org.
+
+**Keywords, App Store (100 max):** football,odds,value bet,predictions,betting tips,soccer,coupon,over 2.5,btts,premier league
+
+**Turkish (Türkçe)**
+- Ad: Platino Pick – Futbol Oranları
+- Alt başlık: Değerli bahis ve maç tahmini
+- Kısa açıklama: 10 lig için oran analizi: değerli bahisler, maç tahminleri ve haftalık kuponlar.
+- Açıklama:
+
+Platino Pick, bahis şirketlerinin oranlarını keskin piyasa fiyatıyla karşılaştırarak oranın gerçek ihtimalden yüksek olduğu bahisleri gösterir ve her maç için net bir tahmin verir.
+
+• Değerli bahisler: adil oranı %2 veya daha fazla geçen oranlar, bahis şirketi ve avantajıyla
+• Her maç için tahmin: maç sonucu, 2.5 alt/üst, karşılıklı gol ve olası skor, her birinin ihtimaliyle
+• Her maç için net karar: oyna, sınırda veya oynama
+• Üç haftalık kupon (güvenli 6'lı, büyük 12'li ve üst kuponu); maçlar bitince sonuçlar işaretlenir
+• Maç başlangıç hatırlatmaları
+• 10 lig: Premier Lig, Championship, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Portekiz Ligi, İskoçya Premiership ve Süper Lig
+• Türkçe ve İngilizce
+
+Platino Pick bahis almaz ve hiçbir tahmin garanti değildir. Sadece 18 yaş ve üzeri içindir. Lütfen sorumlu oyna.
+
+- Anahtar kelimeler: futbol,oran,tahmin,banko,kupon,bahis,maç analizi,2.5 üst,kg var,süper lig
+
+**Age rating answers**
+- App Store: answer **Yes** to "Gambling" (Apple treats betting tips and predictions as gambling-related, even without betting in the app). No simulated gambling, no contests. Result: 18+.
+- Google Play (IARC questionnaire): category "Reference, News or Educational" or "Other"; answer **Yes** to "Does the app reference or promote gambling?" (tips/odds information only), **No** to real-money gambling and simulated gambling. Target audience: 18+ only.
+
+**Data / privacy answers**
+- App Store "App Privacy": **Data Not Collected**.
+- Google Play "Data safety": the app does **not collect or share** any user data. Data is encrypted in transit: **Yes** (HTTPS). Users can request deletion: not applicable (nothing collected).
+
+**Review notes (App Store, paste into "Notes")**
+Platino Pick is an information app. It does not offer real-money gambling, take bets, or link to betting sites. It shows odds comparisons and statistical predictions for football matches. Native features: kick-off reminders (local notifications), sharing coupons, app screens built into the app (not a website), English/Turkish. The app is rated 18+ and shows an 18+ confirmation and responsible-gambling information on first launch.
+
+---
+
+## Platino Stocks
+
+| Field | Value |
+|---|---|
+| App ID / bundle ID | `com.platinoo.stocks` |
+| Category | Finance |
+| Price | Free, no in-app purchases |
+| Age rating | 4+ / Everyone |
+
+**App name:** Platino Stocks – Market Tracker
+**Subtitle, App Store:** London, NY, HK, Istanbul, DAX
+**Short description, Google Play:** Prices, movers and trends for the FTSE 100, Dow, Hang Seng, BIST 30 and DAX.
+
+**Full description:**
+
+Follow five of the world's big stock markets in one simple app.
+
+• London (FTSE 100), Hong Kong (Hang Seng), New York (Dow Jones), Istanbul (BIST 30) and Germany (DAX 40)
+• Index levels with charts and 1-week, 1-month, 3-month and 1-year changes
+• Biggest risers and fallers every day
+• Every stock's price, trend and 52-week range
+• Your own watchlist across all five markets
+• A weekly screen of stocks in strong uptrends, with past results shown honestly
+• English and Turkish
+
+Prices are delayed about 15 minutes. Platino Stocks is for information only and is not investment advice.
+
+**Keywords, App Store:** stocks,stock market,ftse,dow jones,hang seng,bist,dax,borsa,watchlist,shares
+
+**Turkish (Türkçe)**
+- Ad: Platino Stocks – Borsa Takibi
+- Alt başlık: Londra, NY, HK, İstanbul, DAX
+- Kısa açıklama: FTSE 100, Dow, Hang Seng, BIST 30 ve DAX için fiyatlar, hareketler ve trendler.
+- Açıklama:
+
+Dünyanın beş büyük borsasını tek bir sade uygulamada takip et.
+
+• Londra (FTSE 100), Hong Kong (Hang Seng), New York (Dow Jones), İstanbul (BIST 30) ve Almanya (DAX 40)
+• Grafikli endeks seviyeleri; 1 hafta, 1 ay, 3 ay ve 1 yıllık değişimler
+• Her gün en çok yükselenler ve düşenler
+• Her hissenin fiyatı, trendi ve 52 haftalık aralığı
+• Beş piyasadan kendi hisse listen
+• Güçlü yükseliş trendindeki hisselerin haftalık taraması; geçmiş sonuçlarıyla birlikte
+
+Fiyatlar yaklaşık 15 dakika gecikmelidir. Platino Stocks sadece bilgi amaçlıdır, yatırım tavsiyesi değildir.
+
+- Anahtar kelimeler: borsa,hisse,bist,bist 30,ftse,dow jones,dax,hang seng,takip listesi,piyasa
+
+**Age rating answers:** no gambling, no objectionable content → 4+ / Everyone.
+**Data / privacy answers:** same as Platino Pick (Data Not Collected).
+
+**Review notes (App Store):** Platino Stocks is an information app showing delayed market data from public sources. It does not offer trading or investment advice. Native features: personal watchlist saved on device, sharing, app screens built into the app (not a website), English/Turkish.

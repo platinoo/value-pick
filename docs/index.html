@@ -120,6 +120,15 @@
   .leg .b { font-size: 14px; color: #79c0ff; font-weight: 600; }
   .leg .o { text-align: right; } .leg .o b { font-size: 18px; } .leg .o small { display: block; color: var(--muted); font-size: 12px; }
   .leg.lost { border-color: #5a2a2a; } .leg.won { border-color: #2c5a41; }
+  .bell { float: right; background: var(--card); border: 1px solid var(--line); color: var(--muted); border-radius: 14px;
+    font-size: 12px; font-weight: 600; padding: 3px 9px; margin-left: 8px; }
+  .bell.on { border-color: var(--accent); color: var(--text); background: var(--accent-dim); }
+  .sharebtn { display: block; width: 100%; margin: -2px 0 12px; background: var(--card); border: 1px solid var(--line);
+    color: var(--text); border-radius: 10px; padding: 9px; font-size: 14px; font-weight: 600; }
+  .gate { position: fixed; inset: 0; z-index: 50; background: rgba(5,8,12,.92); display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .gbox { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; max-width: 420px; }
+  .gbox b { font-size: 18px; } .gbox p { color: var(--muted); font-size: 14px; }
+  .gbox button { width: 100%; background: var(--accent); color: #062012; border: 0; border-radius: 10px; padding: 12px; font-weight: 700; font-size: 15px; }
   .opinion { display: flex; gap: 8px; flex-wrap: wrap; margin: 2px 0 8px; }
   .op { flex: 1 1 140px; background: #1c2333; border: 1px solid #2d3a55; border-radius: 10px; padding: 7px 10px; }
   .op span { display: block; color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .4px; }
@@ -167,6 +176,10 @@
 <script>
 const LANG_TEXT = {
   en: {
+    remind: "Remind me", remTitle: "Kick-off in 30 minutes", share: "Share this coupon",
+    adultTitle: "Platino Pick is for adults (18+)",
+    adultText: "It shows odds analysis and predictions for football matches. It doesn't take bets, and no prediction is guaranteed. If you bet, only stake what you can afford to lose. For free, confidential help: BeGambleAware.org or call 0808 8020 133.",
+    adultOk: "I'm 18 or over",
     refresh: "Refresh", loading: "Loading…", matches: "Matches", acca: "🎟️ Weekly Coupons", all: "All",
     updated: a => `Updated ${a}`, stale: "may be out of date", upcoming: n => `${n} upcoming matches`,
     justNow: "just now", minAgo: n => `${n} min ago`, hrAgo: n => n === 1 ? "1 hour ago" : `${n} hours ago`, dayAgo: n => `${n} days ago`,
@@ -206,6 +219,10 @@ const LANG_TEXT = {
     accaNote: `<b>How they're picked.</b> One bet per match from Monday to Sunday, priced as close to fair as possible, all at the one bookmaker paying most for the whole coupon. Once a coupon is full it stays the same all week. <b>No coupon is guaranteed</b>: the more matches, the lower the chance (a 12-match coupon usually comes in only about 1–2 times in 100). <b>Accas lose more over time than single bets</b>, because each leg's bookmaker margin multiplies: "Price vs fair" shows how far below the fair price the whole acca is. Only stake what you're happy to lose.`,
   },
   tr: {
+    remind: "Hatırlat", remTitle: "Maç 30 dakika sonra başlıyor", share: "Kuponu paylaş",
+    adultTitle: "Platino Pick 18 yaş ve üzeri içindir",
+    adultText: "Futbol maçları için oran analizi ve tahminler gösterir. Bahis almaz ve hiçbir tahmin garanti değildir. Bahis yaparsan sadece kaybetmeyi göze alabileceğin parayla oyna. Ücretsiz ve gizli destek için: BeGambleAware.org veya 0808 8020 133.",
+    adultOk: "18 yaşından büyüğüm",
     refresh: "Yenile", loading: "Yükleniyor…", matches: "Maçlar", acca: "🎟️ Haftalık Kuponlar", all: "Tümü",
     updated: a => `${a} güncellendi`, stale: "güncel olmayabilir", upcoming: n => `${n} yaklaşan maç`,
     justNow: "az önce", minAgo: n => `${n} dk önce`, hrAgo: n => `${n} saat önce`, dayAgo: n => `${n} gün önce`,
@@ -263,6 +280,11 @@ let data = null;
 let league = "All";
 try { league = localStorage.getItem("league") || "All"; } catch (e) {}
 
+// Inside the App Store / Google Play app: data comes from the website, bookmaker links are hidden,
+// and kick-off reminders use the phone's notifications.
+const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+const BASE = NATIVE ? "https://platinoo.github.io/value-pick/" : "";
+const PLUG = NATIVE && window.Capacitor.Plugins ? window.Capacitor.Plugins : {};
 const BOOK_LINKS = {
   "Bet365": "https://www.bet365.com/",
   "bwin": "https://sports.bwin.com/",
@@ -286,6 +308,7 @@ const BOOK_LINKS = {
   "Virgin Bet": "https://www.virginbet.com/",
   "LiveScore Bet": "https://www.livescorebet.com/uk/",
 };
+if (NATIVE) Object.keys(BOOK_LINKS).forEach(k => delete BOOK_LINKS[k]);
 function bookLink(name, cls) {
   const u = BOOK_LINKS[name];
   return u ? `<a class="${cls}" href="${u}" target="_blank" rel="noopener">${esc(name)} ↗</a>` : `<span class="${cls}">${esc(name || "")}</span>`;
@@ -358,6 +381,59 @@ function probBars(m) {
     out += `<div class="pl" style="margin-top:-2px"><span>${L().over}: ${pct(po)}</span><span>${L().under}: ${pct(100 - po)}</span></div>`;
   }
   return out;
+}
+let reminders = {};
+try { reminders = JSON.parse(localStorage.getItem("reminders") || "{}"); } catch (e) {}
+function remKey(i) { return `${i.date}|${i.home}|${i.away}`; }
+function remId(k) { let h = 0; for (const c of k) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h) % 2000000000; }
+function remindBtn(i) {
+  if (!PLUG.LocalNotifications || started(i) || kickoff(i) - Date.now() < 31 * 60000) return "";
+  const k = remKey(i), on = !!reminders[k];
+  return `<button class="bell ${on ? "on" : ""}" data-k="${esc(k)}" data-h="${esc(i.home)}" data-a="${esc(i.away)}" data-t="${kickoff(i).toISOString()}">🔔 ${on ? "✓" : L().remind}</button>`;
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest(".bell"); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const LN = PLUG.LocalNotifications, k = b.dataset.k, id = remId(k);
+  if (reminders[k]) {
+    try { await LN.cancel({ notifications: [{ id }] }); } catch (err) {}
+    delete reminders[k];
+  } else {
+    try {
+      let perm = await LN.checkPermissions();
+      if (perm.display !== "granted") perm = await LN.requestPermissions();
+      if (perm.display !== "granted") return;
+      const at = new Date(new Date(b.dataset.t).getTime() - 30 * 60000);
+      if (at <= new Date()) return;
+      await LN.schedule({ notifications: [{ id, title: L().remTitle, body: `${b.dataset.h} v ${b.dataset.a}`, schedule: { at } }] });
+      reminders[k] = b.dataset.t;
+    } catch (err) { return; }
+  }
+  // forget reminders for matches that have passed
+  for (const [kk, t] of Object.entries(reminders)) if (typeof t === "string" && new Date(t) < new Date()) delete reminders[kk];
+  try { localStorage.setItem("reminders", JSON.stringify(reminders)); } catch (err) {}
+  render();
+});
+function canShare() { return !!(PLUG.Share || navigator.share); }
+document.addEventListener("click", async e => {
+  const b = e.target.closest(".sharebtn"); if (!b || !data || !data.acca) return;
+  const c = (data.acca.coupons || []).find(x => x.id === b.dataset.c); if (!c) return;
+  const lines = c.legs.map(l => `${dispDate(l)} ${dispTime(l)} · ${l.home} v ${l.away}: ${betName(l.bet)} @ ${Number(c.bookmaker && l.prices[c.bookmaker] ? l.prices[c.bookmaker] : l.best_odds).toFixed(2)}`);
+  const text = `${L().cNames[c.id] || ""} · ${Number(c.total_odds).toFixed(2)}\n` + lines.join("\n") + "\n\nPlatino Pick";
+  try {
+    if (PLUG.Share) await PLUG.Share.share({ title: "Platino Pick", text });
+    else await navigator.share({ title: "Platino Pick", text });
+  } catch (err) {}
+});
+function adultGate() {
+  if (!NATIVE) return;
+  let ok = false; try { ok = localStorage.getItem("adult") === "1"; } catch (e) {}
+  if (ok) return;
+  const d = document.createElement("div");
+  d.className = "gate";
+  d.innerHTML = `<div class="gbox"><b>${L().adultTitle}</b><p>${L().adultText}</p><button>${L().adultOk}</button></div>`;
+  d.querySelector("button").addEventListener("click", () => { try { localStorage.setItem("adult", "1"); } catch (e) {} d.remove(); });
+  document.body.appendChild(d);
 }
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -471,13 +547,14 @@ function renderAcca() {
     <div class="stat"><span>${L().vsFair}</span><span>${a.edge_pct > 0 ? "+" : ""}${a.edge_pct}%</span></div>
     ${a.bookmaker && BOOK_LINKS[a.bookmaker] ? `<a class="go" href="${BOOK_LINKS[a.bookmaker]}" target="_blank" rel="noopener">${esc(L().open(a.bookmaker))}</a>` : ""}
   </div>`;
+  if (canShare()) h += `<button class="sharebtn" data-c="${esc(a.id)}">${L().share}</button>`;
   if (a.status === "building") h += `<div class="nodata" style="margin:-4px 4px 10px">${L().buildingWhy}</div>`;
   for (const l of a.legs) {
     const icon = l.result === "won" ? "✅" : l.result === "lost" ? "❌" : started(l) ? "⏱️" : "⏳";
     const price = a.bookmaker && l.prices[a.bookmaker] ? l.prices[a.bookmaker] : l.best_odds;
     h += `<div class="leg ${l.result || ""}"><div class="ic">${icon}</div>
       <div><div class="meta"><span>${esc(dispDate(l))} · ${esc(dispTime(l))} · ${esc(leagueName(l.league))}</span></div>
-      <div class="m">${esc(l.home)} v ${esc(l.away)}</div>
+      <div class="m">${esc(l.home)} v ${esc(l.away)}${remindBtn(l)}</div>
       <div class="b">${esc(betName(l.bet))}${l.score ? ` <span style="color:var(--muted);font-weight:400">· ${L().ft} ${esc(l.score)}</span>` : ""}</div></div>
       <div class="o"><b>${Number(price).toFixed(2)}</b><small>${pct(Math.round(l.chance))} ${L().chance}</small></div></div>`;
   }
@@ -521,7 +598,7 @@ function render() {
         if (dispDay(p) !== day) { day = dispDay(p); html += `<div class="day">${esc(dayLabel(day))}</div>`; }
         html += `<div class="card">
           <div class="meta"><span>${esc(dispDate(p))}${p.time ? " · " + esc(dispTime(p)) : ""} · ${esc(leagueName(p.league))}</span><span>${L().vs ? L().vs + " " : ""}${esc(String(p.vs).replace(" Exchange", ""))}</span></div>
-          <div class="match">${esc(p.home)} v ${esc(p.away)}</div>
+          <div class="match">${esc(p.home)} v ${esc(p.away)}${remindBtn(p)}</div>
           <div class="row">
             <div class="bet">${esc(betName(p.bet))}<small>${esc(L().atBook(p.bookmaker, p.fair_odds.toFixed(2)))}</small></div>
             <div class="odds"><b>${p.odds.toFixed(2)}</b><br><span class="edge">+${p.edge_pct.toFixed(1)}%</span></div>
@@ -539,7 +616,7 @@ function render() {
       if (dispDay(m) !== day) { day = dispDay(m); html += `<div class="day">${esc(dayLabel(day))}</div>`; }
       html += `<div class="mcard">
         <div class="meta"><span>${esc(dispDate(m))}${m.time ? " · " + esc(dispTime(m)) : ""} · ${esc(leagueName(m.league))}</span><span>${m.vs ? (L().vs ? L().vs + " " : "") + esc(String(m.vs).replace(" Exchange", "")) : ""}</span></div>
-        <div class="match">${esc(m.home)} v ${esc(m.away)}</div>`;
+        <div class="match">${esc(m.home)} v ${esc(m.away)}${remindBtn(m)}</div>`;
       if (!m.markets.length) {
         html += prediction(m) + `<div class="nodata">${L().noData}</div>`;
       } else {
@@ -564,7 +641,7 @@ function render() {
 async function load() {
   updatedEl.textContent = L().loading;
   try {
-    const r = await fetch("picks.json?t=" + Date.now(), { cache: "no-store" });
+    const r = await fetch(BASE + "picks.json?t=" + Date.now(), { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
     data = await r.json();
   } catch (e) {
@@ -593,13 +670,15 @@ setInterval(() => { if (!document.hidden) { lastLoad = Date.now(); load(); } }, 
 setInterval(() => { if (!document.hidden && data) render(); }, 60 * 1000);
 lastLoad = Date.now();
 load();
+adultGate();
 // No offline copy: remove any old one, and reload when a newer app version is published.
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261221115039";
+const APP_VERSION = "20261221120059";
 async function checkVersion() {
+  if (NATIVE) return;   // the store app updates through the store
   try {
     const v = (await (await fetch("version.txt?t=" + Date.now(), { cache: "no-store" })).text()).trim();
     if (v && v !== APP_VERSION) {

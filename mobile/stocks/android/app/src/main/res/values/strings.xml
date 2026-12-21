@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Platino Stocks</string>
+    <string name="title_activity_main">Platino Stocks</string>
+    <string name="package_name">com.platinoo.stocks</string>
+    <string name="custom_url_scheme">com.platinoo.stocks</string>
+</resources>

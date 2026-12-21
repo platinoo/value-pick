@@ -48,3 +48,9 @@ After changing `docs/index.html`, run `./bump_version.sh` so phones reload to th
 ## Platino Stocks
 
 A separate app at https://platinoo.github.io/value-pick/stocks/ for the FTSE 100, Hang Seng, Dow Jones 30, BIST 30 and DAX 40: prices and moves (Yahoo Finance, about 15 minutes delayed), biggest risers and fallers, every stock's trend, and a weekly screen (price above its 200-day average, 50-day above 200-day, up over 3 months; the 5 biggest 3-month risers per market, fixed each Monday). `stocks/build_stocks.py` builds `docs/stocks/data.json`; `.github/workflows/update-stocks.yml` runs it every 2 hours on weekdays. Index members are in `stocks/universe.py` and need updating when the indexes change. Information only, not investment advice.
+
+## Store apps (App Store and Google Play)
+
+`mobile/pick` and `mobile/stocks` are Capacitor projects that bundle the two web apps into native iPhone and Android apps (`com.platinoo.pick`, `com.platinoo.stocks`). The store versions hide bookmaker links, add kick-off reminders, sharing, a watchlist and an 18+ notice (Platino Pick). Store texts are in `mobile/STORE_LISTINGS.md`, the privacy policy is `docs/privacy.html`. `.github/workflows/mobile-build.yml` test-builds both apps for Android and iPhone on every change. Needs Node 24.
+
+    cd mobile/pick && npm install && npm run android   # or: npm run ios

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Platino Pick</string>
+    <string name="title_activity_main">Platino Pick</string>
+    <string name="package_name">com.platinoo.pick</string>
+    <string name="custom_url_scheme">com.platinoo.pick</string>
+</resources>
