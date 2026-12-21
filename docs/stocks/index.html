@@ -163,7 +163,7 @@ function saveWatch() { try { localStorage.setItem("watch", JSON.stringify([...wa
 let lang = "en";
 try { lang = localStorage.getItem("lang") || ((navigator.language || "").toLowerCase().startsWith("tr") ? "tr" : "en"); } catch (e) {}
 const qp = new URLSearchParams(location.search);
-if (qp.get("lang") === "tr" || qp.get("lang") === "en") lang = qp.get("lang");
+if (qp.get("lang") === "tr" || qp.get("lang") === "en") { lang = qp.get("lang"); try { localStorage.setItem("lang", lang); } catch (e) {} }
 const L = () => TEXT[lang];
 let view = "markets", market = "LON", sortBy = "name", query = "";
 try { view = localStorage.getItem("s_view") || view; market = localStorage.getItem("s_market") || market; } catch (e) {}
@@ -345,14 +345,14 @@ setInterval(() => { if (!document.hidden) { lastLoad = Date.now(); load(); } }, 
 render();
 lastLoad = Date.now();
 load();
-const APP_VERSION = "20261221120059";
+const APP_VERSION = "20261221174353";
 async function checkVersion() {
   if (NATIVE) return;
   try {
     const v = (await (await fetch("../version.txt?t=" + Date.now(), { cache: "no-store" })).text()).trim();
-    if (v && v !== APP_VERSION) {
+    if (/^\d{14}$/.test(v) && v !== APP_VERSION) {
       let last = null; try { last = sessionStorage.getItem("reloaded-for"); } catch (e) {}
-      if (last !== v) { try { sessionStorage.setItem("reloaded-for", v); } catch (e) {} location.replace(location.pathname + "?v=" + encodeURIComponent(v)); }
+      if (last !== v) { try { sessionStorage.setItem("reloaded-for", v); } catch (e) {} { const q = new URLSearchParams(location.search); q.set("v", v); location.replace(location.pathname + "?" + q.toString()); } }
     }
   } catch (e) {}
 }

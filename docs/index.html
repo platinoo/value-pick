@@ -120,6 +120,15 @@
   .leg .b { font-size: 14px; color: #79c0ff; font-weight: 600; }
   .leg .o { text-align: right; } .leg .o b { font-size: 18px; } .leg .o small { display: block; color: var(--muted); font-size: 12px; }
   .leg.lost { border-color: #5a2a2a; } .leg.won { border-color: #2c5a41; }
+  .livecard { border-color: #5a2a2a; }
+  .lv { color: #ff6b6b; font-weight: 700; font-size: 12.5px; } .lv.pre { color: var(--warn); }
+  .score { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin: 8px 0 6px; }
+  .score span { font-weight: 600; font-size: 15px; } .score span:last-child { text-align: right; }
+  .score b { font-size: 24px; letter-spacing: 1px; background: #0f1520; border-radius: 9px; padding: 2px 12px; }
+  .lrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+  .lrow.small { font-size: 13px; border-top: 0; padding: 4px 0 0; }
+  .ok { color: var(--accent); font-weight: 700; font-size: 12.5px; white-space: nowrap; }
+  .no { color: #ff7b72; font-weight: 700; font-size: 12.5px; white-space: nowrap; }
   .bell { float: right; background: var(--card); border: 1px solid var(--line); color: var(--muted); border-radius: 14px;
     font-size: 12px; font-weight: 600; padding: 3px 9px; margin-left: 8px; }
   .bell.on { border-color: var(--accent); color: var(--text); background: var(--accent-dim); }
@@ -176,6 +185,7 @@
 <script>
 const LANG_TEXT = {
   en: {
+    valueBet: "Value bet", liveNow: "Live now", liveStarted: "Started", liveSoon: "Kicking off", winningNow: "winning now", losingNow: "losing now",
     remind: "Remind me", remTitle: "Kick-off in 30 minutes", share: "Share this coupon",
     adultTitle: "Platino Pick is for adults (18+)",
     adultText: "It shows odds analysis and predictions for football matches. It doesn't take bets, and no prediction is guaranteed. If you bet, only stake what you can afford to lose. For free, confidential help: BeGambleAware.org or call 0808 8020 133.",
@@ -219,6 +229,7 @@ const LANG_TEXT = {
     accaNote: `<b>How they're picked.</b> One bet per match from Monday to Sunday, priced as close to fair as possible, all at the one bookmaker paying most for the whole coupon. Once a coupon is full it stays the same all week. <b>No coupon is guaranteed</b>: the more matches, the lower the chance (a 12-match coupon usually comes in only about 1–2 times in 100). <b>Accas lose more over time than single bets</b>, because each leg's bookmaker margin multiplies: "Price vs fair" shows how far below the fair price the whole acca is. Only stake what you're happy to lose.`,
   },
   tr: {
+    valueBet: "Değerli bahis", liveNow: "Canlı", liveStarted: "Başladı", liveSoon: "Başlamak üzere", winningNow: "şu an tutuyor", losingNow: "şu an tutmuyor",
     remind: "Hatırlat", remTitle: "Maç 30 dakika sonra başlıyor", share: "Kuponu paylaş",
     adultTitle: "Platino Pick 18 yaş ve üzeri içindir",
     adultText: "Futbol maçları için oran analizi ve tahminler gösterir. Bahis almaz ve hiçbir tahmin garanti değildir. Bahis yaparsan sadece kaybetmeyi göze alabileceğin parayla oyna. Ücretsiz ve gizli destek için: BeGambleAware.org veya 0808 8020 133.",
@@ -267,7 +278,7 @@ const LANG_TEXT = {
 let lang = "en";
 try { lang = localStorage.getItem("lang") || ((navigator.language || "").toLowerCase().startsWith("tr") ? "tr" : "en"); } catch (e) {}
 const ql = new URLSearchParams(location.search).get("lang");
-if (ql === "tr" || ql === "en") lang = ql;
+if (ql === "tr" || ql === "en") { lang = ql; try { localStorage.setItem("lang", lang); } catch (e) {} }
 const L = () => LANG_TEXT[lang];
 const betName = b => L().bet[b] || b;
 const leagueName = n => L().leagues[n] || n;
@@ -550,12 +561,15 @@ function renderAcca() {
   if (canShare()) h += `<button class="sharebtn" data-c="${esc(a.id)}">${L().share}</button>`;
   if (a.status === "building") h += `<div class="nodata" style="margin:-4px 4px 10px">${L().buildingWhy}</div>`;
   for (const l of a.legs) {
-    const icon = l.result === "won" ? "✅" : l.result === "lost" ? "❌" : started(l) ? "⏱️" : "⏳";
+    const ls = live[remKey(l)];
+    const icon = l.result === "won" ? "✅" : l.result === "lost" ? "❌" : started(l) ? (ls && ls.state === "in" ? "🔴" : "⏱️") : "⏳";
+    const liveLeg = !l.result && ls && ls.state !== "pre" && !isNaN(ls.hs)
+      ? `<div class="lrow small"><span><b>${ls.hs} – ${ls.as}</b> · ${esc(ls.detail)}</span>${ls.state === "post" ? "" : statusChip(betNow(l.market || l.bet, ls.hs, ls.as))}</div>` : "";
     const price = a.bookmaker && l.prices[a.bookmaker] ? l.prices[a.bookmaker] : l.best_odds;
     h += `<div class="leg ${l.result || ""}"><div class="ic">${icon}</div>
       <div><div class="meta"><span>${esc(dispDate(l))} · ${esc(dispTime(l))} · ${esc(leagueName(l.league))}</span></div>
       <div class="m">${esc(l.home)} v ${esc(l.away)}${remindBtn(l)}</div>
-      <div class="b">${esc(betName(l.bet))}${l.score ? ` <span style="color:var(--muted);font-weight:400">· ${L().ft} ${esc(l.score)}</span>` : ""}</div></div>
+      <div class="b">${esc(betName(l.bet))}${l.score ? ` <span style="color:var(--muted);font-weight:400">· ${L().ft} ${esc(l.score)}</span>` : ""}</div>${liveLeg}</div>
       <div class="o"><b>${Number(price).toFixed(2)}</b><small>${pct(Math.round(l.chance))} ${L().chance}</small></div></div>`;
   }
   h += `<div class="note">${L().accaNote}</div>`;
@@ -589,6 +603,10 @@ function render() {
   if (data.status !== "ok") {
     html = `<div class="empty"><b>${L().noOdds}</b>${L().noOddsWhy}</div>`;
   } else {
+    const seen = new Set();
+    const liveList = (data.matches || []).filter(m => (league === "All" || m.league === league) && isLive(m))
+      .filter(m => !seen.has(remKey(m)) && seen.add(remKey(m))).sort((a, b) => kickoff(a) - kickoff(b));
+    if (liveList.length) html += renderLive(liveList);
     html += `<div class="section">${L().valueBets} <small>${L().edgeLine(data.min_edge_pct)}</small></div>`;
     if (!picks.length) {
       html += `<div class="empty" style="padding:18px 10px"><b>${L().noneNow}</b>${esc(L().noneWhy(data.min_edge_pct, league === "All" ? "" : leagueName(league)))}</div>`;
@@ -652,6 +670,7 @@ async function load() {
     }
   }
   render();
+  liveTick();
 }
 document.getElementById("refresh").addEventListener("click", () => { checkVersion(); load(); });
 document.getElementById("lang").addEventListener("click", e => {
@@ -667,6 +686,138 @@ document.addEventListener("visibilitychange", autoLoad);
 window.addEventListener("focus", autoLoad);
 window.addEventListener("pageshow", e => { if (e.persisted) { lastLoad = 0; autoLoad(); checkVersion(); } });
 setInterval(() => { if (!document.hidden) { lastLoad = Date.now(); load(); } }, 5 * 60 * 1000);
+// ---- Live scores (ESPN's public scoreboard feed, fetched straight from the phone) ----
+const ESPN = { "Premier League": "eng.1", "Championship": "eng.2", "La Liga": "esp.1", "Serie A": "ita.1",
+  "Bundesliga": "ger.1", "Ligue 1": "fra.1", "Eredivisie": "ned.1", "Primeira Liga": "por.1",
+  "Scottish Premiership": "sco.1", "Turkish Super Lig": "tur.1" };
+const LIVE_WINDOW = 150 * 60000;          // a match counts as "on" for up to 2.5 hours after kick-off
+let live = {};                             // remKey -> { hs, as, state, detail, at }
+const TEAM_ALIAS = { "wolves": "wolverhampton wanderers", "man united": "manchester united", "man city": "manchester city",
+  "nott m forest": "nottingham forest", "sheffield weds": "sheffield wednesday", "sheffield utd": "sheffield united",
+  "qpr": "queens park rangers", "west brom": "west bromwich albion", "ath bilbao": "athletic club", "ath madrid": "atletico madrid",
+  "sociedad": "real sociedad", "betis": "real betis", "celta": "celta vigo", "espanol": "espanyol", "vallecano": "rayo vallecano",
+  "ein frankfurt": "eintracht frankfurt", "m gladbach": "borussia monchengladbach", "leverkusen": "bayer leverkusen",
+  "fc koln": "koln", "paris sg": "paris saint germain", "st etienne": "saint etienne", "inter": "internazionale",
+  "milan": "ac milan", "sp lisbon": "sporting cp", "sp braga": "braga", "hearts": "heart of midlothian",
+  "spurs": "tottenham hotspur", "newcastle": "newcastle united", "brighton": "brighton and hove albion",
+  "leeds": "leeds united", "west ham": "west ham united", "for sittard": "fortuna sittard", "nijmegen": "nec",
+  "guimaraes": "vitoria guimaraes", "pacos ferreira": "pacos de ferreira", "buyuksehyr": "istanbul basaksehir",
+  "basaksehir": "istanbul basaksehir", "ad. demirspor": "adana demirspor" };
+function normTeam(n) {
+  const raw = String(n || "").toLowerCase().replace(/[^a-z0-9 .]+/g, " ").replace(/\s+/g, " ").trim();
+  if (TEAM_ALIAS[raw]) n = TEAM_ALIAS[raw];
+  return String(n || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i")
+    .replace(/\b(fc|cf|afc|sc|ac|as|ss|ssc|sv|vfb|vfl|tsg|rc|rcd|cd|ud|sd|ca|fk|sk|bk|jk|club|de|the)\b/g, " ")
+    .replace(/[^a-z0-9]+/g, " ").trim();
+}
+function bigrams(s) { const b = new Set(); s = s.replace(/ /g, ""); for (let i = 0; i < s.length - 1; i++) b.add(s.slice(i, i + 2)); return b; }
+function sameTeam(a, b) {
+  a = normTeam(a); b = normTeam(b);
+  if (!a || !b) return 0;
+  if (a === b || a.includes(b) || b.includes(a)) return 1;
+  const A = bigrams(a), B = bigrams(b); let n = 0; A.forEach(x => { if (B.has(x)) n++; });
+  return 2 * n / (A.size + B.size || 1);
+}
+function onNow(i) { const k = kickoff(i).getTime(), now = Date.now(); return k <= now && now - k < LIVE_WINDOW; }
+function isLive(i) { const s = live[remKey(i)]; return onNow(i) && !(s && s.state === "post"); }
+function finished(i) { const s = live[remKey(i)]; return started(i) && ((s && s.state === "post") || Date.now() - kickoff(i).getTime() >= LIVE_WINDOW); }
+function ymd(d) { return isoIn(d).replace(/-/g, ""); }
+let liveBusy = false;
+async function liveTick() {
+  if (!data || liveBusy || document.hidden) return;
+  const pool = [...(data.matches || []), ...(data.picks || []),
+    ...((data.acca && data.acca.coupons) || []).flatMap(c => c.legs || [])];
+  const want = pool.filter(i => { const k = kickoff(i).getTime(), now = Date.now(); return k - now < 10 * 60000 && now - k < LIVE_WINDOW && ESPN[i.league]; });
+  if (!want.length) return;
+  liveBusy = true;
+  const jobs = {};
+  for (const i of want) jobs[`${ESPN[i.league]}|${ymd(kickoff(i))}`] = true;
+  const events = [];
+  await Promise.all(Object.keys(jobs).map(async j => {
+    const [slug, day] = j.split("|");
+    try {
+      const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${day}`, { cache: "no-store" });
+      if (!r.ok) return;
+      const js = await r.json();
+      for (const ev of js.events || []) {
+        const c = (ev.competitions || [])[0]; if (!c) continue;
+        const h = c.competitors.find(x => x.homeAway === "home"), a = c.competitors.find(x => x.homeAway === "away");
+        if (!h || !a) continue;
+        const st = (ev.status || c.status || {}).type || {};
+        events.push({ slug, date: new Date(ev.date), home: h.team.displayName, away: a.team.displayName,
+          homeAlt: h.team.shortDisplayName, awayAlt: a.team.shortDisplayName,
+          hs: parseInt(h.score, 10), as: parseInt(a.score, 10), state: st.state, detail: st.shortDetail || st.detail || "" });
+      }
+    } catch (e) {}
+  }));
+  for (const i of want) {
+    let best = null, bestScore = 0;
+    for (const ev of events) {
+      if (ev.slug !== ESPN[i.league] || Math.abs(ev.date - kickoff(i)) > 3 * 3600000) continue;
+      const h = Math.max(sameTeam(i.home, ev.home), sameTeam(i.home, ev.homeAlt));
+      const a = Math.max(sameTeam(i.away, ev.away), sameTeam(i.away, ev.awayAlt));
+      const close = Math.abs(ev.date - kickoff(i)) <= 20 * 60000;
+      // both names roughly match, or one matches exactly and kick-off time agrees
+      const sc = (h + a) / 2 >= 0.55 && Math.min(h, a) >= 0.3 ? (h + a) / 2 : close && Math.max(h, a) >= 0.95 ? 0.6 : 0;
+      if (sc > bestScore) { bestScore = sc; best = ev; }
+    }
+    if (best && bestScore >= 0.55) live[remKey(i)] = { hs: best.hs, as: best.as, state: best.state, detail: best.detail, at: Date.now() };
+  }
+  liveBusy = false;
+  render();
+}
+// Is a bet winning right now? (market codes or bet labels)
+function betNow(bet, hs, as) {
+  if (isNaN(hs) || isNaN(as)) return null;
+  const b = { "Home win": "H", "Draw": "D", "Away win": "A", "Over 2.5 goals": "O", "Under 2.5 goals": "U" }[bet] || bet;
+  if (b === "H") return hs > as; if (b === "D") return hs === as; if (b === "A") return hs < as;
+  if (b === "O") return hs + as > 2; if (b === "U") return hs + as < 3;
+  if (b === "BY") return hs > 0 && as > 0; if (b === "BN") return !(hs > 0 && as > 0);
+  return null;
+}
+function liveBadge(i) {
+  const s = live[remKey(i)];
+  if (!s) return `<span class="lv">● ${L().liveStarted}</span>`;
+  if (s.state === "pre") return `<span class="lv pre">${L().liveSoon}</span>`;
+  return `<span class="lv">● ${esc(s.detail || L().liveStarted)}</span>`;
+}
+function scoreLine(i) {
+  const s = live[remKey(i)];
+  const sc = s && s.state !== "pre" && !isNaN(s.hs) ? `${s.hs} – ${s.as}` : "– : –";
+  return `<div class="score"><span>${esc(i.home)}</span><b>${sc}</b><span>${esc(i.away)}</span></div>`;
+}
+function statusChip(ok) {
+  return ok == null ? "" : ok ? `<span class="ok">✓ ${L().winningNow}</span>` : `<span class="no">✗ ${L().losingNow}</span>`;
+}
+// the headline prediction as a bet code, same thresholds as the Prediction box
+function predCall(m) {
+  const p = m.prediction; if (!p) return null;
+  const res = [["H", p.home, L().teamWins(m.home)], ["D", p.draw, L().draw], ["A", p.away, L().teamWins(m.away)]].sort((a, b) => b[1] - a[1]);
+  const open = !(res[0][1] >= 60 || (res[0][1] >= 45 && res[0][1] - res[1][1] >= 15));
+  const rows = [];
+  if (!open) rows.push({ code: res[0][0], v: res[0][1], label: res[0][2] });
+  rows.push(p.over25 >= 50 ? { code: "O", v: p.over25, label: L().over } : { code: "U", v: 100 - p.over25, label: L().under });
+  rows.push(p.btts >= 50 ? { code: "BY", v: p.btts, label: L().bttsLong(L().yes) } : { code: "BN", v: 100 - p.btts, label: L().bttsLong(L().no) });
+  const best = rows.sort((a, b) => b.v - a.v)[0];
+  return best && best.v >= 55 ? best : null;
+}
+function renderLive(list) {
+  let h = `<div class="section">🔴 ${L().liveNow} <small>${list.length}</small></div>`;
+  for (const m of list) {
+    const s = live[remKey(m)], call = predCall(m);
+    const ok = call && s && s.state !== "pre" ? betNow(call.code, s.hs, s.as) : null;
+    const pk = (data.picks || []).find(p => remKey(p) === remKey(m));
+    const okPick = pk && s && s.state !== "pre" ? betNow(pk.bet, s.hs, s.as) : null;
+    h += `<div class="mcard livecard"><div class="meta"><span>${esc(leagueName(m.league))}</span>${liveBadge(m)}</div>${scoreLine(m)}`;
+    if (call) h += `<div class="lrow"><span>🎯 ${L().prediction}: <b>${esc(call.label)}</b></span>${statusChip(ok)}</div>`;
+    if (pk) h += `<div class="lrow"><span>✅ ${L().valueBet}: <b>${esc(betName(pk.bet))} @ ${pk.odds.toFixed(2)}</b></span>${statusChip(okPick)}</div>`;
+    h += `</div>`;
+  }
+  return h;
+}
+liveTick();
+setInterval(liveTick, 60 * 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) liveTick(); });
 setInterval(() => { if (!document.hidden && data) render(); }, 60 * 1000);
 lastLoad = Date.now();
 load();
@@ -676,17 +827,17 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261221120059";
+const APP_VERSION = "20261221174353";
 async function checkVersion() {
   if (NATIVE) return;   // the store app updates through the store
   try {
     const v = (await (await fetch("version.txt?t=" + Date.now(), { cache: "no-store" })).text()).trim();
-    if (v && v !== APP_VERSION) {
+    if (/^\d{14}$/.test(v) && v !== APP_VERSION) {
       const key = "reloaded-for";
       let last = null; try { last = sessionStorage.getItem(key); } catch (e) {}
       if (last !== v) {
         try { sessionStorage.setItem(key, v); } catch (e) {}
-        location.replace(location.pathname + "?v=" + encodeURIComponent(v));
+        { const q = new URLSearchParams(location.search); q.set("v", v); location.replace(location.pathname + "?" + q.toString()); }
       }
     }
   } catch (e) {}
