@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Platino Stocks</title>
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Platino Stocks">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+  :root {
+    --bg: #0b1220; --card: #131c2e; --line: #22304a; --text: #e6edf3; --muted: #8b98ad;
+    --accent: #4f9dff; --accent-dim: #16294a; --up: #26c281; --up-dim: #123826; --down: #ff6b6b; --down-dim: #3d1c1f; --warn: #f0b429;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  header { position: sticky; top: 0; z-index: 5; background: rgba(11,18,32,.95); backdrop-filter: blur(8px);
+    padding: calc(env(safe-area-inset-top) + 12px) 16px 10px; border-bottom: 1px solid var(--line); }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -.3px; } h1 span { color: var(--accent); }
+  button { font: inherit; }
+  #refresh { background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 20px; padding: 7px 14px; font-size: 14px; }
+  .lsw { display: flex; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 3px; }
+  .lsw button { background: none; border: 0; color: var(--muted); font-size: 13px; font-weight: 700; padding: 5px 10px; border-radius: 16px; }
+  .lsw button.on { background: var(--accent-dim); color: var(--text); box-shadow: inset 0 0 0 1px var(--accent); }
+  #updated { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .tabs { display: flex; gap: 6px; margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px; }
+  .tab { flex: 1; background: none; border: 0; color: var(--muted); font-size: 14.5px; font-weight: 600; padding: 8px; border-radius: 9px; }
+  .tab.on { background: var(--accent-dim); color: var(--text); }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 2px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; background: var(--card); border: 1px solid var(--line); color: var(--muted); border-radius: 16px; padding: 5px 12px; font-size: 13px; }
+  .chip.on { background: var(--accent-dim); border-color: var(--accent); color: var(--text); }
+  main { padding: 6px 12px calc(env(safe-area-inset-bottom) + 24px); max-width: 640px; margin: 0 auto; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 12px 0; }
+  .idx .name { color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; }
+  .idx .lvl { display: flex; align-items: baseline; gap: 10px; margin: 4px 0 6px; }
+  .idx .lvl b { font-size: 30px; letter-spacing: -.5px; }
+  .chg { font-weight: 700; border-radius: 7px; padding: 2px 7px; font-size: 13px; white-space: nowrap; }
+  .chg.up { background: var(--up-dim); color: var(--up); } .chg.down { background: var(--down-dim); color: var(--down); } .chg.flat { color: var(--muted); }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+  .grid4 div { background: #0f1727; border-radius: 9px; padding: 6px; text-align: center; font-size: 12px; color: var(--muted); }
+  .grid4 b { display: block; font-size: 14px; margin-top: 2px; }
+  .breadth { display: flex; height: 6px; border-radius: 4px; overflow: hidden; margin-top: 10px; background: var(--line); }
+  .breadth .u { background: var(--up); } .breadth .d { background: var(--down); }
+  .bl { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .section { font-size: 17px; font-weight: 700; margin: 20px 4px 4px; }
+  .section small { color: var(--muted); font-weight: 400; font-size: 13px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .mv { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 8px 10px; }
+  .mv h4 { margin: 2px 0 4px; font-size: 13px; color: var(--muted); }
+  .mv .r { display: flex; justify-content: space-between; gap: 6px; padding: 5px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+  .mv .r:first-of-type { border-top: 0; }
+  .mv .r span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .mv .r .chg { flex: none; font-size: 12px; padding: 2px 5px; }
+  .tools { display: flex; gap: 8px; margin: 10px 0 6px; }
+  .tools input { flex: 1; min-width: 0; background: var(--card); border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 8px 10px; font-size: 15px; }
+  .tools select { background: var(--card); border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 8px; font-size: 14px; }
+  .row { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; margin-bottom: 7px; }
+  .row .h { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; }
+  .row .nm b { display: block; font-size: 15px; } .row .nm small { color: var(--muted); font-size: 12px; }
+  .row .px { text-align: right; font-weight: 600; font-size: 14.5px; }
+  .tr { font-size: 11px; font-weight: 700; border-radius: 6px; padding: 1px 6px; margin-left: 4px; }
+  .tr.up { background: var(--up-dim); color: var(--up); } .tr.down { background: var(--down-dim); color: var(--down); } .tr.mix { background: #2b2a14; color: var(--warn); }
+  .det { display: none; margin-top: 8px; } .row.open .det { display: block; }
+  .det .kv { display: flex; justify-content: space-between; padding: 4px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+  .det .kv span:first-child { color: var(--muted); }
+  svg.sp { width: 100%; height: 56px; display: block; margin-top: 6px; }
+  .pk { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 7px 0; border-top: 1px solid var(--line); }
+  .pk:first-of-type { border-top: 0; }
+  .pk small { color: var(--muted); font-size: 12px; display: block; }
+  .pk .rt { text-align: right; }
+  .sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+  .sum div { background: #0f1727; border-radius: 9px; padding: 6px; text-align: center; font-size: 11.5px; color: var(--muted); }
+  .sum b { display: block; font-size: 14px; margin-top: 2px; }
+  .mh { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .mh b { font-size: 16px; } .mh small { color: var(--muted); }
+  .empty { text-align: center; color: var(--muted); padding: 40px 20px; }
+  .empty b { display: block; color: var(--text); font-size: 17px; margin-bottom: 6px; }
+  .note { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); margin-top: 22px; padding-top: 12px; }
+  .note b { color: var(--warn); font-weight: 600; }
+  .stale { color: var(--warn); }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Platino<span>Stocks</span></h1>
+    <div style="display:flex;gap:6px"><div class="lsw" id="lang"><button data-l="tr">TR</button><button data-l="en">EN</button></div><button id="refresh">Refresh</button></div>
+  </div>
+  <div id="updated">Loading…</div>
+  <div class="tabs"><button class="tab" data-v="markets"></button><button class="tab" data-v="screen"></button></div>
+  <div class="chips" id="chips"></div>
+</header>
+<main id="list"></main>
+
+<script>
+const TEXT = {
+  en: {
+    refresh: "Refresh", loading: "Loading…", markets: "Markets", screen: "🔎 Weekly screen",
+    updated: a => `Updated ${a}`, stale: "may be out of date", justNow: "just now",
+    minAgo: n => `${n} min ago`, hrAgo: n => n === 1 ? "1 hour ago" : `${n} hours ago`, dayAgo: n => `${n} days ago`,
+    locale: "en-GB",
+    cities: { LON: "London", HKG: "Hong Kong", NYC: "New York", IST: "Istanbul", GER: "Germany" },
+    d1: "Today", w1: "1 week", m1: "1 month", m3: "3 months", y1: "1 year",
+    upDown: (u, d) => `${u} up · ${d} down`, lastPrice: d => `Last price ${d}`,
+    risers: "Biggest risers", fallers: "Biggest fallers", allStocks: "All stocks", search: "Search",
+    sortName: "Name", sortD1: "Today %", sortM1: "1 month %", sortM3: "3 months %",
+    trUp: "Uptrend", trDown: "Downtrend", trMix: "Mixed",
+    fromHigh: "From 52-week high", range: "52-week range", ma50: "50-day average", ma200: "200-day average",
+    noData: "No prices yet", noDataWhy: "The first price update hasn't run yet. Try again in a few minutes.",
+    week: (a) => `Week of ${a}`, rules: "Rules: price above its 200-day average, 50-day average above the 200-day, and up over 3 months. The 5 biggest 3-month risers per market, fixed on Monday.",
+    entry: "Monday", nowP: "Now", since: "This week",
+    screenAvg: "Screen", marketAvg: "All stocks", indexAvg: "Index",
+    noneScreen: "No stocks pass the rules in this market this week.",
+    bt: "Past results (backtest)",
+    btLine: b => `Over the last ${b.weeks} weeks the screen averaged ${sgn(b.screen_avg_week_pct)} a week, against ${sgn(b.market_avg_week_pct)} for the market's stocks on average. It beat the average in ${b.beat_market_pct}% of weeks. Worst week: ${sgn(b.worst_week_pct)}.`,
+    btTot: b => `In total: screen ${sgn(b.screen_total_pct)}, market ${sgn(b.market_total_pct)}`,
+    noteMarkets: `<b>Prices are delayed about 15 minutes</b> (Yahoo Finance) and update every 2 hours on weekdays. London prices are in pence (p). This is information, not investment advice.`,
+    noteScreen: `<b>This is not buy advice and not a prediction.</b> It's a list of stocks that have been rising strongly, to research yourself. Trends can reverse at any time, and past results don't predict future ones. The backtest uses today's index members, which makes past results look better than they really were. I'm not a licensed financial advisor; for decisions about your money, talk to one.`,
+    offline: "Couldn't load", offlineWhy: "Couldn't reach the server. Tap Refresh when you're online.",
+  },
+  tr: {
+    refresh: "Yenile", loading: "Yükleniyor…", markets: "Piyasalar", screen: "🔎 Haftalık tarama",
+    updated: a => `${a} güncellendi`, stale: "güncel olmayabilir", justNow: "az önce",
+    minAgo: n => `${n} dk önce`, hrAgo: n => `${n} saat önce`, dayAgo: n => `${n} gün önce`,
+    locale: "tr-TR",
+    cities: { LON: "Londra", HKG: "Hong Kong", NYC: "New York", IST: "İstanbul", GER: "Almanya" },
+    d1: "Bugün", w1: "1 hafta", m1: "1 ay", m3: "3 ay", y1: "1 yıl",
+    upDown: (u, d) => `${u} yükselen · ${d} düşen`, lastPrice: d => `Son fiyat ${d}`,
+    risers: "En çok yükselenler", fallers: "En çok düşenler", allStocks: "Tüm hisseler", search: "Ara",
+    sortName: "İsim", sortD1: "Bugün %", sortM1: "1 ay %", sortM3: "3 ay %",
+    trUp: "Yükseliş trendi", trDown: "Düşüş trendi", trMix: "Karışık",
+    fromHigh: "52 haftalık zirveden", range: "52 haftalık aralık", ma50: "50 günlük ortalama", ma200: "200 günlük ortalama",
+    noData: "Henüz fiyat yok", noDataWhy: "İlk fiyat güncellemesi henüz yapılmadı. Birkaç dakika sonra tekrar dene.",
+    week: (a) => `${a} haftası`, rules: "Kurallar: fiyat 200 günlük ortalamanın üstünde, 50 günlük ortalama 200 günlüğün üstünde ve son 3 ayda yükselmiş. Her piyasada son 3 ayda en çok yükselen 5 hisse, pazartesi sabitlenir.",
+    entry: "Pazartesi", nowP: "Şimdi", since: "Bu hafta",
+    screenAvg: "Tarama", marketAvg: "Tüm hisseler", indexAvg: "Endeks",
+    noneScreen: "Bu hafta bu piyasada kurallara uyan hisse yok.",
+    bt: "Geçmiş sonuçlar (geriye dönük test)",
+    btLine: b => `Son ${b.weeks} haftada tarama haftada ortalama ${sgn(b.screen_avg_week_pct)} getirdi; piyasadaki hisselerin ortalaması ${sgn(b.market_avg_week_pct)}. Haftaların %${String(b.beat_market_pct).replace(".", ",")}'inde ortalamayı geçti. En kötü hafta: ${sgn(b.worst_week_pct)}.`,
+    btTot: b => `Toplam: tarama ${sgn(b.screen_total_pct)}, piyasa ${sgn(b.market_total_pct)}`,
+    noteMarkets: `<b>Fiyatlar yaklaşık 15 dakika gecikmelidir</b> (Yahoo Finance) ve hafta içi 2 saatte bir güncellenir. Londra fiyatları peni (p) cinsindendir. Bu bir bilgidir, yatırım tavsiyesi değildir.`,
+    noteScreen: `<b>Bu bir alım tavsiyesi veya tahmin değildir.</b> Son dönemde güçlü yükselen hisselerin, kendin araştırman için bir listesidir. Trendler her an tersine dönebilir ve geçmiş sonuçlar geleceği göstermez. Geriye dönük test bugünkü endeks üyelerini kullanır, bu da geçmiş sonuçları olduğundan iyi gösterir. Lisanslı bir finansal danışman değilim; paranla ilgili kararlar için bir uzmana danış.`,
+    offline: "Yüklenemedi", offlineWhy: "Sunucuya ulaşılamadı. İnternete bağlanınca Yenile'ye dokun.",
+  },
+};
+let lang = "en";
+try { lang = localStorage.getItem("lang") || ((navigator.language || "").toLowerCase().startsWith("tr") ? "tr" : "en"); } catch (e) {}
+const qp = new URLSearchParams(location.search);
+if (qp.get("lang") === "tr" || qp.get("lang") === "en") lang = qp.get("lang");
+const L = () => TEXT[lang];
+let view = "markets", market = "LON", sortBy = "name", query = "";
+try { view = localStorage.getItem("s_view") || view; market = localStorage.getItem("s_market") || market; } catch (e) {}
+if (qp.get("view") === "screen" || qp.get("view") === "markets") view = qp.get("view");
+let data = null;
+const list = document.getElementById("list"), chipsEl = document.getElementById("chips"), updatedEl = document.getElementById("updated");
+const ORDER = ["LON", "HKG", "NYC", "IST", "GER"];
+
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function sgn(v) { return sgnTxt(v); }
+function sgnTxt(v) { if (v == null) return "–"; const n = Math.abs(v).toFixed(2); return lang === "tr" ? (v > 0 ? "+" : v < 0 ? "-" : "") + "%" + n.replace(".", ",") : (v > 0 ? "+" : v < 0 ? "-" : "") + n + "%"; }
+function chg(v) { return `<span class="chg ${v > 0 ? "up" : v < 0 ? "down" : "flat"}">${sgnTxt(v)}</span>`; }
+function num(v, cur) {
+  if (v == null) return "–";
+  const big = Math.abs(v) >= 1000, dp = big ? 0 : Math.abs(v) >= 100 ? 1 : 2;
+  const s = Number(v).toLocaleString(L().locale, { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  return cur === "GBp" ? s + "p" : cur === "USD" ? "$" + s : cur === "EUR" ? s + " €" : cur === "HKD" ? "HK$" + s : cur === "TRY" ? s + " ₺" : s;
+}
+function ago(iso) {
+  const mins = Math.round((Date.now() - new Date(iso)) / 60000);
+  if (mins < 1) return L().justNow; if (mins < 60) return L().minAgo(mins);
+  const h = Math.round(mins / 60); return h < 48 ? L().hrAgo(h) : L().dayAgo(Math.round(h / 24));
+}
+function dateTxt(iso) { return new Date(iso + "T12:00:00").toLocaleDateString(L().locale, { day: "numeric", month: "short" }); }
+function spark(pts, upCol) {
+  if (!pts || pts.length < 2) return "";
+  const mn = Math.min(...pts), mx = Math.max(...pts), w = 300, h = 56, r = mx - mn || 1;
+  const d = pts.map((p, i) => `${(i / (pts.length - 1) * w).toFixed(1)},${(h - 4 - (p - mn) / r * (h - 8)).toFixed(1)}`).join(" ");
+  const col = pts[pts.length - 1] >= pts[0] ? "var(--up)" : "var(--down)";
+  return `<svg class="sp" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${d}" fill="none" stroke="${upCol || col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function trend(s) {
+  if (s.above200 && s.trend_up) return `<span class="tr up">↗ ${L().trUp}</span>`;
+  if (!s.above200 && !s.trend_up && s.ma200) return `<span class="tr down">↘ ${L().trDown}</span>`;
+  return s.ma200 ? `<span class="tr mix">${L().trMix}</span>` : "";
+}
+
+function renderChips() {
+  chipsEl.style.display = view === "screen" ? "none" : "";
+  chipsEl.innerHTML = ORDER.filter(c => !data || data.markets[c]).map(c => {
+    const m = data && data.markets[c], d = m && m.index ? m.index.d1 : null;
+    return `<button class="chip ${c === market ? "on" : ""}" data-m="${c}">${esc(L().cities[c])}${d != null ? " " + `<span style="color:${d >= 0 ? "var(--up)" : "var(--down)"}">${sgnTxt(d)}</span>` : ""}</button>`;
+  }).join("");
+}
+chipsEl.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  market = b.dataset.m; try { localStorage.setItem("s_market", market); } catch (e) {}
+  render(); window.scrollTo(0, 0);
+});
+document.querySelector(".tabs").addEventListener("click", e => {
+  const b = e.target.closest(".tab"); if (!b) return;
+  view = b.dataset.v; try { localStorage.setItem("s_view", view); } catch (e) {}
+  render(); window.scrollTo(0, 0);
+});
+list.addEventListener("click", e => {
+  const r = e.target.closest(".row"); if (r && !e.target.closest("input,select")) r.classList.toggle("open");
+});
+list.addEventListener("input", e => {
+  if (e.target.id === "q") { query = e.target.value; renderStocks(); }
+});
+list.addEventListener("change", e => {
+  if (e.target.id === "sort") { sortBy = e.target.value; renderStocks(); }
+});
+
+function renderMarkets() {
+  const m = data.markets[market];
+  if (!m || !m.stocks.length) return `<div class="empty"><b>${L().noData}</b>${L().noDataWhy}</div>`;
+  const i = m.index, byT = Object.fromEntries(m.stocks.map(s => [s.ticker, s]));
+  let h = "";
+  if (i) {
+    const tot = m.up + m.down || 1;
+    h += `<div class="card idx"><div class="name"><span>${esc(m.index_name)} · ${esc(L().cities[market])}</span><span>${esc(L().lastPrice(dateTxt(i.date)))}</span></div>
+      <div class="lvl"><b>${num(i.price)}</b>${chg(i.d1)}</div>
+      ${spark(i.spark)}
+      <div class="grid4"><div>${L().w1}<b>${sgnTxt(i.w1)}</b></div><div>${L().m1}<b>${sgnTxt(i.m1)}</b></div><div>${L().m3}<b>${sgnTxt(i.m3)}</b></div><div>${L().y1}<b>${sgnTxt(i.y1)}</b></div></div>
+      <div class="breadth"><div class="u" style="width:${m.up / tot * 100}%"></div><div class="d" style="width:${m.down / tot * 100}%"></div></div>
+      <div class="bl"><span>${esc(L().upDown(m.up, m.down))}</span></div></div>`;
+  }
+  const mvRow = t => { const s = byT[t]; return s ? `<div class="r"><span>${esc(s.name)}</span>${chg(s.d1)}</div>` : ""; };
+  h += `<div class="two"><div class="mv"><h4>▲ ${L().risers}</h4>${m.risers.map(mvRow).join("")}</div>
+    <div class="mv"><h4>▼ ${L().fallers}</h4>${m.fallers.map(mvRow).join("")}</div></div>`;
+  h += `<div class="section">${L().allStocks} <small>${m.stocks.length}</small></div>
+    <div class="tools"><input id="q" type="search" placeholder="${L().search}" value="${esc(query)}">
+    <select id="sort">${[["name", L().sortName], ["d1", L().sortD1], ["m1", L().sortM1], ["m3", L().sortM3]].map(([v, t]) =>
+      `<option value="${v}" ${v === sortBy ? "selected" : ""}>${t}</option>`).join("")}</select></div><div id="stocks"></div>`;
+  h += `<div class="note">${L().noteMarkets}</div>`;
+  return h;
+}
+function renderStocks() {
+  const box = document.getElementById("stocks"); if (!box) return;
+  const m = data.markets[market], q = query.trim().toLowerCase();
+  let rows = m.stocks.filter(s => !q || s.name.toLowerCase().includes(q) || s.ticker.toLowerCase().includes(q));
+  if (sortBy !== "name") rows = rows.slice().sort((a, b) => (b[sortBy] ?? -1e9) - (a[sortBy] ?? -1e9));
+  box.innerHTML = rows.map(s => `<div class="row"><div class="h">
+      <div class="nm"><b>${esc(s.name)}</b><small>${esc(s.ticker)}${trend(s)}</small></div>
+      <div class="px">${num(s.price, m.currency)}</div>${chg(s.d1)}</div>
+      <div class="det">${spark(s.spark)}
+        <div class="kv"><span>${L().w1} · ${L().m1} · ${L().m3}</span><span>${sgnTxt(s.w1)} · ${sgnTxt(s.m1)} · ${sgnTxt(s.m3)}</span></div>
+        <div class="kv"><span>${L().y1}</span><span>${sgnTxt(s.y1)}</span></div>
+        <div class="kv"><span>${L().fromHigh}</span><span>${sgnTxt(s.from_high)}</span></div>
+        <div class="kv"><span>${L().range}</span><span>${num(s.low52, m.currency)} – ${num(s.high52, m.currency)}</span></div>
+        <div class="kv"><span>${L().ma50} / ${L().ma200}</span><span>${num(s.ma50, m.currency)} / ${num(s.ma200, m.currency)}</span></div>
+      </div></div>`).join("");
+}
+function renderScreen() {
+  const S = data.screen;
+  if (!S) return `<div class="empty"><b>${L().noData}</b>${L().noDataWhy}</div>`;
+  let h = `<div class="card"><b>${esc(L().week(dateTxt(S.week_start)))}</b><div style="color:var(--muted);font-size:13px;margin-top:4px">${L().rules}</div></div>`;
+  for (const c of ORDER) {
+    const s = S.markets[c], m = data.markets[c]; if (!s || !m) continue;
+    h += `<div class="card"><div class="mh"><b>${esc(L().cities[c])}</b><small>${esc(m.index_name)}</small></div>`;
+    if (!s.picks.length) h += `<div style="color:var(--muted);font-size:13.5px;padding:6px 0">${L().noneScreen}</div>`;
+    for (const p of s.picks) {
+      h += `<div class="pk"><div style="min-width:0"><b>${esc(p.name)}</b><small>${esc(p.ticker)} · ${L().m3} ${sgnTxt(p.m3)}</small></div>
+        <div class="rt">${chg(p.since_pct)}<small>${L().entry} ${num(p.entry, m.currency)} → ${num(p.now, m.currency)}</small></div></div>`;
+    }
+    h += `<div class="sum"><div>${L().screenAvg}<b>${sgnTxt(s.screen_avg_since_pct)}</b></div><div>${L().marketAvg}<b>${sgnTxt(s.market_avg_since_pct)}</b></div><div>${L().indexAvg}<b>${sgnTxt(s.index_since_pct)}</b></div></div>`;
+    const b = m.backtest;
+    if (b) h += `<div style="color:var(--muted);font-size:12.5px;margin-top:8px"><b style="color:var(--text)">${L().bt}:</b> ${esc(L().btLine(b))} ${esc(L().btTot(b))}.</div>`;
+    h += `</div>`;
+  }
+  h += `<div class="note">${L().noteScreen}</div>`;
+  return h;
+}
+function render() {
+  document.documentElement.lang = lang;
+  document.getElementById("refresh").textContent = L().refresh;
+  document.querySelectorAll("#lang button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
+  document.querySelector('.tab[data-v="markets"]').textContent = L().markets;
+  document.querySelector('.tab[data-v="screen"]').textContent = L().screen;
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.v === view));
+  if (!data) { renderChips(); return; }
+  if (!data.markets[market]) market = ORDER[0];
+  renderChips();
+  const hrs = (Date.now() - new Date(data.generated_at)) / 3600000;
+  updatedEl.innerHTML = L().updated(ago(data.generated_at)) + (hrs > 30 ? ` <span class="stale">· ${L().stale}</span>` : "");
+  list.innerHTML = view === "screen" ? renderScreen() : renderMarkets();
+  if (view !== "screen") renderStocks();
+}
+async function load() {
+  updatedEl.textContent = L().loading;
+  try {
+    const r = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    data = await r.json();
+  } catch (e) {
+    if (!data) { render(); updatedEl.textContent = L().offline; list.innerHTML = `<div class="empty"><b>${L().offline}</b>${L().offlineWhy}</div>`; return; }
+  }
+  render();
+}
+document.getElementById("refresh").addEventListener("click", () => { checkVersion(); load(); });
+document.getElementById("lang").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.dataset.l === lang) return;
+  lang = b.dataset.l; try { localStorage.setItem("lang", lang); } catch (e) {}
+  render();
+});
+let lastLoad = 0;
+function autoLoad() { if (!document.hidden && Date.now() - lastLoad > 15000) { lastLoad = Date.now(); load(); } }
+document.addEventListener("visibilitychange", autoLoad);
+window.addEventListener("focus", autoLoad);
+window.addEventListener("pageshow", e => { if (e.persisted) { lastLoad = 0; autoLoad(); checkVersion(); } });
+setInterval(() => { if (!document.hidden) { lastLoad = Date.now(); load(); } }, 5 * 60 * 1000);
+render();
+lastLoad = Date.now();
+load();
+const APP_VERSION = "20261221115039";
+async function checkVersion() {
+  try {
+    const v = (await (await fetch("../version.txt?t=" + Date.now(), { cache: "no-store" })).text()).trim();
+    if (v && v !== APP_VERSION) {
+      let last = null; try { last = sessionStorage.getItem("reloaded-for"); } catch (e) {}
+      if (last !== v) { try { sessionStorage.setItem("reloaded-for", v); } catch (e) {} location.replace(location.pathname + "?v=" + encodeURIComponent(v)); }
+    }
+  } catch (e) {}
+}
+checkVersion();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkVersion(); });
+</script>
+</body>
+</html>

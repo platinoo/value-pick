@@ -1,0 +1,43 @@
+name: Update stocks
+
+on:
+  schedule:
+    # every 2 hours on weekdays (covers Hong Kong, Istanbul, Europe and New York hours)
+    - cron: "41 */2 * * 1-5"
+    # once on Saturday for Friday's final New York closes
+    - cron: "41 6 * * 6"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["stocks/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-stocks
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install pandas numpy yfinance
+      - name: Download prices and build the app data
+        run: python stocks/build_stocks.py
+      - name: Save to the repo
+        run: |
+          git config user.name "value-pick-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/stocks/data.json docs/stocks/screen.json
+          if git diff --cached --quiet; then
+            echo "No change"
+          else
+            git commit -m "Update stocks"
+            for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          fi

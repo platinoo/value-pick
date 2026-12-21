@@ -44,3 +44,7 @@ Downloaded CSVs are cached in `data/` (not committed).
 Bookmaker odds include a margin and are hard to beat: backtest and paper-trade before staking real money.
 
 After changing `docs/index.html`, run `./bump_version.sh` so phones reload to the new version automatically.
+
+## Platino Stocks
+
+A separate app at https://platinoo.github.io/value-pick/stocks/ for the FTSE 100, Hang Seng, Dow Jones 30, BIST 30 and DAX 40: prices and moves (Yahoo Finance, about 15 minutes delayed), biggest risers and fallers, every stock's trend, and a weekly screen (price above its 200-day average, 50-day above 200-day, up over 3 months; the 5 biggest 3-month risers per market, fixed each Monday). `stocks/build_stocks.py` builds `docs/stocks/data.json`; `.github/workflows/update-stocks.yml` runs it every 2 hours on weekdays. Index members are in `stocks/universe.py` and need updating when the indexes change. Information only, not investment advice.
