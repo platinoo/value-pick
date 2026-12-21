@@ -17,6 +17,7 @@ import pandas as pd
 
 import football_value_bets as fvb
 import odds_api
+import predict
 
 BOOK_NAMES = {
     "B365": "Bet365", "BW": "bwin", "IW": "Interwetten", "WH": "William Hill",
@@ -93,6 +94,7 @@ def build(fixtures, edge, use_max, today):
             "date": r.Date.date().isoformat(), "time": _clean_time(r.get("Time")),
             "league": fvb.LEAGUES.get(r.Div, r.Div), "home": r.HomeTeam, "away": r.AwayTeam,
             "vs": ", ".join(sorted(refs)) or None, "markets": markets, "source": _source(r),
+            "prediction": predict.predict(r, fvb.SOFT_BOOKS),
         })
     fvb.SOFT_BOOKS = DEFAULT_SOFT
     matches.sort(key=lambda m: (m["date"], m["time"] or ""))

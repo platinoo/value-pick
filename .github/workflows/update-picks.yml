@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["football_value_bets.py", "export_picks.py", "odds_api.py"]
+    paths: ["football_value_bets.py", "export_picks.py", "odds_api.py", "predict.py"]
 
 permissions:
   contents: write

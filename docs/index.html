@@ -75,6 +75,18 @@
   .ed.pos { background: var(--accent-dim); color: var(--accent); }
   .ed.neg { color: var(--muted); }
   .mk.head { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .4px; border-top: 0; padding-bottom: 2px; }
+  .pred { background: #172033; border: 1px solid #2d3f66; border-radius: 12px; padding: 10px 12px; margin: 2px 0 8px; }
+  .pred .ptop { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .pred .ptop span { color: #79c0ff; }
+  .pred .ptop small { color: var(--muted); font-weight: 500; font-size: 13px; }
+  .prow { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center;
+    padding: 6px 0; border-top: 1px solid #263452; font-size: 14px; }
+  .prow .q { color: var(--muted); font-size: 12.5px; }
+  .prow b { font-size: 14.5px; text-align: right; }
+  .conf { font-size: 11.5px; font-weight: 700; border-radius: 6px; padding: 2px 7px; min-width: 52px; text-align: center; }
+  .c-strong { background: #1b3b2a; color: var(--accent); }
+  .c-lean { background: #2b2a14; color: var(--warn); }
+  .c-open { background: #262c35; color: var(--muted); }
   .opinion { display: flex; gap: 8px; flex-wrap: wrap; margin: 2px 0 8px; }
   .op { flex: 1 1 140px; background: #1c2333; border: 1px solid #2d3a55; border-radius: 10px; padding: 7px 10px; }
   .op span { display: block; color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .4px; }
@@ -164,32 +176,45 @@ function verdict(m, minEdge) {
       `${esc(best.bookmaker)} pays more than it's worth (fair ${best.fair_odds.toFixed(2)}, ${prob(best)}% chance) · edge ${sign(best.edge_pct)}` +
       `${BOOK_LINKS[best.bookmaker] ? `<a class="go" href="${BOOK_LINKS[best.bookmaker]}" target="_blank" rel="noopener">Open ${esc(best.bookmaker)} ↗</a>` : ""}</div>`;
   }
+  if (best.edge_pct >= minEdge) {
+    return `<div class="verdict v-lean"><b>🟡 Long shot: ${esc(best.bet)} at ${best.odds.toFixed(2)}</b>` +
+      `<small>${esc(best.bookmaker)} is ${sign(best.edge_pct)} over fair, but odds above 8.0 are left out of the value rule because they lose too often to rely on.</small></div>`;
+  }
   if (best.edge_pct >= 0) {
     return `<div class="verdict v-lean"><b>🟡 Borderline: ${esc(best.bet)} at ${best.odds.toFixed(2)}</b>` +
       `<small>${esc(best.bookmaker)} is ${sign(best.edge_pct)} over fair, below the ${minEdge}% line. Only worth it if the price gets better.</small></div>`;
   }
   return `<div class="verdict v-skip"><b>⛔ No bet</b><small>Every price is below fair. Closest: ${esc(best.bet)} at ${best.odds.toFixed(2)} (${sign(best.edge_pct)}). Skipping is the best option.</small></div>`;
 }
-function opinion(m) {
-  const get = n => m.markets.find(k => k.bet === n);
-  const h = get("Home win"), d = get("Draw"), a = get("Away win"), o = get("Over 2.5 goals");
-  const pct = k => 100 / k.fair_odds;
-  let res = "", goals = "";
-  if (h && d && a) {
-    const opts = [[esc(m.home) + " win", pct(h)], ["Draw", pct(d)], [esc(m.away) + " win", pct(a)]]
-      .sort((x, y) => y[1] - x[1]);
-    const [name, p] = opts[0], gap = p - opts[1][1];
-    const label = p >= 60 ? "Strong" : p >= 48 && gap >= 12 ? "Likely" : p >= 40 ? "Lean" : "Open game";
-    res = `<div class="op"><span>Result · ${label}</span><b>${p < 40 ? "No clear favourite" : name}</b>` +
-      `<small>${p < 40 ? opts.map(x => Math.round(x[1]) + "%").join(" / ") : Math.round(p) + "%"}</small></div>`;
+function prediction(m) {
+  const p = m.prediction;
+  if (!p) return "";
+  const conf = v => v >= 62 ? ["Strong", "c-strong"] : v >= 55 ? ["Lean", "c-lean"] : ["50/50", "c-open"];
+  const rows = [];
+  // Result
+  const res = [[m.home + " win", p.home], ["Draw", p.draw], [m.away + " win", p.away]].sort((a, b) => b[1] - a[1]);
+  const rTop = res[0], rGap = res[0][1] - res[1][1];
+  const rConf = rTop[1] >= 60 ? ["Strong", "c-strong"] : rTop[1] >= 45 && rGap >= 15 ? ["Lean", "c-lean"] : ["Open", "c-open"];
+  rows.push({ q: "Result", a: rConf[0] === "Open" ? "No clear favourite" : rTop[0], v: rTop[1], c: rConf });
+  // Goals
+  const ov = p.over25, gPick = ov >= 50 ? ["Over 2.5 goals", ov] : ["Under 2.5 goals", 100 - ov];
+  rows.push({ q: "Goals", a: gPick[0], v: gPick[1], c: conf(gPick[1]) });
+  // Both teams to score
+  const bPick = p.btts >= 50 ? ["Yes", p.btts] : ["No", 100 - p.btts];
+  rows.push({ q: "Both teams score", a: bPick[0], v: bPick[1], c: conf(bPick[1]) });
+  // Most confident call (ignore "No clear favourite")
+  const best = rows.filter(r => r.a !== "No clear favourite").sort((a, b) => b.v - a.v)[0];
+  const bestText = best.q === "Both teams score" ? `Both teams to score: ${best.a}` : best.a;
+  let h = best && best.v >= 55
+    ? `<div class="pred"><div class="ptop">🎯 Prediction: <span>${esc(bestText)}</span> <small>${Math.round(best.v)}%</small></div>`
+    : `<div class="pred"><div class="ptop">🎯 Prediction: <span>No strong call</span> <small>tight game</small></div>`;
+  for (const r of rows) {
+    h += `<div class="prow"><span class="q">${r.q}</span><b>${esc(r.a)}${r.a === "No clear favourite" ? "" : " · " + Math.round(r.v) + "%"}</b>` +
+      `<span class="conf ${r.c[1]}">${r.c[0]}</span></div>`;
   }
-  if (o) {
-    const po = pct(o);
-    const pick = po >= 55 ? ["Over 2.5 goals", po] : po <= 45 ? ["Under 2.5 goals", 100 - po] : null;
-    goals = `<div class="op"><span>Goals${pick ? (pick[1] >= 62 ? " · Strong" : " · Lean") : " · 50/50"}</span>` +
-      `<b>${pick ? pick[0] : "Could go either way"}</b><small>${pick ? Math.round(pick[1]) + "%" : Math.round(po) + "% over"}</small></div>`;
-  }
-  return res || goals ? `<div class="opinion">${res}${goals}</div>` : "";
+  h += `<div class="prow"><span class="q">Likely score</span><b>${esc(p.likely_score)}</b>` +
+    `<span class="q" style="text-align:right">xG ${p.home_xg.toFixed(1)}–${p.away_xg.toFixed(1)}</span></div></div>`;
+  return h;
 }
 function probBars(m) {
   const get = n => m.markets.find(k => k.bet === n);
@@ -304,7 +329,7 @@ function render() {
         </div>`;
       }
     }
-    html += `<div class="section">Every match: verdict and chances <small>${matches.length}</small></div>`;
+    html += `<div class="section">Every match: prediction and value <small>${matches.length}</small></div>`;
     if (!matches.length) {
       html += `<div class="empty" style="padding:18px 10px"><b>No upcoming matches</b>football-data.co.uk hasn't posted odds for ` +
         (league === "All" ? "upcoming games yet" : esc(league) + "'s next games yet") + `. Weekend games usually appear by Friday, midweek ones by Tuesday.</div>`;
@@ -316,10 +341,10 @@ function render() {
         <div class="meta"><span>${esc(shortDate(m.date))}${m.time ? " · " + esc(m.time) : ""} · ${esc(m.league)}</span><span>${m.vs ? "vs " + esc(String(m.vs).replace(" Exchange", "")) : ""}</span></div>
         <div class="match">${esc(m.home)} v ${esc(m.away)}</div>`;
       if (!m.markets.length) {
-        html += `<div class="nodata">Not enough betting on Betfair yet to get a fair price. It'll be analysed nearer kick-off.</div>`;
+        html += prediction(m) + `<div class="nodata">Not enough betting on Betfair yet to get a fair price. It'll be analysed nearer kick-off.</div>`;
       } else {
-        html += opinion(m) + verdict(m, data.min_edge_pct) + probBars(m) +
-          `<details class="mkts"><summary><span class="arr">›</span> All prices for this match</summary>`;
+        html += prediction(m) + verdict(m, data.min_edge_pct) +
+          `<details class="mkts"><summary><span class="arr">›</span> Chances and all prices</summary>` + probBars(m);
         html += `<div class="mk head"><span>Bet</span><span>Fair</span><span>Best</span><span style="text-align:right">Edge</span></div>`;
         for (const k of m.markets) {
           const e = k.edge_pct;
@@ -361,7 +386,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261221053841";
+const APP_VERSION = "20261221055532";
 async function checkVersion() {
   try {
     const v = (await (await fetch("version.txt?t=" + Date.now(), { cache: "no-store" })).text()).trim();
