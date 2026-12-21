@@ -133,8 +133,8 @@
   .frow small { display: block; color: var(--muted); font-size: 11.5px; } .frow b { font-size: 14px; } .frow .hl { margin: 0; flex: none; }
   .pwrap { position: relative; margin-bottom: 4px; }
   .pitch { width: 100%; display: block; border-radius: 10px; }
-  .pitch .ball { transition: cx 1.2s ease-in-out, cy 1.2s ease-in-out; }
-  .pl { transition: transform 1.4s ease-in-out; }
+  .pitch .ball { transition: cx 1s ease-in-out, cy 1s ease-in-out; }
+  .pl { transition: transform 1.2s ease-in-out, opacity .4s; }
   .pl circle { stroke: #fff; stroke-width: 1.2; }
   .pl.hm circle { fill: #2f6fe4; } .pl.aw circle { fill: #c2185b; }
   .pl.gk.hm circle { fill: #f2b705; } .pl.gk.aw circle { fill: #10a37f; }
@@ -147,7 +147,16 @@
   .plabel { min-height: 30px; margin-bottom: 6px; display: flex; align-items: center; justify-content: center; text-align: center;
     background: #0f1520; color: var(--muted); font-weight: 800; font-size: 14px; padding: 5px 10px; border-radius: 9px; transition: background .3s, color .3s; }
   .plabel.show { color: #fff; }
-  .plabel.goal { background: #2ecc71; color: #062012; font-size: 20px; }
+  .plabel.goal { background: #2ecc71; color: #062012; font-size: 20px; animation: pop .5s ease-out 3; }
+  .plabel.danger { background: #b45309; color: #fff; animation: pulse 0.7s ease-in-out infinite; }
+  .plabel.pause { background: #1f2937; color: #cbd5e1; }
+  .pitch.danger { animation: glow 0.7s ease-in-out infinite; }
+  .pitch.goalflash { animation: gflash 0.6s ease-in-out 4; }
+  .pitch.paused .pl { opacity: .55; } .pitch.paused .ball { opacity: .6; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  @keyframes pop { 0% { transform: scale(.8); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+  @keyframes glow { 0%,100% { box-shadow: 0 0 0 0 rgba(245,158,11,0); } 50% { box-shadow: 0 0 18px 4px rgba(245,158,11,.75); } }
+  @keyframes gflash { 0%,100% { box-shadow: 0 0 0 0 rgba(46,204,113,0); filter: none; } 50% { box-shadow: 0 0 26px 8px rgba(46,204,113,.9); filter: brightness(1.25); } }
   .anote { color: var(--muted); font-size: 11px; text-align: center; margin-bottom: 8px; }
   .cm { background: #0f1520; border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; font-size: 12.5px; }
   .cm b { display: block; margin-bottom: 4px; font-size: 13px; } .cm div { padding: 3px 0; color: #c9d1d9; } .cm .mn { color: var(--muted); }
@@ -232,6 +241,7 @@ const LANG_TEXT = {
     commentary: "Live commentary", animNote: "Real line-ups and players. The movement is built from live stats, events and commentary, not the real ball position.",
     ev: { shot: "Shot", onTarget: "Shot on target", save: "Save", goal: "GOAL!", corner: "Corner", offside: "Offside", foul: "Foul", yellow: "Yellow card", red: "Red card" },
     noLineups: "Line-ups aren't available yet for this match.",
+    danger: "Dangerous attack", cleared: "Cleared", pPre: "Not started yet", pHalf: "Half-time", pFull: "Full-time", pBreak: "Break", pStop: "Play stopped",
     stTap: "Tap for live stats and commentary", stLoading: "Loading stats…", stNone: "No stats yet for this match.",
     stats: { possession: "Possession", shots: "Shots", onTarget: "Shots on target", corners: "Corners", fouls: "Fouls",
       yellows: "Yellow cards", reds: "Red cards", offsides: "Offsides", saves: "Saves", passes: "Completed passes" },
@@ -283,6 +293,7 @@ const LANG_TEXT = {
     commentary: "Canlı anlatım", animNote: "Gerçek kadrolar ve oyuncular. Hareketler canlı istatistik, olay ve anlatımdan oluşturulur; topun gerçek konumu değildir.",
     ev: { shot: "Şut", onTarget: "İsabetli şut", save: "Kurtarış", goal: "GOOOL!", corner: "Korner", offside: "Ofsayt", foul: "Faul", yellow: "Sarı kart", red: "Kırmızı kart" },
     noLineups: "Bu maçın kadroları henüz yok.",
+    danger: "Tehlikeli atak", cleared: "Uzaklaştırdı", pPre: "Maç henüz başlamadı", pHalf: "Devre arası", pFull: "Maç sona erdi", pBreak: "Ara", pStop: "Oyun durdu",
     stTap: "Maç istatistikleri ve canlı anlatım için dokun", stLoading: "İstatistikler yükleniyor…", stNone: "Bu maç için henüz istatistik yok.",
     stats: { possession: "Topa sahip olma", shots: "Şut", onTarget: "İsabetli şut", corners: "Korner", fouls: "Faul",
       yellows: "Sarı kart", reds: "Kırmızı kart", offsides: "Ofsayt", saves: "Kurtarış", passes: "İsabetli pas" },
@@ -817,7 +828,7 @@ async function liveTick() {
         const st = (ev.status || c.status || {}).type || {};
         events.push({ id: ev.id, slug, date: new Date(ev.date), home: h.team.displayName, away: a.team.displayName,
           homeAlt: h.team.shortDisplayName, awayAlt: a.team.shortDisplayName,
-          hs: parseInt(h.score, 10), as: parseInt(a.score, 10), state: st.state, detail: st.shortDetail || st.detail || "" });
+          hs: parseInt(h.score, 10), as: parseInt(a.score, 10), state: st.state, name: st.name || "", detail: st.shortDetail || st.detail || "" });
       }
     } catch (e) {}
   }));
@@ -832,7 +843,7 @@ async function liveTick() {
       const sc = (h + a) / 2 >= 0.55 && Math.min(h, a) >= 0.3 ? (h + a) / 2 : close && Math.max(h, a) >= 0.95 ? 0.6 : 0;
       if (sc > bestScore) { bestScore = sc; best = ev; }
     }
-    if (best && bestScore >= 0.55) live[remKey(i)] = { id: best.id, slug: best.slug, hs: best.hs, as: best.as, state: best.state, detail: best.detail, at: Date.now() };
+    if (best && bestScore >= 0.55) live[remKey(i)] = { id: best.id, slug: best.slug, hs: best.hs, as: best.as, state: best.state, name: best.name, detail: best.detail, at: Date.now() };
   }
   liveBusy = false;
   render();
@@ -998,13 +1009,20 @@ function sideByTeam(a, team) {
 // turn one event into animation steps
 function queueEvent(a, ev) {
   const s = ev.side, o = 1 - s, goalX = s === 0 ? 99 : 1;
+  if (["shot", "onTarget", "goal", "corner"].includes(ev.type)) {
+    a.pressure = a.pressure || [0, 0]; a.pressure[s] += ev.type === "goal" ? 3 : ev.type === "onTarget" ? 2 : 1;
+  }
+  if (["shot", "onTarget", "goal"].includes(ev.type)) {
+    a.steps.push({ side: s, holder: pickPlayer(a, s, ["M", "AM"]), phase: 2, label: "" });
+    a.steps.push({ side: s, holder: pickPlayer(a, s, ["AM", "F"]), phase: 3, label: `⚠️ ${L().danger} · ${a.names[s]}`, danger: true });
+  }
   const who = i => a.teams[s][i] ? a.teams[s][i].name : "";
   let i = findPlayer(a, s, ev.who);
   const lbl = (t, n) => `${L().ev[t]}${n ? " · " + n : ""}`;
   if (ev.type === "goal") {
     if (i < 0) i = pickPlayer(a, s, ["F", "AM"]);
     a.steps.push({ side: s, holder: i, label: who(i) });
-    a.steps.push({ ball: [s === 0 ? 101 : -1, 48 + Math.random() * 4], label: lbl("goal", who(i)), goal: true, hold: 2 });
+    a.steps.push({ ball: [s === 0 ? 101 : -1, 48 + Math.random() * 4], phase: 3, label: lbl("goal", who(i)), goal: true, hold: 3 });
     a.steps.push({ side: o, holder: pickPlayer(a, o, ["M"]), label: "", center: true });
   } else if (ev.type === "shot" || ev.type === "onTarget") {
     if (i < 0) i = pickPlayer(a, s, ["F", "AM", "M"]);
@@ -1087,40 +1105,73 @@ function queueFromStats(k, stats, homeName, awayName, score, js, keyEvents) {
   const goals = evs.filter(e => e.type === "goal"), rest = evs.filter(e => e.type !== "goal").sort(() => Math.random() - .5);
   for (const e of [...rest, ...goals]) queueEvent(a, e);
 }
+function pauseInfo(k) {
+  const s = live[k]; if (!s) return null;
+  const n = s.name || "";
+  if (s.state === "pre") return L().pPre;
+  if (s.state === "post" || /FULL_TIME|FINAL|END_OF_REGULATION|^STATUS_FT/.test(n)) return L().pFull;
+  if (/HALFTIME/.test(n)) return L().pHalf;
+  if (/END_PERIOD|END_OF_EXTRATIME|SHOOTOUT/.test(n)) return L().pBreak;
+  if (/DELAY|SUSPEND|ABANDON|POSTPON|CANCEL/.test(n)) return L().pStop;
+  return null;
+}
+const PHASE_LINES = [["D", "DM", "G"], ["DM", "M"], ["AM", "M", "F"], ["F", "AM"]];
+function setLabel(a, text, kind) { a.label = text; a.kind = kind || ""; }
 function animStep() {
   for (const [k, a] of Object.entries(anim)) {
     if (!openStats.has(k) || !a.ready) continue;
-    if (a.wait > 0) { a.wait--; continue; }
+    const pause = pauseInfo(k);
+    if (pause) {                     // match not in play: line up, ball on the spot, nothing moves
+      a.paused = true; a.phase = 0; a.holder = -1; a.ball = [50, 50]; a.steps = []; setLabel(a, "⏸ " + pause, "pause");
+      drawPitch(k); continue;
+    }
+    if (a.paused) { a.paused = false; a.side = Math.random() < .5 ? 0 : 1; a.holder = pickPlayer(a, a.side, ["M"]); }
+    if (a.wait > 0) { a.wait--; drawPitch(k); continue; }
+    a.pressure = [Math.max(0, (a.pressure || [0, 0])[0] * 0.97), Math.max(0, (a.pressure || [0, 0])[1] * 0.97)];
     const st = a.steps.shift();
-    a.goal = false; a.card = null;
     if (st) {
       if (st.ball) { a.ball = st.ball; a.holder = -1; }
       if (st.side != null) { a.side = st.side; a.holder = st.holder; }
-      a.label = st.label || ""; a.goal = !!st.goal; a.card = st.card ? st : null;
-      if (st.center) a.ball = [50, 50];
+      if (st.phase != null) a.phase = st.phase;
+      if (st.center) { a.ball = [50, 50]; a.phase = 0; }
+      setLabel(a, st.label || "", st.goal ? "goal" : st.card ? (st.card === "yellow" ? "yc" : "rc") : st.danger ? "danger" : "");
+      if (st.goal && navigator.vibrate) { try { navigator.vibrate([120, 60, 220]); } catch (e) {} }
       a.wait = st.hold || 0;
+      drawPitch(k); continue;
+    }
+    // open play: build-up -> midfield -> final third -> dangerous attack
+    const share = (a.side === 0 ? a.poss : 100 - a.poss) / 100;
+    const loseP = [0.07, 0.11, 0.17, 0.34][a.phase || 0] * (1.4 - share * 0.8);
+    const r = Math.random();
+    if (a.phase === 3) {
+      // a dangerous attack that doesn't end in a recorded shot gets cleared or recycled
+      if (r < 0.65) { const o = 1 - a.side; a.side = o; a.phase = Math.random() < .25 ? 1 : 0;
+        a.holder = pickPlayer(a, o, ["D"]); setLabel(a, `${L().cleared} · ${a.teams[o][a.holder] ? a.teams[o][a.holder].name : ""}`); }
+      else { a.phase = 2; a.holder = pickPlayer(a, a.side, ["AM", "M"]); setLabel(a, holderText(a)); }
+      drawPitch(k); continue;
+    }
+    if (r < loseP) {
+      const o = 1 - a.side; a.side = o;
+      a.phase = Math.random() < .18 ? 1 : 0;           // sometimes a quick counter-attack
+      a.holder = pickPlayer(a, o, a.phase ? ["DM", "M"] : ["D", "DM"]);
+      setLabel(a, holderText(a));
     } else {
-      // keep possession or lose it, based on possession share; pass forward more often than back
-      const keepP = 0.78 + 0.18 * ((a.side === 0 ? a.poss : 100 - a.poss) - 50) / 50;
-      if (Math.random() > keepP) {
-        a.side = 1 - a.side; a.holder = pickPlayer(a, a.side, ["D", "DM", "M"]);
-      } else {
-        const t = a.teams[a.side], cur = t[a.holder] || t[0], dir = a.side === 0 ? 1 : -1;
-        const opts = t.map((p, i) => i).filter(i => i !== a.holder && t[i].line !== "G");
-        const w = opts.map(i => Math.max(0.2, 1 + dir * (t[i].bx - cur.bx) / 25 + (Math.random() - .5)));
-        let r = Math.random() * w.reduce((x, y) => x + y, 0), pick = opts[0];
-        for (let j = 0; j < opts.length; j++) { r -= w[j]; if (r <= 0) { pick = opts[j]; break; } }
-        a.holder = pick;
-      }
-      const h = a.teams[a.side][a.holder]; a.label = h ? `${h.name}${h.num ? " (" + h.num + ")" : ""}` : "";
+      const adv = [0.45, 0.38, 0.22 + Math.min(0.25, (a.pressure[a.side] || 0) * 0.08)][a.phase || 0];
+      if (Math.random() < adv) a.phase = (a.phase || 0) + 1;
+      else if (a.phase > 0 && Math.random() < 0.12) a.phase--;
+      a.holder = pickPlayer(a, a.side, PHASE_LINES[a.phase]);
+      if (a.phase === 3) setLabel(a, `⚠️ ${L().danger} · ${a.names[a.side]}`, "danger");
+      else setLabel(a, holderText(a));
     }
     drawPitch(k);
   }
 }
-setInterval(animStep, 1500);
+function holderText(a) { const h = a.teams[a.side] && a.teams[a.side][a.holder]; return h ? `${h.name}${h.num ? " (" + h.num + ")" : ""}` : ""; }
+setInterval(animStep, 1300);
 function playerXY(a, side, p) {
   // the team with the ball pushes up, the other team drops back
-  const push = side === a.side ? 10 : -3, dir = side === 0 ? 1 : -1;
+  const ph = a.paused ? -1 : (a.phase || 0), dir = side === 0 ? 1 : -1;
+  const push = ph < 0 ? 0 : side === a.side ? [3, 9, 15, 20][ph] + (ph === 3 && p.line === "F" ? 8 : 0) : [-1, -4, -8, -11][ph];
   const x = p.line === "G" ? p.bx : Math.max(3, Math.min(97, p.bx + push * dir));
   // nudge the two teams apart so opponents on the same spot don't hide each other
   const y = p.line === "G" ? p.by : Math.max(4, Math.min(96, p.by + (side === 0 ? -4.5 : 4.5)));
@@ -1140,8 +1191,11 @@ function drawPitch(k) {
   else [bx, by] = a.ball;
   const b = svg.querySelector(".ball"); b.setAttribute("cx", Math.max(0, Math.min(300, bx * 3))); b.setAttribute("cy", by * 1.9);
   const lb = svg.parentElement.querySelector(".plabel");
-  lb.textContent = a.label; lb.classList.toggle("show", !!a.label);
-  lb.classList.toggle("goal", a.goal); lb.classList.toggle("yc", !!a.card && a.card.card === "yellow"); lb.classList.toggle("rc", !!a.card && a.card.card === "red");
+  lb.textContent = a.label; lb.className = "plabel" + (a.label ? " show" : "") + (a.kind ? " " + a.kind : "");
+  svg.classList.toggle("danger", a.kind === "danger" && !a.paused);
+  svg.classList.toggle("goalflash", a.kind === "goal");
+  svg.classList.toggle("paused", !!a.paused);
+  svg.dataset.att = a.side;
 }
 function pitchSvg(k) {
   const a = animFor(k);
@@ -1235,7 +1289,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261221180655";
+const APP_VERSION = "20261221210303";
 async function checkVersion() {
   if (NATIVE) return;   // the store app updates through the store
   try {
