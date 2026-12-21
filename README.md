@@ -38,3 +38,5 @@ A GitHub Actions job (`.github/workflows/update-picks.yml`) runs `export_picks.p
 Downloaded CSVs are cached in `data/` (not committed).
 
 Bookmaker odds include a margin and are hard to beat: backtest and paper-trade before staking real money.
+
+After changing `docs/index.html`, run `./bump_version.sh` so phones reload to the new version automatically.

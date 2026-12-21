@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Platino Pick</title>
 <meta name="theme-color" content="#0d1117">
@@ -326,20 +327,30 @@ async function load() {
   }
   render();
 }
-document.getElementById("refresh").addEventListener("click", load);
+document.getElementById("refresh").addEventListener("click", () => { checkVersion(); load(); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
 load();
+// No offline copy: remove any old one, and reload when a newer app version is published.
 if ("serviceWorker" in navigator) {
-  // When a newer version of the app installs, reload once so it shows straight away.
-  let reloaded = false;
-  const hadController = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (hadController && !reloaded) { reloaded = true; location.reload(); }
-  });
-  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
-    .then(reg => { reg.update(); document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update(); }); })
-    .catch(() => {});
+  navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
+  if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
+const APP_VERSION = "20261221053648";
+async function checkVersion() {
+  try {
+    const v = (await (await fetch("version.txt?t=" + Date.now(), { cache: "no-store" })).text()).trim();
+    if (v && v !== APP_VERSION) {
+      const key = "reloaded-for";
+      let last = null; try { last = sessionStorage.getItem(key); } catch (e) {}
+      if (last !== v) {
+        try { sessionStorage.setItem(key, v); } catch (e) {}
+        location.replace(location.pathname + "?v=" + encodeURIComponent(v));
+      }
+    }
+  } catch (e) {}
+}
+checkVersion();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkVersion(); });
 </script>
 </body>
 </html>
