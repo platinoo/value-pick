@@ -75,6 +75,11 @@
   .ed.pos { background: var(--accent-dim); color: var(--accent); }
   .ed.neg { color: var(--muted); }
   .mk.head { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .4px; border-top: 0; padding-bottom: 2px; }
+  .opinion { display: flex; gap: 8px; flex-wrap: wrap; margin: 2px 0 8px; }
+  .op { flex: 1 1 140px; background: #1c2333; border: 1px solid #2d3a55; border-radius: 10px; padding: 7px 10px; }
+  .op span { display: block; color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .4px; }
+  .op b { font-size: 14.5px; }
+  .op small { color: var(--muted); font-size: 12.5px; margin-left: 4px; }
   .verdict { border-radius: 10px; padding: 9px 11px; margin: 2px 0 8px; font-size: 14px; }
   .verdict b { display: block; font-size: 15px; margin-bottom: 1px; }
   .verdict small { color: var(--muted); font-size: 12.5px; }
@@ -164,6 +169,27 @@ function verdict(m, minEdge) {
       `<small>${esc(best.bookmaker)} is ${sign(best.edge_pct)} over fair, below the ${minEdge}% line. Only worth it if the price gets better.</small></div>`;
   }
   return `<div class="verdict v-skip"><b>⛔ No bet</b><small>Every price is below fair. Closest: ${esc(best.bet)} at ${best.odds.toFixed(2)} (${sign(best.edge_pct)}). Skipping is the best option.</small></div>`;
+}
+function opinion(m) {
+  const get = n => m.markets.find(k => k.bet === n);
+  const h = get("Home win"), d = get("Draw"), a = get("Away win"), o = get("Over 2.5 goals");
+  const pct = k => 100 / k.fair_odds;
+  let res = "", goals = "";
+  if (h && d && a) {
+    const opts = [[esc(m.home) + " win", pct(h)], ["Draw", pct(d)], [esc(m.away) + " win", pct(a)]]
+      .sort((x, y) => y[1] - x[1]);
+    const [name, p] = opts[0], gap = p - opts[1][1];
+    const label = p >= 60 ? "Strong" : p >= 48 && gap >= 12 ? "Likely" : p >= 40 ? "Lean" : "Open game";
+    res = `<div class="op"><span>Result · ${label}</span><b>${p < 40 ? "No clear favourite" : name}</b>` +
+      `<small>${p < 40 ? opts.map(x => Math.round(x[1]) + "%").join(" / ") : Math.round(p) + "%"}</small></div>`;
+  }
+  if (o) {
+    const po = pct(o);
+    const pick = po >= 55 ? ["Over 2.5 goals", po] : po <= 45 ? ["Under 2.5 goals", 100 - po] : null;
+    goals = `<div class="op"><span>Goals${pick ? (pick[1] >= 62 ? " · Strong" : " · Lean") : " · 50/50"}</span>` +
+      `<b>${pick ? pick[0] : "Could go either way"}</b><small>${pick ? Math.round(pick[1]) + "%" : Math.round(po) + "% over"}</small></div>`;
+  }
+  return res || goals ? `<div class="opinion">${res}${goals}</div>` : "";
 }
 function probBars(m) {
   const get = n => m.markets.find(k => k.bet === n);
@@ -292,7 +318,7 @@ function render() {
       if (!m.markets.length) {
         html += `<div class="nodata">Not enough betting on Betfair yet to get a fair price. It'll be analysed nearer kick-off.</div>`;
       } else {
-        html += verdict(m, data.min_edge_pct) + probBars(m) +
+        html += opinion(m) + verdict(m, data.min_edge_pct) + probBars(m) +
           `<details class="mkts"><summary><span class="arr">›</span> All prices for this match</summary>`;
         html += `<div class="mk head"><span>Bet</span><span>Fair</span><span>Best</span><span style="text-align:right">Edge</span></div>`;
         for (const k of m.markets) {
@@ -335,7 +361,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261221053648";
+const APP_VERSION = "20261221053841";
 async function checkVersion() {
   try {
     const v = (await (await fetch("version.txt?t=" + Date.now(), { cache: "no-store" })).text()).trim();
