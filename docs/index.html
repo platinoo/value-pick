@@ -104,6 +104,13 @@
   .status { display: inline-block; border-radius: 8px; padding: 3px 9px; font-size: 12.5px; font-weight: 700; }
   .st-open { background: #1c2b44; color: #79c0ff; } .st-won { background: var(--accent-dim); color: var(--accent); }
   .st-lost { background: #3b1d1d; color: #ff7b72; } .st-building { background: #33290f; color: var(--warn); }
+  .cpick { display: flex; gap: 6px; margin-top: 14px; }
+  .cbtn { flex: 1; background: var(--card); border: 1px solid var(--line); color: var(--muted); border-radius: 12px;
+    padding: 8px 4px; font-size: 13.5px; font-weight: 700; }
+  .cbtn small { display: block; font-weight: 500; font-size: 12px; margin-top: 2px; }
+  .cbtn.on { border-color: var(--accent); color: var(--text); background: var(--accent-dim); }
+  .cname { font-weight: 700; font-size: 16px; margin-top: 4px; }
+  .cname small { display: block; color: var(--muted); font-weight: 400; font-size: 12.5px; }
   .leg { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 11px 14px; margin-bottom: 9px;
     display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: center; }
   .leg .ic { font-size: 18px; text-align: center; }
@@ -158,7 +165,7 @@
 <script>
 const LANG_TEXT = {
   en: {
-    refresh: "Refresh", loading: "Loading…", matches: "Matches", acca: "🎟️ Weekly Acca", all: "All",
+    refresh: "Refresh", loading: "Loading…", matches: "Matches", acca: "🎟️ Weekly Coupons", all: "All",
     updated: a => `Updated ${a}`, stale: "may be out of date", upcoming: n => `${n} upcoming matches`,
     justNow: "just now", minAgo: n => `${n} min ago`, hrAgo: n => n === 1 ? "1 hour ago" : `${n} hours ago`, dayAgo: n => `${n} days ago`,
     today: "Today", tomorrow: "Tomorrow", yesterday: "Yesterday", locale: "en-GB", tz: "Europe/London",
@@ -188,14 +195,16 @@ const LANG_TEXT = {
     offline: "Offline", offlineWhy: "Couldn't reach the server. Tap Refresh when you're online.", cantLoad: "Couldn't load picks",
     note: `<b>Check the price before betting.</b> Odds are from when the data was collected and may have moved. "Fair" is the sharp bookmaker's price with its margin removed; "Best" is the highest price among normal bookmakers; edge is how much better Best is than Fair, and green means it passes the value line. "Prediction" is the most likely outcome from the odds (xG = expected goals); it isn't a reason to bet on its own, because the likeliest result often has odds that are too short. Both teams to score and the likely score are worked out from the expected goals. Times are UK time.`,
     noAcca: "No acca yet this week", noAccaWhy: "There aren't enough matches with reliable odds yet. It'll be built at the next update.",
-    stPlay: "In play", stNot: "Not started yet", stWon: "Won 🎉", stLost: "Lost", stBuild: n => `Building · ${n} of 6 legs`,
-    accaTitle: (a, b) => `Weekly Acca · ${a} – ${b}`, bookmaker: "Bookmaker", perLeg: "best price per leg",
-    returns: "£10 returns", allWin: n => `Chance all ${n} win`, oneIn: n => `about 1 in ${n}`, vsFair: "Price vs fair",
+    stPlay: "In play", stNot: "Not started yet", stWon: "Won 🎉", stLost: "Lost", stBuild: (n, t) => `Building · ${n} of ${t}`,
+    cNames: { safe: "Safe 6", big: "Big 12", over: "Over 2.5" },
+    cDesc: { safe: "6 matches, each 55%+ likely", big: "12 matches for big odds, each 57%+ likely", over: "5 matches, over 2.5 goals only" },
+    accaTitle: (a, b) => `Weekly coupons · ${a} – ${b}`, bookmaker: "Bookmaker", perLeg: "best price per leg",
+    returns: "£10 returns", allWin: n => `Chance all ${n} win`, buildingWhy: "Not enough matches with reliable odds yet. More come in as kick-off gets closer and when the weekend odds arrive (usually by Friday), and the coupon fills itself.", oneIn: n => `about 1 in ${n}`, vsFair: "Price vs fair",
     chance: "chance", ft: "FT",
-    accaNote: `<b>How it's picked.</b> One bet per match from Monday to Sunday: the result or over/under 2.5 with at least a 55% chance, odds between 1.25 and 3.00, and a price as close to fair as possible. The six legs are fixed for the week, and the bookmaker is the one paying most for all six together. <b>Accas lose more over time than single bets</b>, because each leg's bookmaker margin multiplies: "Price vs fair" shows how far below the fair price the whole acca is. Only stake what you're happy to lose.`,
+    accaNote: `<b>How they're picked.</b> One bet per match from Monday to Sunday, priced as close to fair as possible, all at the one bookmaker paying most for the whole coupon. Once a coupon is full it stays the same all week. <b>No coupon is guaranteed</b>: the more matches, the lower the chance (a 12-match coupon usually comes in only about 1–2 times in 100). <b>Accas lose more over time than single bets</b>, because each leg's bookmaker margin multiplies: "Price vs fair" shows how far below the fair price the whole acca is. Only stake what you're happy to lose.`,
   },
   tr: {
-    refresh: "Yenile", loading: "Yükleniyor…", matches: "Maçlar", acca: "🎟️ Haftalık Kupon", all: "Tümü",
+    refresh: "Yenile", loading: "Yükleniyor…", matches: "Maçlar", acca: "🎟️ Haftalık Kuponlar", all: "Tümü",
     updated: a => `${a} güncellendi`, stale: "güncel olmayabilir", upcoming: n => `${n} yaklaşan maç`,
     justNow: "az önce", minAgo: n => `${n} dk önce`, hrAgo: n => `${n} saat önce`, dayAgo: n => `${n} gün önce`,
     today: "Bugün", tomorrow: "Yarın", yesterday: "Dün", locale: "tr-TR", tz: "Europe/Istanbul",
@@ -227,11 +236,13 @@ const LANG_TEXT = {
     offline: "Bağlantı yok", offlineWhy: "Sunucuya ulaşılamadı. İnternete bağlanınca Yenile'ye dokun.", cantLoad: "Tahminler yüklenemedi",
     note: `<b>Bahis yapmadan önce oranı kontrol et.</b> Oranlar verinin toplandığı andandır ve değişmiş olabilir. "Adil" oran, keskin bahis şirketinin (Betfair) marjı çıkarılmış oranıdır; "En iyi", normal bahis şirketleri arasındaki en yüksek orandır; avantaj, en iyi oranın adil orandan ne kadar yüksek olduğudur, yeşil ise değer çizgisini geçtiğini gösterir. "Tahmin" oranlara göre en olası sonuçtur (xG = beklenen gol); tek başına bahis sebebi değildir, çünkü en olası sonucun oranı çoğu zaman çok düşüktür. Karşılıklı gol ve olası skor, beklenen gollerden hesaplanır. Saatler Türkiye saatidir.`,
     noAcca: "Bu hafta henüz kupon yok", noAccaWhy: "Güvenilir oranı olan yeterli maç henüz yok. Bir sonraki güncellemede hazırlanacak.",
-    stPlay: "Oynanıyor", stNot: "Henüz başlamadı", stWon: "Kazandı 🎉", stLost: "Kaybetti", stBuild: n => `Hazırlanıyor · ${n}/6 maç`,
-    accaTitle: (a, b) => `Haftalık Kupon · ${a} – ${b}`, bookmaker: "Bahis şirketi", perLeg: "her maç için en iyi oran",
-    returns: "£10 yatırırsan", allWin: n => `Hepsinin tutma ihtimali`, oneIn: n => `${n}'de 1`, vsFair: "Adil orana göre",
+    stPlay: "Oynanıyor", stNot: "Henüz başlamadı", stWon: "Kazandı 🎉", stLost: "Kaybetti", stBuild: (n, t) => `Hazırlanıyor · ${n}/${t} maç`,
+    cNames: { safe: "Güvenli 6'lı", big: "Büyük 12'li", over: "Üst Kuponu" },
+    cDesc: { safe: "6 maç, her biri en az %55 ihtimalli", big: "Yüksek oran için 12 maç, her biri en az %57 ihtimalli", over: "5 maç, sadece 2.5 Üst" },
+    accaTitle: (a, b) => `Haftalık kuponlar · ${a} – ${b}`, bookmaker: "Bahis şirketi", perLeg: "her maç için en iyi oran",
+    returns: "£10 yatırırsan", allWin: n => `Hepsinin tutma ihtimali`, buildingWhy: "Güvenilir oranı olan yeterli maç henüz yok. Maç saatleri yaklaştıkça ve hafta sonu oranları gelince (genelde cumaya kadar) kupon kendiliğinden dolacak.", oneIn: n => `${n}'de 1`, vsFair: "Adil orana göre",
     chance: "ihtimal", ft: "MS",
-    accaNote: `<b>Nasıl seçiliyor?</b> Pazartesiden pazara her maçtan bir bahis: en az %55 ihtimalli maç sonucu veya 2.5 alt/üst, oran 1.25 ile 3.00 arası ve adil orana olabildiğince yakın. Altı maç hafta boyunca sabit kalır; bahis şirketi, altısına birlikte en yüksek oranı veren şirkettir. <b>Kombine kuponlar uzun vadede tekli bahislerden daha çok kaybettirir</b>, çünkü her maçtaki bahis şirketi marjı çarpılarak büyür: "Adil orana göre" satırı tüm kuponun adil oranın ne kadar altında olduğunu gösterir. Sadece kaybetmeyi göze alabileceğin parayla oyna.`,
+    accaNote: `<b>Nasıl seçiliyor?</b> Pazartesiden pazara her maçtan bir bahis, adil orana olabildiğince yakın; tüm kupon için en yüksek oranı veren tek bir bahis şirketinden. Kupon dolunca hafta boyunca sabit kalır. <b>Hiçbir kupon garanti değildir</b>: maç sayısı arttıkça ihtimal düşer (12'li bir kupon genelde 100'de sadece 1-2 kez tutar). <b>Kombine kuponlar uzun vadede tekli bahislerden daha çok kaybettirir</b>, çünkü her maçtaki bahis şirketi marjı çarpılarak büyür: "Adil orana göre" satırı tüm kuponun adil oranın ne kadar altında olduğunu gösterir. Sadece kaybetmeyi göze alabileceğin parayla oyna.`,
   },
 };
 let lang = "en";
@@ -423,28 +434,45 @@ document.querySelector(".tabs").addEventListener("click", e => {
   view = b.dataset.v; try { localStorage.setItem("view", view); } catch (e) {}
   render(); window.scrollTo(0, 0);
 });
+let coupon = "safe";
+try { coupon = localStorage.getItem("coupon") || "safe"; } catch (e) {}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".cbtn"); if (!b) return;
+  coupon = b.dataset.c; try { localStorage.setItem("coupon", coupon); } catch (e) {}
+  render();
+});
 function renderAcca() {
-  const a = data.acca;
-  if (!a || a.error || !a.legs || !a.legs.length) {
-    return `<div class="empty"><b>${L().noAcca}</b>${L().noAccaWhy}</div>`;
-  }
-  const d1 = shortDate(a.week_start), d2 = shortDate(a.week_end);
+  const A = data.acca;
+  const coupons = A && A.coupons ? A.coupons : (A && A.legs ? [Object.assign({ id: "safe" }, A)] : []);
+  if (!coupons.length) return `<div class="empty"><b>${L().noAcca}</b>${L().noAccaWhy}</div>`;
+  if (!coupons.find(c => c.id === coupon)) coupon = coupons[0].id;
+  const want = { safe: 6, big: 12, over: 5 };
+  let h = `<div class="cpick">` + coupons.map(c =>
+    `<button class="cbtn ${c.id === coupon ? "on" : ""}" data-c="${esc(c.id)}">${esc(L().cNames[c.id] || c.id)}` +
+    `<small>${c.legs.length && c.status !== "building" ? Number(c.total_odds).toFixed(2) : c.legs.length + "/" + (want[c.id] || "")}</small></button>`).join("") + `</div>`;
+  const a = coupons.find(c => c.id === coupon);
+  const n = want[a.id] || a.legs.length;
+  if (!a.legs.length) return h + `<div class="empty"><b>${L().stBuild(0, n)}</b>${L().buildingWhy}</div><div class="note">${L().accaNote}</div>`;
+  const d1 = shortDate(A.week_start || a.week_start), d2 = shortDate(A.week_end || a.week_end);
   const anyStarted = a.legs.some(l => started(l));
   const stLabel = { open: anyStarted ? L().stPlay : L().stNot, won: L().stWon, lost: L().stLost,
-    building: L().stBuild(a.legs.length) }[a.status] || a.status;
+    building: L().stBuild(a.legs.length, n) }[a.status] || a.status;
   const book = a.bookmaker || L().perLeg;
   const ret = (10 * a.total_odds).toFixed(2);
-  let h = `<div class="acca-head"><div class="wk">${esc(L().accaTitle(d1, d2))}</div>
-    <div class="big"><b>${a.total_odds.toFixed(2)}</b><span class="status st-${esc(a.status)}">${esc(stLabel)}</span></div>
+  const ch = a.chance_pct >= 1 ? pct(Number(a.chance_pct).toFixed(1)) : pct(Number(a.chance_pct).toFixed(2));
+  h += `<div class="acca-head"><div class="wk">${esc(L().accaTitle(d1, d2))}</div>
+    <div class="cname">${esc(L().cNames[a.id] || "")} <small>${esc(L().cDesc[a.id] || "")}</small></div>
+    <div class="big"><b>${Number(a.total_odds).toFixed(2)}</b><span class="status st-${esc(a.status)}">${esc(stLabel)}</span></div>
     <div class="stat"><span>${L().bookmaker}</span><span>${esc(book)}</span></div>
     <div class="stat"><span>${L().returns}</span><span>£${ret}</span></div>
-    <div class="stat"><span>${esc(L().allWin(a.legs.length))}</span><span>${pct(a.chance_pct)} (${esc(L().oneIn(Math.max(1, Math.round(100 / a.chance_pct))))})</span></div>
+    <div class="stat"><span>${esc(L().allWin(a.legs.length))}</span><span>${ch} (${esc(L().oneIn(Math.max(1, Math.round(100 / a.chance_pct))))})</span></div>
     <div class="stat"><span>${L().vsFair}</span><span>${a.edge_pct > 0 ? "+" : ""}${a.edge_pct}%</span></div>
     ${a.bookmaker && BOOK_LINKS[a.bookmaker] ? `<a class="go" href="${BOOK_LINKS[a.bookmaker]}" target="_blank" rel="noopener">${esc(L().open(a.bookmaker))}</a>` : ""}
   </div>`;
+  if (a.status === "building") h += `<div class="nodata" style="margin:-4px 4px 10px">${L().buildingWhy}</div>`;
   for (const l of a.legs) {
     const icon = l.result === "won" ? "✅" : l.result === "lost" ? "❌" : started(l) ? "⏱️" : "⏳";
-    const price = a.bookmaker ? l.prices[a.bookmaker] : l.best_odds;
+    const price = a.bookmaker && l.prices[a.bookmaker] ? l.prices[a.bookmaker] : l.best_odds;
     h += `<div class="leg ${l.result || ""}"><div class="ic">${icon}</div>
       <div><div class="meta"><span>${esc(dispDate(l))} · ${esc(dispTime(l))} · ${esc(leagueName(l.league))}</span></div>
       <div class="m">${esc(l.home)} v ${esc(l.away)}</div>
@@ -567,7 +595,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261221092128";
+const APP_VERSION = "20261221092611";
 async function checkVersion() {
   try {
     const v = (await (await fetch("version.txt?t=" + Date.now(), { cache: "no-store" })).text()).trim();
