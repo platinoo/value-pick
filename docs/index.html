@@ -161,7 +161,7 @@ const LANG_TEXT = {
     refresh: "Refresh", loading: "Loading…", matches: "Matches", acca: "🎟️ Weekly Acca", all: "All",
     updated: a => `Updated ${a}`, stale: "may be out of date", upcoming: n => `${n} upcoming matches`,
     justNow: "just now", minAgo: n => `${n} min ago`, hrAgo: n => n === 1 ? "1 hour ago" : `${n} hours ago`, dayAgo: n => `${n} days ago`,
-    today: "Today", tomorrow: "Tomorrow", yesterday: "Yesterday", locale: "en-GB",
+    today: "Today", tomorrow: "Tomorrow", yesterday: "Yesterday", locale: "en-GB", tz: "Europe/London",
     bet: { "Home win": "Home win", "Draw": "Draw", "Away win": "Away win", "Over 2.5 goals": "Over 2.5 goals", "Under 2.5 goals": "Under 2.5 goals" },
     leagues: {},
     teamWins: t => `${t} win`, draw: "Draw", over: "Over 2.5 goals", under: "Under 2.5 goals", yes: "Yes", no: "No",
@@ -198,7 +198,7 @@ const LANG_TEXT = {
     refresh: "Yenile", loading: "Yükleniyor…", matches: "Maçlar", acca: "🎟️ Haftalık Kupon", all: "Tümü",
     updated: a => `${a} güncellendi`, stale: "güncel olmayabilir", upcoming: n => `${n} yaklaşan maç`,
     justNow: "az önce", minAgo: n => `${n} dk önce`, hrAgo: n => `${n} saat önce`, dayAgo: n => `${n} gün önce`,
-    today: "Bugün", tomorrow: "Yarın", yesterday: "Dün", locale: "tr-TR",
+    today: "Bugün", tomorrow: "Yarın", yesterday: "Dün", locale: "tr-TR", tz: "Europe/Istanbul",
     bet: { "Home win": "MS 1", "Draw": "MS X", "Away win": "MS 2", "Over 2.5 goals": "2.5 Üst", "Under 2.5 goals": "2.5 Alt" },
     leagues: { "Premier League": "İngiltere Premier Lig", "Championship": "İngiltere Championship", "La Liga": "İspanya La Liga",
       "Serie A": "İtalya Serie A", "Bundesliga": "Almanya Bundesliga", "Ligue 1": "Fransa Ligue 1", "Eredivisie": "Hollanda Eredivisie",
@@ -225,7 +225,7 @@ const LANG_TEXT = {
     chancesPrices: "İhtimaller ve tüm oranlar", hBet: "Bahis", hFair: "Adil", hBest: "En iyi", hEdge: "Avantaj",
     noOdds: "Oranlar alınamadı", noOddsWhy: "Fikstür dosyası indirilemedi. Bir sonraki güncellemede tekrar denenecek.",
     offline: "Bağlantı yok", offlineWhy: "Sunucuya ulaşılamadı. İnternete bağlanınca Yenile'ye dokun.", cantLoad: "Tahminler yüklenemedi",
-    note: `<b>Bahis yapmadan önce oranı kontrol et.</b> Oranlar verinin toplandığı andandır ve değişmiş olabilir. "Adil" oran, keskin bahis şirketinin (Betfair) marjı çıkarılmış oranıdır; "En iyi", normal bahis şirketleri arasındaki en yüksek orandır; avantaj, en iyi oranın adil orandan ne kadar yüksek olduğudur, yeşil ise değer çizgisini geçtiğini gösterir. "Tahmin" oranlara göre en olası sonuçtur (xG = beklenen gol); tek başına bahis sebebi değildir, çünkü en olası sonucun oranı çoğu zaman çok düşüktür. Karşılıklı gol ve olası skor, beklenen gollerden hesaplanır. Saatler İngiltere saatidir (Türkiye saati için +3 saat ekle).`,
+    note: `<b>Bahis yapmadan önce oranı kontrol et.</b> Oranlar verinin toplandığı andandır ve değişmiş olabilir. "Adil" oran, keskin bahis şirketinin (Betfair) marjı çıkarılmış oranıdır; "En iyi", normal bahis şirketleri arasındaki en yüksek orandır; avantaj, en iyi oranın adil orandan ne kadar yüksek olduğudur, yeşil ise değer çizgisini geçtiğini gösterir. "Tahmin" oranlara göre en olası sonuçtur (xG = beklenen gol); tek başına bahis sebebi değildir, çünkü en olası sonucun oranı çoğu zaman çok düşüktür. Karşılıklı gol ve olası skor, beklenen gollerden hesaplanır. Saatler Türkiye saatidir.`,
     noAcca: "Bu hafta henüz kupon yok", noAccaWhy: "Güvenilir oranı olan yeterli maç henüz yok. Bir sonraki güncellemede hazırlanacak.",
     stPlay: "Oynanıyor", stNot: "Henüz başlamadı", stWon: "Kazandı 🎉", stLost: "Kaybetti", stBuild: n => `Hazırlanıyor · ${n}/6 maç`,
     accaTitle: (a, b) => `Haftalık Kupon · ${a} – ${b}`, bookmaker: "Bahis şirketi", perLeg: "her maç için en iyi oran",
@@ -363,13 +363,19 @@ function kickoff(item) {
   return new Date(guess.getTime() - ukOffsetMinutes(guess) * 60000);
 }
 function started(item) { return kickoff(item) <= new Date(); }
+function partsIn(d, opts) {
+  return new Intl.DateTimeFormat(L().locale, Object.assign({ timeZone: L().tz }, opts)).format(d);
+}
+function isoIn(d) {   // YYYY-MM-DD of a moment in the display time zone
+  return new Intl.DateTimeFormat("en-CA", { timeZone: L().tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+}
+function dispDay(item) { return item.time ? isoIn(kickoff(item)) : item.date; }
+function dispTime(item) { return item.time ? partsIn(kickoff(item), { hour: "2-digit", minute: "2-digit", hour12: false }) : ""; }
+function dispDate(item) { return shortDate(dispDay(item)); }
 function shortDate(iso) {
   return new Date(iso + "T12:00:00").toLocaleDateString(L().locale, { weekday: "short", day: "numeric", month: "short" });
 }
-function todayISO() {
-  const d = new Date();
-  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-}
+function todayISO() { return isoIn(new Date()); }
 function dayLabel(iso) {
   const t = todayISO();
   const diff = Math.round((new Date(iso) - new Date(t)) / 86400000);
@@ -440,7 +446,7 @@ function renderAcca() {
     const icon = l.result === "won" ? "✅" : l.result === "lost" ? "❌" : started(l) ? "⏱️" : "⏳";
     const price = a.bookmaker ? l.prices[a.bookmaker] : l.best_odds;
     h += `<div class="leg ${l.result || ""}"><div class="ic">${icon}</div>
-      <div><div class="meta"><span>${esc(shortDate(l.date))} · ${esc(l.time)} · ${esc(leagueName(l.league))}</span></div>
+      <div><div class="meta"><span>${esc(dispDate(l))} · ${esc(dispTime(l))} · ${esc(leagueName(l.league))}</span></div>
       <div class="m">${esc(l.home)} v ${esc(l.away)}</div>
       <div class="b">${esc(betName(l.bet))}${l.score ? ` <span style="color:var(--muted);font-weight:400">· ${L().ft} ${esc(l.score)}</span>` : ""}</div></div>
       <div class="o"><b>${Number(price).toFixed(2)}</b><small>${pct(Math.round(l.chance))} ${L().chance}</small></div></div>`;
@@ -482,9 +488,9 @@ function render() {
     } else {
       let day = null;
       for (const p of picks) {
-        if (p.date !== day) { day = p.date; html += `<div class="day">${esc(dayLabel(day))}</div>`; }
+        if (dispDay(p) !== day) { day = dispDay(p); html += `<div class="day">${esc(dayLabel(day))}</div>`; }
         html += `<div class="card">
-          <div class="meta"><span>${esc(shortDate(p.date))}${p.time ? " · " + esc(p.time) : ""} · ${esc(leagueName(p.league))}</span><span>${L().vs ? L().vs + " " : ""}${esc(String(p.vs).replace(" Exchange", ""))}</span></div>
+          <div class="meta"><span>${esc(dispDate(p))}${p.time ? " · " + esc(dispTime(p)) : ""} · ${esc(leagueName(p.league))}</span><span>${L().vs ? L().vs + " " : ""}${esc(String(p.vs).replace(" Exchange", ""))}</span></div>
           <div class="match">${esc(p.home)} v ${esc(p.away)}</div>
           <div class="row">
             <div class="bet">${esc(betName(p.bet))}<small>${esc(L().atBook(p.bookmaker, p.fair_odds.toFixed(2)))}</small></div>
@@ -500,9 +506,9 @@ function render() {
     }
     let day = null;
     for (const m of matches) {
-      if (m.date !== day) { day = m.date; html += `<div class="day">${esc(dayLabel(day))}</div>`; }
+      if (dispDay(m) !== day) { day = dispDay(m); html += `<div class="day">${esc(dayLabel(day))}</div>`; }
       html += `<div class="mcard">
-        <div class="meta"><span>${esc(shortDate(m.date))}${m.time ? " · " + esc(m.time) : ""} · ${esc(leagueName(m.league))}</span><span>${m.vs ? (L().vs ? L().vs + " " : "") + esc(String(m.vs).replace(" Exchange", "")) : ""}</span></div>
+        <div class="meta"><span>${esc(dispDate(m))}${m.time ? " · " + esc(dispTime(m)) : ""} · ${esc(leagueName(m.league))}</span><span>${m.vs ? (L().vs ? L().vs + " " : "") + esc(String(m.vs).replace(" Exchange", "")) : ""}</span></div>
         <div class="match">${esc(m.home)} v ${esc(m.away)}</div>`;
       if (!m.markets.length) {
         html += prediction(m) + `<div class="nodata">${L().noData}</div>`;
@@ -546,14 +552,22 @@ document.getElementById("lang").addEventListener("click", () => {
   try { localStorage.setItem("lang", lang); } catch (e) {}
   render();
 });
-document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+// Refresh automatically: when the app opens, when you come back to it, and every 5 minutes while it's open.
+let lastLoad = 0;
+function autoLoad() { if (!document.hidden && Date.now() - lastLoad > 15000) { lastLoad = Date.now(); load(); } }
+document.addEventListener("visibilitychange", autoLoad);
+window.addEventListener("focus", autoLoad);
+window.addEventListener("pageshow", e => { if (e.persisted) { lastLoad = 0; autoLoad(); checkVersion(); } });
+setInterval(() => { if (!document.hidden) { lastLoad = Date.now(); load(); } }, 5 * 60 * 1000);
+setInterval(() => { if (!document.hidden && data) render(); }, 60 * 1000);
+lastLoad = Date.now();
 load();
 // No offline copy: remove any old one, and reload when a newer app version is published.
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261221072348";
+const APP_VERSION = "20261221092128";
 async function checkVersion() {
   try {
     const v = (await (await fetch("version.txt?t=" + Date.now(), { cache: "no-store" })).text()).trim();
