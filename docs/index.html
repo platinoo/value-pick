@@ -29,6 +29,7 @@
   h1 span { color: var(--accent); }
   #refresh { background: var(--card); color: var(--text); border: 1px solid var(--line);
     border-radius: 20px; padding: 7px 14px; font-size: 14px; }
+  .lbtn { background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 20px; padding: 7px 11px; font-size: 13px; font-weight: 700; }
   #refresh:active { transform: scale(.96); }
   #updated { color: var(--muted); font-size: 13px; margin-top: 4px; }
   .chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 2px; scrollbar-width: none; }
@@ -146,7 +147,7 @@
 <header>
   <div class="top">
     <h1>Platino<span>Pick</span></h1>
-    <button id="refresh">Refresh</button>
+    <div style="display:flex;gap:6px"><button id="lang" class="lbtn">TR</button><button id="refresh">Refresh</button></div>
   </div>
   <div id="updated">Loading…</div>
   <div class="tabs"><button class="tab" data-v="matches">Matches</button><button class="tab" data-v="acca">🎟️ Weekly Acca</button></div>
@@ -155,6 +156,93 @@
 <main id="list"></main>
 
 <script>
+const LANG_TEXT = {
+  en: {
+    refresh: "Refresh", loading: "Loading…", matches: "Matches", acca: "🎟️ Weekly Acca", all: "All",
+    updated: a => `Updated ${a}`, stale: "may be out of date", upcoming: n => `${n} upcoming matches`,
+    justNow: "just now", minAgo: n => `${n} min ago`, hrAgo: n => n === 1 ? "1 hour ago" : `${n} hours ago`, dayAgo: n => `${n} days ago`,
+    today: "Today", tomorrow: "Tomorrow", yesterday: "Yesterday", locale: "en-GB",
+    bet: { "Home win": "Home win", "Draw": "Draw", "Away win": "Away win", "Over 2.5 goals": "Over 2.5 goals", "Under 2.5 goals": "Under 2.5 goals" },
+    leagues: {},
+    teamWins: t => `${t} win`, draw: "Draw", over: "Over 2.5 goals", under: "Under 2.5 goals", yes: "Yes", no: "No",
+    open: b => `Open ${b} ↗`,
+    vBet: (bet, o) => `✅ Bet: ${bet} at ${o}`,
+    vBetWhy: (b, f, p, e) => `${b} pays more than it's worth (fair ${f}, ${p}% chance) · edge ${e}`,
+    vLong: (bet, o) => `🟡 Long shot: ${bet} at ${o}`,
+    vLongWhy: (b, e) => `${b} is ${e} over fair, but odds above 8.0 are left out of the value rule because they lose too often to rely on.`,
+    vBorder: (bet, o) => `🟡 Borderline: ${bet} at ${o}`,
+    vBorderWhy: (b, e, m) => `${b} is ${e} over fair, below the ${m}% line. Only worth it if the price gets better.`,
+    vNo: "⛔ No bet",
+    vNoWhy: (bet, o, e) => `Every price is below fair. Closest: ${bet} at ${o} (${e}). Skipping is the best option.`,
+    strong: "Strong", lean: "Lean", even: "50/50", openGame: "Open",
+    result: "Result", goals: "Goals", btts: "Both teams score", bttsLong: a => `Both teams to score: ${a}`,
+    noFav: "No clear favourite", prediction: "Prediction", noCall: "No strong call", tight: "tight game", likely: "Likely score",
+    valueBets: "Value bets", edgeLine: m => `edge ${m}% or more`, noneNow: "None right now",
+    noneWhy: (m, lg) => `No bookmaker is beating the fair price by ${m}% or more${lg ? " in " + lg : ""}.`,
+    atBook: (b, f) => `at ${b} · fair ${f}`, vs: "vs",
+    everyMatch: "Every match: prediction and value", noUpcoming: "No upcoming matches",
+    noUpcomingWhy: lg => `football-data.co.uk hasn't posted odds for ${lg ? lg + "'s next games" : "upcoming games"} yet. Weekend games usually appear by Friday, midweek ones by Tuesday.`,
+    noData: "Not enough betting on Betfair yet to get a fair price. It'll be analysed nearer kick-off.",
+    chancesPrices: "Chances and all prices", hBet: "Bet", hFair: "Fair", hBest: "Best", hEdge: "Edge",
+    noOdds: "Couldn't get the odds", noOddsWhy: "The fixtures file couldn't be downloaded. It will try again at the next update.",
+    offline: "Offline", offlineWhy: "Couldn't reach the server. Tap Refresh when you're online.", cantLoad: "Couldn't load picks",
+    note: `<b>Check the price before betting.</b> Odds are from when the data was collected and may have moved. "Fair" is the sharp bookmaker's price with its margin removed; "Best" is the highest price among normal bookmakers; edge is how much better Best is than Fair, and green means it passes the value line. "Prediction" is the most likely outcome from the odds (xG = expected goals); it isn't a reason to bet on its own, because the likeliest result often has odds that are too short. Both teams to score and the likely score are worked out from the expected goals. Times are UK time.`,
+    noAcca: "No acca yet this week", noAccaWhy: "There aren't enough matches with reliable odds yet. It'll be built at the next update.",
+    stPlay: "In play", stNot: "Not started yet", stWon: "Won 🎉", stLost: "Lost", stBuild: n => `Building · ${n} of 6 legs`,
+    accaTitle: (a, b) => `Weekly Acca · ${a} – ${b}`, bookmaker: "Bookmaker", perLeg: "best price per leg",
+    returns: "£10 returns", allWin: n => `Chance all ${n} win`, oneIn: n => `about 1 in ${n}`, vsFair: "Price vs fair",
+    chance: "chance", ft: "FT",
+    accaNote: `<b>How it's picked.</b> One bet per match from Monday to Sunday: the result or over/under 2.5 with at least a 55% chance, odds between 1.25 and 3.00, and a price as close to fair as possible. The six legs are fixed for the week, and the bookmaker is the one paying most for all six together. <b>Accas lose more over time than single bets</b>, because each leg's bookmaker margin multiplies: "Price vs fair" shows how far below the fair price the whole acca is. Only stake what you're happy to lose.`,
+  },
+  tr: {
+    refresh: "Yenile", loading: "Yükleniyor…", matches: "Maçlar", acca: "🎟️ Haftalık Kupon", all: "Tümü",
+    updated: a => `${a} güncellendi`, stale: "güncel olmayabilir", upcoming: n => `${n} yaklaşan maç`,
+    justNow: "az önce", minAgo: n => `${n} dk önce`, hrAgo: n => `${n} saat önce`, dayAgo: n => `${n} gün önce`,
+    today: "Bugün", tomorrow: "Yarın", yesterday: "Dün", locale: "tr-TR",
+    bet: { "Home win": "MS 1", "Draw": "MS X", "Away win": "MS 2", "Over 2.5 goals": "2.5 Üst", "Under 2.5 goals": "2.5 Alt" },
+    leagues: { "Premier League": "İngiltere Premier Lig", "Championship": "İngiltere Championship", "La Liga": "İspanya La Liga",
+      "Serie A": "İtalya Serie A", "Bundesliga": "Almanya Bundesliga", "Ligue 1": "Fransa Ligue 1", "Eredivisie": "Hollanda Eredivisie",
+      "Primeira Liga": "Portekiz Ligi", "Scottish Premiership": "İskoçya Premiership", "Turkish Super Lig": "Süper Lig" },
+    teamWins: t => `${t} kazanır`, draw: "Beraberlik", over: "2.5 Üst", under: "2.5 Alt", yes: "Var", no: "Yok",
+    open: b => `${b} sitesini aç ↗`,
+    vBet: (bet, o) => `✅ Oyna: ${bet} @ ${o}`,
+    vBetWhy: (b, f, p, e) => `${b} değerinden fazla ödüyor (adil oran ${f}, %${p} ihtimal) · avantaj ${e}`,
+    vLong: (bet, o) => `🟡 Yüksek oran: ${bet} @ ${o}`,
+    vLongWhy: (b, e) => `${b} adil orandan ${e} yüksek, ama 8.0 üstü oranlar çok sık kaybettiği için değer kuralına dahil edilmez.`,
+    vBorder: (bet, o) => `🟡 Sınırda: ${bet} @ ${o}`,
+    vBorderWhy: (b, e, m) => `${b} adil orandan ${e} yüksek ama %${m} çizgisinin altında. Ancak oran yükselirse değer.`,
+    vNo: "⛔ Oynama",
+    vNoWhy: (bet, o, e) => `Tüm oranlar adil değerin altında. En yakın: ${bet} @ ${o} (${e}). En iyisi bu maçı pas geçmek.`,
+    strong: "Güçlü", lean: "Eğilim", even: "50/50", openGame: "Açık",
+    result: "Maç sonucu", goals: "Gol", btts: "Karşılıklı gol", bttsLong: a => `KG ${a}`,
+    noFav: "Net favori yok", prediction: "Tahmin", noCall: "Net tahmin yok", tight: "dengeli maç", likely: "Olası skor",
+    valueBets: "Değerli bahisler", edgeLine: m => `avantaj %${m} ve üzeri`, noneNow: "Şu an yok",
+    noneWhy: (m, lg) => `${lg ? lg + " için h" : "H"}içbir bahis şirketi adil oranı %${m} veya daha fazla geçmiyor.`,
+    atBook: (b, f) => `${b} · adil ${f}`, vs: "",
+    everyMatch: "Tüm maçlar: tahmin ve değer", noUpcoming: "Yaklaşan maç yok",
+    noUpcomingWhy: lg => `football-data.co.uk ${lg ? lg + " için " : ""}sonraki maçların oranlarını henüz yayınlamadı. Hafta sonu maçları genelde cumaya, hafta içi maçları salıya kadar gelir.`,
+    noData: "Betfair'de adil oran için henüz yeterli işlem yok. Maç saati yaklaşınca analiz edilecek.",
+    chancesPrices: "İhtimaller ve tüm oranlar", hBet: "Bahis", hFair: "Adil", hBest: "En iyi", hEdge: "Avantaj",
+    noOdds: "Oranlar alınamadı", noOddsWhy: "Fikstür dosyası indirilemedi. Bir sonraki güncellemede tekrar denenecek.",
+    offline: "Bağlantı yok", offlineWhy: "Sunucuya ulaşılamadı. İnternete bağlanınca Yenile'ye dokun.", cantLoad: "Tahminler yüklenemedi",
+    note: `<b>Bahis yapmadan önce oranı kontrol et.</b> Oranlar verinin toplandığı andandır ve değişmiş olabilir. "Adil" oran, keskin bahis şirketinin (Betfair) marjı çıkarılmış oranıdır; "En iyi", normal bahis şirketleri arasındaki en yüksek orandır; avantaj, en iyi oranın adil orandan ne kadar yüksek olduğudur, yeşil ise değer çizgisini geçtiğini gösterir. "Tahmin" oranlara göre en olası sonuçtur (xG = beklenen gol); tek başına bahis sebebi değildir, çünkü en olası sonucun oranı çoğu zaman çok düşüktür. Karşılıklı gol ve olası skor, beklenen gollerden hesaplanır. Saatler İngiltere saatidir (Türkiye saati için +3 saat ekle).`,
+    noAcca: "Bu hafta henüz kupon yok", noAccaWhy: "Güvenilir oranı olan yeterli maç henüz yok. Bir sonraki güncellemede hazırlanacak.",
+    stPlay: "Oynanıyor", stNot: "Henüz başlamadı", stWon: "Kazandı 🎉", stLost: "Kaybetti", stBuild: n => `Hazırlanıyor · ${n}/6 maç`,
+    accaTitle: (a, b) => `Haftalık Kupon · ${a} – ${b}`, bookmaker: "Bahis şirketi", perLeg: "her maç için en iyi oran",
+    returns: "£10 yatırırsan", allWin: n => `Hepsinin tutma ihtimali`, oneIn: n => `${n}'de 1`, vsFair: "Adil orana göre",
+    chance: "ihtimal", ft: "MS",
+    accaNote: `<b>Nasıl seçiliyor?</b> Pazartesiden pazara her maçtan bir bahis: en az %55 ihtimalli maç sonucu veya 2.5 alt/üst, oran 1.25 ile 3.00 arası ve adil orana olabildiğince yakın. Altı maç hafta boyunca sabit kalır; bahis şirketi, altısına birlikte en yüksek oranı veren şirkettir. <b>Kombine kuponlar uzun vadede tekli bahislerden daha çok kaybettirir</b>, çünkü her maçtaki bahis şirketi marjı çarpılarak büyür: "Adil orana göre" satırı tüm kuponun adil oranın ne kadar altında olduğunu gösterir. Sadece kaybetmeyi göze alabileceğin parayla oyna.`,
+  },
+};
+let lang = "en";
+try { lang = localStorage.getItem("lang") || ((navigator.language || "").toLowerCase().startsWith("tr") ? "tr" : "en"); } catch (e) {}
+const ql = new URLSearchParams(location.search).get("lang");
+if (ql === "tr" || ql === "en") lang = ql;
+const L = () => LANG_TEXT[lang];
+const betName = b => L().bet[b] || b;
+const leagueName = n => L().leagues[n] || n;
+const pct = v => lang === "tr" ? "%" + v : v + "%";
+
 const list = document.getElementById("list");
 const chipsEl = document.getElementById("chips");
 const updatedEl = document.getElementById("updated");
@@ -196,47 +284,48 @@ function verdict(m, minEdge) {
   const prob = k => Math.round(100 / k.fair_odds);
   const sign = e => (e > 0 ? "+" : "") + e.toFixed(1) + "%";
   if (best.value) {
-    return `<div class="verdict v-bet"><b>✅ Bet: ${esc(best.bet)} at ${best.odds.toFixed(2)}</b>` +
-      `${esc(best.bookmaker)} pays more than it's worth (fair ${best.fair_odds.toFixed(2)}, ${prob(best)}% chance) · edge ${sign(best.edge_pct)}` +
-      `${BOOK_LINKS[best.bookmaker] ? `<a class="go" href="${BOOK_LINKS[best.bookmaker]}" target="_blank" rel="noopener">Open ${esc(best.bookmaker)} ↗</a>` : ""}</div>`;
+    return `<div class="verdict v-bet"><b>${esc(L().vBet(betName(best.bet), best.odds.toFixed(2)))}</b>` +
+      `${esc(L().vBetWhy(best.bookmaker, best.fair_odds.toFixed(2), prob(best), sign(best.edge_pct)))}` +
+      `${BOOK_LINKS[best.bookmaker] ? `<a class="go" href="${BOOK_LINKS[best.bookmaker]}" target="_blank" rel="noopener">${esc(L().open(best.bookmaker))}</a>` : ""}</div>`;
   }
   if (best.edge_pct >= minEdge) {
-    return `<div class="verdict v-lean"><b>🟡 Long shot: ${esc(best.bet)} at ${best.odds.toFixed(2)}</b>` +
-      `<small>${esc(best.bookmaker)} is ${sign(best.edge_pct)} over fair, but odds above 8.0 are left out of the value rule because they lose too often to rely on.</small></div>`;
+    return `<div class="verdict v-lean"><b>${esc(L().vLong(betName(best.bet), best.odds.toFixed(2)))}</b>` +
+      `<small>${esc(L().vLongWhy(best.bookmaker, sign(best.edge_pct)))}</small></div>`;
   }
   if (best.edge_pct >= 0) {
-    return `<div class="verdict v-lean"><b>🟡 Borderline: ${esc(best.bet)} at ${best.odds.toFixed(2)}</b>` +
-      `<small>${esc(best.bookmaker)} is ${sign(best.edge_pct)} over fair, below the ${minEdge}% line. Only worth it if the price gets better.</small></div>`;
+    return `<div class="verdict v-lean"><b>${esc(L().vBorder(betName(best.bet), best.odds.toFixed(2)))}</b>` +
+      `<small>${esc(L().vBorderWhy(best.bookmaker, sign(best.edge_pct), minEdge))}</small></div>`;
   }
-  return `<div class="verdict v-skip"><b>⛔ No bet</b><small>Every price is below fair. Closest: ${esc(best.bet)} at ${best.odds.toFixed(2)} (${sign(best.edge_pct)}). Skipping is the best option.</small></div>`;
+  return `<div class="verdict v-skip"><b>${L().vNo}</b><small>${esc(L().vNoWhy(betName(best.bet), best.odds.toFixed(2), sign(best.edge_pct)))}</small></div>`;
 }
 function prediction(m) {
   const p = m.prediction;
   if (!p) return "";
-  const conf = v => v >= 62 ? ["Strong", "c-strong"] : v >= 55 ? ["Lean", "c-lean"] : ["50/50", "c-open"];
+  const conf = v => v >= 62 ? [L().strong, "c-strong"] : v >= 55 ? [L().lean, "c-lean"] : [L().even, "c-open"];
   const rows = [];
   // Result
-  const res = [[m.home + " win", p.home], ["Draw", p.draw], [m.away + " win", p.away]].sort((a, b) => b[1] - a[1]);
+  const res = [[L().teamWins(m.home), p.home], [L().draw, p.draw], [L().teamWins(m.away), p.away]].sort((a, b) => b[1] - a[1]);
   const rTop = res[0], rGap = res[0][1] - res[1][1];
-  const rConf = rTop[1] >= 60 ? ["Strong", "c-strong"] : rTop[1] >= 45 && rGap >= 15 ? ["Lean", "c-lean"] : ["Open", "c-open"];
-  rows.push({ q: "Result", a: rConf[0] === "Open" ? "No clear favourite" : rTop[0], v: rTop[1], c: rConf });
+  const isOpen = !(rTop[1] >= 60 || (rTop[1] >= 45 && rGap >= 15));
+  const rConf = rTop[1] >= 60 ? [L().strong, "c-strong"] : !isOpen ? [L().lean, "c-lean"] : [L().openGame, "c-open"];
+  rows.push({ k: "res", q: L().result, a: isOpen ? L().noFav : rTop[0], v: rTop[1], c: rConf, open: isOpen });
   // Goals
-  const ov = p.over25, gPick = ov >= 50 ? ["Over 2.5 goals", ov] : ["Under 2.5 goals", 100 - ov];
-  rows.push({ q: "Goals", a: gPick[0], v: gPick[1], c: conf(gPick[1]) });
+  const ov = p.over25, gPick = ov >= 50 ? [L().over, ov] : [L().under, 100 - ov];
+  rows.push({ k: "goals", q: L().goals, a: gPick[0], v: gPick[1], c: conf(gPick[1]) });
   // Both teams to score
-  const bPick = p.btts >= 50 ? ["Yes", p.btts] : ["No", 100 - p.btts];
-  rows.push({ q: "Both teams score", a: bPick[0], v: bPick[1], c: conf(bPick[1]) });
+  const bPick = p.btts >= 50 ? [L().yes, p.btts] : [L().no, 100 - p.btts];
+  rows.push({ k: "btts", q: L().btts, a: bPick[0], v: bPick[1], c: conf(bPick[1]) });
   // Most confident call (ignore "No clear favourite")
-  const best = rows.filter(r => r.a !== "No clear favourite").sort((a, b) => b.v - a.v)[0];
-  const bestText = best.q === "Both teams score" ? `Both teams to score: ${best.a}` : best.a;
+  const best = rows.filter(r => !r.open).sort((a, b) => b.v - a.v)[0];
+  const bestText = best && best.k === "btts" ? L().bttsLong(best.a) : best ? best.a : "";
   let h = best && best.v >= 55
-    ? `<div class="pred"><div class="ptop">🎯 Prediction: <span>${esc(bestText)}</span> <small>${Math.round(best.v)}%</small></div>`
-    : `<div class="pred"><div class="ptop">🎯 Prediction: <span>No strong call</span> <small>tight game</small></div>`;
+    ? `<div class="pred"><div class="ptop">🎯 ${L().prediction}: <span>${esc(bestText)}</span> <small>${pct(Math.round(best.v))}</small></div>`
+    : `<div class="pred"><div class="ptop">🎯 ${L().prediction}: <span>${L().noCall}</span> <small>${L().tight}</small></div>`;
   for (const r of rows) {
-    h += `<div class="prow"><span class="q">${r.q}</span><b>${esc(r.a)}${r.a === "No clear favourite" ? "" : " · " + Math.round(r.v) + "%"}</b>` +
+    h += `<div class="prow"><span class="q">${r.q}</span><b>${esc(r.a)}${r.open ? "" : " · " + pct(Math.round(r.v))}</b>` +
       `<span class="conf ${r.c[1]}">${r.c[0]}</span></div>`;
   }
-  h += `<div class="prow"><span class="q">Likely score</span><b>${esc(p.likely_score)}</b>` +
+  h += `<div class="prow"><span class="q">${L().likely}</span><b>${esc(p.likely_score)}</b>` +
     `<span class="q" style="text-align:right">xG ${p.home_xg.toFixed(1)}–${p.away_xg.toFixed(1)}</span></div></div>`;
   return h;
 }
@@ -246,14 +335,14 @@ function probBars(m) {
   let out = "";
   if (h && d && a) {
     const ph = 100 / h.fair_odds, pd = 100 / d.fair_odds, pa = 100 / a.fair_odds;
-    out += `<div class="probs"><div style="width:${ph}%;background:#58a6ff">${Math.round(ph)}%</div>` +
-      `<div style="width:${pd}%;background:#8b949e">${Math.round(pd)}%</div>` +
-      `<div style="width:${pa}%;background:#d2a8ff">${Math.round(pa)}%</div></div>` +
-      `<div class="pl"><span>${esc(m.home)} win</span><span>Draw</span><span>${esc(m.away)} win</span></div>`;
+    out += `<div class="probs"><div style="width:${ph}%;background:#58a6ff">${pct(Math.round(ph))}</div>` +
+      `<div style="width:${pd}%;background:#8b949e">${pct(Math.round(pd))}</div>` +
+      `<div style="width:${pa}%;background:#d2a8ff">${pct(Math.round(pa))}</div></div>` +
+      `<div class="pl"><span>${esc(L().teamWins(m.home))}</span><span>${L().draw}</span><span>${esc(L().teamWins(m.away))}</span></div>`;
   }
   if (o) {
     const po = Math.round(100 / o.fair_odds);
-    out += `<div class="pl" style="margin-top:-2px"><span>Over 2.5 goals: ${po}%</span><span>Under 2.5 goals: ${100 - po}%</span></div>`;
+    out += `<div class="pl" style="margin-top:-2px"><span>${L().over}: ${pct(po)}</span><span>${L().under}: ${pct(100 - po)}</span></div>`;
   }
   return out;
 }
@@ -275,7 +364,7 @@ function kickoff(item) {
 }
 function started(item) { return kickoff(item) <= new Date(); }
 function shortDate(iso) {
-  return new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  return new Date(iso + "T12:00:00").toLocaleDateString(L().locale, { weekday: "short", day: "numeric", month: "short" });
 }
 function todayISO() {
   const d = new Date();
@@ -284,18 +373,18 @@ function todayISO() {
 function dayLabel(iso) {
   const t = todayISO();
   const diff = Math.round((new Date(iso) - new Date(t)) / 86400000);
-  if (diff === 0) return "Today";
-  if (diff === 1) return "Tomorrow";
-  if (diff === -1) return "Yesterday";
-  return new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" });
+  if (diff === 0) return L().today;
+  if (diff === 1) return L().tomorrow;
+  if (diff === -1) return L().yesterday;
+  return new Date(iso + "T12:00:00").toLocaleDateString(L().locale, { weekday: "long", day: "numeric", month: "short" });
 }
 function ago(iso) {
   const mins = Math.round((Date.now() - new Date(iso)) / 60000);
-  if (mins < 1) return "just now";
-  if (mins < 60) return mins + " min ago";
+  if (mins < 1) return L().justNow;
+  if (mins < 60) return L().minAgo(mins);
   const h = Math.round(mins / 60);
-  if (h < 48) return h + (h === 1 ? " hour ago" : " hours ago");
-  return Math.round(h / 24) + " days ago";
+  if (h < 48) return L().hrAgo(h);
+  return L().dayAgo(Math.round(h / 24));
 }
 
 function renderChips() {
@@ -307,7 +396,7 @@ function renderChips() {
   const count = l => upcoming.filter(m => l === "All" || m.league === l).length;
   chipsEl.innerHTML = leagues.map(l => {
     const n = data?.matches ? count(l) : null;
-    return `<button class="chip ${l === league ? "on" : ""}" data-l="${esc(l)}">${esc(l)}` +
+    return `<button class="chip ${l === league ? "on" : ""}" data-l="${esc(l)}">${esc(l === "All" ? L().all : leagueName(l))}` +
       (n != null ? `<span class="n">${n}</span>` : "") + `</button>`;
   }).join("");
 }
@@ -331,98 +420,99 @@ document.querySelector(".tabs").addEventListener("click", e => {
 function renderAcca() {
   const a = data.acca;
   if (!a || a.error || !a.legs || !a.legs.length) {
-    return `<div class="empty"><b>No acca yet this week</b>There aren't enough matches with reliable odds yet. It'll be built at the next update.</div>`;
+    return `<div class="empty"><b>${L().noAcca}</b>${L().noAccaWhy}</div>`;
   }
   const d1 = shortDate(a.week_start), d2 = shortDate(a.week_end);
   const anyStarted = a.legs.some(l => started(l));
-  const stLabel = { open: anyStarted ? "In play" : "Not started yet", won: "Won 🎉", lost: "Lost",
-    building: `Building · ${a.legs.length} of 6 legs` }[a.status] || a.status;
-  const book = a.bookmaker || "best price per leg";
+  const stLabel = { open: anyStarted ? L().stPlay : L().stNot, won: L().stWon, lost: L().stLost,
+    building: L().stBuild(a.legs.length) }[a.status] || a.status;
+  const book = a.bookmaker || L().perLeg;
   const ret = (10 * a.total_odds).toFixed(2);
-  let h = `<div class="acca-head"><div class="wk">Weekly Acca · ${esc(d1)} – ${esc(d2)}</div>
+  let h = `<div class="acca-head"><div class="wk">${esc(L().accaTitle(d1, d2))}</div>
     <div class="big"><b>${a.total_odds.toFixed(2)}</b><span class="status st-${esc(a.status)}">${esc(stLabel)}</span></div>
-    <div class="stat"><span>Bookmaker</span><span>${esc(book)}</span></div>
-    <div class="stat"><span>£10 returns</span><span>£${ret}</span></div>
-    <div class="stat"><span>Chance all ${a.legs.length} win</span><span>${a.chance_pct}% (about 1 in ${Math.max(1, Math.round(100 / a.chance_pct))})</span></div>
-    <div class="stat"><span>Price vs fair</span><span>${a.edge_pct > 0 ? "+" : ""}${a.edge_pct}%</span></div>
-    ${a.bookmaker && BOOK_LINKS[a.bookmaker] ? `<a class="go" href="${BOOK_LINKS[a.bookmaker]}" target="_blank" rel="noopener">Open ${esc(a.bookmaker)} ↗</a>` : ""}
+    <div class="stat"><span>${L().bookmaker}</span><span>${esc(book)}</span></div>
+    <div class="stat"><span>${L().returns}</span><span>£${ret}</span></div>
+    <div class="stat"><span>${esc(L().allWin(a.legs.length))}</span><span>${pct(a.chance_pct)} (${esc(L().oneIn(Math.max(1, Math.round(100 / a.chance_pct))))})</span></div>
+    <div class="stat"><span>${L().vsFair}</span><span>${a.edge_pct > 0 ? "+" : ""}${a.edge_pct}%</span></div>
+    ${a.bookmaker && BOOK_LINKS[a.bookmaker] ? `<a class="go" href="${BOOK_LINKS[a.bookmaker]}" target="_blank" rel="noopener">${esc(L().open(a.bookmaker))}</a>` : ""}
   </div>`;
   for (const l of a.legs) {
     const icon = l.result === "won" ? "✅" : l.result === "lost" ? "❌" : started(l) ? "⏱️" : "⏳";
     const price = a.bookmaker ? l.prices[a.bookmaker] : l.best_odds;
     h += `<div class="leg ${l.result || ""}"><div class="ic">${icon}</div>
-      <div><div class="meta"><span>${esc(shortDate(l.date))} · ${esc(l.time)} · ${esc(l.league)}</span></div>
+      <div><div class="meta"><span>${esc(shortDate(l.date))} · ${esc(l.time)} · ${esc(leagueName(l.league))}</span></div>
       <div class="m">${esc(l.home)} v ${esc(l.away)}</div>
-      <div class="b">${esc(l.bet)}${l.score ? ` <span style="color:var(--muted);font-weight:400">· FT ${esc(l.score)}</span>` : ""}</div></div>
-      <div class="o"><b>${Number(price).toFixed(2)}</b><small>${Math.round(l.chance)}% chance</small></div></div>`;
+      <div class="b">${esc(betName(l.bet))}${l.score ? ` <span style="color:var(--muted);font-weight:400">· ${L().ft} ${esc(l.score)}</span>` : ""}</div></div>
+      <div class="o"><b>${Number(price).toFixed(2)}</b><small>${pct(Math.round(l.chance))} ${L().chance}</small></div></div>`;
   }
-  h += `<div class="note"><b>How it's picked.</b> One bet per match from Monday to Sunday: the result or over/under 2.5 with at least a 55% chance, odds between 1.25 and 3.00, and a price as close to fair as possible. ` +
-    `The six legs are fixed for the week, and the bookmaker is the one paying most for all six together. ` +
-    `<b>Accas lose more over time than single bets</b>, because each leg's bookmaker margin multiplies: "Price vs fair" shows how far below the fair price the whole acca is. Only stake what you're happy to lose.</div>`;
+  h += `<div class="note">${L().accaNote}</div>`;
   return h;
 }
 function render() {
+  document.documentElement.lang = lang;
+  document.getElementById("refresh").textContent = L().refresh;
+  document.getElementById("lang").textContent = lang === "tr" ? "EN" : "TR";
+  document.querySelector('.tab[data-v="matches"]').textContent = L().matches;
+  document.querySelector('.tab[data-v="acca"]').textContent = L().acca;
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.v === view));
   chipsEl.style.display = view === "acca" ? "none" : "";
   renderChips();
   if (!data) return;
   if (view === "acca") {
     const hrs0 = (Date.now() - new Date(data.generated_at)) / 3600000;
-    updatedEl.innerHTML = `Updated ${ago(data.generated_at)}` + (hrs0 > 12 ? ` <span class="stale">· may be out of date</span>` : "");
+    updatedEl.innerHTML = L().updated(ago(data.generated_at)) + (hrs0 > 12 ? ` <span class="stale">· ${L().stale}</span>` : "");
     list.innerHTML = renderAcca();
     return;
   }
   const hrs = (Date.now() - new Date(data.generated_at)) / 3600000;
-  updatedEl.innerHTML = `Updated ${ago(data.generated_at)}` +
-    (hrs > 12 ? ` <span class="stale">· may be out of date</span>` : "") +
-    ` · ${(data.matches || []).filter(m => !started(m)).length} upcoming matches`;
+  updatedEl.innerHTML = L().updated(ago(data.generated_at)) +
+    (hrs > 12 ? ` <span class="stale">· ${L().stale}</span>` : "") +
+    ` · ${L().upcoming((data.matches || []).filter(m => !started(m)).length)}`;
 
   const picks = data.picks.filter(p => (league === "All" || p.league === league) && !started(p));
   const matches = (data.matches || []).filter(m => (league === "All" || m.league === league) && !started(m));
   const t = todayISO();
   let html = "";
   if (data.status !== "ok") {
-    html = `<div class="empty"><b>Couldn't get the odds</b>The fixtures file couldn't be downloaded. It will try again at the next update.</div>`;
+    html = `<div class="empty"><b>${L().noOdds}</b>${L().noOddsWhy}</div>`;
   } else {
-    html += `<div class="section">Value bets <small>edge ${data.min_edge_pct}% or more</small></div>`;
+    html += `<div class="section">${L().valueBets} <small>${L().edgeLine(data.min_edge_pct)}</small></div>`;
     if (!picks.length) {
-      html += `<div class="empty" style="padding:18px 10px"><b>None right now</b>No bookmaker is beating the fair price by ${data.min_edge_pct}% or more` +
-        (league === "All" ? "" : ` in ${esc(league)}`) + `.</div>`;
+      html += `<div class="empty" style="padding:18px 10px"><b>${L().noneNow}</b>${esc(L().noneWhy(data.min_edge_pct, league === "All" ? "" : leagueName(league)))}</div>`;
     } else {
       let day = null;
       for (const p of picks) {
         if (p.date !== day) { day = p.date; html += `<div class="day">${esc(dayLabel(day))}</div>`; }
         html += `<div class="card">
-          <div class="meta"><span>${esc(shortDate(p.date))}${p.time ? " · " + esc(p.time) : ""} · ${esc(p.league)}</span><span>vs ${esc(String(p.vs).replace(" Exchange", ""))}</span></div>
+          <div class="meta"><span>${esc(shortDate(p.date))}${p.time ? " · " + esc(p.time) : ""} · ${esc(leagueName(p.league))}</span><span>${L().vs ? L().vs + " " : ""}${esc(String(p.vs).replace(" Exchange", ""))}</span></div>
           <div class="match">${esc(p.home)} v ${esc(p.away)}</div>
           <div class="row">
-            <div class="bet">${esc(p.bet)}<small>at ${esc(p.bookmaker)} · fair ${p.fair_odds.toFixed(2)}</small></div>
+            <div class="bet">${esc(betName(p.bet))}<small>${esc(L().atBook(p.bookmaker, p.fair_odds.toFixed(2)))}</small></div>
             <div class="odds"><b>${p.odds.toFixed(2)}</b><br><span class="edge">+${p.edge_pct.toFixed(1)}%</span></div>
           </div>
-          ${BOOK_LINKS[p.bookmaker] ? `<a class="go" href="${BOOK_LINKS[p.bookmaker]}" target="_blank" rel="noopener">Open ${esc(p.bookmaker)} ↗</a>` : ""}
+          ${BOOK_LINKS[p.bookmaker] ? `<a class="go" href="${BOOK_LINKS[p.bookmaker]}" target="_blank" rel="noopener">${esc(L().open(p.bookmaker))}</a>` : ""}
         </div>`;
       }
     }
-    html += `<div class="section">Every match: prediction and value <small>${matches.length}</small></div>`;
+    html += `<div class="section">${L().everyMatch} <small>${matches.length}</small></div>`;
     if (!matches.length) {
-      html += `<div class="empty" style="padding:18px 10px"><b>No upcoming matches</b>football-data.co.uk hasn't posted odds for ` +
-        (league === "All" ? "upcoming games yet" : esc(league) + "'s next games yet") + `. Weekend games usually appear by Friday, midweek ones by Tuesday.</div>`;
+      html += `<div class="empty" style="padding:18px 10px"><b>${L().noUpcoming}</b>${esc(L().noUpcomingWhy(league === "All" ? "" : leagueName(league)))}</div>`;
     }
     let day = null;
     for (const m of matches) {
       if (m.date !== day) { day = m.date; html += `<div class="day">${esc(dayLabel(day))}</div>`; }
       html += `<div class="mcard">
-        <div class="meta"><span>${esc(shortDate(m.date))}${m.time ? " · " + esc(m.time) : ""} · ${esc(m.league)}</span><span>${m.vs ? "vs " + esc(String(m.vs).replace(" Exchange", "")) : ""}</span></div>
+        <div class="meta"><span>${esc(shortDate(m.date))}${m.time ? " · " + esc(m.time) : ""} · ${esc(leagueName(m.league))}</span><span>${m.vs ? (L().vs ? L().vs + " " : "") + esc(String(m.vs).replace(" Exchange", "")) : ""}</span></div>
         <div class="match">${esc(m.home)} v ${esc(m.away)}</div>`;
       if (!m.markets.length) {
-        html += prediction(m) + `<div class="nodata">Not enough betting on Betfair yet to get a fair price. It'll be analysed nearer kick-off.</div>`;
+        html += prediction(m) + `<div class="nodata">${L().noData}</div>`;
       } else {
         html += prediction(m) + verdict(m, data.min_edge_pct) +
-          `<details class="mkts"><summary><span class="arr">›</span> Chances and all prices</summary>` + probBars(m);
-        html += `<div class="mk head"><span>Bet</span><span>Fair</span><span>Best</span><span style="text-align:right">Edge</span></div>`;
+          `<details class="mkts"><summary><span class="arr">›</span> ${L().chancesPrices}</summary>` + probBars(m);
+        html += `<div class="mk head"><span>${L().hBet}</span><span>${L().hFair}</span><span>${L().hBest}</span><span style="text-align:right">${L().hEdge}</span></div>`;
         for (const k of m.markets) {
           const e = k.edge_pct;
-          html += `<div class="mk"><span>${esc(k.bet)}</span><span class="od" style="font-weight:400">${k.fair_odds.toFixed(2)}</span>` +
+          html += `<div class="mk"><span>${esc(betName(k.bet))}</span><span class="od" style="font-weight:400">${k.fair_odds.toFixed(2)}</span>` +
             `<span class="od">${k.odds != null ? k.odds.toFixed(2) : "–"}<div>${bookLink(k.bookmaker, "bk")}</div></span>` +
             `<span class="ed ${k.value ? "pos" : "neg"}">${e == null ? "–" : (e > 0 ? "+" : "") + e.toFixed(1) + "%"}</span></div>`;
         }
@@ -431,28 +521,31 @@ function render() {
       html += `</div>`;
     }
   }
-  html += `<div class="note"><b>Check the price before betting.</b> Odds are from when the fixtures file was made and may have moved. ` +
-    `"Fair" is the sharp bookmaker's price with its margin removed; "Best" is the highest price among normal bookmakers; edge is how much better Best is than Fair, and green means it passes the value line. ` +
-    `Times are UK time. The bookmaker buttons open the bookmaker's site; find the match there and check the price before you bet.</div>`;
+  html += `<div class="note">${L().note}</div>`;
   list.innerHTML = html;
 }
 
 async function load() {
-  updatedEl.textContent = "Loading…";
+  updatedEl.textContent = L().loading;
   try {
     const r = await fetch("picks.json?t=" + Date.now(), { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
     data = await r.json();
   } catch (e) {
     if (!data) {
-      updatedEl.textContent = "Couldn't load picks";
-      list.innerHTML = `<div class="empty"><b>Offline</b>Couldn't reach the server. Tap Refresh when you're online.</div>`;
+      updatedEl.textContent = L().cantLoad;
+      list.innerHTML = `<div class="empty"><b>${L().offline}</b>${L().offlineWhy}</div>`;
       return;
     }
   }
   render();
 }
 document.getElementById("refresh").addEventListener("click", () => { checkVersion(); load(); });
+document.getElementById("lang").addEventListener("click", () => {
+  lang = lang === "tr" ? "en" : "tr";
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+  render();
+});
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
 load();
 // No offline copy: remove any old one, and reload when a newer app version is published.
@@ -460,7 +553,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261221061639";
+const APP_VERSION = "20261221072348";
 async function checkVersion() {
   try {
     const v = (await (await fetch("version.txt?t=" + Date.now(), { cache: "no-store" })).text()).trim();
