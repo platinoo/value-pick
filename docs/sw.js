@@ -1,6 +1,6 @@
 // Keeps the app opening offline. When online it always asks the server for the newest
 // version of every file (picks included), and falls back to the saved copy if that fails.
-const CACHE = "value-pick-v11";
+const CACHE = "value-pick-v12";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-180.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));

@@ -41,7 +41,7 @@
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
     padding: 12px 14px; margin-bottom: 10px; }
   .card.past { opacity: .5; }
-  .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 12.5px; }
+  .meta { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 12.5px; }
   .match { font-weight: 600; font-size: 16px; margin: 4px 0 10px; }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .bet { font-size: 15px; }
@@ -184,6 +184,23 @@ function probBars(m) {
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
+// Kick-off as a real moment in time. Fixture times are UK time.
+function ukOffsetMinutes(d) {
+  try {
+    const name = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", timeZoneName: "shortOffset" })
+      .formatToParts(d).find(x => x.type === "timeZoneName").value;   // "GMT" or "GMT+1"
+    const m = name.match(/GMT([+-]\d+)?(?::(\d+))?/);
+    return m && m[1] ? parseInt(m[1], 10) * 60 + (m[2] ? parseInt(m[2], 10) : 0) : 0;
+  } catch (e) { return 0; }
+}
+function kickoff(item) {
+  const guess = new Date(`${item.date}T${item.time || "23:59"}:00Z`);
+  return new Date(guess.getTime() - ukOffsetMinutes(guess) * 60000);
+}
+function started(item) { return kickoff(item) <= new Date(); }
+function shortDate(iso) {
+  return new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+}
 function todayISO() {
   const d = new Date();
   return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -210,8 +227,10 @@ function renderChips() {
   const names = Object.keys(bl).length ? Object.keys(bl) : [...new Set((data?.picks || []).map(p => p.league))];
   const leagues = ["All", ...names];
   if (!leagues.includes(league)) league = "All";
+  const upcoming = (data?.matches || []).filter(m => !started(m));
+  const count = l => upcoming.filter(m => l === "All" || m.league === l).length;
   chipsEl.innerHTML = leagues.map(l => {
-    const n = l === "All" ? data?.fixtures_checked : bl[l];
+    const n = data?.matches ? count(l) : null;
     return `<button class="chip ${l === league ? "on" : ""}" data-l="${esc(l)}">${esc(l)}` +
       (n != null ? `<span class="n">${n}</span>` : "") + `</button>`;
   }).join("");
@@ -230,10 +249,10 @@ function render() {
   const hrs = (Date.now() - new Date(data.generated_at)) / 3600000;
   updatedEl.innerHTML = `Updated ${ago(data.generated_at)}` +
     (hrs > 12 ? ` <span class="stale">· may be out of date</span>` : "") +
-    ` · ${data.fixtures_checked} matches checked`;
+    ` · ${(data.matches || []).filter(m => !started(m)).length} upcoming matches`;
 
-  const picks = data.picks.filter(p => league === "All" || p.league === league);
-  const matches = (data.matches || []).filter(m => league === "All" || m.league === league);
+  const picks = data.picks.filter(p => (league === "All" || p.league === league) && !started(p));
+  const matches = (data.matches || []).filter(m => (league === "All" || m.league === league) && !started(m));
   const t = todayISO();
   let html = "";
   if (data.status !== "ok") {
@@ -247,8 +266,8 @@ function render() {
       let day = null;
       for (const p of picks) {
         if (p.date !== day) { day = p.date; html += `<div class="day">${esc(dayLabel(day))}</div>`; }
-        html += `<div class="card ${p.date < t ? "past" : ""}">
-          <div class="meta"><span>${esc(p.time || "")} · ${esc(p.league)}</span><span>vs ${esc(p.vs)}</span></div>
+        html += `<div class="card">
+          <div class="meta"><span>${esc(shortDate(p.date))}${p.time ? " · " + esc(p.time) : ""} · ${esc(p.league)}</span><span>vs ${esc(String(p.vs).replace(" Exchange", ""))}</span></div>
           <div class="match">${esc(p.home)} v ${esc(p.away)}</div>
           <div class="row">
             <div class="bet">${esc(p.bet)}<small>at ${esc(p.bookmaker)} · fair ${p.fair_odds.toFixed(2)}</small></div>
@@ -266,8 +285,8 @@ function render() {
     let day = null;
     for (const m of matches) {
       if (m.date !== day) { day = m.date; html += `<div class="day">${esc(dayLabel(day))}</div>`; }
-      html += `<div class="mcard ${m.date < t ? "past" : ""}">
-        <div class="meta"><span>${esc(m.time || "")} · ${esc(m.league)}</span><span>${m.vs ? "vs " + esc(m.vs) : ""}</span></div>
+      html += `<div class="mcard">
+        <div class="meta"><span>${esc(shortDate(m.date))}${m.time ? " · " + esc(m.time) : ""} · ${esc(m.league)}</span><span>${m.vs ? "vs " + esc(String(m.vs).replace(" Exchange", "")) : ""}</span></div>
         <div class="match">${esc(m.home)} v ${esc(m.away)}</div>`;
       if (!m.markets.length) {
         html += `<div class="nodata">Not enough betting on Betfair yet to get a fair price. It'll be analysed nearer kick-off.</div>`;

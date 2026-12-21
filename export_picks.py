@@ -49,7 +49,7 @@ def _source(r):
 
 
 def build(fixtures, edge, use_max, today):
-    fixtures = fixtures[fixtures["Date"] >= pd.Timestamp(today) - pd.Timedelta(days=1)]
+    fixtures = fixtures[fixtures["Date"] >= pd.Timestamp(today)]
     picks = []
     for _, r in fixtures.iterrows():
         _use_books(r)
@@ -130,7 +130,7 @@ def main():
         oa = odds_api.refresh()
     extra = []
     for row in odds_api.to_rows(oa, BOOK_NAMES):
-        if row["Date"].date() < today - timedelta(days=1):
+        if row["Date"].date() < today:
             continue
         if any(odds_api.same_match(row, fd) for _, fd in fixtures.iterrows()):
             continue
