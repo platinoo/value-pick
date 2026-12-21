@@ -18,6 +18,7 @@ import pandas as pd
 import football_value_bets as fvb
 import odds_api
 import predict
+import acca as acca_mod
 
 BOOK_NAMES = {
     "B365": "Bet365", "BW": "bwin", "IW": "Interwetten", "WH": "William Hill",
@@ -110,6 +111,8 @@ def main():
     ap.add_argument("--fixtures", help="local fixtures CSV instead of downloading")
     ap.add_argument("--today", help="pretend today is YYYY-MM-DD (testing)")
     ap.add_argument("--odds-api-file", help="use a saved Odds API JSON instead of calling the API (testing)")
+    ap.add_argument("--acca-out", default=acca_mod.PATH)
+    ap.add_argument("--now", help="pretend it's this UK time, YYYY-MM-DDTHH:MM (testing)")
     ap.add_argument("--out", default=OUT_PATH)
     args = ap.parse_args()
 
@@ -142,6 +145,13 @@ def main():
     downloaded = fd_ok or bool(extra)
     picks, checked, by_league, matches = (build(fixtures, args.edge, args.use_max, today) if not fixtures.empty
                                           else ([], 0, {name: 0 for name in fvb.LEAGUES.values()}, []))
+    now = datetime.fromisoformat(args.now).replace(tzinfo=acca_mod.UK) if args.now else None
+    try:
+        acca = acca_mod.update(fixtures, BOOK_NAMES, _use_books, now=now,
+                               offline=bool(args.offline or args.fixtures), path=args.acca_out)
+    except Exception as e:
+        acca = {"error": str(e)}
+    fvb.SOFT_BOOKS = DEFAULT_SOFT
     raw_cols = []
     if not args.fixtures:
         try:
@@ -159,6 +169,7 @@ def main():
         "sharp_prices": [n for n, c in (("Pinnacle", "PSH"), ("Betfair Exchange", "BFEH")) if c in raw_cols],
         "picks": picks,
         "matches": matches,
+        "acca": acca,
         "odds_api": ({"fetched_at": oa.get("fetched_at"), "credits_left": oa.get("credits_left"),
                       "events": len(oa.get("events", [])), "added": len(extra),
                       "errors": oa.get("errors", [])} if oa else None),

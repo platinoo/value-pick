@@ -29,6 +29,10 @@ Options: `--leagues E0 SP1 T1`, `--edge 0.05`, `--offline`, `--season 2627`, `--
 
 football-data.co.uk only posts the next round of fixtures. If the `ODDS_API_KEY` secret is set, `odds_api.py` also pulls matches and odds from The Odds API every 30 hours (free plan: 500 credits a month, 20 per update) and adds the ones football-data doesn't have yet. The last response is saved in `docs/odds_api.json`.
 
+### Weekly acca
+
+`acca.py` picks six legs for the week (Monday to Sunday): one result or over/under 2.5 bet per match with at least a 55% fair chance, odds 1.25 to 3.00, priced as close to fair as possible, all at the one bookmaker paying most for the combination. It's fixed once it has six legs and is settled from football-data.co.uk results. Saved in `docs/acca.json`.
+
 ## Phone app (Platino Pick)
 
 The `docs/` folder is a small web app that shows the latest sharp picks. It's served by GitHub Pages at https://platinoo.github.io/value-pick/ and can be added to a phone's home screen.

@@ -87,6 +87,29 @@
   .c-strong { background: #1b3b2a; color: var(--accent); }
   .c-lean { background: #2b2a14; color: var(--warn); }
   .c-open { background: #262c35; color: var(--muted); }
+  .tabs { display: flex; gap: 6px; margin-top: 10px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 4px; }
+  .tab { flex: 1; background: none; border: 0; color: var(--muted); font-size: 14.5px; font-weight: 600;
+    padding: 8px; border-radius: 9px; }
+  .tab.on { background: var(--accent-dim); color: var(--text); }
+  .acca-head { background: linear-gradient(160deg, #173226, #161b22 70%); border: 1px solid #2c5a41;
+    border-radius: 16px; padding: 14px; margin: 14px 0 12px; }
+  .acca-head .wk { color: var(--muted); font-size: 13px; }
+  .acca-head .big { display: flex; align-items: baseline; justify-content: space-between; margin: 6px 0 2px; }
+  .acca-head .big b { font-size: 34px; letter-spacing: -.5px; }
+  .acca-head .big span { color: var(--muted); font-size: 14px; }
+  .stat { display: flex; justify-content: space-between; padding: 6px 0; border-top: 1px solid #2a3a33; font-size: 14px; }
+  .stat span:first-child { color: var(--muted); }
+  .status { display: inline-block; border-radius: 8px; padding: 3px 9px; font-size: 12.5px; font-weight: 700; }
+  .st-open { background: #1c2b44; color: #79c0ff; } .st-won { background: var(--accent-dim); color: var(--accent); }
+  .st-lost { background: #3b1d1d; color: #ff7b72; } .st-building { background: #33290f; color: var(--warn); }
+  .leg { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 11px 14px; margin-bottom: 9px;
+    display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: center; }
+  .leg .ic { font-size: 18px; text-align: center; }
+  .leg .m { font-weight: 600; font-size: 15px; margin: 2px 0; }
+  .leg .b { font-size: 14px; color: #79c0ff; font-weight: 600; }
+  .leg .o { text-align: right; } .leg .o b { font-size: 18px; } .leg .o small { display: block; color: var(--muted); font-size: 12px; }
+  .leg.lost { border-color: #5a2a2a; } .leg.won { border-color: #2c5a41; }
   .opinion { display: flex; gap: 8px; flex-wrap: wrap; margin: 2px 0 8px; }
   .op { flex: 1 1 140px; background: #1c2333; border: 1px solid #2d3a55; border-radius: 10px; padding: 7px 10px; }
   .op span { display: block; color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .4px; }
@@ -126,6 +149,7 @@
     <button id="refresh">Refresh</button>
   </div>
   <div id="updated">Loading…</div>
+  <div class="tabs"><button class="tab" data-v="matches">Matches</button><button class="tab" data-v="acca">🎟️ Weekly Acca</button></div>
   <div class="chips" id="chips"></div>
 </header>
 <main id="list"></main>
@@ -295,9 +319,59 @@ chipsEl.addEventListener("click", e => {
   render();
 });
 
+let view = "matches";
+try { view = localStorage.getItem("view") || "matches"; } catch (e) {}
+const qv = new URLSearchParams(location.search).get("view");
+if (qv === "acca" || qv === "matches") view = qv;
+document.querySelector(".tabs").addEventListener("click", e => {
+  const b = e.target.closest(".tab"); if (!b) return;
+  view = b.dataset.v; try { localStorage.setItem("view", view); } catch (e) {}
+  render(); window.scrollTo(0, 0);
+});
+function renderAcca() {
+  const a = data.acca;
+  if (!a || a.error || !a.legs || !a.legs.length) {
+    return `<div class="empty"><b>No acca yet this week</b>There aren't enough matches with reliable odds yet. It'll be built at the next update.</div>`;
+  }
+  const d1 = shortDate(a.week_start), d2 = shortDate(a.week_end);
+  const anyStarted = a.legs.some(l => started(l));
+  const stLabel = { open: anyStarted ? "In play" : "Not started yet", won: "Won 🎉", lost: "Lost",
+    building: `Building · ${a.legs.length} of 6 legs` }[a.status] || a.status;
+  const book = a.bookmaker || "best price per leg";
+  const ret = (10 * a.total_odds).toFixed(2);
+  let h = `<div class="acca-head"><div class="wk">Weekly Acca · ${esc(d1)} – ${esc(d2)}</div>
+    <div class="big"><b>${a.total_odds.toFixed(2)}</b><span class="status st-${esc(a.status)}">${esc(stLabel)}</span></div>
+    <div class="stat"><span>Bookmaker</span><span>${esc(book)}</span></div>
+    <div class="stat"><span>£10 returns</span><span>£${ret}</span></div>
+    <div class="stat"><span>Chance all ${a.legs.length} win</span><span>${a.chance_pct}% (about 1 in ${Math.max(1, Math.round(100 / a.chance_pct))})</span></div>
+    <div class="stat"><span>Price vs fair</span><span>${a.edge_pct > 0 ? "+" : ""}${a.edge_pct}%</span></div>
+    ${a.bookmaker && BOOK_LINKS[a.bookmaker] ? `<a class="go" href="${BOOK_LINKS[a.bookmaker]}" target="_blank" rel="noopener">Open ${esc(a.bookmaker)} ↗</a>` : ""}
+  </div>`;
+  for (const l of a.legs) {
+    const icon = l.result === "won" ? "✅" : l.result === "lost" ? "❌" : started(l) ? "⏱️" : "⏳";
+    const price = a.bookmaker ? l.prices[a.bookmaker] : l.best_odds;
+    h += `<div class="leg ${l.result || ""}"><div class="ic">${icon}</div>
+      <div><div class="meta"><span>${esc(shortDate(l.date))} · ${esc(l.time)} · ${esc(l.league)}</span></div>
+      <div class="m">${esc(l.home)} v ${esc(l.away)}</div>
+      <div class="b">${esc(l.bet)}${l.score ? ` <span style="color:var(--muted);font-weight:400">· FT ${esc(l.score)}</span>` : ""}</div></div>
+      <div class="o"><b>${Number(price).toFixed(2)}</b><small>${Math.round(l.chance)}% chance</small></div></div>`;
+  }
+  h += `<div class="note"><b>How it's picked.</b> One bet per match from Monday to Sunday: the result or over/under 2.5 with at least a 55% chance, odds between 1.25 and 3.00, and a price as close to fair as possible. ` +
+    `The six legs are fixed for the week, and the bookmaker is the one paying most for all six together. ` +
+    `<b>Accas lose more over time than single bets</b>, because each leg's bookmaker margin multiplies: "Price vs fair" shows how far below the fair price the whole acca is. Only stake what you're happy to lose.</div>`;
+  return h;
+}
 function render() {
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.v === view));
+  chipsEl.style.display = view === "acca" ? "none" : "";
   renderChips();
   if (!data) return;
+  if (view === "acca") {
+    const hrs0 = (Date.now() - new Date(data.generated_at)) / 3600000;
+    updatedEl.innerHTML = `Updated ${ago(data.generated_at)}` + (hrs0 > 12 ? ` <span class="stale">· may be out of date</span>` : "");
+    list.innerHTML = renderAcca();
+    return;
+  }
   const hrs = (Date.now() - new Date(data.generated_at)) / 3600000;
   updatedEl.innerHTML = `Updated ${ago(data.generated_at)}` +
     (hrs > 12 ? ` <span class="stale">· may be out of date</span>` : "") +
@@ -386,7 +460,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261221055532";
+const APP_VERSION = "20261221061639";
 async function checkVersion() {
   try {
     const v = (await (await fetch("version.txt?t=" + Date.now(), { cache: "no-store" })).text()).trim();
