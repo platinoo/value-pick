@@ -336,8 +336,8 @@
      "entry": 129.12,
      "m3": 24.84,
      "from_high": -2.29,
-     "now": 131.87,
-     "since_pct": 2.13
+     "now": 132.15,
+     "since_pct": 2.35
     },
     {
      "ticker": "AMGN",
@@ -345,8 +345,8 @@
      "entry": 475.54,
      "m3": 21.65,
      "from_high": -2.02,
-     "now": 466.9199,
-     "since_pct": -1.81
+     "now": 466.96,
+     "since_pct": -1.8
     },
     {
      "ticker": "PG",
@@ -354,8 +354,8 @@
      "entry": 174.28,
      "m3": 20.09,
      "from_high": -1.58,
-     "now": 174.23,
-     "since_pct": -0.03
+     "now": 174.02,
+     "since_pct": -0.15
     },
     {
      "ticker": "IBM",
@@ -363,8 +363,8 @@
      "entry": 276.58,
      "m3": 20.08,
      "from_high": -14.8,
-     "now": 280.93,
-     "since_pct": 1.57
+     "now": 280.76,
+     "since_pct": 1.51
     },
     {
      "ticker": "CSCO",
@@ -372,13 +372,13 @@
      "entry": 130.97,
      "m3": 17.96,
      "from_high": 0.0,
-     "now": 129.51,
-     "since_pct": -1.11
+     "now": 130.62,
+     "since_pct": -0.27
     }
    ],
-   "market_avg_since_pct": 0.4,
-   "screen_avg_since_pct": 0.15,
-   "index_since_pct": 0.25
+   "market_avg_since_pct": 0.56,
+   "screen_avg_since_pct": 0.33,
+   "index_since_pct": 0.42
   },
   "IST": {
    "index_entry": 14096.4297,
@@ -421,8 +421,8 @@
      "entry": 142.1,
      "m3": 6.12,
      "from_high": -10.4,
-     "now": 140.0,
-     "since_pct": -1.48
+     "now": 140.8,
+     "since_pct": -0.91
     },
     {
      "ticker": "TAVHL",
@@ -430,13 +430,13 @@
      "entry": 288.75,
      "m3": 3.87,
      "from_high": -20.23,
-     "now": 279.75,
-     "since_pct": -3.12
+     "now": 286.5,
+     "since_pct": -0.78
     }
    ],
-   "market_avg_since_pct": -3.01,
-   "screen_avg_since_pct": -2.3,
-   "index_since_pct": -1.71
+   "market_avg_since_pct": -0.6,
+   "screen_avg_since_pct": -0.84,
+   "index_since_pct": -0.3
   },
   "GER": {
    "index_entry": 25735.9395,
@@ -534,5 +534,5 @@
    "index_since_pct": 0.79
   }
  },
- "updated_at": "2026-12-22T19:29+00:00"
+ "updated_at": "2026-12-22T21:15+00:00"
 }
