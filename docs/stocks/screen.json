@@ -153,7 +153,7 @@
    ],
    "market_avg_since_pct": -0.1,
    "screen_avg_since_pct": 0.79,
-   "index_since_pct": -0.21
+   "index_since_pct": 0.43
   },
   "HKG": {
    "index_entry": 22214.8008,
@@ -251,8 +251,8 @@
      "entry": 48.06,
      "m3": 22.41,
      "from_high": -3.34,
-     "now": 48.06,
-     "since_pct": 0.0
+     "now": 48.68,
+     "since_pct": 1.29
     },
     {
      "ticker": "2319",
@@ -260,8 +260,8 @@
      "entry": 21.5,
      "m3": 19.58,
      "from_high": -7.25,
-     "now": 21.5,
-     "since_pct": 0.0
+     "now": 21.8,
+     "since_pct": 1.4
     },
     {
      "ticker": "322",
@@ -269,8 +269,8 @@
      "entry": 13.2,
      "m3": 12.82,
      "from_high": -5.98,
-     "now": 13.2,
-     "since_pct": 0.0
+     "now": 13.44,
+     "since_pct": 1.82
     },
     {
      "ticker": "6690",
@@ -278,8 +278,8 @@
      "entry": 21.86,
      "m3": 10.68,
      "from_high": -17.69,
-     "now": 21.86,
-     "since_pct": 0.0
+     "now": 22.06,
+     "since_pct": 0.91
     },
     {
      "ticker": "2020",
@@ -287,13 +287,13 @@
      "entry": 78.1,
      "m3": 8.47,
      "from_high": -6.86,
-     "now": 78.1,
-     "since_pct": 0.0
+     "now": 79.4,
+     "since_pct": 1.66
     }
    ],
-   "market_avg_since_pct": 0.0,
-   "screen_avg_since_pct": 0.0,
-   "index_since_pct": -0.94
+   "market_avg_since_pct": 0.71,
+   "screen_avg_since_pct": 1.42,
+   "index_since_pct": 0.29
   },
   "NYC": {
    "index_entry": 49574.6289,
@@ -336,8 +336,8 @@
      "entry": 129.12,
      "m3": 24.84,
      "from_high": -2.29,
-     "now": 129.12,
-     "since_pct": 0.0
+     "now": 130.73,
+     "since_pct": 1.25
     },
     {
      "ticker": "AMGN",
@@ -345,8 +345,8 @@
      "entry": 475.54,
      "m3": 21.65,
      "from_high": -2.02,
-     "now": 475.54,
-     "since_pct": 0.0
+     "now": 470.13,
+     "since_pct": -1.14
     },
     {
      "ticker": "PG",
@@ -354,8 +354,8 @@
      "entry": 174.28,
      "m3": 20.09,
      "from_high": -1.58,
-     "now": 174.28,
-     "since_pct": 0.0
+     "now": 173.06,
+     "since_pct": -0.7
     },
     {
      "ticker": "IBM",
@@ -363,8 +363,8 @@
      "entry": 276.58,
      "m3": 20.08,
      "from_high": -14.8,
-     "now": 276.58,
-     "since_pct": 0.0
+     "now": 281.44,
+     "since_pct": 1.76
     },
     {
      "ticker": "CSCO",
@@ -372,12 +372,12 @@
      "entry": 130.97,
      "m3": 17.96,
      "from_high": 0.0,
-     "now": 130.97,
-     "since_pct": 0.0
+     "now": 131.5,
+     "since_pct": 0.4
     }
    ],
-   "market_avg_since_pct": 0.0,
-   "screen_avg_since_pct": 0.0,
+   "market_avg_since_pct": 0.51,
+   "screen_avg_since_pct": 0.31,
    "index_since_pct": 0.45
   },
   "IST": {
@@ -436,7 +436,7 @@
    ],
    "market_avg_since_pct": -1.14,
    "screen_avg_since_pct": -1.59,
-   "index_since_pct": -1.26
+   "index_since_pct": -0.3
   },
   "GER": {
    "index_entry": 25735.9395,
@@ -531,8 +531,8 @@
    ],
    "market_avg_since_pct": -0.82,
    "screen_avg_since_pct": -0.32,
-   "index_since_pct": -1.05
+   "index_since_pct": 0.2
   }
  },
- "updated_at": "2026-12-22T01:44+00:00"
+ "updated_at": "2026-12-22T03:25+00:00"
 }
