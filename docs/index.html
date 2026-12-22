@@ -1380,7 +1380,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261222180132";
+const APP_VERSION = "20261222220653";
 async function checkVersion() {
   if (NATIVE) return;   // the store app updates through the store
   try {

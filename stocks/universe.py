@@ -1,4 +1,4 @@
-"""Index members (checked December 2026). Indexes change every few months: update these lists when they do."""
+"""Index members (FTSE 100 as of 21 December 2026). Indexes change every few months: update these lists when they do."""
 
 MARKETS = {
     "LON": {"city": 'London', "index": 'FTSE 100', "index_symbol": '^FTSE', "currency": 'GBp', "stocks": [
@@ -6,6 +6,7 @@ MARKETS = {
         ('ABDN', 'Aberdeen Group', 'ABDN.L'),
         ('ADM', 'Admiral Group', 'ADM.L'),
         ('AAF', 'Airtel Africa', 'AAF.L'),
+        ('AMC', 'Airtel Money', 'AMC.L'),
         ('ALW', 'Alliance Witan', 'ALW.L'),
         ('AAL', 'Anglo American', 'AAL.L'),
         ('ANTO', 'Antofagasta', 'ANTO.L'),
@@ -14,10 +15,10 @@ MARKETS = {
         ('AUTO', 'Autotrader Group', 'AUTO.L'),
         ('AV', 'Aviva', 'AV.L'),
         ('BAB', 'Babcock International', 'BAB.L'),
+        ('BBY', 'Balfour Beatty', 'BBY.L'),
         ('BA', 'BAE Systems', 'BA.L'),
         ('BARC', 'Barclays', 'BARC.L'),
         ('BTRW', 'Barratt Redrow', 'BTRW.L'),
-        ('BEZ', 'Beazley', 'BEZ.L'),
         ('BP', 'BP', 'BP.L'),
         ('BATS', 'British American Tobacco', 'BATS.L'),
         ('BLND', 'British Land', 'BLND.L'),
@@ -34,8 +35,8 @@ MARKETS = {
         ('DCC', 'DCC', 'DCC.L'),
         ('DGE', 'Diageo', 'DGE.L'),
         ('DPLM', 'Diploma', 'DPLM.L'),
+        ('EZJ', 'easyJet', 'EZJ.L'),
         ('EDV', 'Endeavour Mining', 'EDV.L'),
-        ('ENT', 'Entain', 'ENT.L'),
         ('EXPN', 'Experian', 'EXPN.L'),
         ('FCIT', 'F&C Investment Trust', 'FCIT.L'),
         ('FRES', 'Fresnillo', 'FRES.L'),
@@ -48,7 +49,6 @@ MARKETS = {
         ('HWDN', 'Howdens Joinery', 'HWDN.L'),
         ('HSBA', 'HSBC', 'HSBA.L'),
         ('ICG', 'ICG', 'ICG.L'),
-        ('IGG', 'IG Group', 'IGG.L'),
         ('IHG', 'IHG Hotels & Resorts', 'IHG.L'),
         ('IMI', 'IMI', 'IMI.L'),
         ('IMB', 'Imperial Brands', 'IMB.L'),
@@ -56,6 +56,7 @@ MARKETS = {
         ('IAG', 'International Airlines Group', 'IAG.L'),
         ('ITRK', 'Intertek', 'ITRK.L'),
         ('INVP', 'Investec', 'INVP.L'),
+        ('ITH', 'Ithaca Energy', 'ITH.L'),
         ('JD', 'JD Sports', 'JD.L'),
         ('BGEO', 'Lion Finance Group', 'BGEO.L'),
         ('KGF', 'Kingfisher', 'KGF.L'),
@@ -73,7 +74,6 @@ MARKETS = {
         ('NXT', 'Next', 'NXT.L'),
         ('PSON', 'Pearson', 'PSON.L'),
         ('PSH', 'Pershing Square Holdings', 'PSH.L'),
-        ('PSN', 'Persimmon', 'PSN.L'),
         ('PCT', 'Polar Capital Technology Trust', 'PCT.L'),
         ('PRU', 'Prudential', 'PRU.L'),
         ('RKT', 'Reckitt', 'RKT.L'),
@@ -83,7 +83,6 @@ MARKETS = {
         ('RR', 'Rolls-Royce', 'RR.L'),
         ('SGE', 'Sage Group', 'SGE.L'),
         ('SBRY', "Sainsbury's", 'SBRY.L'),
-        ('SDR', 'Schroders', 'SDR.L'),
         ('SMT', 'Scottish Mortgage', 'SMT.L'),
         ('SGRO', 'Segro', 'SGRO.L'),
         ('SVT', 'Severn Trent', 'SVT.L'),
@@ -102,6 +101,7 @@ MARKETS = {
         ('VOD', 'Vodafone', 'VOD.L'),
         ('WEIR', 'Weir Group', 'WEIR.L'),
         ('WTB', 'Whitbread', 'WTB.L'),
+        ('WPP', 'WPP', 'WPP.L'),
     ]},
     "HKG": {"city": 'Hong Kong', "index": 'Hang Seng', "index_symbol": '^HSI', "currency": 'HKD', "stocks": [
         ('5', 'HSBC', '0005.HK'),

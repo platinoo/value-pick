@@ -39,7 +39,9 @@ from universe import MARKETS  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "stocks", "data.json")
 SCREEN = os.path.join(ROOT, "docs", "stocks", "screen.json")
+RECENT = os.path.join(ROOT, "docs", "stocks", "recent.json")
 UK = ZoneInfo("Europe/London")
+KEEP_DAYS = 10
 PICKS = 5
 D1W, D1M, D3M, D1Y = 5, 21, 63, 252
 
@@ -50,6 +52,48 @@ def download(symbols):
                      threads=True, progress=False)
     close = df["Close"] if isinstance(df.columns, pd.MultiIndex) else df[["Close"]].rename(columns={"Close": symbols[0]})
     return close.sort_index()
+
+
+def load_json(path):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def fill_recent(close, recent, now):
+    """Yahoo sometimes drops the newest day for a while after a market closes. Put back
+    prices we already had, so the app never goes back to an older day. Only fills holes
+    in the last KEEP_DAYS, and skips prices far from their neighbour (e.g. after a split)."""
+    cutoff = (now - timedelta(days=KEEP_DAYS)).date().isoformat()
+    filled = 0
+    for sym, days in recent.items():
+        if sym not in close.columns or close[sym].dropna().empty:
+            continue
+        for day, price in sorted(days.items()):
+            ts = pd.Timestamp(day)
+            if day < cutoff or (ts in close.index and pd.notna(close.at[ts, sym])):
+                continue
+            before = close[sym].dropna().loc[:ts]
+            if before.empty or not 0.65 < price / float(before.iloc[-1]) < 1.55:
+                continue
+            close.loc[ts, sym] = price
+            close = close.sort_index()
+            filled += 1
+    return close, filled
+
+
+def save_recent(close, recent, now, path):
+    """Remember the last KEEP_DAYS of prices for next time."""
+    cutoff = (now - timedelta(days=KEEP_DAYS)).date().isoformat()
+    out = {s: {d: p for d, p in days.items() if d >= cutoff} for s, days in recent.items() if s in close.columns}
+    for sym in close.columns:
+        for ts, p in close[sym].dropna().iloc[-KEEP_DAYS:].items():
+            if ts.date().isoformat() >= cutoff:
+                out.setdefault(sym, {})[ts.date().isoformat()] = round(float(p), 10)
+    with open(path, "w") as f:
+        json.dump(out, f, separators=(",", ":"), sort_keys=True)
 
 
 def pct(a, b):
@@ -168,6 +212,7 @@ def main():
     ap.add_argument("--now", help="pretend it's this UK time (testing)")
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--screen", default=SCREEN)
+    ap.add_argument("--recent", default=RECENT)
     args = ap.parse_args()
     now = datetime.fromisoformat(args.now).replace(tzinfo=UK) if args.now else datetime.now(UK)
 
@@ -180,12 +225,23 @@ def main():
             close = download(symbols)
         except Exception as e:
             close, errors = pd.DataFrame(), [f"download failed: {e}"]
+    if close.dropna(how="all").empty:
+        sys.exit("No prices downloaded: keeping the last saved data.")
+    recent = load_json(args.recent)
+    close, filled = fill_recent(close, recent, now)
+    save_recent(close, recent, now, args.recent)
+    old_ok = (now - timedelta(days=KEEP_DAYS)).date().isoformat()
+    saved = {x["symbol"]: x for m in load_json(args.out).get("markets", {}).values() for x in m["stocks"]
+             if x["date"] >= old_ok}
 
     markets_out = {}
     for code, m in MARKETS.items():
         stocks = []
         for tick, name, sym in m["stocks"]:
             st = stats(close[sym]) if sym in close.columns else None
+            if not st and sym in saved:              # Yahoo skipped it this time: keep the last one
+                stocks.append(saved[sym])
+                continue
             if not st:
                 errors.append(f"no prices for {sym}")
                 continue
@@ -209,7 +265,7 @@ def main():
     with open(args.out, "w") as f:
         json.dump(data, f, separators=(",", ":"))
     n = sum(len(m["stocks"]) for m in markets_out.values())
-    print(f"{n} stocks, {len(errors)} problems -> {args.out}")
+    print(f"{n} stocks, {filled} gaps filled, {len(errors)} problems -> {args.out}")
 
 
 if __name__ == "__main__":
