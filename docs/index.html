@@ -266,6 +266,7 @@
   <div class="chips" id="chips"></div>
 </header>
 <main id="list"></main>
+<p class="privlink" style="text-align:center;margin:24px 0 32px;font-size:13px"><a id="privacyLink" href="https://platinoo.github.io/value-pick/privacy.html" target="_blank" rel="noopener" style="color:#8b949e">Privacy policy · Gizlilik politikası</a></p>
 
 <script>
 const LANG_TEXT = {
@@ -1360,7 +1361,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261221213354";
+const APP_VERSION = "20261222093910";
 async function checkVersion() {
   if (NATIVE) return;   // the store app updates through the store
   try {
