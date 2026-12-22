@@ -13,7 +13,9 @@ import argparse
 import json
 import os
 import sys
-from datetime import datetime, timedelta
+import time
+import urllib.request
+from datetime import datetime, timedelta, timezone
 
 import pandas as pd
 
@@ -21,10 +23,44 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path[:0] = [HERE, os.path.join(ROOT, "stocks")]
 import build_stocks as B  # noqa: E402
-from coins import GROUPS  # noqa: E402
+from coins import COINBASE, GROUPS  # noqa: E402
 
 B.D1W, B.D1M, B.D3M, B.D1Y = 7, 30, 91, 365        # crypto trades every day
 DIR = os.path.join(ROOT, "docs", "crypto")
+
+
+def coinbase_daily(product, days=730):
+    """Daily closes from Coinbase Exchange's public price history (300 days per request)."""
+    out, end = {}, datetime.now(timezone.utc)
+    while days > 0:
+        n = min(days, 290)
+        start = end - timedelta(days=n)
+        url = (f"https://api.exchange.coinbase.com/products/{product}/candles?granularity=86400"
+               f"&start={start:%Y-%m-%dT%H:%M:%SZ}&end={end:%Y-%m-%dT%H:%M:%SZ}")
+        req = urllib.request.Request(url, headers={"User-Agent": "platino-crypto"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            for t, _low, _high, _open, close, _vol in json.load(r):
+                out[pd.Timestamp(t, unit="s").normalize()] = float(close)
+        end, days = start, days - n
+        time.sleep(0.4)
+    return pd.Series(out).sort_index()
+
+
+def clean(close, now):
+    """Drop history before an impossible one-day jump (a reused symbol), and coins that stopped updating."""
+    for sym in close.columns:
+        s = close[sym].dropna()
+        if s.empty:
+            continue
+        ratio = s / s.shift(1)
+        bad = ratio[(ratio > 6) | (ratio < 1 / 6)]
+        if len(bad):
+            print(f"{sym}: ignoring prices before {bad.index[-1].date()} (jump x{bad.iloc[-1]:.2f})")
+            close.loc[close.index < bad.index[-1], sym] = float("nan")
+        if s.index[-1].date() < (now - timedelta(days=3)).date():
+            print(f"{sym}: last price is from {s.index[-1].date()}, left out")
+            close[sym] = float("nan")
+    return close
 
 
 def precise(st, series):
@@ -61,7 +97,17 @@ def main():
     close = pd.read_csv(a.prices, index_col=0, parse_dates=True) if a.prices else B.download(symbols)
     if close.dropna(how="all").empty:
         sys.exit("No prices downloaded: keeping the last saved data.")
-    recent = B.load_json(path("recent.json"))
+    if not a.prices:
+        for sym, product in COINBASE.items():
+            try:
+                fixed = coinbase_daily(product)
+            except Exception as e:
+                print(f"Coinbase {product}: {e}")
+                fixed = pd.Series(dtype=float)
+            close = close.reindex(close.index.union(fixed.index)).sort_index()
+            close[sym] = fixed.reindex(close.index)
+    close = clean(close, now)
+    recent = {k: v for k, v in B.load_json(path("recent.json")).items() if k in symbols}
     close, filled = B.fill_recent(close, recent, now)
     B.save_recent(close, recent, now, path("recent.json"))
     old_ok = (now - timedelta(days=B.KEEP_DAYS)).date().isoformat()
