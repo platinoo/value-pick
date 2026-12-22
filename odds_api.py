@@ -3,7 +3,7 @@ Extra fixtures and odds from The Odds API (the-odds-api.com), so matches show up
 days before football-data.co.uk posts them.
 
 The free plan has 500 credits a month and each league costs 2 credits per update
-(match result + over/under), so with 10 leagues this calls the API every 30 hours. The last
+(match result + over/under), so with 12 leagues this calls the API every 40 hours. The last
 result is saved in docs/odds_api.json and reused in between.
 
 Needs the ODDS_API_KEY environment variable (a GitHub Actions secret). Without it,
@@ -29,12 +29,14 @@ SPORT_KEYS = {
     "E1": "soccer_efl_champ",
     "N1": "soccer_netherlands_eredivisie",
     "P1": "soccer_portugal_primeira_liga",
+    "SWZ": "soccer_switzerland_superleague",
+    "NOR": "soccer_norway_eliteserien",
 }
 SHARP_KEY = "betfair_ex_uk"
 EXCHANGES = {"betfair_ex_uk", "betfair_ex_eu", "matchbook", "smarkets"}
 CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "odds_api.json")
-# 10 leagues x 2 credits = 20 per update; every 30 hours keeps it under 500 a month
-MIN_HOURS_BETWEEN_CALLS = 30
+# 12 leagues x 2 credits = 24 per update; every 40 hours (about 18 calls) keeps it under 500 a month
+MIN_HOURS_BETWEEN_CALLS = 40
 KEEP_CREDITS = 25
 UK = ZoneInfo("Europe/London")
 

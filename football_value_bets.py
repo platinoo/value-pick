@@ -3,7 +3,8 @@
 Football value-bet finder for 10 leagues:
   Premier League (E0), La Liga (SP1), Serie A (I1), Bundesliga (D1),
   Ligue 1 (F1), Scottish Premiership (SC0), Turkish Super Lig (T1),
-  Championship (E1), Eredivisie (N1), Primeira Liga (P1)
+  Championship (E1), Eredivisie (N1), Primeira Liga (P1),
+  Swiss Super League (SWZ) and Eliteserien (NOR), odds from The Odds API only
 
 How it works
   1. Downloads results + bookmaker odds from football-data.co.uk
@@ -51,7 +52,11 @@ LEAGUES = {
     "E1": "Championship",
     "N1": "Eredivisie",
     "P1": "Primeira Liga",
+    "SWZ": "Swiss Super League",     # odds from The Odds API only
+    "NOR": "Eliteserien",            # odds from The Odds API only
 }
+# leagues football-data.co.uk has season results files for (the others come from The Odds API)
+FD_LEAGUES = {"E0", "SP1", "I1", "D1", "F1", "SC0", "T1", "E1", "N1", "P1"}
 BASE = "https://www.football-data.co.uk"
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 HALF_LIFE_DAYS = 180      # a match 180 days old counts half as much

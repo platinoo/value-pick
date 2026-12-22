@@ -1,6 +1,6 @@
 # value-pick
 
-Football value-bet finder for 10 leagues: Premier League, Championship, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Primeira Liga, Scottish Premiership and Turkish Super Lig.
+Football value-bet finder for 12 leagues: Premier League, Championship, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Primeira Liga, Scottish Premiership, Turkish Super Lig, Swiss Super League and Eliteserien (Norway).
 
 It downloads results and bookmaker odds from football-data.co.uk, fits a Poisson goals model per league, and lists bets where the model's probability beats the odds (Home/Draw/Away, Over/Under 2.5, BTTS).
 

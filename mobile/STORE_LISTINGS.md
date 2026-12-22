@@ -18,7 +18,7 @@ Support URL: https://github.com/platinoo/value-pick/issues
 
 **App name (30 max):** Platino Pick – Football Odds
 **Subtitle, App Store (30 max):** Value bets & match predictions
-**Short description, Google Play (80 max):** Football odds analysis: value bets, predictions and weekly coupons for 10 leagues.
+**Short description, Google Play (80 max):** Football odds analysis: value bets, predictions and weekly coupons for 12 leagues.
 
 **Full description:**
 
@@ -29,7 +29,7 @@ Platino Pick compares bookmaker odds with the sharp market price to show where t
 • A clear verdict for each match: bet, borderline, or no bet
 • Three weekly coupons (safe 6, big 12 and an over 2.5 coupon), with results ticked off as matches finish
 • Kick-off reminders
-• 10 leagues: Premier League, Championship, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Primeira Liga, Scottish Premiership and Süper Lig
+• 12 leagues: Premier League, Championship, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Primeira Liga, Scottish Premiership, Süper Lig, Swiss Super League and Eliteserien (Norway)
 • English and Turkish
 
 Platino Pick does not take bets and no prediction is guaranteed. For adults 18+ only. Please gamble responsibly: BeGambleAware.org.
@@ -39,7 +39,7 @@ Platino Pick does not take bets and no prediction is guaranteed. For adults 18+ 
 **Turkish (Türkçe)**
 - Ad: Platino Pick – Futbol Oranları
 - Alt başlık: Değerli bahis ve maç tahmini
-- Kısa açıklama: 10 lig için oran analizi: değerli bahisler, maç tahminleri ve haftalık kuponlar.
+- Kısa açıklama: 12 lig için oran analizi: değerli bahisler, maç tahminleri ve haftalık kuponlar.
 - Açıklama:
 
 Platino Pick, bahis şirketlerinin oranlarını keskin piyasa fiyatıyla karşılaştırarak oranın gerçek ihtimalden yüksek olduğu bahisleri gösterir ve her maç için net bir tahmin verir.
@@ -49,7 +49,7 @@ Platino Pick, bahis şirketlerinin oranlarını keskin piyasa fiyatıyla karşı
 • Her maç için net karar: oyna, sınırda veya oynama
 • Üç haftalık kupon (güvenli 6'lı, büyük 12'li ve üst kuponu); maçlar bitince sonuçlar işaretlenir
 • Maç başlangıç hatırlatmaları
-• 10 lig: Premier Lig, Championship, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Portekiz Ligi, İskoçya Premiership ve Süper Lig
+• 12 lig: Premier Lig, Championship, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Portekiz Ligi, İskoçya Premiership, Süper Lig, İsviçre Süper Ligi ve Norveç Eliteserien
 • Türkçe ve İngilizce
 
 Platino Pick bahis almaz ve hiçbir tahmin garanti değildir. Sadece 18 yaş ve üzeri içindir. Lütfen sorumlu oyna.

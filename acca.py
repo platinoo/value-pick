@@ -158,7 +158,8 @@ def summarise(c, n_legs):
 
 
 ESPN = {"E0": "eng.1", "E1": "eng.2", "SP1": "esp.1", "I1": "ita.1", "D1": "ger.1", "F1": "fra.1",
-        "N1": "ned.1", "P1": "por.1", "SC0": "sco.1", "T1": "tur.1"}
+        "N1": "ned.1", "P1": "por.1", "SC0": "sco.1", "T1": "tur.1",
+        "SWZ": "sui.1", "NOR": "nor.1"}
 
 
 def _espn_day(div, day, cache):
@@ -212,6 +213,8 @@ def settle(c, now, offline, cache):
                     break
             if l.get("result"):
                 continue
+        if l["div"] not in fvb.FD_LEAGUES:
+            continue
         if l["div"] not in cache:
             try:
                 cache[l["div"]] = fvb.load_season(l["div"], season, offline)

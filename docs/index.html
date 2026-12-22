@@ -351,7 +351,8 @@ const LANG_TEXT = {
     bet: { "Home win": "MS 1", "Draw": "MS X", "Away win": "MS 2", "Over 2.5 goals": "2.5 Üst", "Under 2.5 goals": "2.5 Alt" },
     leagues: { "Premier League": "İngiltere Premier Lig", "Championship": "İngiltere Championship", "La Liga": "İspanya La Liga",
       "Serie A": "İtalya Serie A", "Bundesliga": "Almanya Bundesliga", "Ligue 1": "Fransa Ligue 1", "Eredivisie": "Hollanda Eredivisie",
-      "Primeira Liga": "Portekiz Ligi", "Scottish Premiership": "İskoçya Premiership", "Turkish Super Lig": "Süper Lig" },
+      "Primeira Liga": "Portekiz Ligi", "Scottish Premiership": "İskoçya Premiership", "Turkish Super Lig": "Süper Lig",
+      "Swiss Super League": "İsviçre Süper Ligi", "Eliteserien": "Norveç Eliteserien" },
     teamWins: t => `${t} kazanır`, draw: "Beraberlik", over: "2.5 Üst", under: "2.5 Alt", yes: "Var", no: "Yok",
     open: b => `${b} sitesini aç ↗`,
     vBet: (bet, o) => `✅ Oyna: ${bet} @ ${o}`,
@@ -820,7 +821,8 @@ setInterval(() => { if (!document.hidden) { lastLoad = Date.now(); load(); } }, 
 // ---- Live scores (ESPN's public scoreboard feed, fetched straight from the phone) ----
 const ESPN = { "Premier League": "eng.1", "Championship": "eng.2", "La Liga": "esp.1", "Serie A": "ita.1",
   "Bundesliga": "ger.1", "Ligue 1": "fra.1", "Eredivisie": "ned.1", "Primeira Liga": "por.1",
-  "Scottish Premiership": "sco.1", "Turkish Super Lig": "tur.1" };
+  "Scottish Premiership": "sco.1", "Turkish Super Lig": "tur.1",
+  "Swiss Super League": "sui.1", "Eliteserien": "nor.1" };
 const LIVE_WINDOW = 150 * 60000;          // a match counts as "on" for up to 2.5 hours after kick-off
 let live = {};                             // remKey -> { hs, as, state, detail, at }
 const TEAM_ALIAS = { "wolves": "wolverhampton wanderers", "man united": "manchester united", "man city": "manchester city",
@@ -1002,6 +1004,8 @@ const TV = {
   "Primeira Liga": { tr: [["S Sport Plus", "https://www.ssportplus.com"]], uk: [] },
   "Scottish Premiership": { tr: [["S Sport Plus", "https://www.ssportplus.com"]], uk: [["Sky Sports", "https://www.skysports.com/watch"]] },
   "Turkish Super Lig": { tr: [["beIN SPORTS", "https://www.todtv.com.tr"]], uk: [] },
+  "Swiss Super League": { tr: [], uk: [] },
+  "Eliteserien": { tr: [], uk: [] },
 };
 function tvLine(m) {
   const t = TV[m.league]; if (!t) return "";
@@ -1376,7 +1380,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261222175741";
+const APP_VERSION = "20261222180132";
 async function checkVersion() {
   if (NATIVE) return;   // the store app updates through the store
   try {
