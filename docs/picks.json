@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T07:30:23+00:00",
+ "generated_at": "2026-12-22T10:05:11+00:00",
  "status": "ok",
  "min_edge_pct": 2.0,
  "fixtures_checked": 131,
@@ -55,90 +55,122 @@
    "date": "2026-12-22",
    "time": "18:45",
    "league": "Primeira Liga",
-   "home": "Braga",
-   "away": "Acad\u00e9mico de Viseu",
+   "home": "Sp Braga",
+   "away": "Academico Viseu",
    "vs": "Betfair Exchange",
    "markets": [
     {
      "bet": "Home win",
-     "fair_odds": 1.46,
-     "odds": 1.44,
-     "bookmaker": "Ladbrokes",
-     "edge_pct": -1.2,
+     "fair_odds": 1.5,
+     "odds": 1.46,
+     "bookmaker": "bwin",
+     "edge_pct": -2.9,
      "value": false
     },
     {
      "bet": "Draw",
-     "fair_odds": 5.12,
-     "odds": 5.0,
+     "fair_odds": 4.91,
+     "odds": 4.75,
      "bookmaker": "Sky Bet",
-     "edge_pct": -2.4,
+     "edge_pct": -3.3,
      "value": false
     },
     {
      "bet": "Away win",
-     "fair_odds": 8.44,
-     "odds": 7.5,
-     "bookmaker": "Betway",
-     "edge_pct": -11.1,
+     "fair_odds": 7.62,
+     "odds": 7.0,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -8.1,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.71,
+     "odds": 1.65,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.4,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.41,
+     "odds": 2.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -8.8,
      "value": false
     }
    ],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 2.17,
-    "away_xg": 0.8,
-    "home": 68.6,
-    "draw": 19.5,
-    "away": 11.8,
-    "over25": 57.4,
-    "btts": 48.9,
+    "home_xg": 2.15,
+    "away_xg": 0.87,
+    "home": 66.5,
+    "draw": 20.4,
+    "away": 13.1,
+    "over25": 58.5,
+    "btts": 51.4,
     "likely_score": "2-0",
-    "based_on": "Betfair Exchange, 1 bookmaker"
+    "based_on": "Betfair Exchange"
    }
   },
   {
    "date": "2026-12-22",
    "time": "20:45",
    "league": "Primeira Liga",
-   "home": "Sporting Lisbon",
+   "home": "Sp Lisbon",
    "away": "Estoril",
    "vs": "Betfair Exchange",
    "markets": [
     {
      "bet": "Home win",
-     "fair_odds": 1.21,
+     "fair_odds": 1.2,
      "odds": 1.2,
-     "bookmaker": "Ladbrokes",
-     "edge_pct": -1.2,
+     "bookmaker": "bwin",
+     "edge_pct": -0.3,
      "value": false
     },
     {
      "bet": "Draw",
-     "fair_odds": 8.63,
+     "fair_odds": 8.82,
      "odds": 8.5,
      "bookmaker": "Sky Bet",
-     "edge_pct": -1.5,
+     "edge_pct": -3.7,
      "value": false
     },
     {
      "bet": "Away win",
-     "fair_odds": 16.55,
-     "odds": 14.0,
-     "bookmaker": "Grosvenor",
-     "edge_pct": -15.4,
+     "fair_odds": 18.05,
+     "odds": 15.0,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -16.9,
+     "value": false
+    },
+    {
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.42,
+     "odds": 1.36,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.1,
+     "value": false
+    },
+    {
+     "bet": "Under 2.5 goals",
+     "fair_odds": 3.39,
+     "odds": 3.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -8.6,
      "value": false
     }
    ],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 2.93,
-    "away_xg": 0.7,
-    "home": 82.4,
-    "draw": 11.6,
-    "away": 6.0,
-    "over25": 70.3,
-    "btts": 47.6,
+    "home_xg": 2.97,
+    "away_xg": 0.68,
+    "home": 83.1,
+    "draw": 11.3,
+    "away": 5.5,
+    "over25": 70.5,
+    "btts": 46.8,
     "likely_score": "2-0",
     "based_on": "Betfair Exchange"
    }
@@ -4986,33 +5018,24 @@
       "kickoff": "2026-12-22T18:45:00+00:00",
       "div": "P1",
       "league": "Primeira Liga",
-      "home": "Braga",
-      "away": "Acad\u00e9mico de Viseu",
+      "home": "Sp Braga",
+      "away": "Academico Viseu",
       "market": "H",
       "bet": "Home win",
-      "chance": 68.6,
-      "fair_odds": 1.46,
+      "chance": 66.5,
+      "fair_odds": 1.5,
       "prices": {
-       "William Hill": 1.4,
-       "Casumo": 1.36,
-       "Betfred": 1.36,
-       "888sport": 1.4,
-       "Unibet": 1.42,
-       "Betway": 1.38,
-       "LiveScore Bet": 1.38,
-       "Virgin Bet": 1.4,
-       "Grosvenor": 1.4,
-       "BoyleSports": 1.4,
-       "Ladbrokes": 1.44,
-       "Coral": 1.44,
-       "Paddy Power": 1.36,
-       "Sky Bet": 1.36,
-       "Betfair Sportsbook": 1.4
+       "Bet365": 1.45,
+       "bwin": 1.46,
+       "BetVictor": 1.4,
+       "Betfred": 1.4,
+       "Paddy Power": 1.44,
+       "Sky Bet": 1.4
       },
       "based_on": "Betfair Exchange",
-      "best_odds": 1.36,
-      "best_book": "Betfred",
-      "edge_pct": -6.7
+      "best_odds": 1.46,
+      "best_book": "bwin",
+      "edge_pct": -6.9
      },
      {
       "date": "2026-12-26",
@@ -5044,8 +5067,8 @@
        "Sky Bet": 1.2
       },
       "based_on": "Betfair Exchange",
-      "best_odds": 1.22,
-      "best_book": "Betfred",
+      "best_odds": 1.25,
+      "best_book": "Ladbrokes",
       "edge_pct": -5.4
      },
      {
@@ -5079,8 +5102,8 @@
        "Betfair Sportsbook": 1.67
       },
       "based_on": "Betfair Exchange",
-      "best_odds": 1.67,
-      "best_book": "Betfred",
+      "best_odds": 1.73,
+      "best_book": "Unibet",
       "edge_pct": -4.5
      },
      {
@@ -5113,8 +5136,8 @@
        "BoyleSports": 1.44
       },
       "based_on": "Betfair Exchange",
-      "best_odds": 1.5,
-      "best_book": "Betfred",
+      "best_odds": 1.53,
+      "best_book": "888sport",
       "edge_pct": -6.2
      },
      {
@@ -5148,8 +5171,8 @@
        "Betfair Sportsbook": 1.5
       },
       "based_on": "Betfair Exchange",
-      "best_odds": 1.5,
-      "best_book": "Betfred",
+      "best_odds": 1.54,
+      "best_book": "Unibet",
       "edge_pct": -5.7
      },
      {
@@ -5182,8 +5205,8 @@
        "Betway": 1.38
       },
       "based_on": "Betfair Exchange",
-      "best_odds": 1.36,
-      "best_book": "Betfred",
+      "best_odds": 1.4,
+      "best_book": "Ladbrokes",
       "edge_pct": -6.9
      },
      {
@@ -5216,8 +5239,8 @@
        "Betway": 1.55
       },
       "based_on": "bookmaker average",
-      "best_odds": 1.53,
-      "best_book": "Betfred",
+      "best_odds": 1.57,
+      "best_book": "888sport",
       "edge_pct": -8.7
      },
      {
@@ -5285,16 +5308,16 @@
        "BoyleSports": 1.4
       },
       "based_on": "Betfair Exchange",
-      "best_odds": 1.44,
-      "best_book": "Betfred",
+      "best_odds": 1.45,
+      "best_book": "Unibet",
       "edge_pct": -3.4
      }
     ],
     "bookmaker": "Betfred",
     "created_at": "2026-12-21T16:03+00:00",
-    "total_odds": 61.15,
-    "chance_pct": 0.84,
-    "edge_pct": -48.9,
+    "total_odds": 62.94,
+    "chance_pct": 0.81,
+    "edge_pct": -49.0,
     "status": "lost"
    },
    {
@@ -5365,23 +5388,43 @@
       "edge_pct": -5.3,
       "score": "2-1",
       "result": "won"
+     },
+     {
+      "date": "2026-12-22",
+      "time": "18:45",
+      "kickoff": "2026-12-22T18:45:00+00:00",
+      "div": "P1",
+      "league": "Primeira Liga",
+      "home": "Sp Braga",
+      "away": "Academico Viseu",
+      "market": "O2.5",
+      "bet": "Over 2.5 goals",
+      "chance": 58.5,
+      "fair_odds": 1.71,
+      "prices": {
+       "Bet365": 1.65
+      },
+      "based_on": "Betfair Exchange",
+      "best_odds": 1.65,
+      "best_book": "Bet365",
+      "edge_pct": -3.4
      }
     ],
     "bookmaker": "Bet365",
     "created_at": "2026-12-21T16:03+00:00",
-    "total_odds": 4.2,
-    "chance_pct": 20.88,
-    "edge_pct": -12.4,
+    "total_odds": 6.92,
+    "chance_pct": 12.21,
+    "edge_pct": -15.5,
     "status": "lost"
    }
   ],
-  "updated_at": "2026-12-22T07:30+00:00"
+  "updated_at": "2026-12-22T10:05+00:00"
  },
  "odds_api": {
   "fetched_at": "2026-12-22T07:30:22+00:00",
   "credits_left": "462",
   "events": 131,
-  "added": 131,
+  "added": 129,
   "errors": []
  }
 }
