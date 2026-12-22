@@ -219,6 +219,7 @@
    "status": "open"
   },
   {
+   "id": "big",
    "legs": [
     {
      "date": "2026-12-22",
@@ -275,8 +276,8 @@
       "Sky Bet": 1.2
      },
      "based_on": "Betfair Exchange",
-     "best_odds": 1.25,
-     "best_book": "Ladbrokes",
+     "best_odds": 1.22,
+     "best_book": "Betfred",
      "edge_pct": -5.4
     },
     {
@@ -310,8 +311,8 @@
       "Betfair Sportsbook": 1.67
      },
      "based_on": "Betfair Exchange",
-     "best_odds": 1.73,
-     "best_book": "Unibet",
+     "best_odds": 1.67,
+     "best_book": "Betfred",
      "edge_pct": -4.5
     },
     {
@@ -344,8 +345,8 @@
       "BoyleSports": 1.44
      },
      "based_on": "Betfair Exchange",
-     "best_odds": 1.53,
-     "best_book": "888sport",
+     "best_odds": 1.5,
+     "best_book": "Betfred",
      "edge_pct": -6.2
     },
     {
@@ -379,8 +380,8 @@
       "Betfair Sportsbook": 1.5
      },
      "based_on": "Betfair Exchange",
-     "best_odds": 1.54,
-     "best_book": "Unibet",
+     "best_odds": 1.5,
+     "best_book": "Betfred",
      "edge_pct": -5.7
     },
     {
@@ -413,8 +414,8 @@
       "Betway": 1.38
      },
      "based_on": "Betfair Exchange",
-     "best_odds": 1.4,
-     "best_book": "Ladbrokes",
+     "best_odds": 1.36,
+     "best_book": "Betfred",
      "edge_pct": -6.9
     },
     {
@@ -447,8 +448,8 @@
       "Betway": 1.55
      },
      "based_on": "bookmaker average",
-     "best_odds": 1.57,
-     "best_book": "888sport",
+     "best_odds": 1.53,
+     "best_book": "Betfred",
      "edge_pct": -8.7
     },
     {
@@ -516,13 +517,12 @@
       "BoyleSports": 1.4
      },
      "based_on": "Betfair Exchange",
-     "best_odds": 1.45,
-     "best_book": "Unibet",
+     "best_odds": 1.44,
+     "best_book": "Betfred",
      "edge_pct": -3.4
     }
    ],
    "bookmaker": "Betfred",
-   "id": "big",
    "created_at": "2026-12-22T18:03+00:00",
    "attempt": 2,
    "total_odds": 32.11,
@@ -531,6 +531,7 @@
    "status": "building"
   },
   {
+   "id": "over",
    "legs": [
     {
      "date": "2026-12-22",
@@ -554,7 +555,6 @@
     }
    ],
    "bookmaker": "Bet365",
-   "id": "over",
    "created_at": "2026-12-22T18:03+00:00",
    "attempt": 2,
    "total_odds": 1.65,
@@ -563,7 +563,7 @@
    "status": "building"
   }
  ],
- "updated_at": "2026-12-22T18:03+00:00",
+ "updated_at": "2026-12-22T19:14+00:00",
  "lost": [
   {
    "id": "big",
