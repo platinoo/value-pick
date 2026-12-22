@@ -14,11 +14,15 @@ How legs are chosen
   higher chance), the top N matches are taken, and the bookmaker whose coupon is
   worth the most (chance x odds) wins.
 
-Each coupon is locked once it has all its legs and stays the same all week.
-Results are filled in from football-data.co.uk's results files.
+Each coupon is locked once it has all its legs. If any leg loses, the coupon is moved to
+this week's "lost" list and a new coupon of the same kind is built straight away from the
+matches that haven't kicked off yet (still Monday to Sunday).
+Results come from ESPN's public scoreboard as soon as a match ends, with
+football-data.co.uk's results files as a backup.
 """
 import json
 import os
+import urllib.request
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -153,11 +157,61 @@ def summarise(c, n_legs):
     return c
 
 
+ESPN = {"E0": "eng.1", "E1": "eng.2", "SP1": "esp.1", "I1": "ita.1", "D1": "ger.1", "F1": "fra.1",
+        "N1": "ned.1", "P1": "por.1", "SC0": "sco.1", "T1": "tur.1"}
+
+
+def _espn_day(div, day, cache):
+    """Finished ESPN scoreboard results for one league and UK date: list of (home, away, hg, ag)."""
+    key = ("espn", div, day)
+    if key in cache:
+        return cache[key]
+    out = []
+    slug = ESPN.get(div)
+    if slug:
+        url = (f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard"
+               f"?dates={day.replace('-', '')}")
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}),
+                                        timeout=15) as r:
+                js = json.load(r)
+            for ev in js.get("events", []):
+                comp = (ev.get("competitions") or [{}])[0]
+                st = ((ev.get("status") or comp.get("status") or {}).get("type") or {})
+                if st.get("state") != "post" or not st.get("completed", True):
+                    continue
+                if (st.get("name") or "") in ("STATUS_POSTPONED", "STATUS_CANCELED", "STATUS_ABANDONED"):
+                    continue
+                h = next((x for x in comp.get("competitors", []) if x.get("homeAway") == "home"), None)
+                a = next((x for x in comp.get("competitors", []) if x.get("homeAway") == "away"), None)
+                if h and a:
+                    out.append((h["team"]["displayName"], a["team"]["displayName"], int(h["score"]), int(a["score"])))
+        except Exception:
+            pass
+    cache[key] = out
+    return out
+
+
+def _grade(l, hg, ag):
+    won = {"H": hg > ag, "D": hg == ag, "A": hg < ag, "O2.5": hg + ag > 2, "U2.5": hg + ag < 3}[l["market"]]
+    l["score"] = f"{hg}-{ag}"
+    l["result"] = "won" if won else "lost"
+
+
 def settle(c, now, offline, cache):
     season = fvb.current_season_code(now.date())
     for l in c["legs"]:
-        if l.get("result") or datetime.fromisoformat(l["kickoff"]) + timedelta(hours=2) > now:
+        if l.get("result") or datetime.fromisoformat(l["kickoff"]) + timedelta(minutes=110) > now:
             continue
+        leg_row = {"Div": l["div"], "Date": pd.Timestamp(l["date"]), "HomeTeam": l["home"], "AwayTeam": l["away"]}
+        if not offline:
+            for h, a, hg, ag in _espn_day(l["div"], l["date"], cache):
+                if odds_api.same_match(leg_row, {"Div": l["div"], "Date": pd.Timestamp(l["date"]),
+                                                 "HomeTeam": h, "AwayTeam": a}):
+                    _grade(l, hg, ag)
+                    break
+            if l.get("result"):
+                continue
         if l["div"] not in cache:
             try:
                 cache[l["div"]] = fvb.load_season(l["div"], season, offline)
@@ -166,15 +220,10 @@ def settle(c, now, offline, cache):
         df = cache[l["div"]]
         if df is None or df.empty:
             continue
-        leg_row = {"Div": l["div"], "Date": pd.Timestamp(l["date"]), "HomeTeam": l["home"], "AwayTeam": l["away"]}
         for _, r in df.iterrows():
             if odds_api.same_match(leg_row, {"Div": l["div"], "Date": r["Date"],
                                              "HomeTeam": r["HomeTeam"], "AwayTeam": r["AwayTeam"]}):
-                hg, ag = int(r["FTHG"]), int(r["FTAG"])
-                won = {"H": hg > ag, "D": hg == ag, "A": hg < ag,
-                       "O2.5": hg + ag > 2, "U2.5": hg + ag < 3}[l["market"]]
-                l["score"] = f"{hg}-{ag}"
-                l["result"] = "won" if won else "lost"
+                _grade(l, int(r["FTHG"]), int(r["FTAG"]))
                 break
     return c
 
@@ -196,7 +245,8 @@ def _fill(c, spec, options, now):
     """Top up a part-built coupon: keep legs that have started, refill the rest at the same bookmaker."""
     started = [l for l in c["legs"] if datetime.fromisoformat(l["kickoff"]) <= now]
     if not started or not c.get("bookmaker"):
-        return dict(build(spec, options), id=spec["id"], created_at=now.isoformat(timespec="minutes"))
+        return dict(build(spec, options), id=spec["id"], created_at=now.isoformat(timespec="minutes"),
+                    attempt=c.get("attempt", 1))
     book = c["bookmaker"]
     done = {(l["div"], l["home"], l["away"]) for l in started}
     opts = [o for o in options if book in o["prices"]]
@@ -207,7 +257,8 @@ def _fill(c, spec, options, now):
         full = {(o["div"], o["home"], o["away"], o["market"]): o["prices"] for o in opts}
         for l in extra["legs"]:
             l["prices"] = full[(l["div"], l["home"], l["away"], l["market"])]
-    return {"id": spec["id"], "legs": started + extra["legs"], "bookmaker": book, "created_at": c.get("created_at")}
+    return {"id": spec["id"], "legs": started + extra["legs"], "bookmaker": book, "created_at": c.get("created_at"),
+            "attempt": c.get("attempt", 1)}
 
 
 def update(fixtures, book_names, use_books, now=None, offline=False, path=PATH):
@@ -216,7 +267,8 @@ def update(fixtures, book_names, use_books, now=None, offline=False, path=PATH):
     week = start.date().isoformat()
     data = _load(path)
     if not data or data.get("week_start") != week:
-        data = {"week_start": week, "coupons": []}
+        data = {"week_start": week, "coupons": [], "lost": []}
+    data.setdefault("lost", [])
     data["week_end"] = (start + timedelta(days=6)).date().isoformat()
     saved = {c["id"]: c for c in data.get("coupons", [])}
 
@@ -229,8 +281,18 @@ def update(fixtures, book_names, use_books, now=None, offline=False, path=PATH):
             c = _fill(c, spec, options, now) if c else dict(build(spec, options), id=spec["id"],
                                                             created_at=now.isoformat(timespec="minutes"))
         c["legs"].sort(key=lambda l: l["kickoff"])
-        c = settle(c, now, offline, cache)
-        coupons.append(summarise(c, spec["legs"]))
+        c = summarise(settle(c, now, offline, cache), spec["legs"])
+        if c["status"] == "lost":
+            # keep the lost coupon for the record and start a fresh one from matches not yet started
+            c["lost_at"] = now.isoformat(timespec="minutes")
+            c.setdefault("attempt", 1)
+            data["lost"].append(c)
+            if options is None:
+                options = all_options(fixtures, now, book_names, use_books)
+            c = dict(build(spec, options), id=spec["id"], created_at=now.isoformat(timespec="minutes"),
+                     attempt=c["attempt"] + 1)
+            c = summarise(c, spec["legs"])
+        coupons.append(c)
     data["coupons"] = coupons
     data["updated_at"] = now.isoformat(timespec="minutes")
     os.makedirs(os.path.dirname(path), exist_ok=True)
