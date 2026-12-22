@@ -27,7 +27,9 @@
       "Paddy Power": 1.44,
       "Sky Bet": 1.4
      },
-     "based_on": "Betfair Exchange"
+     "based_on": "Betfair Exchange",
+     "score": "3-4",
+     "result": "won"
     },
     {
      "date": "2026-12-22",
@@ -242,7 +244,9 @@
      "based_on": "bookmaker average",
      "best_odds": 1.46,
      "best_book": "bwin",
-     "edge_pct": -10.7
+     "edge_pct": -10.7,
+     "score": "0-1",
+     "result": "lost"
     },
     {
      "date": "2026-12-21",
@@ -267,7 +271,9 @@
      "based_on": "Betfair Exchange",
      "best_odds": 1.4,
      "best_book": "Betfred",
-     "edge_pct": -4.9
+     "edge_pct": -4.9,
+     "score": "3-4",
+     "result": "won"
     },
     {
      "date": "2026-12-22",
@@ -554,7 +560,7 @@
    "total_odds": 37.42,
    "chance_pct": 1.48,
    "edge_pct": -44.6,
-   "status": "building"
+   "status": "lost"
   },
   {
    "id": "over",
@@ -577,7 +583,9 @@
      "based_on": "Betfair Exchange",
      "best_odds": 1.6,
      "best_book": "Bet365",
-     "edge_pct": -5.2
+     "edge_pct": -5.2,
+     "score": "0-1",
+     "result": "lost"
     },
     {
      "date": "2026-12-21",
@@ -597,7 +605,9 @@
      "based_on": "Betfair Exchange",
      "best_odds": 1.57,
      "best_book": "Bet365",
-     "edge_pct": -2.3
+     "edge_pct": -2.3,
+     "score": "0-2",
+     "result": "lost"
     },
     {
      "date": "2026-12-21",
@@ -617,7 +627,9 @@
      "based_on": "Betfair Exchange",
      "best_odds": 1.67,
      "best_book": "Bet365",
-     "edge_pct": -5.3
+     "edge_pct": -5.3,
+     "score": "2-1",
+     "result": "won"
     }
    ],
    "bookmaker": "Bet365",
@@ -625,8 +637,8 @@
    "total_odds": 4.2,
    "chance_pct": 20.88,
    "edge_pct": -12.4,
-   "status": "building"
+   "status": "lost"
   }
  ],
- "updated_at": "2026-12-21T21:55+00:00"
+ "updated_at": "2026-12-22T01:26+00:00"
 }
