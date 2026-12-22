@@ -6,7 +6,7 @@ GROUPS = {
         ("BTC", "Bitcoin", "BTC-USD"), ("ETH", "Ethereum", "ETH-USD"), ("BNB", "BNB", "BNB-USD"),
         ("SOL", "Solana", "SOL-USD"), ("TRX", "TRON", "TRX-USD"), ("ADA", "Cardano", "ADA-USD"),
         ("AVAX", "Avalanche", "AVAX-USD"), ("SUI", "Sui", "SUI20947-USD"), ("NEAR", "NEAR Protocol", "NEAR-USD"),
-        ("DOT", "Polkadot", "DOT-USD"), ("HBAR", "Hedera", "HBAR-USD"), ("GRAM", "Gram (was Toncoin)", "TON11419-USD"),
+        ("DOT", "Polkadot", "DOT-USD"), ("HBAR", "Hedera", "HBAR-USD"), ("GRAM", "Gram (was Toncoin)", "GRAM-USD"),
         ("ICP", "Internet Computer", "ICP-USD"), ("ALGO", "Algorand", "ALGO-USD"), ("ETC", "Ethereum Classic", "ETC-USD"),
         ("ARB", "Arbitrum", "ARB11841-USD"), ("MNT", "Mantle", "MNT27075-USD"), ("CC", "Canton", "CC37263-USD"),
         ("POL", "Polygon", "POL28321-USD"),
