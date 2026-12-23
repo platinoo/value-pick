@@ -251,8 +251,8 @@
      "entry": 48.06,
      "m3": 22.41,
      "from_high": -3.34,
-     "now": 48.46,
-     "since_pct": 0.83
+     "now": 48.54,
+     "since_pct": 1.0
     },
     {
      "ticker": "2319",
@@ -260,8 +260,8 @@
      "entry": 21.5,
      "m3": 19.58,
      "from_high": -7.25,
-     "now": 21.64,
-     "since_pct": 0.65
+     "now": 21.7,
+     "since_pct": 0.93
     },
     {
      "ticker": "322",
@@ -269,8 +269,8 @@
      "entry": 13.2,
      "m3": 12.82,
      "from_high": -5.98,
-     "now": 13.34,
-     "since_pct": 1.06
+     "now": 13.35,
+     "since_pct": 1.14
     },
     {
      "ticker": "6690",
@@ -278,8 +278,8 @@
      "entry": 21.86,
      "m3": 10.68,
      "from_high": -17.69,
-     "now": 22.42,
-     "since_pct": 2.56
+     "now": 22.38,
+     "since_pct": 2.38
     },
     {
      "ticker": "2020",
@@ -287,13 +287,13 @@
      "entry": 78.1,
      "m3": 8.47,
      "from_high": -6.86,
-     "now": 79.45,
-     "since_pct": 1.73
+     "now": 79.35,
+     "since_pct": 1.6
     }
    ],
-   "market_avg_since_pct": 1.94,
-   "screen_avg_since_pct": 1.37,
-   "index_since_pct": 2.01
+   "market_avg_since_pct": 1.7,
+   "screen_avg_since_pct": 1.41,
+   "index_since_pct": 1.95
   },
   "NYC": {
    "index_entry": 49574.6289,
@@ -421,8 +421,8 @@
      "entry": 142.1,
      "m3": 6.12,
      "from_high": -10.4,
-     "now": 140.0,
-     "since_pct": -1.48
+     "now": 140.3,
+     "since_pct": -1.27
     },
     {
      "ticker": "TAVHL",
@@ -430,13 +430,13 @@
      "entry": 288.75,
      "m3": 3.87,
      "from_high": -20.23,
-     "now": 279.75,
-     "since_pct": -3.12
+     "now": 283.25,
+     "since_pct": -1.9
     }
    ],
-   "market_avg_since_pct": -3.01,
-   "screen_avg_since_pct": -2.3,
-   "index_since_pct": -1.71
+   "market_avg_since_pct": -2.54,
+   "screen_avg_since_pct": -1.58,
+   "index_since_pct": -1.43
   },
   "GER": {
    "index_entry": 25735.9395,
@@ -534,5 +534,5 @@
    "index_since_pct": 0.79
   }
  },
- "updated_at": "2026-12-23T05:27+00:00"
+ "updated_at": "2026-12-23T07:46+00:00"
 }
