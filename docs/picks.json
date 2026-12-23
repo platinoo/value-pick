@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-22T21:54:40+00:00",
+ "generated_at": "2026-12-23T01:28:14+00:00",
  "status": "ok",
  "min_edge_pct": 2.0,
- "fixtures_checked": 131,
+ "fixtures_checked": 129,
  "matches_by_league": {
   "Premier League": 21,
   "La Liga": 20,
@@ -13,7 +13,7 @@
   "Turkish Super Lig": 0,
   "Championship": 12,
   "Eredivisie": 9,
-  "Primeira Liga": 7,
+  "Primeira Liga": 5,
   "Swiss Super League": 0,
   "Eliteserien": 0
  },
@@ -53,130 +53,6 @@
   }
  ],
  "matches": [
-  {
-   "date": "2026-12-22",
-   "time": "18:45",
-   "league": "Primeira Liga",
-   "home": "Sp Braga",
-   "away": "Academico Viseu",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "bet": "Home win",
-     "fair_odds": 1.5,
-     "odds": 1.46,
-     "bookmaker": "bwin",
-     "edge_pct": -2.9,
-     "value": false
-    },
-    {
-     "bet": "Draw",
-     "fair_odds": 4.91,
-     "odds": 4.75,
-     "bookmaker": "Sky Bet",
-     "edge_pct": -3.3,
-     "value": false
-    },
-    {
-     "bet": "Away win",
-     "fair_odds": 7.62,
-     "odds": 7.0,
-     "bookmaker": "Paddy Power",
-     "edge_pct": -8.1,
-     "value": false
-    },
-    {
-     "bet": "Over 2.5 goals",
-     "fair_odds": 1.71,
-     "odds": 1.65,
-     "bookmaker": "Bet365",
-     "edge_pct": -3.4,
-     "value": false
-    },
-    {
-     "bet": "Under 2.5 goals",
-     "fair_odds": 2.41,
-     "odds": 2.2,
-     "bookmaker": "Bet365",
-     "edge_pct": -8.8,
-     "value": false
-    }
-   ],
-   "source": "football-data.co.uk",
-   "prediction": {
-    "home_xg": 2.15,
-    "away_xg": 0.87,
-    "home": 66.5,
-    "draw": 20.4,
-    "away": 13.1,
-    "over25": 58.5,
-    "btts": 51.4,
-    "likely_score": "2-0",
-    "based_on": "Betfair Exchange"
-   }
-  },
-  {
-   "date": "2026-12-22",
-   "time": "20:45",
-   "league": "Primeira Liga",
-   "home": "Sp Lisbon",
-   "away": "Estoril",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "bet": "Home win",
-     "fair_odds": 1.2,
-     "odds": 1.2,
-     "bookmaker": "bwin",
-     "edge_pct": -0.3,
-     "value": false
-    },
-    {
-     "bet": "Draw",
-     "fair_odds": 8.82,
-     "odds": 8.5,
-     "bookmaker": "Sky Bet",
-     "edge_pct": -3.7,
-     "value": false
-    },
-    {
-     "bet": "Away win",
-     "fair_odds": 18.05,
-     "odds": 15.0,
-     "bookmaker": "Paddy Power",
-     "edge_pct": -16.9,
-     "value": false
-    },
-    {
-     "bet": "Over 2.5 goals",
-     "fair_odds": 1.42,
-     "odds": 1.36,
-     "bookmaker": "Bet365",
-     "edge_pct": -4.1,
-     "value": false
-    },
-    {
-     "bet": "Under 2.5 goals",
-     "fair_odds": 3.39,
-     "odds": 3.1,
-     "bookmaker": "Bet365",
-     "edge_pct": -8.6,
-     "value": false
-    }
-   ],
-   "source": "football-data.co.uk",
-   "prediction": {
-    "home_xg": 2.97,
-    "away_xg": 0.68,
-    "home": 83.1,
-    "draw": 11.3,
-    "away": 5.5,
-    "over25": 70.5,
-    "btts": 46.8,
-    "likely_score": "2-0",
-    "based_on": "Betfair Exchange"
-   }
-  },
   {
    "date": "2026-12-26",
    "time": "12:30",
@@ -5308,7 +5184,7 @@
     "status": "building"
    }
   ],
-  "updated_at": "2026-12-22T21:54+00:00",
+  "updated_at": "2026-12-23T01:28+00:00",
   "lost": [
    {
     "id": "big",
