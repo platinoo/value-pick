@@ -7,7 +7,8 @@ from zoneinfo import ZoneInfo
 
 URL = 'https://bildirim.epdk.gov.tr/bildirim-portal/faces/pages/tarife/petrol/illereGorePetrolAkaryakitFiyatSorgula.xhtml'
 FUELS = {'Kurşunsuz Benzin 95 Oktan': 0, 'Kurşunsuz Benzin 98 Oktan': 1, 'Motorin': 2}
-KEEP = {'BP', 'TP', 'GO', 'M', 'K', 'S', 'IPG', 'PO'}
+KEEP = {'BP', 'TP', 'GO', 'M', 'K', 'S', 'IPG'}
+NAMES = {'PO': 'Petrol Ofisi', 'TOTALENERGIES': 'TotalEnergies', 'T': ''}
 
 
 def low(s):
@@ -15,6 +16,11 @@ def low(s):
 
 
 def tidy(s):
+    if s.strip() in NAMES:
+        return NAMES[s.strip()]
+    if not re.search('[ŞĞÜÖÇİ]', s):
+        s = s.replace('I', 'İ')                            # foreign names such as LUKOIL
+    s = re.sub(r'OIL\b', 'OİL', s)
     out = []
     for w in re.sub(r'\s+', ' ', s).strip().split(' '):
         x = w if w in KEEP else low(w)
@@ -78,15 +84,16 @@ def build(rows):
         except ValueError:
             continue
         city, brand = str(r[hit - 2]).strip(), tidy(str(r[hit - 1]))
+        if not brand:
+            continue
         c.setdefault(city, {}).setdefault(brand, [0, 0, 0])[FUELS[str(r[hit]).strip()]] = round(v, 2)
-    for i in range(3):                                      # leave out entries that are clearly typing mistakes
-        a = [x[i] for m in c.values() for x in m.values() if x[i]]
-        if a:
-            mid = statistics.median(a)
-            for m in c.values():
-                for x in m.values():
-                    if x[i] and not mid * .75 < x[i] < mid * 1.3:
-                        x[i] = 0
+    for m in c.values():        # companies in one city sit within about 1%; far below or above is an old or mistyped entry
+        for i in range(3):
+            a = [x[i] for x in m.values() if x[i]]
+            mid = statistics.median(a) if a else 0
+            for x in m.values():
+                if x[i] and not mid * .95 <= x[i] <= mid * 1.08:
+                    x[i] = 0
     return {k: sorted([b, *x] for b, x in m.items() if any(x)) for k, m in sorted(c.items())}
 
 
@@ -95,9 +102,11 @@ def main(out):
     f = os.path.join(out, 'tr-prices.json')
     try:
         old = json.load(open(f))
+        if old['v'] != 2:
+            raise ValueError
         if time.time() * 1000 - old['at'] < (5 if old['day'] == str(today) else 1) * 36e5:
             return print('tr: saved copy is recent')
-    except (OSError, ValueError):
+    except (OSError, ValueError, KeyError):
         pass
     try:
         data, day = report([today, today - dt.timedelta(days=1)])
@@ -106,7 +115,7 @@ def main(out):
         c = build(rows)
         if len(c) < 75 or sum(map(len, c.values())) < 500:
             raise ValueError('only %d cities' % len(c))
-        json.dump({'at': int(time.time() * 1000), 'day': str(day), 'c': c}, open(f, 'w'), ensure_ascii=False, separators=(',', ':'))
+        json.dump({'v': 2, 'at': int(time.time() * 1000), 'day': str(day), 'c': c}, open(f, 'w'), ensure_ascii=False, separators=(',', ':'))
         print('tr: updated,', len(c), 'cities', sum(map(len, c.values())), 'prices; İzmir:', c.get('İZMİR', [])[:6])
     except Exception as e:
         print('::warning::tr could not be updated, keeping the last copy (%s: %s)' % (type(e).__name__, str(e)[:200].replace('\n', ' ')))
