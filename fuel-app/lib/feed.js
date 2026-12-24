@@ -24,7 +24,7 @@ async function getToken() {
 async function all(path) {
   const rows = [];
   for (let n = 1; n <= 40; n++) {
-    let r;
+    let r; const began = Date.now();
     for (let tries = 0; ; tries++) {
       r = await fetch(`${BASE}${path}?batch-number=${n}`, { headers: { Authorization: 'Bearer ' + await getToken(), Accept: 'application/json', 'User-Agent': UA } });
       if (r.status === 401 && tries < 1) { token = null; continue; }
@@ -37,7 +37,7 @@ async function all(path) {
     if (!Array.isArray(a)) throw new Error('feed-shape');
     rows.push(...a);
     if (a.length < 500) break;
-    await wait(cfg.pause);
+    await wait(Math.max(0, cfg.pause - (Date.now() - began)));   // count the time the answer took
   }
   return rows;
 }
@@ -49,7 +49,7 @@ function place(l) {
   for (const [x, y] of [[a, b], [b, a], [a, -b]]) if (inUK(x, y)) return [+x.toFixed(5), +y.toFixed(5)];
   return null;
 }
-const small = new Set(['and', 'of', 'the', 'on', 'in', 'at']), keep = new Set(['BP', 'MFG', 'JET', 'SPAR', 'M&S', 'EG', 'UK', 'A1', 'M1']);
+const small = new Set(['and', 'of', 'the', 'on', 'in', 'at']), keep = new Set(['PFS', 'SGN', 'TGC', 'BP', 'MFG', 'JET', 'SPAR', 'M&S', 'EG', 'UK', 'A1', 'M1']);
 function tidy(s) {
   s = String(s || '').replace(/\s+/g, ' ').trim();
   if (s !== s.toUpperCase()) return s;
@@ -74,7 +74,7 @@ async function stations() {
     const p = place(s.location);
     if (!p || s.temporary_closure || s.permanent_closure || !s.node_id) continue;
     const brand = tidy(s.brand_name), l = s.location;
-    seen.set(s.node_id, [s.node_id.slice(0, 12), tidy(s.trading_name) || brand, brand, p[0], p[1], tidy(l.address_line_1).slice(0, 80), postcode(l.postcode), hours(s.opening_times)]);
+    seen.set(s.node_id, [s.node_id.slice(0, 12), tidy(s.trading_name).replace(/\s*-?\s*(Petrol Filling Station|PFS)$/i, '') || brand, brand, p[0], p[1], tidy(l.address_line_1).slice(0, 80), postcode(l.postcode), hours(s.opening_times)]);
   }
   return { at: Date.now(), s: [...seen.values()] };
 }
@@ -97,12 +97,16 @@ async function prices() {
 }
 
 // Shared answer code: check the data looks whole, let Vercel keep it, never show a key or an inner error.
-const running = {};
+const running = {}, kept = {};   // kept: the last good answer, while this server stays awake
 function handler(name, make, count, minimum, seconds) {
   return async (req, res) => {
     try {
-      const data = await (running[name] ||= make().finally(() => { delete running[name]; }));
-      if (count(data) < minimum) throw new Error('too-few-' + count(data));
+      let data = kept[name];
+      if (!data || Date.now() - data.at > seconds * 900) {
+        data = await (running[name] ||= make().finally(() => { delete running[name]; }));
+        if (count(data) < minimum) throw new Error('too-few-' + count(data));
+        kept[name] = data;
+      }
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
       res.setHeader('Cache-Control', `public, max-age=60, s-maxage=${seconds}, stale-while-revalidate=172800, stale-if-error=172800`);
       res.statusCode = 200; res.end(JSON.stringify(data));
