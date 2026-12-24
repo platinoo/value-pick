@@ -3,7 +3,7 @@
 Writes <out>/<cc>-stations.json and <cc>-prices.json in the same shape as the UK files.
 If a country cannot be read or looks incomplete, its last saved copy is kept.
 Usage: python3 fuel/europe.py OUT_FOLDER"""
-import csv, datetime as dt, io, json, os, re, sys, time, urllib.request
+import csv, datetime as dt, json, math, os, re, sys, time, urllib.request
 from zoneinfo import ZoneInfo
 
 FR = ('https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/exports/json'
@@ -204,9 +204,26 @@ def sane(s, p):
         for i in range(4):
             if r[i] and not mid[i] * .9 <= r[i][0] <= mid[i] * 1.4:
                 r[i], out = 0, out + 1
-    p = {k: r for k, r in p.items() if any(r)}
+    ids = {x[0] for x in s}
+    p = {k: r for k, r in p.items() if any(r) and k in ids}
     print('left out %d unlikely prices' % out)
     return [x for x in s if x[0] in p], p
+
+
+def placed(s):
+    """Leave out stations whose map position is far from the rest of their own town (more than 15 km, and 5 times the usual distance)."""
+    towns, bad = {}, set()
+    for x in s:
+        towns.setdefault((x[8], '' if x[0][0] == 'i' else x[6][:2]), []).append(x)
+    for a in towns.values():
+        if len(a) < 3:
+            continue
+        la, lo = (sorted(x[i] for x in a)[len(a) // 2] for i in (3, 4))
+        d = [math.hypot(x[3] - la, (x[4] - lo) * math.cos(math.radians(la))) * 111 for x in a]
+        far = max(15, 5 * sorted(d)[len(d) // 2])
+        bad |= {x[0] for x, y in zip(a, d) if y > far}
+    print('left out %d wrongly placed stations' % len(bad))
+    return [x for x in s if x[0] not in bad]
 
 
 def main(out):
@@ -214,7 +231,7 @@ def main(out):
     for cc, fn, least in (('fr', france, 7000), ('es', spain, 9000), ('it', italy, 14000)):
         try:
             s, p, at = fn(now)
-            s, p = sane(s, p)
+            s, p = sane(placed(s), p)
             if len(s) < least:
                 raise ValueError('only %d stations' % len(s))
             for name, d in (('stations', {'at': now * 60000, 's': s}), ('prices', {'at': (at or now) * 60000, 'p': p})):
