@@ -155,7 +155,7 @@ const spot=s=>st.c==='uk'?'':[s.adr,s.town].filter(Boolean).join(', ');
 const line=(s,e=1)=>[spot(s),dist(s.d)].filter(Boolean).join('. ')+(hours(s)?', '+(e?`<span class="${s.open?'':'bad'}">${esc(hours(s))}</span>`:esc(hours(s))):'');
 const age=m=>!m?'':day(m*6e4)===day(Date.now())?L().today:L().since(day(m*6e4));
 const full=s=>s.trading_name+(s.brand&&!s.trading_name.toLowerCase().includes(s.brand.toLowerCase())?' ('+s.brand+')':'');
-const cityName=s=>s.toLocaleLowerCase('tr').replace(/(^|[ (])(\S)/g,(_,p,x)=>p+x.toLocaleUpperCase('tr'));
+const cityName=s=>s.toLocaleLowerCase('tr').replace(/(^|[ (])([^\s(])/g,(_,p,x)=>p+x.toLocaleUpperCase('tr'));
 const opts=(e,a,v)=>{const h=a.map(([k,x])=>`<option value="${esc(k)}">${esc(x)}</option>`).join('');if(e._h!==h)e.innerHTML=e._h=h;e.value=v};
 function draw(){
  const t=L(),k=st.c,tr=k==='tr',d=data(k),{l,best,near}=calc();document.documentElement.lang=st.l==='tr'?'tr':'en-GB';

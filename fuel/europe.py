@@ -2,7 +2,7 @@
 """Platino Fuel: collect official open pump prices for France, Spain and Italy.
 Writes <out>/<cc>-stations.json and <cc>-prices.json in the same shape as the UK files.
 If a country cannot be read or looks incomplete, its last saved copy is kept.
-Usage: python3 fuel/europe.py OUT_FOLDER"""
+Usage: python3 fuel/europe.py OUT_FOLDER [fr|es|it]"""
 import csv, datetime as dt, json, math, os, re, sys, time, urllib.request
 from zoneinfo import ZoneInfo
 
@@ -226,17 +226,21 @@ def placed(s):
     return [x for x in s if x[0] not in bad]
 
 
-def main(out):
+def main(out, only=None):
     now, ok = int(time.time() // 60), 0
     for cc, fn, least in (('fr', france, 7000), ('es', spain, 9000), ('it', italy, 14000)):
+        if only and cc != only:
+            continue
         try:
             s, p, at = fn(now)
             s, p = sane(placed(s), p)
             if len(s) < least:
                 raise ValueError('only %d stations' % len(s))
             for name, d in (('stations', {'at': now * 60000, 's': s}), ('prices', {'at': (at or now) * 60000, 'p': p})):
-                with open(os.path.join(out, '%s-%s.json' % (cc, name)), 'w') as f:
-                    json.dump(d, f, ensure_ascii=False, separators=(',', ':'))
+                f = os.path.join(out, '%s-%s.json' % (cc, name))
+                with open(f + '.new', 'w') as h:
+                    json.dump(d, h, ensure_ascii=False, separators=(',', ':'))
+                os.replace(f + '.new', f)
             n = [sum(1 for r in p.values() if r[i]) for i in range(4)]
             m = [sorted(r[i][0] for r in p.values() if r[i])[n[i] // 2] if n[i] else None for i in range(4)]
             print('%s: %d stations, per fuel %s, middle price %s, sample %s' % (cc, len(s), n, m, s[len(s) // 2]))
@@ -247,4 +251,4 @@ def main(out):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main(*sys.argv[1:3])

@@ -43,10 +43,12 @@ jobs:
           [ -d out ] || exit 0
           for f in fr-stations fr-prices es-stations es-prices it-stations it-prices tr-prices; do curl -sf --compressed "$old/$f.json" -o "out/$f.json" || rm -f "out/$f.json"; done
       - name: Collect France, Spain and Italy
-        run: "[ ! -d out ] || python3 fuel/europe.py out"
+        run: |
+          [ -d out ] || exit 0
+          for c in fr es it; do timeout 150 python3 fuel/europe.py out $c || echo "::warning::$c took too long, keeping the last copy"; done
       - name: Collect Turkey
         continue-on-error: true
-        timeout-minutes: 8
+        timeout-minutes: 6
         run: |
           [ -d out ] || exit 0
           if python3 -c "import json,time,datetime as d; o=json.load(open('out/tr-prices.json')); assert o['v']==2; new=o['day']==str((d.datetime.now(d.timezone.utc)+d.timedelta(hours=3)).date()); exit(time.time()*1000-o['at'] > (5 if new else 1)*36e5)" 2>/dev/null; then echo "tr: saved copy is recent"; exit 0; fi
@@ -55,7 +57,7 @@ jobs:
       - name: Save the copy
         run: |
           [ -d out ] || exit 0
-          cd out
+          cd out; rm -f *.new new.json
           echo '{"git":{"deploymentEnabled":false}}' > fuel-app/vercel.json
           echo "Platino Fuel's saved prices, replaced about every 30 minutes. Sources: UK GOV.UK Fuel Finder (OGL v3.0), France data.economie.gouv.fr (Licence Ouverte 2.0), Spain MITECO Geoportal Gasolineras, Italy MIMIT (IODL 2.0), Turkey EPDK public price report." > README.md
           git init -q -b fuel-data
