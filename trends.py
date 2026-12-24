@@ -172,7 +172,7 @@ def find_trends(h, a):
 
 
 def attach(matches, season, offline=False):
-    """Adds m['trends'] to every match it can. Returns {league: [teams it couldn't match]}."""
+    """Adds m['trends'] to every match it can. Returns the teams it couldn't match, per league."""
     divs = {name: d for d, name in fvb.LEAGUES.items() if d in fvb.FD_LEAGUES}
     unmatched = {}
     for league in dict.fromkeys(m["league"] for m in matches):
@@ -191,7 +191,8 @@ def attach(matches, season, offline=False):
         found = match_names(names, sorted(set(base["HomeTeam"]) | set(base["AwayTeam"])))
         missing = [n for n in names if n not in found]
         if missing:
-            unmatched[league] = missing
+            left = set(base["HomeTeam"]) | set(base["AwayTeam"])
+            unmatched[league] = {"teams": missing, "results_names_left": sorted(left - set(found.values()))}
         games = {t: _games(df, t) for t in set(found.values())}
         upto = df["Date"].max().date().isoformat()
         for m in mine:

@@ -33,6 +33,10 @@ football-data.co.uk only posts the next round of fixtures. If the `ODDS_API_KEY`
 
 `acca.py` picks six legs for the week (Monday to Sunday): one result or over/under 2.5 bet per match with at least a 55% fair chance, odds 1.25 to 3.00, priced as close to fair as possible, all at the one bookmaker paying most for the combination. It's fixed once it has six legs and is settled from football-data.co.uk results. Saved in `docs/acca.json`.
 
+### Form and trends
+
+`trends.py` works out each team's last 5 results, how often its last 10 league games went over 2.5 goals or had both teams scoring, home/away records, and average goals, corners and cards, from football-data.co.uk results. The Trends tab lists matches where both teams point the same way at least 70% of the time, next to the chance the odds imply. Trends are information only and never change the value bets or coupons. Leagues without results files (Switzerland, Norway) have none. Team names that couldn't be matched are listed in `trends_unmatched` in `docs/picks.json`; add them to `ALIASES`.
+
 ## Phone app (Platino Pick)
 
 The `docs/` folder is a small web app that shows the latest sharp picks. It's served by GitHub Pages at https://platinoo.github.io/value-pick/ and can be added to a phone's home screen.

@@ -92,8 +92,8 @@
   .c-open { background: #262c35; color: var(--muted); }
   .tabs { display: flex; gap: 6px; margin-top: 10px; background: var(--card); border: 1px solid var(--line);
     border-radius: 12px; padding: 4px; }
-  .tab { flex: 1; background: none; border: 0; color: var(--muted); font-size: 14.5px; font-weight: 600;
-    padding: 8px; border-radius: 9px; }
+  .tab { flex: 1; background: none; border: 0; color: var(--muted); font-size: 14px; font-weight: 600;
+    padding: 8px 4px; border-radius: 9px; white-space: nowrap; }
   .tab.on { background: var(--accent-dim); color: var(--text); }
   .acca-head { background: linear-gradient(160deg, #173226, #161b22 70%); border: 1px solid #2c5a41;
     border-radius: 16px; padding: 14px; margin: 14px 0 12px; }
@@ -227,6 +227,28 @@
   .lg { display: flex; justify-content: space-between; padding: 7px 0; border-top: 1px solid var(--line); font-size: 14px; }
   .lg:first-of-type { border-top: 0; }
   .lg span:last-child { color: var(--muted); }
+  .prices { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 0 7px; font-size: 12px; color: var(--muted); }
+  .prices span { background: #0f1520; border-radius: 7px; padding: 2px 7px; } .prices b { color: var(--text); }
+  .prices span.best { background: var(--accent-dim); }
+  .tfil { display: flex; gap: 6px; margin: 12px 0 4px; }
+  .tfil button { flex: 1; background: var(--card); border: 1px solid var(--line); color: var(--muted); border-radius: 10px; padding: 8px 2px; font-size: 13px; font-weight: 600; }
+  .tfil button.on { background: var(--accent-dim); border-color: var(--accent); color: var(--text); }
+  .thead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 16px; font-weight: 700; color: #79c0ff; }
+  .thead span { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .tline { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; padding: 3px 0; }
+  .tline span { color: var(--muted); } .tline b { white-space: nowrap; }
+  .tcmp { margin: 8px 0 4px; }
+  .tbar { display: grid; grid-template-columns: 92px 1fr 40px; gap: 8px; align-items: center; font-size: 12.5px; color: var(--muted); margin: 4px 0; }
+  .tbar i { display: block; height: 7px; border-radius: 4px; background: #0f1520; overflow: hidden; } .tbar i u { display: block; height: 100%; border-radius: 4px; }
+  .tbar b { color: var(--text); text-align: right; }
+  .ttag { font-size: 13px; border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; color: var(--muted); } .ttag.v { color: var(--accent); font-weight: 700; }
+  .fteam { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; font-size: 13.5px; font-weight: 600; }
+  .frm { display: flex; gap: 4px; flex: none; } .frm span { width: 23px; height: 23px; border-radius: 6px; display: grid; place-items: center; font-size: 11.5px; font-weight: 800; color: #0d1117; }
+  .fW { background: #2ecc71; } .fD { background: #8b949e; } .fL { background: #ff7b72; }
+  .ftab { display: grid; grid-template-columns: 1fr 62px 62px; gap: 6px; font-size: 13px; padding: 5px 0; border-top: 1px solid var(--line); }
+  .ftab span:first-child { color: var(--muted); } .ftab span + span { text-align: right; font-weight: 600; }
+  .ftab.h span { color: var(--muted); font-size: 11.5px; font-weight: 400; } .hot { color: var(--accent); }
+  .fnote { color: var(--muted); font-size: 12px; padding-top: 6px; }
   /* ---- GOAL celebration ---- */
   .goalfx { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center;
     background: radial-gradient(circle at 50% 45%, #6e0008, #120003 72%); backdrop-filter: blur(6px); animation: gfxIn .25s ease-out, gfxBg .18s steps(2) 14; cursor: pointer; overflow: hidden; text-align: center; padding: 20px; }
@@ -269,7 +291,7 @@
     <div style="display:flex;gap:6px"><div class="lsw" id="lang"><button data-l="tr">TR</button><button data-l="en">EN</button></div><button id="refresh">Refresh</button></div>
   </div>
   <div id="updated">Loading…</div>
-  <div class="tabs"><button class="tab" data-v="matches">Matches</button><button class="tab" data-v="acca">🎟️ Weekly Acca</button></div>
+  <div class="tabs"><button class="tab" data-v="matches">Matches</button><button class="tab" data-v="trends">📈 Trends</button><button class="tab" data-v="acca">🎟️ Coupons</button></div>
   <div class="chips" id="chips"></div>
 </header>
 <main id="list"></main>
@@ -278,6 +300,15 @@
 <script>
 const LANG_TEXT = {
   en: {
+    trends: "📈 Trends", tFil: { all: "All", goals: "Goals", btts: "Both score", result: "Result" },
+    tNone: "No strong trends right now", tNoneWhy: "Nothing upcoming has both teams' recent games pointing the same way at least 70% of the time.",
+    tLast: (x, y) => `${x} of last ${y}`, tHW: "won at home", tHL: "lost at home", tAW: "won away", tAL: "lost away",
+    tRate: "Recent games", tOdds: "Odds say", tValue: (b, o) => `✅ Also a value bet: ${o} at ${b}`,
+    tPriced: (o, e) => `Best price ${o} (${e} vs fair): no value, so the trend alone isn't a reason to bet.`,
+    tEdge: (o, e) => `Best price ${o} (${e} vs fair): close, but not on the value list.`, tNoPrice: "No fair price to compare yet.", tModel: "Chance worked out from the match odds. This market's price isn't tracked.",
+    form: "Form and trends", fOver: "Over 2.5 goals", fBtts: "Both teams scored", fVenue: "Wins at home / away", fScored: "Goals scored", fConc: "Goals conceded", fCorners: "Corners", fCards: "Cards",
+    fMeet: "Last meetings", fUpto: d => `Last 10 league games, results up to ${d}. Averages are per game.`,
+    tNote: `<b>A trend is not a tip.</b> Ten games is a small sample and bookmakers have seen the same results. "Recent games" is how often it happened in both teams' last 10 league games (home games for the home side and away games for the away side when it's about the result). "Odds say" is the chance based on the betting market, and is normally the better guide. Trends don't change the value bets or the coupons.`,
     watch: "Where to watch", tvNone: "no broadcaster", highlights: "Highlights", finishedTitle: "Finished matches & highlights",
     commentary: "Live commentary", animNote: "Real line-ups and players. The movement is built from live stats, events and commentary, not the real ball position.",
     goalBig: "GOAAAALLL!", tapClose: "tap to close", ev: { shot: "Shot", onTarget: "Shot on target", save: "Save", goal: "GOAL!", corner: "Corner", offside: "Offside", foul: "Foul", yellow: "Yellow card", red: "Red card" },
@@ -291,11 +322,11 @@ const LANG_TEXT = {
     adultTitle: "Platino Pick is for adults (18+)",
     adultText: "It shows odds analysis and predictions for football matches. It doesn't take bets, and no prediction is guaranteed. If you bet, only stake what you can afford to lose. For free, confidential help: BeGambleAware.org or call 0808 8020 133.",
     adultOk: "I'm 18 or over",
-    refresh: "Refresh", loading: "Loading…", matches: "Matches", acca: "🎟️ Weekly Coupons", all: "All",
+    refresh: "Refresh", loading: "Loading…", matches: "Matches", acca: "🎟️ Coupons", all: "All",
     updated: a => `Updated ${a}`, stale: "may be out of date", upcoming: n => `${n} upcoming matches`,
     justNow: "just now", minAgo: n => `${n} min ago`, hrAgo: n => n === 1 ? "1 hour ago" : `${n} hours ago`, dayAgo: n => `${n} days ago`,
     today: "Today", tomorrow: "Tomorrow", yesterday: "Yesterday", locale: "en-GB", tz: "Europe/London",
-    bet: { "Home win": "Home win", "Draw": "Draw", "Away win": "Away win", "Over 2.5 goals": "Over 2.5 goals", "Under 2.5 goals": "Under 2.5 goals" },
+    bet: { "Home win": "Home win", "Draw": "Draw", "Away win": "Away win", "Over 2.5 goals": "Over 2.5 goals", "Under 2.5 goals": "Under 2.5 goals", "BTTS yes": "Both teams score", "BTTS no": "Not both teams score" },
     leagues: {},
     teamWins: t => `${t} win`, draw: "Draw", over: "Over 2.5 goals", under: "Under 2.5 goals", yes: "Yes", no: "No",
     open: b => `Open ${b} ↗`,
@@ -331,6 +362,15 @@ const LANG_TEXT = {
     accaNote: `<b>How they're picked.</b> One bet per match from Monday to Sunday, priced as close to fair as possible, all at the one bookmaker paying most for the whole coupon. Once a coupon is full it stays the same, unless a match in it loses: then a new coupon is built from the matches still to play this week. <b>No coupon is guaranteed</b>: the more matches, the lower the chance (a 12-match coupon usually comes in only about 1–2 times in 100). <b>Accas lose more over time than single bets</b>, because each leg's bookmaker margin multiplies: "Price vs fair" shows how far below the fair price the whole acca is. Only stake what you're happy to lose.`,
   },
   tr: {
+    trends: "📈 Trendler", tFil: { all: "Tümü", goals: "Gol", btts: "KG", result: "Sonuç" },
+    tNone: "Şu an güçlü trend yok", tNoneWhy: "Yaklaşan maçlarda iki takımın son maçları en az %70 oranında aynı yönü göstermiyor.",
+    tLast: (x, y) => `son ${y} maçta ${x}`, tHW: "evinde kazandı", tHL: "evinde kaybetti", tAW: "deplasmanda kazandı", tAL: "deplasmanda kaybetti",
+    tRate: "Son maçlar", tOdds: "Oranlara göre", tValue: (b, o) => `✅ Aynı zamanda değerli bahis: ${b} ${o}`,
+    tPriced: (o, e) => `En iyi oran ${o} (adil orana göre ${e}): değer yok, trend tek başına bahis sebebi değil.`,
+    tEdge: (o, e) => `En iyi oran ${o} (adil orana göre ${e}): yakın, ama değerli bahis listesinde değil.`, tNoPrice: "Karşılaştıracak adil oran henüz yok.", tModel: "İhtimal maç oranlarından hesaplandı. Bu bahsin oranı takip edilmiyor.",
+    form: "Form ve trendler", fOver: "2.5 Üst", fBtts: "Karşılıklı gol", fVenue: "Ev / deplasman galibiyeti", fScored: "Atılan gol", fConc: "Yenilen gol", fCorners: "Korner", fCards: "Kart",
+    fMeet: "Aralarındaki son maçlar", fUpto: d => `Son 10 lig maçı, ${d} tarihine kadarki sonuçlar. Ortalamalar maç başınadır.`,
+    tNote: `<b>Trend, bahis tavsiyesi değildir.</b> On maç küçük bir örnektir ve bahis şirketleri de aynı sonuçları görür. "Son maçlar", bunun iki takımın son 10 lig maçında ne sıklıkla olduğudur (maç sonucu için ev sahibinin iç saha, deplasman takımının dış saha maçları). "Oranlara göre", bahis piyasasına dayanan ihtimaldir ve genelde daha iyi bir göstergedir. Trendler değerli bahisleri ve kuponları değiştirmez.`,
     watch: "Nereden izlenir", tvNone: "yayıncı yok", highlights: "Maç özeti", finishedTitle: "Biten maçlar ve özetler",
     commentary: "Canlı anlatım", animNote: "Gerçek kadrolar ve oyuncular. Hareketler canlı istatistik, olay ve anlatımdan oluşturulur; topun gerçek konumu değildir.",
     goalBig: "GOOOOOOL!", tapClose: "kapatmak için dokun", ev: { shot: "Şut", onTarget: "İsabetli şut", save: "Kurtarış", goal: "GOOOL!", corner: "Korner", offside: "Ofsayt", foul: "Faul", yellow: "Sarı kart", red: "Kırmızı kart" },
@@ -344,11 +384,11 @@ const LANG_TEXT = {
     adultTitle: "Platino Pick 18 yaş ve üzeri içindir",
     adultText: "Futbol maçları için oran analizi ve tahminler gösterir. Bahis almaz ve hiçbir tahmin garanti değildir. Bahis yaparsan sadece kaybetmeyi göze alabileceğin parayla oyna. Ücretsiz ve gizli destek için: BeGambleAware.org veya 0808 8020 133.",
     adultOk: "18 yaşından büyüğüm",
-    refresh: "Yenile", loading: "Yükleniyor…", matches: "Maçlar", acca: "🎟️ Haftalık Kuponlar", all: "Tümü",
+    refresh: "Yenile", loading: "Yükleniyor…", matches: "Maçlar", acca: "🎟️ Kuponlar", all: "Tümü",
     updated: a => `${a} güncellendi`, stale: "güncel olmayabilir", upcoming: n => `${n} yaklaşan maç`,
     justNow: "az önce", minAgo: n => `${n} dk önce`, hrAgo: n => `${n} saat önce`, dayAgo: n => `${n} gün önce`,
     today: "Bugün", tomorrow: "Yarın", yesterday: "Dün", locale: "tr-TR", tz: "Europe/Istanbul",
-    bet: { "Home win": "MS 1", "Draw": "MS X", "Away win": "MS 2", "Over 2.5 goals": "2.5 Üst", "Under 2.5 goals": "2.5 Alt" },
+    bet: { "Home win": "MS 1", "Draw": "MS X", "Away win": "MS 2", "Over 2.5 goals": "2.5 Üst", "Under 2.5 goals": "2.5 Alt", "BTTS yes": "KG Var", "BTTS no": "KG Yok" },
     leagues: { "Premier League": "İngiltere Premier Lig", "Championship": "İngiltere Championship", "La Liga": "İspanya La Liga",
       "Serie A": "İtalya Serie A", "Bundesliga": "Almanya Bundesliga", "Ligue 1": "Fransa Ligue 1", "Eredivisie": "Hollanda Eredivisie",
       "Primeira Liga": "Portekiz Ligi", "Scottish Premiership": "İskoçya Premiership", "Turkish Super Lig": "Süper Lig",
@@ -629,7 +669,7 @@ chipsEl.addEventListener("click", e => {
 let view = "matches";
 try { view = localStorage.getItem("view") || "matches"; } catch (e) {}
 const qv = new URLSearchParams(location.search).get("view");
-if (qv === "acca" || qv === "matches") view = qv;
+if (["acca", "matches", "trends"].includes(qv)) view = qv;
 document.querySelector(".tabs").addEventListener("click", e => {
   const b = e.target.closest(".tab"); if (!b) return;
   view = b.dataset.v; try { localStorage.setItem("view", view); } catch (e) {}
@@ -642,6 +682,71 @@ document.addEventListener("click", e => {
   coupon = b.dataset.c; try { localStorage.setItem("coupon", coupon); } catch (e) {}
   render();
 });
+// ---- Form and trends (league results; shown next to the chance the odds imply) ----
+let tfil = "all";
+try { tfil = localStorage.getItem("tfil") || "all"; } catch (e) {}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".tfil button"); if (!b) return;
+  tfil = b.dataset.f; try { localStorage.setItem("tfil", tfil); } catch (e) {}
+  render();
+});
+const TKIND = { "Over 2.5 goals": "goals", "Under 2.5 goals": "goals", "BTTS yes": "btts", "BTTS no": "btts", "Home win": "result", "Away win": "result" };
+function oddsChance(m, bet) {
+  const p = m.prediction; if (!p) return null;
+  return { "Home win": p.home, "Away win": p.away, "Over 2.5 goals": p.over25, "Under 2.5 goals": 100 - p.over25, "BTTS yes": p.btts, "BTTS no": 100 - p.btts }[bet];
+}
+function trendCard(m, t) {
+  const ch = oddsChance(m, t.bet), mk = m.markets.find(k => k.bet === t.bet && k.edge_pct != null);
+  const what = t.bet === "Home win" ? [L().tHW, L().tAL] : t.bet === "Away win" ? [L().tHL, L().tAW] : ["", ""];
+  const line = (team, w, x) => `<div class="tline"><span>${esc(team)}${w ? " " + w : ""}</span><b>${esc(L().tLast(x[0], x[1]))}</b></div>`;
+  const bar = (label, v, col) => `<div class="tbar"><span>${label}</span><i><u style="width:${v}%;background:${col}"></u></i><b>${pct(Math.round(v))}</b></div>`;
+  const sg = mk && (mk.edge_pct > 0 ? "+" : "") + mk.edge_pct.toFixed(1) + "%";
+  const tag = mk && mk.value ? L().tValue(mk.bookmaker, mk.odds.toFixed(2)) : mk ? (mk.edge_pct < 0 ? L().tPriced : L().tEdge)(mk.odds.toFixed(2), sg)
+    : TKIND[t.bet] === "btts" ? L().tModel : L().tNoPrice;
+  return `<div class="card"><div class="meta"><span>${esc(dispTime(m))} · ${esc(leagueName(m.league))}</span></div>
+    <div class="match" style="margin-bottom:6px">${esc(m.home)} v ${esc(m.away)}${remindBtn(m)}</div>
+    <div class="thead">${esc(betName(t.bet))}</div>
+    ${line(m.home, what[0], t.home)}${line(m.away, what[1], t.away)}
+    <div class="tcmp">${bar(L().tRate, t.rate, "#58a6ff")}${ch == null ? "" : bar(L().tOdds, ch, "#2ecc71")}</div>
+    <div class="ttag ${mk && mk.value ? "v" : ""}">${esc(tag)}</div></div>`;
+}
+function renderTrends() {
+  let h = `<div class="tfil">` + ["all", "goals", "btts", "result"].map(f => `<button data-f="${f}" class="${f === tfil ? "on" : ""}">${L().tFil[f]}</button>`).join("") + `</div>`;
+  const rows = (data.matches || []).filter(m => m.trends && !started(m) && (league === "All" || m.league === league))
+    .flatMap(m => m.trends.list.filter(t => tfil === "all" || TKIND[t.bet] === tfil).map(t => ({ m, t })));
+  rows.sort((a, b) => dispDay(a.m).localeCompare(dispDay(b.m)) || b.t.rate - a.t.rate || kickoff(a.m) - kickoff(b.m));
+  if (!rows.length) h += `<div class="empty"><b>${L().tNone}</b>${L().tNoneWhy}</div>`;
+  let day = null;
+  for (const { m, t } of rows) {
+    if (dispDay(m) !== day) { day = dispDay(m); h += `<div class="day">${esc(dayLabel(day))}</div>`; }
+    h += trendCard(m, t);
+  }
+  return h + `<div class="note">${L().tNote}</div>`;
+}
+function formPanel(m) {
+  const t = m.trends; if (!t) return "";
+  const team = (n, f) => `<div class="fteam"><span>${esc(n)}</span><span class="frm">` +
+    f.last5.slice().reverse().map(g => { const c = { W: "W", D: "D", L: "L" }[g[0]]; return `<span class="f${c}" title="${esc(g[1])} ${esc(g[2])}">${lang === "tr" ? { W: "G", D: "B", L: "M" }[c] : c}</span>`; }).join("") + `</span></div>`;
+  const hit = x => x ? `<span class="${x[0] / x[1] >= .7 ? "hot" : ""}">${x[0]}/${x[1]}</span>` : `<span>–</span>`;
+  const num = x => `<span>${x == null ? "–" : x.toFixed(1)}</span>`;
+  const row = (l, a, b) => `<div class="ftab"><span>${l}</span>${a}${b}</div>`;
+  const H = t.home, A = t.away, short = n => esc(n.length > 9 ? n.slice(0, 8) + "…" : n);
+  const dt = (iso, o) => esc(new Date(iso + "T12:00:00").toLocaleDateString(L().locale, o));
+  return `<details class="mkts" data-d="f|${esc(remKey(m))}"><summary><span class="arr">›</span> 📈 ${L().form}</summary>${team(m.home, H)}${team(m.away, A)}
+    <div class="ftab h"><span></span><span>${short(m.home)}</span><span>${short(m.away)}</span></div>` +
+    row(L().fOver, hit(H.over25), hit(A.over25)) + row(L().fBtts, hit(H.btts), hit(A.btts)) + row(L().fVenue, hit(H.venue_wins), hit(A.venue_wins)) +
+    row(L().fScored, num(H.scored), num(A.scored)) + row(L().fConc, num(H.conceded), num(A.conceded)) +
+    row(L().fCorners, num(H.corners), num(A.corners)) + row(L().fCards, num(H.cards), num(A.cards)) +
+    (t.meetings.length ? `<div class="ftab" style="display:block"><span>${L().fMeet}</span>` + t.meetings.map(x =>
+      `<div class="tline"><span>${dt(x[0], { month: "short", year: "numeric" })}</span><b>${esc(x[1])} ${esc(x[2])} ${esc(x[3])}</b></div>`).join("") + `</div>` : "") +
+    `<div class="fnote">${esc(L().fUpto(dt(t.upto, { day: "numeric", month: "short" })))}</div></details>`;
+}
+// redraw the list without closing the sections someone has opened
+function setList(html) {
+  const open = new Set([...list.querySelectorAll("details[data-d][open]")].map(d => d.dataset.d));
+  list.innerHTML = html;
+  if (open.size) list.querySelectorAll("details[data-d]").forEach(d => { if (open.has(d.dataset.d)) d.open = true; });
+}
 function renderAcca() {
   const A = data.acca;
   const coupons = A && A.coupons ? A.coupons : (A && A.legs ? [Object.assign({ id: "safe" }, A)] : []);
@@ -700,6 +805,7 @@ function render() {
   document.getElementById("refresh").textContent = L().refresh;
   document.querySelectorAll("#lang button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
   document.querySelector('.tab[data-v="matches"]').textContent = L().matches;
+  document.querySelector('.tab[data-v="trends"]').textContent = L().trends;
   document.querySelector('.tab[data-v="acca"]').textContent = L().acca;
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.v === view));
   chipsEl.style.display = view === "acca" ? "none" : "";
@@ -715,6 +821,8 @@ function render() {
   updatedEl.innerHTML = L().updated(ago(data.generated_at)) +
     (hrs > 12 ? ` <span class="stale">· ${L().stale}</span>` : "") +
     ` · ${L().upcoming((data.matches || []).filter(m => !started(m)).length)}`;
+
+  if (view === "trends") { setList(renderTrends()); return; }
 
   const picks = data.picks.filter(p => (league === "All" || p.league === league) && !started(p));
   const matches = (data.matches || []).filter(m => (league === "All" || m.league === league) && !started(m));
@@ -756,16 +864,17 @@ function render() {
         <div class="meta"><span>${esc(dispDate(m))}${m.time ? " · " + esc(dispTime(m)) : ""} · ${esc(leagueName(m.league))}</span><span>${m.vs ? (L().vs ? L().vs + " " : "") + esc(String(m.vs).replace(" Exchange", "")) : ""}</span></div>
         <div class="match">${esc(m.home)} v ${esc(m.away)}${remindBtn(m)}</div>${tvLine(m)}`;
       if (!m.markets.length) {
-        html += prediction(m) + `<div class="nodata">${L().noData}</div>`;
+        html += prediction(m) + `<div class="nodata">${L().noData}</div>` + formPanel(m);
       } else {
-        html += prediction(m) + verdict(m, data.min_edge_pct) +
-          `<details class="mkts"><summary><span class="arr">›</span> ${L().chancesPrices}</summary>` + probBars(m);
+        html += prediction(m) + verdict(m, data.min_edge_pct) + formPanel(m) +
+          `<details class="mkts" data-d="p|${esc(remKey(m))}"><summary><span class="arr">›</span> ${L().chancesPrices}</summary>` + probBars(m);
         html += `<div class="mk head"><span>${L().hBet}</span><span>${L().hFair}</span><span>${L().hBest}</span><span style="text-align:right">${L().hEdge}</span></div>`;
         for (const k of m.markets) {
           const e = k.edge_pct;
           html += `<div class="mk"><span>${esc(betName(k.bet))}</span><span class="od" style="font-weight:400">${k.fair_odds.toFixed(2)}</span>` +
             `<span class="od">${k.odds != null ? k.odds.toFixed(2) : "–"}<div>${bookLink(k.bookmaker, "bk")}</div></span>` +
-            `<span class="ed ${k.value ? "pos" : "neg"}">${e == null ? "–" : (e > 0 ? "+" : "") + e.toFixed(1) + "%"}</span></div>`;
+            `<span class="ed ${k.value ? "pos" : "neg"}">${e == null ? "–" : (e > 0 ? "+" : "") + e.toFixed(1) + "%"}</span></div>` +
+            (k.prices && k.prices.length > 1 ? `<div class="prices">${k.prices.map(x => `<span class="${x[1] === k.prices[0][1] ? "best" : ""}">${esc(x[0])} <b>${x[1].toFixed(2)}</b></span>`).join("")}</div>` : "");
         }
         html += `</details>`;
       }
@@ -785,7 +894,7 @@ function render() {
     }
   }
   html += `<div class="note">${L().note}</div>`;
-  list.innerHTML = html;
+  setList(html);
 }
 
 async function load() {
@@ -1380,7 +1489,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261222221456";
+const APP_VERSION = "20261224130620";
 async function checkVersion() {
   if (NATIVE) return;   // the store app updates through the store
   try {
