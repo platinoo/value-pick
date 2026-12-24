@@ -103,8 +103,12 @@ const FU=['E10','E5','B7_STANDARD','B7_PREMIUM'];
 // ---- Data from our own helper ----
 let S=null,Pr=null,state='load';
 async function get(u){const r=await fetch(u);if(!r.ok)throw Error((await r.json().catch(()=>({}))).error||r.status);return r.json()}
+const SAVED='https://raw.githubusercontent.com/platinoo/value-pick/fuel-data/';
+// Show the saved copy straight away. Only ask the slower helper if that copy is missing or over 75 minutes old.
 async function load(){if(!S)state='load';draw();
- try{const a=await get('api/stations'),b=await get('api/prices');S=a;Pr=b;state='ok'}catch(e){if(!S)state=e.message==='keys-missing'?'soon':'fail'}draw()}
+ try{const[a,b]=await Promise.all([get(SAVED+'stations.json'),get(SAVED+'prices.json')]);if(!Pr||b.at>=Pr.at){S=a;Pr=b}state='ok';draw()}catch{}
+ if(state==='ok'&&Date.now()-Pr.at<45e5)return;
+ try{const a=S||await get('api/stations'),b=await get('api/prices');S=a;if(!Pr||b.at>Pr.at)Pr=b;state='ok'}catch(e){if(!S||!Pr)state=e.message==='keys-missing'?'soon':'fail'}draw()}
 let st={l:(navigator.language||'').startsWith('tr')?'tr':'en',at:null,rad:5,fuel:'E10',litres:40,mpg:40,o:'value',fav:[],only:false};
 try{Object.assign(st,JSON.parse(localStorage.getItem('pfuel2')||'{}'))}catch{}
 if(!T[st.l])st.l='en';if(!Array.isArray(st.at?.p))st.at=null;if(![2,5,10,20].includes(st.rad))st.rad=5;if(!T.en.f[st.fuel])st.fuel='E10';if(!Array.isArray(st.fav))st.fav=[];

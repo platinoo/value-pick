@@ -1,0 +1,52 @@
+name: Update fuel
+
+# Saves a ready-made copy of Platino Fuel's prices, so the app opens straight away.
+# The copy lives on its own branch (fuel-data) as one commit, so the project doesn't grow.
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/update-fuel.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-fuel
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Collect prices from our own helper
+        run: |
+          mkdir -p out/fuel-app
+          old="https://raw.githubusercontent.com/${{ github.repository }}/fuel-data"
+          check() { python3 -c "import json,sys; d=json.load(open(sys.argv[1])); sys.exit(len(d.get('s') or d.get('p') or []) < 5000)" "$1" 2>/dev/null; }
+          fetch() {   # name, how old (hours) the saved copy may be before asking again
+            curl -sf --compressed "$old/$1.json" -o "out/$1.json" || true
+            if check "out/$1.json" && python3 -c "import json,sys,time; sys.exit(time.time()-json.load(open(sys.argv[1]))['at']/1000 > float(sys.argv[2])*3600)" "out/$1.json" "$2"; then echo "$1: saved copy is recent"; return; fi
+            for i in 1 2 3; do
+              if curl -s --fail --compressed -m 295 "https://platino-fuel.vercel.app/api/$1?t=$(date +%s)" -o new.json && check new.json; then mv new.json "out/$1.json"; echo "$1: updated"; return; fi
+              sleep 20
+            done
+            echo "::warning::$1 could not be updated, keeping the last copy"
+          }
+          fetch stations 12
+          fetch prices 0.3
+          check out/stations.json && check out/prices.json || { echo "::warning::no complete copy yet"; rm -rf out; }
+      - name: Save the copy
+        run: |
+          [ -d out ] || exit 0
+          cd out
+          echo '{"git":{"deploymentEnabled":false}}' > fuel-app/vercel.json
+          echo "Platino Fuel's saved prices, replaced about every 30 minutes. Fuel data: Crown copyright, Open Government Licence v3.0." > README.md
+          git init -q -b fuel-data
+          git config user.name "value-pick-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "Fuel prices"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" fuel-data
