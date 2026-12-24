@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/update-fuel.yml"]
+    paths: [".github/workflows/update-fuel.yml", "fuel/**"]
 
 permissions:
   contents: write
@@ -22,7 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - name: Collect prices from our own helper
+      - uses: actions/checkout@v4
+      - name: Collect UK prices from our own helper
         run: |
           mkdir -p out/fuel-app
           old="https://raw.githubusercontent.com/${{ github.repository }}/fuel-data"
@@ -38,13 +39,25 @@ jobs:
           }
           fetch stations 12
           fetch prices 0.3
-          check out/stations.json && check out/prices.json || { echo "::warning::no complete copy yet"; rm -rf out; }
+          check out/stations.json && check out/prices.json || { echo "::warning::no complete UK copy yet"; rm -rf out; }
+          [ -d out ] || exit 0
+          for f in fr-stations fr-prices es-stations es-prices it-stations it-prices tr-prices; do curl -sf --compressed "$old/$f.json" -o "out/$f.json" || rm -f "out/$f.json"; done
+      - name: Collect France, Spain and Italy
+        run: "[ ! -d out ] || python3 fuel/europe.py out"
+      - name: Collect Turkey
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          [ -d out ] || exit 0
+          if python3 -c "import json,time; exit(time.time()*1000-json.load(open('out/tr-prices.json'))['at'] > 5*36e5)" 2>/dev/null; then echo "tr: saved copy is recent"; exit 0; fi
+          pip install -q playwright openpyxl xlrd && playwright install --with-deps chromium >/dev/null 2>&1
+          python3 fuel/turkey.py out
       - name: Save the copy
         run: |
           [ -d out ] || exit 0
           cd out
           echo '{"git":{"deploymentEnabled":false}}' > fuel-app/vercel.json
-          echo "Platino Fuel's saved prices, replaced about every 30 minutes. Fuel data: Crown copyright, Open Government Licence v3.0." > README.md
+          echo "Platino Fuel's saved prices, replaced about every 30 minutes. Sources: UK GOV.UK Fuel Finder (OGL v3.0), France data.economie.gouv.fr (Licence Ouverte 2.0), Spain MITECO Geoportal Gasolineras, Italy MIMIT (IODL 2.0), Turkey EPDK public price report." > README.md
           git init -q -b fuel-data
           git config user.name "value-pick-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

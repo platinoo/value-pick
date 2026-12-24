@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Platino Fuel: collect official open pump prices for France, Spain and Italy.
+Writes <out>/<cc>-stations.json and <cc>-prices.json in the same shape as the UK files.
+If a country cannot be read or looks incomplete, its last saved copy is kept.
+Usage: python3 fuel/europe.py OUT_FOLDER"""
+import csv, datetime as dt, io, json, os, re, sys, time, urllib.request
+from zoneinfo import ZoneInfo
+
+FR = ('https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/exports/json'
+      '?select=id,adresse,cp,ville,geom,horaires,gazole_prix,gazole_maj,sp95_prix,sp95_maj,e10_prix,e10_maj,sp98_prix,sp98_maj')
+ES = 'https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/'
+IT = 'https://www.mimit.gov.it/images/exportCSV/'
+STALE = 45 * 1440            # minutes: a price nobody has confirmed for 45 days is not shown
+DAYS = 'LMXJVSD'
+
+
+def get(url):
+    for n in range(3):
+        try:
+            r = urllib.request.Request(url, headers={'User-Agent': 'PlatinoFuel/1.0', 'Accept': 'application/json, text/csv, */*'})
+            return urllib.request.urlopen(r, timeout=120).read()
+        except Exception as e:
+            err = e
+            time.sleep(8 * (n + 1))
+    raise err
+
+
+def cents(v):
+    try:
+        v = float(str(v).replace(',', '.'))
+    except ValueError:
+        return None
+    return round(v * 100, 1) if 0.8 <= v <= 3.5 else None
+
+
+SMALL = {'de', 'del', 'la', 'las', 'los', 'el', 'y', 'e', 'di', 'da', 'dei', 'della', 'delle', 'du', 'des', 'le', 'les', 'et', 'en', 'sur', 'sous', 'aux', 'au', 'a', 'à'}
+KEEP = {'BP', 'IP', 'Q8', 'SP', 'SS', 'RN', 'RD', 'ZA', 'ZI', 'ZAC', 'CC', 'N', 'II', 'III', 'IV', 'KM', 'AP', 'GP', 'SNC', 'SRL', 'EG', 'KAI'}
+
+
+def tidy(s):
+    s = re.sub(r'\s+', ' ', str(s or '')).strip(' ,.-')
+    if s and (s == s.upper() or s == s.lower()):
+        out = []
+        for i, w in enumerate(s.split(' ')):
+            if w.upper() in KEEP and w == w.upper():
+                out.append(w)
+            elif i and w.lower() in SMALL:
+                out.append(w.lower())
+            else:
+                out.append(re.sub(r"(^|[-(/.'’])([^\W\d_])", lambda m: m[1] + m[2].upper(), w.lower()))
+        s = ' '.join(out)
+    return s[:80]
+
+
+def pack(days):
+    return days[0] if all(d == days[0] for d in days) else days
+
+
+# Opening hours: '24', '0600-2200', '0800-1200,1400-1900', 'x' closed all day, '' not given
+def hours_fr(raw):
+    try:
+        h = json.loads(raw) if isinstance(raw, str) else raw or {}
+    except ValueError:
+        return ''
+    if h.get('@automate-24-24') == '1':
+        return '24'
+    days = [''] * 7
+    for j in h.get('jour') or []:
+        i = int(j.get('@id') or 0) - 1
+        if not 0 <= i < 7:
+            continue
+        if j.get('@ferme') == '1':
+            days[i] = 'x'
+            continue
+        hs = j.get('horaire') or []
+        hs = hs if isinstance(hs, list) else [hs]
+        spans = []
+        for x in hs:
+            a, b = (str(x.get(k) or '').replace('.', '').replace(':', '') for k in ('@ouverture', '@fermeture'))
+            if re.fullmatch(r'\d{4}', a) and re.fullmatch(r'\d{4}', b) and a != b:
+                spans.append(a + '-' + b)
+        days[i] = ','.join(dict.fromkeys(spans))
+        if days[i] in ('0001-2359', '0000-2359', '0000-2400'):
+            days[i] = '24'
+    return pack(days)
+
+
+def hours_es(raw):
+    days, seen = ['x'] * 7, False
+    for part in str(raw or '').upper().split(';'):
+        m = re.match(r'\s*([LMXJVSD])(?:\s*-\s*([LMXJVSD]))?\s*:\s*(.+)', part)
+        if not m:
+            continue
+        a, b = DAYS.index(m[1]), DAYS.index(m[2] or m[1])
+        if '24H' in m[3].replace(' ', ''):
+            v = '24'
+        else:
+            v = ','.join('%02d%s-%02d%s' % (int(p), q, int(r), s) for p, q, r, s in re.findall(r'(\d{1,2}):(\d\d)\s*-\s*(\d{1,2}):(\d\d)', m[3]) if (int(p), q) != (int(r), s))
+        for i in range(a, b + 1) if a <= b else [*range(a, 7), *range(0, b + 1)]:
+            days[i] = v
+        seen = True
+    return pack(days) if seen else ''
+
+
+def minute(s, tz, fmt=None):
+    d = dt.datetime.strptime(s, fmt) if fmt else dt.datetime.fromisoformat(s)
+    return int((d if d.tzinfo and not fmt else d.replace(tzinfo=ZoneInfo(tz))).timestamp() // 60)
+
+
+def france(now):
+    s, p = [], {}
+    for x in json.loads(get(FR)):
+        g = x.get('geom') or {}
+        row = []
+        for f in ('e10', 'sp95', 'sp98', 'gazole'):
+            v = cents(x.get(f + '_prix') or '')
+            t = minute(x[f + '_maj'], 'Europe/Paris') if v and x.get(f + '_maj') else 0
+            row.append([v, t] if v and now - t < STALE else 0)
+        if not any(row) or not g.get('lat'):
+            continue
+        k = 'f%s' % x['id']
+        town, adr = tidy(x.get('ville')), tidy(x.get('adresse'))
+        s.append([k, adr or town, '', round(g['lat'], 5), round(g['lon'], 5), '', str(x.get('cp') or ''), hours_fr(x.get('horaires')), town])
+        p[k] = row
+    return s, p, None
+
+
+def spain(now):
+    j = json.loads(get(ES))
+    at = minute(j['Fecha'], 'Europe/Madrid', '%d/%m/%Y %H:%M:%S')
+    s, p = [], {}
+    for x in j['ListaEESSPrecio']:
+        if x.get('Tipo Venta') != 'P':        # P = open to the public, R = members or companies only
+            continue
+        a, b = (float((x.get(c) or '0').replace(',', '.')) for c in ('Latitud', 'Longitud (WGS84)'))
+        row = [[v, 0] if v else 0 for v in (cents(x.get('Precio ' + f) or '') for f in ('Gasolina 95 E5', 'Gasolina 98 E5', 'Gasoleo A', 'Gasoleo Premium'))]
+        if not any(row) or not (27 < a < 44.5 and -19 < b < 5):
+            continue
+        k = 'e%s' % x['IDEESS']
+        s.append([k, tidy(x.get('Rótulo')) or tidy(x.get('Dirección')), '', round(a, 5), round(b, 5), tidy(x.get('Dirección')), str(x.get('C.P.') or ''), hours_es(x.get('Horario')), tidy(x.get('Municipio'))])
+        p[k] = row
+    return s, p, at
+
+
+PLUS_D = re.compile(r'blue diesel|supreme|hi-?q|speciale|premium|excellium|dieselmax|power|e-diesel|s-diesel|plus|oro|magic', re.I)
+SKIP = re.compile(r'hvo|artico|alpino|igelo|gelo|metano|gpl|gnl|gnc|agricol', re.I)
+
+
+def rows(name):
+    t = get(IT + name).decode('utf-8', 'replace').lstrip('\ufeff').splitlines()
+    i = next(n for n, l in enumerate(t[:5]) if l.lower().startswith('idimpianto'))
+    sep = '|' if '|' in t[i] else ';'
+    head = [h.strip().lower() for h in t[i].split(sep)]
+    return [dict(zip(head, r)) for r in csv.reader(t[i + 1:], delimiter=sep, quoting=csv.QUOTE_NONE) if len(r) == len(head)]
+
+
+def slot(f):
+    if SKIP.search(f):
+        return None
+    if re.search(r'gasolio|diesel', f, re.I):
+        return 3 if PLUS_D.search(f) else 2
+    if re.fullmatch(r'\s*benzina\s*', f, re.I):
+        return 0
+    return 1 if re.search(r'benzina|super|perform|ottani|power|r100|f101', f, re.I) else None
+
+
+def italy(now):
+    best = {}
+    for x in rows('prezzo_alle_8.csv'):
+        n, v = slot(x['desccarburante']), cents(x['prezzo'])
+        if n is None or not v:
+            continue
+        t = minute(x['dtcomu'].strip(), 'Europe/Rome', '%d/%m/%Y %H:%M:%S')
+        if now - t > STALE:
+            continue
+        r = best.setdefault(x['idimpianto'].strip(), {})
+        key = (0 if x['isself'].strip() == '1' else 1, v, t)      # the self-service price when there is one
+        if n not in r or key < r[n]:
+            r[n] = key
+    s, p = [], {}
+    for x in rows('anagrafica_impianti_attivi.csv'):
+        r = best.get(x['idimpianto'].strip())
+        try:
+            a, b = float(x['latitudine']), float(x['longitudine'])
+        except ValueError:
+            continue
+        if not r or not (35 < a < 47.3 and 6.4 < b < 18.7):
+            continue
+        k, brand = 'i' + x['idimpianto'].strip(), tidy(x['bandiera'])
+        name = tidy(x['nome impianto']) if re.match(r'pompe bianche', brand, re.I) or not brand else brand
+        s.append([k, name or brand, '', round(a, 5), round(b, 5), tidy(x['indirizzo']), '', '', tidy(x['comune'])])
+        p[k] = [[r[n][1], r[n][2]] if n in r else 0 for n in range(4)]
+    return s, p, None
+
+
+def main(out):
+    now, ok = int(time.time() // 60), 0
+    for cc, fn, least in (('fr', france, 7000), ('es', spain, 9000), ('it', italy, 14000)):
+        try:
+            s, p, at = fn(now)
+            if len(s) < least:
+                raise ValueError('only %d stations' % len(s))
+            for name, d in (('stations', {'at': now * 60000, 's': s}), ('prices', {'at': (at or now) * 60000, 'p': p})):
+                with open(os.path.join(out, '%s-%s.json' % (cc, name)), 'w') as f:
+                    json.dump(d, f, ensure_ascii=False, separators=(',', ':'))
+            n = [sum(1 for r in p.values() if r[i]) for i in range(4)]
+            m = [sorted(r[i][0] for r in p.values() if r[i])[n[i] // 2] if n[i] else None for i in range(4)]
+            print('%s: %d stations, per fuel %s, middle price %s, sample %s' % (cc, len(s), n, m, s[len(s) // 2]))
+            ok += 1
+        except Exception as e:
+            print('::warning::%s could not be updated, keeping the last copy (%s: %s)' % (cc, type(e).__name__, str(e)[:150]))
+    return ok
+
+
+if __name__ == '__main__':
+    main(sys.argv[1])
