@@ -41,11 +41,16 @@ jobs:
           fetch prices 0.3
           check out/stations.json && check out/prices.json || { echo "::warning::no complete UK copy yet"; rm -rf out; }
           [ -d out ] || exit 0
-          for f in fr-stations fr-prices es-stations es-prices it-stations it-prices tr-prices; do curl -sf --compressed "$old/$f.json" -o "out/$f.json" || rm -f "out/$f.json"; done
+          for f in fr-stations fr-prices es-stations es-prices it-stations it-prices tr-prices eu-prices; do curl -sf --compressed "$old/$f.json" -o "out/$f.json" || rm -f "out/$f.json"; done
       - name: Collect France, Spain and Italy
         run: |
           [ -d out ] || exit 0
           for c in fr es it; do timeout 150 python3 fuel/europe.py out $c || echo "::warning::$c took too long, keeping the last copy"; done
+      - name: Collect the weekly EU averages
+        continue-on-error: true
+        run: |
+          [ -d out ] || exit 0
+          pip install -q openpyxl && timeout 100 python3 fuel/eu_average.py out
       - name: Collect Turkey
         continue-on-error: true
         timeout-minutes: 6
@@ -59,7 +64,7 @@ jobs:
           [ -d out ] || exit 0
           cd out; rm -f *.new new.json
           echo '{"git":{"deploymentEnabled":false}}' > fuel-app/vercel.json
-          echo "Platino Fuel's saved prices, replaced about every 30 minutes. Sources: UK GOV.UK Fuel Finder (OGL v3.0), France data.economie.gouv.fr (Licence Ouverte 2.0), Spain MITECO Geoportal Gasolineras, Italy MIMIT (IODL 2.0), Turkey EPDK public price report." > README.md
+          echo "Platino Fuel's saved prices, replaced about every 30 minutes. Sources: UK GOV.UK Fuel Finder (OGL v3.0), France data.economie.gouv.fr (Licence Ouverte 2.0), Spain MITECO Geoportal Gasolineras, Italy MIMIT (IODL 2.0), Turkey EPDK public price report, EU averages European Commission Weekly Oil Bulletin." > README.md
           git init -q -b fuel-data
           git config user.name "value-pick-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
