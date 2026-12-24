@@ -242,6 +242,7 @@
   .tbar i { display: block; height: 7px; border-radius: 4px; background: #0f1520; overflow: hidden; } .tbar i u { display: block; height: 100%; border-radius: 4px; }
   .tbar b { color: var(--text); text-align: right; }
   .ttag { font-size: 13px; border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; color: var(--muted); } .ttag.v { color: var(--accent); font-weight: 700; }
+  .tgap { background: #33290f; border: 1px solid #6b5416; color: var(--warn); border-radius: 9px; padding: 7px 10px; font-size: 13px; margin-top: 8px; }
   .fteam { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; font-size: 13.5px; font-weight: 600; }
   .frm { display: flex; gap: 4px; flex: none; } .frm span { width: 23px; height: 23px; border-radius: 6px; display: grid; place-items: center; font-size: 11.5px; font-weight: 800; color: #0d1117; }
   .fW { background: #2ecc71; } .fD { background: #8b949e; } .fL { background: #ff7b72; }
@@ -308,6 +309,8 @@ const LANG_TEXT = {
     tEdge: (o, e) => `Best price ${o} (${e} vs fair): close, but not on the value list.`, tNoPrice: "No fair price to compare yet.", tModel: "Chance worked out from the match odds. This market's price isn't tracked.",
     form: "Form and trends", fOver: "Over 2.5 goals", fBtts: "Both teams scored", fVenue: "Wins at home / away", fScored: "Goals scored", fConc: "Goals conceded", fCorners: "Corners", fCards: "Cards",
     fMeet: "Last meetings", fUpto: d => `Last 10 league games, results up to ${d}. Averages are per game.`,
+    tTest: `<b>We tested these trends: they lose money</b>3,766 trend bets since 2021/22: the trends said 74%, the odds said 61.5%, and 62.4% came in. Betting them all at average odds lost 4.5%. Use them as match information, not as bets.`,
+    tGap: "⚠️ Trend far above the odds. In our test, bets like this lost 9.6% at average odds.", tGapB: "⚠️ Trend far above the odds. The odds are normally the better guide.",
     tNote: `<b>A trend is not a tip.</b> Ten games is a small sample and bookmakers have seen the same results. "Recent games" is how often it happened in both teams' last 10 league games (home games for the home side and away games for the away side when it's about the result). "Odds say" is the chance based on the betting market, and is normally the better guide. Trends don't change the value bets or the coupons.`,
     watch: "Where to watch", tvNone: "no broadcaster", highlights: "Highlights", finishedTitle: "Finished matches & highlights",
     commentary: "Live commentary", animNote: "Real line-ups and players. The movement is built from live stats, events and commentary, not the real ball position.",
@@ -370,6 +373,8 @@ const LANG_TEXT = {
     tEdge: (o, e) => `En iyi oran ${o} (adil orana göre ${e}): yakın, ama değerli bahis listesinde değil.`, tNoPrice: "Karşılaştıracak adil oran henüz yok.", tModel: "İhtimal maç oranlarından hesaplandı. Bu bahsin oranı takip edilmiyor.",
     form: "Form ve trendler", fOver: "2.5 Üst", fBtts: "Karşılıklı gol", fVenue: "Ev / deplasman galibiyeti", fScored: "Atılan gol", fConc: "Yenilen gol", fCorners: "Korner", fCards: "Kart",
     fMeet: "Aralarındaki son maçlar", fUpto: d => `Son 10 lig maçı, ${d} tarihine kadarki sonuçlar. Ortalamalar maç başınadır.`,
+    tTest: `<b>Bu trendleri test ettik: para kaybettiriyor</b>2021/22'den beri 3.766 trend bahsi: trendler %74 dedi, oranlar %61,5 dedi, gerçekte %62,4'ü tuttu. Hepsini ortalama oranla oynamak %4,5 kaybettirdi. Bahis için değil, maç bilgisi olarak kullan.`,
+    tGap: "⚠️ Trend, oranların çok üstünde. Testimizde bu tür bahisler ortalama oranla %9,6 kaybettirdi.", tGapB: "⚠️ Trend, oranların çok üstünde. Oranlar genelde daha iyi bir göstergedir.",
     tNote: `<b>Trend, bahis tavsiyesi değildir.</b> On maç küçük bir örnektir ve bahis şirketleri de aynı sonuçları görür. "Son maçlar", bunun iki takımın son 10 lig maçında ne sıklıkla olduğudur (maç sonucu için ev sahibinin iç saha, deplasman takımının dış saha maçları). "Oranlara göre", bahis piyasasına dayanan ihtimaldir ve genelde daha iyi bir göstergedir. Trendler değerli bahisleri ve kuponları değiştirmez.`,
     watch: "Nereden izlenir", tvNone: "yayıncı yok", highlights: "Maç özeti", finishedTitle: "Biten maçlar ve özetler",
     commentary: "Canlı anlatım", animNote: "Gerçek kadrolar ve oyuncular. Hareketler canlı istatistik, olay ve anlatımdan oluşturulur; topun gerçek konumu değildir.",
@@ -708,10 +713,11 @@ function trendCard(m, t) {
     <div class="thead">${esc(betName(t.bet))}</div>
     ${line(m.home, what[0], t.home)}${line(m.away, what[1], t.away)}
     <div class="tcmp">${bar(L().tRate, t.rate, "#58a6ff")}${ch == null ? "" : bar(L().tOdds, ch, "#2ecc71")}</div>
+    ${ch != null && t.rate - ch >= 15 ? `<div class="tgap">${TKIND[t.bet] === "btts" ? L().tGapB : L().tGap}</div>` : ""}
     <div class="ttag ${mk && mk.value ? "v" : ""}">${esc(tag)}</div></div>`;
 }
 function renderTrends() {
-  let h = `<div class="tfil">` + ["all", "goals", "btts", "result"].map(f => `<button data-f="${f}" class="${f === tfil ? "on" : ""}">${L().tFil[f]}</button>`).join("") + `</div>`;
+  let h = `<div class="tfil">` + ["all", "goals", "btts", "result"].map(f => `<button data-f="${f}" class="${f === tfil ? "on" : ""}">${L().tFil[f]}</button>`).join("") + `</div><div class="verdict v-lean" style="margin-top:12px">${L().tTest}</div>`;
   const rows = (data.matches || []).filter(m => m.trends && !started(m) && (league === "All" || m.league === league))
     .flatMap(m => m.trends.list.filter(t => tfil === "all" || TKIND[t.bet] === tfil).map(t => ({ m, t })));
   rows.sort((a, b) => dispDay(a.m).localeCompare(dispDay(b.m)) || b.t.rate - a.t.rate || kickoff(a.m) - kickoff(b.m));
@@ -1489,7 +1495,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261224130620";
+const APP_VERSION = "20261224144539";
 async function checkVersion() {
   if (NATIVE) return;   // the store app updates through the store
   try {
