@@ -38,7 +38,7 @@ ALIASES = {
     "1. FC Köln": "FC Koln", "Borussia Monchengladbach": "M'gladbach", "Eintracht Frankfurt": "Ein Frankfurt",
     "Borussia Dortmund": "Dortmund", "Bayer Leverkusen": "Leverkusen", "FSV Mainz 05": "Mainz",
     "Hamburger SV": "Hamburg", "FC St. Pauli": "St Pauli",
-    "Basaksehir": "Buyuksehyr", "Goztepe": "Goztep", "Gazişehir Gaziantep": "Gaziantep",
+    "Amed SK": "Amedspor", "Erzurum BB": "Erzurumspor", "Basaksehir": "Buyuksehyr", "Goztepe": "Goztep", "Gazişehir Gaziantep": "Gaziantep",
     "Torku Konyaspor": "Konyaspor", "Çaykur Rizespor": "Rizespor",
 }
 
