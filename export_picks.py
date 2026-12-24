@@ -18,6 +18,7 @@ import pandas as pd
 import football_value_bets as fvb
 import odds_api
 import predict
+import trends
 import acca as acca_mod
 
 BOOK_NAMES = {
@@ -83,7 +84,14 @@ def build(fixtures, edge, use_max, today):
             refs.add(ref)
             for mkt, p in fair.items():
                 o, book = fvb.best_soft_price(r, mkt, use_max)
+                prices = {}
+                for b in fvb.SOFT_BOOKS:
+                    v = fvb._num(r, b + fvb.SOFT_SUFFIX[mkt])
+                    if v:
+                        name = BOOK_NAMES.get(b, b)
+                        prices[name] = max(prices.get(name, 0), round(v, 2))
                 markets.append({
+                    "prices": sorted(prices.items(), key=lambda x: -x[1])[:6],
                     "bet": fvb.LABEL[mkt],
                     "fair_odds": round(1 / p, 2),
                     "odds": round(float(o), 2) if o else None,
@@ -152,6 +160,12 @@ def main():
     except Exception as e:
         acca = {"error": str(e)}
     fvb.SOFT_BOOKS = DEFAULT_SOFT
+    try:
+        unmatched = trends.attach(matches, fvb.current_season_code(today), offline=bool(args.offline or args.fixtures))
+    except Exception as e:          # trends are extra: never let them stop the picks
+        unmatched = {"error": [str(e)]}
+    if unmatched:
+        print(f"::warning::trends, not matched: {unmatched}")
     raw_cols = []
     if not args.fixtures:
         try:
@@ -169,6 +183,7 @@ def main():
         "sharp_prices": [n for n, c in (("Pinnacle", "PSH"), ("Betfair Exchange", "BFEH")) if c in raw_cols],
         "picks": picks,
         "matches": matches,
+        "trends_unmatched": unmatched,
         "acca": acca,
         "odds_api": ({"fetched_at": oa.get("fetched_at"), "credits_left": oa.get("credits_left"),
                       "events": len(oa.get("events", [])), "added": len(extra),
