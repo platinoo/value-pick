@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Platino Fuel</title>
+<meta name="description" content="Find the best value petrol and diesel near you in the UK, with the cost of the drive included. English and Turkish.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#00495a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Platino Fuel">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071f27);--card:light-dark(#e9f2f3,#10333d);--ink:light-dark(#08262e,#f1f8f8);--soft:light-dark(#47636a,#a9c3c8);--line:light-dark(#c3d6d9,#2b515b);--deep:#00495a;--y:#ffd21f;--ok:light-dark(#0a6a3c,#7ee0a8);--bad:light-dark(#a92314,#ffa094)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2,.n{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;line-height:1.05}h2{font-size:28px}
+.in{max-width:760px;margin:auto;padding-inline:16px}
+button,select,input{font:inherit;color:inherit;min-height:46px}button{cursor:pointer}
+:focus-visible{outline:3px solid #ff7a00;outline-offset:2px}.s{color:var(--soft);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--deep);color:#fff;padding-block:calc(16px + env(safe-area-inset-top)) 22px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:34px}
+.lang{display:flex;border:2px solid #ffffff66;border-radius:10px;overflow:hidden}.lang button{border:0;background:none;padding:0 14px;font-weight:700;color:#fff}.lang [aria-pressed=true]{background:#fff;color:var(--deep)}
+.sel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 18px}.sel label,.car label{font-size:15px;font-weight:600}
+select,input[type=number],#q{display:block;width:100%;margin-top:3px;border:0;border-radius:10px;background:#fff;color:#08262e;color-scheme:light;padding:0 12px;font-weight:600}
+.best{background:var(--y);color:#08262e;border-radius:14px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:start;width:100%;border:0;text-align:left}
+.best .go{font-size:32px;display:block}.best .pp{background:#08262e;color:var(--y);border-radius:8px;padding:8px 12px;font-size:38px;font-variant-numeric:tabular-nums}
+.best .sv{grid-column:1/-1;font-size:19px;font-weight:700;line-height:1.3}.best small{grid-column:1/-1;font-size:15px;line-height:1.35}
+.find{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-top:14px;align-items:end}.find label{font-size:15px;font-weight:600}.find button{border:2px solid #ffffff88;background:none;color:#fff;border-radius:10px;padding:0 14px;font-weight:700}.where{font-size:15px;margin-top:8px;color:#d5e8eb}.wait{background:#ffffff1c;border-radius:14px;padding:18px 16px;font-size:18px}.wait button{display:block;margin-top:12px;border:0;border-radius:10px;padding:0 16px;font-weight:700;background:#fff;color:#08262e}
+.demo{font-size:15px;margin-top:12px;color:#d5e8eb}
+</style>
+<header><div class="in">
+<div class="hd"><h1>Platino Fuel</h1><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="tr">TR</button></div></div>
+<form class="find" id="find"><label for="q"><span data-t="q"></span><input id="q" autocomplete="postal-code" enterkeyhint="search"></label><button data-t="go2"></button><button type="button" id="me" data-t="me"></button></form>
+<p class="where" id="where" role="status"></p>
+<div class="sel"><label for="fuel"><span data-t="fuel"></span><select id="fuel"></select></label><label for="rad"><span data-t="rad"></span><select id="rad"></select></label></div>
+<div id="best" aria-live="polite"></div>
+<p class="demo" id="upd"></p>
+</div></header>
+
+<style>
+.map{position:relative;height:330px;background:var(--card);overflow:hidden;border-bottom:1px solid var(--line)}
+.map{z-index:0}.leaflet-container{font:inherit}
+.pin{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;cursor:pointer;border:2px solid var(--deep);background:#fff;color:#08262e;border-radius:9px;padding:7px 8px;font:700 19px/1 'Barlow Condensed','Arial Narrow',sans-serif}
+.pin::before{content:"";position:absolute;inset:-6px}.pin.top{background:var(--y);border-color:#08262e;z-index:2;font-size:23px}.pin.shut{opacity:.6;text-decoration:line-through}
+.you{position:absolute;transform:translate(-50%,-50%);background:var(--deep);color:#fff;border-radius:20px;padding:3px 10px;font-size:14px;font-weight:700}
+</style>
+<div class="map" id="map" hidden></div>
+
+<style>
+main{padding-block:22px 48px}
+.car{background:var(--card);border-radius:14px;padding:16px;margin-bottom:26px}
+.car .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.car input{border:2px solid var(--line)}
+.car p{margin-top:10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.bar button{border:2px solid var(--line);background:none;border-radius:10px;padding:0 13px;font-weight:600;font-size:16px}.bar [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+.r .star{border:0;background:none;font-size:26px;width:44px;line-height:1;color:var(--soft)}.r .star[aria-pressed=true]{color:light-dark(#a86b00,#ffd21f)}
+.r .o{border:0;background:none;text-align:left;padding:0;line-height:1.3}.r .o b{display:block;font-size:18px}
+.r .p{font-size:32px;font-variant-numeric:tabular-nums;text-align:right}.r .p small{display:block;font:600 14px/1.2 Barlow,sans-serif}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.none{background:var(--card);border-radius:14px;padding:20px 16px;margin-top:12px}
+.note{margin-top:24px}.note a{color:inherit}.dir{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:var(--y);color:#08262e;font-weight:700;text-decoration:none;margin-top:16px}.leaflet-marker-icon:focus-visible{outline-offset:12px}
+dialog{border:0;padding:0;width:100%;max-width:560px;max-height:88%;margin:auto auto 0;border-radius:18px 18px 0 0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000a}
+.dh{background:var(--deep);color:#fff;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}.dh button{border:2px solid #fff;background:none;border-radius:10px;padding:0 14px;font-weight:700;color:#fff;align-self:start}
+.db{padding:4px 16px 24px}.f{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.f .n{font-size:28px;flex:none}.f span span{display:block}
+</style>
+<main class="in" id="body" hidden>
+<section class="car"><h2 data-t="car"></h2><div class="row"><label for="litres"><span data-t="litres"></span><input id="litres" type="number" inputmode="numeric" min="5" max="150"></label><label for="mpg"><span data-t="mpg"></span><input id="mpg" type="number" inputmode="numeric" min="5" max="150"></label></div><p class="s" data-t="carNote"></p></section>
+<h2 data-t="list"></h2>
+<div class="bar" role="group"><button data-o="value" data-t="oValue"></button><button data-o="price" data-t="oPrice"></button><button data-o="near" data-t="oNear"></button><button id="fav" data-t="saved"></button></div>
+<div id="list"></div>
+<p class="s note" data-t="note"></p>
+<p class="s note"><span data-t="src"></span> <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>. <span data-t="priv"></span></p>
+</main>
+<dialog id="dlg"></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T={en:{q:'Postcode or town',go2:'Search',me:'Near me',rad:'How far',fuel:'Fuel',start:'Enter your postcode, or tap Near me, to find your best value station.',load:'Getting the latest prices. The first time can take up to a minute.',fail:'Prices did not load. Please try again in a few minutes.',soon:'Almost ready. Real prices are being connected.',retry:'Try again',nf:'We could not find that place. Check the postcode or town.',net:'Search is not working right now. Try again.',noloc:'Your location is off. Allow it in your phone settings, or type a postcode.',finding:'Finding you',showing:p=>'Showing stations near '+p,mine:'your location',upd:t=>'Prices collected '+t+'.',member:'Members only',nohrs:'Hours not given',shutday:'Closed now',dir:'Get directions',src:'Fuel prices: Crown copyright, from the GOV.UK Fuel Finder service,',priv:'Your settings stay on this device. A postcode or town you search is sent to postcodes.io to find it on the map, and map pictures come from OpenStreetMap. We do not store your location on a server.',car:'Your fill-up',litres:'Litres to buy',mpg:"Your car's mpg",
+carNote:'We use this to count the fuel you burn driving there and back. Not sure of your mpg? 40 is a fair guess for many petrol cars.',list:'Stations near you',oValue:'Best value',oPrice:'Lowest price',oNear:'Nearest',saved:'Saved',
+note:'Distances are estimates. Always check the price on the pump before you fill up. "Unchanged since" is the last time the station changed its price.',
+go:n=>'Go to '+n,save:(v,n)=>`You save ${v} after the drive, compared with ${n}, the nearest open station.`,near:'It is the nearest open station. Driving further would save you less than 50p.',cost:(l,c,d)=>`${l} litres costs ${c}. The drive there and back uses about ${d} of fuel.`,
+mi:d=>d+' miles',you:'You',open:'Open',h24:'Open 24 hours',until:t=>'Open until '+t,shut:t=>'Closed, opens '+t,same:'About the same',more:v=>v+' more',best:'Best value',none:'No open station this close sells this fuel. Try a longer distance.',noSaved:'No saved stations here. Tap the star beside a station.',close:'Close',today:'Changed today',since:d=>'Unchanged since '+d,noFuel:'Not sold here',star:n=>'Save '+n,pinl:'pence per litre',tot:'Total for you, with the drive',
+f:{E10:'Petrol (E10)',E5:'Super petrol (E5)',B7_STANDARD:'Diesel',B7_PREMIUM:'Premium diesel'}},
+tr:{q:'Posta kodu veya şehir',go2:'Ara',me:'Yakınımda',rad:'Mesafe',fuel:'Yakıt',start:'En hesaplı istasyonu bulmak için posta kodunu yaz veya Yakınımda düğmesine dokun.',load:'Güncel fiyatlar alınıyor. İlk seferde bir dakika sürebilir.',fail:'Fiyatlar yüklenemedi. Birkaç dakika sonra tekrar dene.',soon:'Neredeyse hazır. Gerçek fiyatlar bağlanıyor.',retry:'Tekrar dene',nf:'Bu yeri bulamadık. Posta kodunu veya şehri kontrol et.',net:'Arama şu anda çalışmıyor. Tekrar dene.',noloc:'Konumun kapalı. Telefon ayarlarından izin ver veya posta kodu yaz.',finding:'Konumun bulunuyor',showing:p=>'Yakınındaki istasyonlar: '+p,mine:'konumun',upd:t=>'Fiyatların alındığı saat: '+t+'.',member:'Sadece üyeler',nohrs:'Saatler belirtilmemiş',shutday:'Şu anda kapalı',dir:'Yol tarifi al',src:'Yakıt fiyatları: Crown copyright, GOV.UK Fuel Finder hizmeti,',priv:'Ayarların bu cihazda kalır. Aradığın posta kodu veya şehir, haritada bulunması için postcodes.io sitesine gönderilir. Harita görselleri OpenStreetMap sitesinden gelir. Konumunu bir sunucuda saklamayız.',car:'Alacağın yakıt',litres:'Kaç litre',mpg:'Aracının mpg değeri',
+carNote:'Gidiş dönüşte yaktığın yakıtı hesaplamak için kullanırız. Mpg değerini bilmiyor musun? Birçok benzinli araç için 40 makul bir tahmindir.',list:'Yakındaki istasyonlar',oValue:'En hesaplı',oPrice:'En düşük fiyat',oNear:'En yakın',saved:'Kayıtlı',
+note:'Mesafeler tahminidir. Yakıt almadan önce pompadaki fiyatı mutlaka kontrol et. "Şu tarihten beri aynı", istasyonun fiyatını en son değiştirdiği gündür.',
+go:n=>'En iyisi: '+n,save:(v,n)=>`Yol masrafından sonra ${v} tasarruf edersin. En yakın açık istasyon olan ${n} ile karşılaştırıldı.`,near:'En yakın açık istasyon. Daha uzağa gitmek 50 peniden az kazandırır.',cost:(l,c,d)=>`${l} litre ${c} tutar. Gidiş dönüş yaklaşık ${d} değerinde yakıt harcar.`,
+mi:d=>d+' mil',you:'Sen',open:'Açık',h24:'24 saat açık',until:t=>'Kapanış: '+t,shut:t=>'Kapalı, açılış: '+t,same:'Hemen hemen aynı',more:v=>v+' fazla',best:'En hesaplı',none:'Bu mesafede bu yakıtı satan açık istasyon yok. Mesafeyi artır.',noSaved:'Burada kayıtlı istasyon yok. İstasyonun yanındaki yıldıza dokun.',close:'Kapat',today:'Bugün değişti',since:d=>d+' tarihinden beri aynı',noFuel:'Burada satılmıyor',star:n=>n+' istasyonunu kaydet',pinl:'peni / litre',tot:'Yol dahil toplam maliyetin',
+f:{E10:'Benzin (E10)',E5:'Süper benzin (E5)',B7_STANDARD:'Dizel',B7_PREMIUM:'Premium dizel'}}};
+
+const FU=['E10','E5','B7_STANDARD','B7_PREMIUM'];
+// ---- Data from our own helper ----
+let S=null,Pr=null,state='load';
+async function get(u){const r=await fetch(u);if(!r.ok)throw Error((await r.json().catch(()=>({}))).error||r.status);return r.json()}
+async function load(){if(!S)state='load';draw();
+ try{const a=await get('api/stations'),b=await get('api/prices');S=a;Pr=b;state='ok'}catch(e){if(!S)state=e.message==='keys-missing'?'soon':'fail'}draw()}
+let st={l:(navigator.language||'').startsWith('tr')?'tr':'en',at:null,rad:5,fuel:'E10',litres:40,mpg:40,o:'value',fav:[],only:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem('pfuel2')||'{}'))}catch{}
+if(!T[st.l])st.l='en';if(!Array.isArray(st.at?.p))st.at=null;if(![2,5,10,20].includes(st.rad))st.rad=5;if(!T.en.f[st.fuel])st.fuel='E10';if(!Array.isArray(st.fav))st.fav=[];
+const keep=()=>{try{localStorage.setItem('pfuel2',JSON.stringify(st))}catch{}};
+const L=()=>T[st.l],gbp=p=>'£'+(p/100).toFixed(2),dist=d=>d.toLocaleString(st.l==='tr'?'tr':'en-GB',{minimumFractionDigits:1,maximumFractionDigits:1});
+const day=d=>new Date(d).toLocaleDateString(st.l==='tr'?'tr-TR':'en-GB',{day:'numeric',month:'long',timeZone:'Europe/London'});
+const hm=()=>new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
+const ok=(v,d)=>v>=5&&v<=150?+v:d;
+// Straight-line miles x 1.3, a common rough allowance for real roads
+function miles([a,b],[c,d]){const r=Math.PI/180,h=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 3958.8*2*Math.asin(Math.sqrt(h))*1.3}
+// Opening hours: '24', '0600-2300', '' (not given), or a list of seven from Monday
+function open(h){const n=new Date(),d=(['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(n.toLocaleDateString('en-GB',{weekday:'short',timeZone:'Europe/London'}))),t=hm().replace(':','');
+ const x=k=>Array.isArray(h)?h[(k+7)%7]:h,a=x(d),y=x(d-1),c=v=>v.slice(0,2)+':'+v.slice(2);
+ if(a==='24')return{on:true,x:L().h24};
+ if(y?.includes('-')){const[o,e]=y.split('-');if(e<o&&t<e)return{on:true,x:L().until(c(e))}}
+ if(!a)return{on:true,x:L().nohrs};
+ const[o,e]=a.split('-');if(t>=o&&(t<e||e<o))return{on:true,x:L().until(c(e))};
+ return{on:false,x:t<o?L().shut(c(o)):L().shutday}}
+let all=[],byId={};
+function calc(){all=[];byId={};const l=ok(st.litres,40),g=ok(st.mpg,40),k=FU.indexOf(st.fuel);if(state!=='ok'||!st.at)return{l};
+ const [la,lo]=st.at.p,q=st.rad/50,q2=q/Math.cos(la*Math.PI/180);
+ for(const[id,name,brand,a,b,adr,pc,h]of S.s){if(Math.abs(a-la)>q||Math.abs(b-lo)>q2)continue;const pr=Pr.p[id];if(!pr)continue;const d=miles(st.at.p,[a,b]);if(d>st.rad)continue;
+  const f=pr[k]?{price:pr[k][0]}:null,o=open(h),drive=f?2*d*4.54609/g*f.price:0;
+  all.push({node_id:id,trading_name:name,brand,adr,pc,ll:[a,b],pr,f,d,open:o.on,hrs:o.x,mem:/costco/i.test(brand+name),fill:f?l*f.price:0,drive,tot:f?l*f.price+drive:0})}
+ byId=Object.fromEntries(all.map(s=>[s.node_id,s]));
+ const c=all.filter(s=>s.f&&s.open&&!s.mem),near=[...c].sort((a,b)=>a.d-b.d)[0];let best=[...c].sort((a,b)=>a.tot-b.tot)[0];
+ if(best&&near.tot-best.tot<50)best=near; // not worth a longer drive for under 50p
+ return{l,best,near}}
+const hours=s=>s.hrs+(s.mem?', '+L().member:'');
+const age=m=>!m?'':day(m*6e4)===day(Date.now())?L().today:L().since(day(m*6e4));
+const full=s=>s.trading_name+(s.brand&&!s.trading_name.toLowerCase().includes(s.brand.toLowerCase())?' ('+s.brand+')':'');
+function draw(){
+ const {l,best,near}=calc(),t=L();document.documentElement.lang=st.l==='tr'?'tr':'en-GB';
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+ document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===st.l));
+ document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===st.o));$('fav').setAttribute('aria-pressed',st.only);
+ $('fuel').innerHTML=Object.entries(t.f).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');$('fuel').value=st.fuel;
+ $('rad').innerHTML=[2,5,10,20].map(m=>`<option value="${m}">${t.mi(m)}</option>`).join('');$('rad').value=st.rad;
+ $('upd').textContent=state==='ok'?t.upd(new Date(Pr.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'})+(day(Pr.at)===day(Date.now())?'':', '+day(Pr.at))):'';
+ if(!busy)$('where').textContent=msg?t[msg]:st.at?t.showing(st.at.n||t.mine):'';
+ const w=state!=='ok'?state:!st.at?'start':'';$('body').hidden=!!w;$('map').hidden=!!w;
+ if(w){$('best').innerHTML=`<div class="wait">${t[w]}${w==='fail'?`<button id="again">${t.retry}</button>`:''}</div>`;keep();return}
+ const sv=best?near.tot-best.tot:0;
+ $('best').innerHTML=best?`<button class="best" data-id="${best.node_id}"><span><span class="n go">${esc(t.go(full(best)))}</span>${t.mi(dist(best.d))}, ${esc(hours(best))}</span><span class="n pp">${best.f.price.toFixed(1)}p</span><span class="sv">${best===near?t.near:esc(t.save(gbp(sv),full(near)))}</span><small>${t.cost(l,gbp(best.fill),gbp(best.drive))}</small></button>`:`<div class="best"><span class="sv">${t.none}</span></div>`;
+ const sold=all.filter(s=>s.f);paint(sold,best,t);
+ const key={value:s=>s.tot,price:s=>s.f.price,near:s=>s.d}[st.o]||(s=>s.tot);
+ const a=sold.filter(s=>!st.only||st.fav.includes(s.node_id)).sort((x,y)=>y.open-x.open||(st.o==='value'?(y===best)-(x===best):0)||key(x)-key(y));
+ $('list').innerHTML=a.slice(0,40).map(s=>`<div class="r"><button class="star" data-f="${s.node_id}" aria-pressed="${st.fav.includes(s.node_id)}" aria-label="${esc(t.star(s.trading_name))}">${st.fav.includes(s.node_id)?'★':'☆'}</button><button class="o" data-id="${s.node_id}"><b>${esc(full(s))}</b><span class="s">${t.mi(dist(s.d))}, <span class="${s.open?'':'bad'}">${esc(hours(s))}</span></span></button><span class="n p">${s.f.price.toFixed(1)}p<small class="${s===best?'ok':'s'}">${!s.open||!best?'':s===best?t.best:s.tot-best.tot<10?t.same:t.more(gbp(s.tot-best.tot))}</small></span></div>`).join('')||`<div class="none">${st.only?t.noSaved:t.none}</div>`;
+ keep()}
+let map,layer,seen='';
+function paint(sold,best,t){if(!window.L)return $('map').hidden=true;
+ if(!map){map=window.L.map('map',{zoomControl:false,scrollWheelZoom:false});window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);layer=window.L.layerGroup().addTo(map);map.setView(st.at.p,12);map.on('zoomend',()=>setTimeout(draw))}
+ layer.clearLayers();const ic=h=>window.L.divIcon({html:h,className:'',iconSize:[0,0]});
+ window.L.marker(st.at.p,{icon:ic(`<span class="you">${t.you}</span>`),interactive:false,keyboard:false}).addTo(layer);
+ const show=[...sold].sort((a,b)=>(b===best)-(a===best)||b.open-a.open||a.tot-b.tot).slice(0,60);
+ const k=st.at.p+'|'+st.rad+'|'+st.fuel;if(k!==seen){seen=k;map.invalidateSize();map.fitBounds(window.L.latLngBounds([st.at.p,...show.slice(0,8).map(s=>s.ll)]).pad(.15),{maxZoom:14,animate:false})}
+ const put=[map.latLngToContainerPoint(st.at.p)]; // leave out prices that would sit on top of each other; zooming in shows them
+ for(const s of show){const q=map.latLngToContainerPoint(s.ll);if(s!==best&&put.some(z=>Math.abs(z.x-q.x)<72&&Math.abs(z.y-q.y)<38))continue;put.push(q);window.L.marker(s.ll,{icon:ic(`<span class="pin${s===best?' top':''}${s.open?'':' shut'}">${s.f.price.toFixed(1)}</span>`),zIndexOffset:s===best?1000:0,title:full(s)}).on('click',()=>sheet(s.node_id)).addTo(layer)}}
+function sheet(id){const s=byId[id],t=L();if(!s)return;$('dlg').setAttribute('aria-label',s.trading_name);
+ $('dlg').innerHTML=`<div class="dh"><div><h2>${esc(full(s))}</h2><p>${t.mi(dist(s.d))}, ${esc(hours(s))}</p><p>${esc([s.adr,s.pc].filter(Boolean).join(', '))}</p></div><button id="shut">${t.close}</button></div><div class="db">${Object.entries(t.f).map(([k,v])=>{const f=s.pr[FU.indexOf(k)];return`<div class="f"><span><b>${v}</b><span class="s">${f?age(f[1]):t.noFuel}</span></span><span class="n">${f?f[0].toFixed(1)+'p':''}</span></div>`}).join('')}${s.f?`<div class="f" style="border:0"><span><b>${t.tot}</b><span class="s">${t.cost(ok(st.litres,40),gbp(s.fill),gbp(s.drive))}</span></span><span class="n">${gbp(s.tot)}</span></div>`:''}<a class="dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.ll}">${t.dir}</a></div>`;$('dlg').showModal()}
+let busy=false,msg='';
+function at(p,n){st.at={p,n};msg='';busy=false;draw()}
+function bad(m){busy=false;msg=m;draw()}
+$('find').onsubmit=async e=>{e.preventDefault();const v=$('q').value.trim();if(!v)return $('q').focus();$('q').blur();
+ const j=async u=>{const r=await fetch('https://api.postcodes.io/'+u);if(r.status===404)return null;if(!r.ok)throw 0;return(await r.json()).result};
+ try{const c=v.toUpperCase().replace(/\s/g,'');let x=null;
+  if(/^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(c))x=await j('postcodes/'+c);else if(/^[A-Z]{1,2}\d[A-Z\d]?$/.test(c))x=await j('outcodes/'+c);
+  else{const a=await j('places?limit=20&q='+encodeURIComponent(v))||[],w=y=>['City','Town','Suburban Area','Village'].indexOf(y.local_type);
+   x=a.filter(y=>w(y)>=0).sort((p,q)=>(q.name_1.toLowerCase()===v.toLowerCase())-(p.name_1.toLowerCase()===v.toLowerCase())||w(p)-w(q))[0]||null}
+  if(!x?.latitude)return bad('nf');at([x.latitude,x.longitude],x.postcode||x.outcode||x.name_1)}catch{bad('net')}};
+$('me').onclick=()=>{if(!navigator.geolocation)return bad('noloc');busy=true;$('where').textContent=L().finding;
+ navigator.geolocation.getCurrentPosition(g=>at([+g.coords.latitude.toFixed(3),+g.coords.longitude.toFixed(3)],''),()=>bad('noloc'),{timeout:12000,maximumAge:6e4})};
+$('rad').onchange=e=>{st.rad=+e.target.value;draw()};$('litres').value=st.litres;$('mpg').value=st.mpg;
+$('fuel').onchange=e=>{st.fuel=e.target.value;draw()};
+for(const k of['litres','mpg']){$(k).oninput=e=>{const v=+e.target.value;if(v>=5&&v<=150){st[k]=v;draw()}};$(k).onblur=()=>$(k).value=st[k]}
+document.addEventListener('click',e=>{if(e.target===$('dlg'))return $('dlg').close();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.l){st.l=d.l;draw()}else if(d.o){st.o=d.o;draw()}else if(b.id==='fav'){st.only=!st.only;draw()}
+ else if(d.f){st.fav=st.fav.includes(d.f)?st.fav.filter(x=>x!==d.f):[...st.fav,d.f];draw();document.querySelector(`[data-f="${d.f}"]`)?.focus()}
+ else if(d.id)sheet(d.id);else if(b.id==='shut')$('dlg').close();else if(b.id==='again')load()});
+load();let last=Date.now();setInterval(()=>{if(document.hidden)return;if(Date.now()-last>9e5){last=Date.now();load()}else draw()},60000);
+}
+</script>
+</body>
+</html>
