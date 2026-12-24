@@ -10,7 +10,7 @@ FR = ('https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-
       '?select=id,adresse,cp,ville,geom,horaires,gazole_prix,gazole_maj,sp95_prix,sp95_maj,e10_prix,e10_maj,sp98_prix,sp98_maj')
 ES = 'https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/'
 IT = 'https://www.mimit.gov.it/images/exportCSV/'
-STALE = 45 * 1440            # minutes: a price nobody has confirmed for 45 days is not shown
+STALE = {'fr': 21 * 1440, 'it': 9 * 1440}   # minutes: older prices are not shown (Italian stations must confirm theirs weekly)
 DAYS = 'LMXJVSD'
 
 
@@ -115,7 +115,7 @@ def france(now):
         for f in ('e10', 'sp95', 'sp98', 'gazole'):
             v = cents(x.get(f + '_prix') or '')
             t = minute(x[f + '_maj'], 'Europe/Paris') if v and x.get(f + '_maj') else 0
-            row.append([v, t] if v and now - t < STALE else 0)
+            row.append([v, t] if v and now - t < STALE['fr'] else 0)
         if not any(row) or not g.get('lat'):
             continue
         k = 'f%s' % x['id']
@@ -171,7 +171,7 @@ def italy(now):
         if n is None or not v:
             continue
         t = minute(x['dtcomu'].strip(), 'Europe/Rome', '%d/%m/%Y %H:%M:%S')
-        if now - t > STALE:
+        if now - t > STALE['it']:
             continue
         r = best.setdefault(x['idimpianto'].strip(), {})
         key = (0 if x['isself'].strip() == '1' else 1, v, t)      # the self-service price when there is one
@@ -188,9 +188,25 @@ def italy(now):
             continue
         k, brand = 'i' + x['idimpianto'].strip(), tidy(x['bandiera'])
         name = tidy(x['nome impianto']) if re.match(r'pompe bianche', brand, re.I) or not brand else brand
-        s.append([k, name or brand, '', round(a, 5), round(b, 5), tidy(x['indirizzo']), '', '', tidy(x['comune'])])
+        adr = re.match(r'(.*?)\s*(\d{5})?$', tidy(x['indirizzo']))         # the postcode sits at the end of the street
+        s.append([k, name or brand, '', round(a, 5), round(b, 5), adr[1], adr[2] or '', '', tidy(x['comune'])])
         p[k] = [[r[n][1], r[n][2]] if n in r else 0 for n in range(4)]
     return s, p, None
+
+
+def sane(s, p):
+    """Leave out prices far from everyone else's: usually a typing mistake, and they would always look like the best buy."""
+    mid, out = [], 0
+    for i in range(4):
+        a = sorted(r[i][0] for r in p.values() if r[i])
+        mid.append(a[len(a) // 2] if a else 0)
+    for r in p.values():
+        for i in range(4):
+            if r[i] and not mid[i] * .9 <= r[i][0] <= mid[i] * 1.4:
+                r[i], out = 0, out + 1
+    p = {k: r for k, r in p.items() if any(r)}
+    print('left out %d unlikely prices' % out)
+    return [x for x in s if x[0] in p], p
 
 
 def main(out):
@@ -198,6 +214,7 @@ def main(out):
     for cc, fn, least in (('fr', france, 7000), ('es', spain, 9000), ('it', italy, 14000)):
         try:
             s, p, at = fn(now)
+            s, p = sane(s, p)
             if len(s) < least:
                 raise ValueError('only %d stations' % len(s))
             for name, d in (('stations', {'at': now * 60000, 's': s}), ('prices', {'at': (at or now) * 60000, 'p': p})):

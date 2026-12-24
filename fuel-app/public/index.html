@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Platino Fuel</title>
-<meta name="description" content="Find the best value petrol and diesel near you in the UK, with the cost of the drive included. English and Turkish.">
+<meta name="description" content="Find the best value petrol and diesel near you in the UK, France, Spain and Italy, with the cost of the drive included, and fuel prices for every city in Turkey. English and Turkish.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#00495a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -28,7 +28,7 @@ button,select,input{font:inherit;color:inherit;min-height:46px}button{cursor:poi
 header{background:var(--deep);color:#fff;padding-block:calc(16px + env(safe-area-inset-top)) 22px}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:34px}
 .lang{display:flex;border:2px solid #ffffff66;border-radius:10px;overflow:hidden}.lang button{border:0;background:none;padding:0 14px;font-weight:700;color:#fff}.lang [aria-pressed=true]{background:#fff;color:var(--deep)}
-.sel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 18px}.sel label,.car label{font-size:15px;font-weight:600}
+.sel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 18px}.sel.top{margin:14px 0 0}.where{margin-bottom:14px}.find.tr{grid-template-columns:minmax(0,1fr) auto}.sel label,.car label{font-size:15px;font-weight:600}
 select,input[type=number],#q{display:block;width:100%;margin-top:3px;border:0;border-radius:10px;background:#fff;color:#08262e;color-scheme:light;padding:0 12px;font-weight:600}
 .best{background:var(--y);color:#08262e;border-radius:14px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:start;width:100%;border:0;text-align:left}
 .best .go{font-size:32px;display:block}.best .pp{background:#08262e;color:var(--y);border-radius:8px;padding:8px 12px;font-size:38px;font-variant-numeric:tabular-nums}
@@ -38,9 +38,9 @@ select,input[type=number],#q{display:block;width:100%;margin-top:3px;border:0;bo
 </style>
 <header><div class="in">
 <div class="hd"><h1>Platino Fuel</h1><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="tr">TR</button></div></div>
-<form class="find" id="find"><label for="q"><span data-t="q"></span><input id="q" autocomplete="postal-code" enterkeyhint="search"></label><button data-t="go2"></button><button type="button" id="me" data-t="me"></button></form>
+<div class="sel top"><label for="cty"><span data-t="cty"></span><select id="cty"></select></label><label for="fuel"><span data-t="fuel"></span><select id="fuel"></select></label></div>
+<form class="find" id="find"><label for="q" id="ql"><span data-t="q"></span><input id="q" autocomplete="postal-code" enterkeyhint="search"></label><label for="city" id="cl" hidden><span data-t="city"></span><select id="city"></select></label><button id="go2" data-t="go2"></button><button type="button" id="me" data-t="me"></button></form>
 <p class="where" id="where" role="status"></p>
-<div class="sel"><label for="fuel"><span data-t="fuel"></span><select id="fuel"></select></label><label for="rad"><span data-t="rad"></span><select id="rad"></select></label></div>
 <div id="best" aria-live="polite"></div>
 <p class="demo" id="upd"></p>
 </div></header>
@@ -58,7 +58,7 @@ select,input[type=number],#q{display:block;width:100%;margin-top:3px;border:0;bo
 main{padding-block:22px 48px}
 .car{background:var(--card);border-radius:14px;padding:16px;margin-bottom:26px}
 .car .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.car input{border:2px solid var(--line)}
-.car p{margin-top:10px}
+.car p{margin-top:10px}.lh{display:flex;justify-content:space-between;align-items:end;gap:12px}.lh label{font-size:15px;font-weight:600;flex:none}.lh select{border:2px solid var(--line)}a.o{color:inherit;text-decoration:none}.r.two{grid-template-columns:minmax(0,1fr) auto}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
 .bar button{border:2px solid var(--line);background:none;border-radius:10px;padding:0 13px;font-weight:600;font-size:16px}.bar [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
 .r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
@@ -73,12 +73,12 @@ dialog{border:0;padding:0;width:100%;max-width:560px;max-height:88%;margin:auto 
 .db{padding:4px 16px 24px}.f{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.f .n{font-size:28px;flex:none}.f span span{display:block}
 </style>
 <main class="in" id="body" hidden>
-<section class="car"><h2 data-t="car"></h2><div class="row"><label for="litres"><span data-t="litres"></span><input id="litres" type="number" inputmode="numeric" min="5" max="150"></label><label for="mpg"><span data-t="mpg"></span><input id="mpg" type="number" inputmode="numeric" min="5" max="150"></label></div><p class="s" data-t="carNote"></p></section>
-<h2 data-t="list"></h2>
-<div class="bar" role="group"><button data-o="value" data-t="oValue"></button><button data-o="price" data-t="oPrice"></button><button data-o="near" data-t="oNear"></button><button id="fav" data-t="saved"></button></div>
+<section class="car"><h2 data-t="car"></h2><div class="row"><label for="litres"><span data-t="litres"></span><input id="litres" type="number" inputmode="numeric" min="5" max="150"></label><label for="mpg" id="ml"><span id="mt"></span><input id="mpg" type="number" inputmode="decimal" step="any"></label></div><p class="s" id="cn"></p></section>
+<div class="lh"><h2 id="lt"></h2><label for="rad" id="rl"><span data-t="rad"></span> <select id="rad"></select></label></div>
+<div class="bar" id="bar" role="group"><button data-o="value" data-t="oValue"></button><button data-o="price" data-t="oPrice"></button><button data-o="near" data-t="oNear"></button><button id="fav" data-t="saved"></button></div>
 <div id="list"></div>
-<p class="s note" data-t="note"></p>
-<p class="s note"><span data-t="src"></span> <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>. <span data-t="priv"></span></p>
+<p class="s note" id="nt"></p>
+<p class="s note"><span id="src"></span> <span id="pv"></span></p>
 </main>
 <dialog id="dlg"></dialog>
 
@@ -86,109 +86,157 @@ dialog{border:0;padding:0;width:100%;max-width:560px;max-height:88%;margin:auto 
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const T={en:{q:'Postcode or town',go2:'Search',me:'Near me',rad:'How far',fuel:'Fuel',start:'Enter your postcode, or tap Near me, to find your best value station.',load:'Getting the latest prices. This is usually quick, but can take a few minutes the first time.',fail:'Prices did not load. Please try again in a few minutes.',soon:'Almost ready. Real prices are being connected.',retry:'Try again',nf:'We could not find that place. Check the postcode or town.',net:'Search is not working right now. Try again.',noloc:'Your location is off. Allow it in your phone settings, or type a postcode.',finding:'Finding you',showing:p=>'Showing stations near '+p,mine:'your location',upd:t=>'Prices collected '+t+'.',member:'Members only',nohrs:'Hours not given',shutday:'Closed now',dir:'Get directions',src:'Fuel prices: Crown copyright, from the GOV.UK Fuel Finder service,',priv:'Your settings stay on this device. A postcode or town you search is sent to postcodes.io to find it on the map, and map pictures come from OpenStreetMap. We do not store your location on a server.',car:'Your fill-up',litres:'Litres to buy',mpg:"Your car's mpg",
+const T={en:{q:'Postcode or town',go2:'Search',me:'Near me',rad:'How far',fuel:'Fuel',start:'Enter your postcode, or tap Near me, to find your best value station.',load:'Getting the latest prices. This is usually quick, but can take a few minutes the first time.',fail:'Prices did not load. Please try again in a few minutes.',soon:'Almost ready. Real prices are being connected.',retry:'Try again',nf:'We could not find that place. Check the postcode or town.',net:'Search is not working right now. Try again.',noloc:'Your location is off. Allow it in your phone settings, or type a postcode.',finding:'Finding you',showing:p=>'Showing stations near '+p,mine:'your location',upd:t=>'Prices collected '+t+'.',member:'Members only',nohrs:'Hours not given',shutday:'Closed now',dir:'Get directions',off:x=>`The official price list for ${x} is not answering right now. We try again every half hour, so please come back later.`,cty:'Country',city:'City',cn:{uk:'United Kingdom',fr:'France',es:'Spain',it:'Italy',tr:'Turkey'},out:'We do not have prices for your country yet. Choose a country above.',nfc:c=>`We could not find that place in ${c}. Check the postcode or town.`,l100:'Litres per 100 km',carNoteK:'We use this to count the fuel you burn driving there and back. Not sure? 7 is a fair guess for many petrol cars.',carNoteT:'We use this to work out what your fill-up costs with each company.',km:d=>d+' km',listT:c=>'Fuel companies in '+c,startC:'Type a postcode or town, or tap Near me, to find your best value station.',startT:'Choose your city to see which fuel company costs least.',lag:'Italy publishes its prices once a day, so they can be a day old.',nofr:'The French list gives the street but not the brand.',goT:n=>'Look for '+n,saveT:(v,l,n)=>`On ${l} litres you save ${v} compared with ${n}, the dearest here.`,oneT:'All companies here report the same price.',costT:(l,c)=>`${l} litres costs ${c}.`,noteT:'These are the prices each company reports for its stations in this city. They are not single station prices, so check the pump before you fill up. Tap a company to find its stations on Google Maps.',updT:d=>'Prices reported for '+d+'.',saveN:(v,n)=>`You save ${v} after the drive, compared with ${n}, the nearest station.`,nearN:x=>`It is the nearest station. Driving further would save you less than ${x}.`,srcs:{uk:'Fuel prices: Crown copyright, from the GOV.UK Fuel Finder service,',fr:'Fuel prices: French Ministry of the Economy, data.economie.gouv.fr,',es:'Fuel prices: Spanish Ministry for the Ecological Transition, Geoportal Gasolineras.',it:'Fuel prices: Italian Ministry of Enterprises and Made in Italy (MIMIT),',tr:'Fuel prices: Turkish energy regulator (EPDK), public price report.'},privE:'Your settings stay on this device. Map pictures come from OpenStreetMap. We do not store your location on a server.',fx:{fr:['Petrol 95 (E10)','Petrol 95 (E5)','Petrol 98','Diesel'],es:['Petrol 95','Petrol 98','Diesel','Premium diesel'],it:['Petrol 95','Premium petrol','Diesel','Premium diesel'],tr:['Petrol 95','Petrol 98','Diesel']},priv:'Your settings stay on this device. A postcode or town you search is sent to postcodes.io to find it on the map, and map pictures come from OpenStreetMap. We do not store your location on a server.',car:'Your fill-up',litres:'Litres to buy',mpg:"Your car's mpg",
 carNote:'We use this to count the fuel you burn driving there and back. Not sure of your mpg? 40 is a fair guess for many petrol cars.',list:'Stations near you',oValue:'Best value',oPrice:'Lowest price',oNear:'Nearest',saved:'Saved',
 note:'Distances are estimates. Always check the price on the pump before you fill up. "Unchanged since" is the last time the station changed its price.',
-go:n=>'Go to '+n,save:(v,n)=>`You save ${v} after the drive, compared with ${n}, the nearest open station.`,near:'It is the nearest open station. Driving further would save you less than 50p.',cost:(l,c,d)=>`${l} litres costs ${c}. The drive there and back uses about ${d} of fuel.`,
+go:n=>'Go to '+n,save:(v,n)=>`You save ${v} after the drive, compared with ${n}, the nearest open station.`,near:x=>`It is the nearest open station. Driving further would save you less than ${x}.`,cost:(l,c,d)=>`${l} litres costs ${c}. The drive there and back uses about ${d} of fuel.`,
 mi:d=>d+' miles',you:'You',open:'Open',h24:'Open 24 hours',until:t=>'Open until '+t,shut:t=>'Closed, opens '+t,same:'About the same',less:v=>v+' less',more:v=>v+' more',best:'Best value',none:'No open station this close sells this fuel. Try a longer distance.',noSaved:'No saved stations here. Tap the star beside a station.',close:'Close',today:'Changed today',since:d=>'Unchanged since '+d,noFuel:'Not sold here',star:n=>'Save '+n,pinl:'pence per litre',tot:'Total for you, with the drive',
 f:{E10:'Petrol (E10)',E5:'Super petrol (E5)',B7_STANDARD:'Diesel',B7_PREMIUM:'Premium diesel'}},
-tr:{q:'Posta kodu veya şehir',go2:'Ara',me:'Yakınımda',rad:'Mesafe',fuel:'Yakıt',start:'En hesaplı istasyonu bulmak için posta kodunu yaz veya Yakınımda düğmesine dokun.',load:'Güncel fiyatlar alınıyor. Genelde hızlıdır, ama ilk seferde birkaç dakika sürebilir.',fail:'Fiyatlar yüklenemedi. Birkaç dakika sonra tekrar dene.',soon:'Neredeyse hazır. Gerçek fiyatlar bağlanıyor.',retry:'Tekrar dene',nf:'Bu yeri bulamadık. Posta kodunu veya şehri kontrol et.',net:'Arama şu anda çalışmıyor. Tekrar dene.',noloc:'Konumun kapalı. Telefon ayarlarından izin ver veya posta kodu yaz.',finding:'Konumun bulunuyor',showing:p=>'Yakınındaki istasyonlar: '+p,mine:'konumun',upd:t=>'Fiyatların alındığı saat: '+t+'.',member:'Sadece üyeler',nohrs:'Saatler belirtilmemiş',shutday:'Şu anda kapalı',dir:'Yol tarifi al',src:'Yakıt fiyatları: Crown copyright, GOV.UK Fuel Finder hizmeti,',priv:'Ayarların bu cihazda kalır. Aradığın posta kodu veya şehir, haritada bulunması için postcodes.io sitesine gönderilir. Harita görselleri OpenStreetMap sitesinden gelir. Konumunu bir sunucuda saklamayız.',car:'Alacağın yakıt',litres:'Kaç litre',mpg:'Aracının mpg değeri',
+tr:{q:'Posta kodu veya şehir',go2:'Ara',me:'Yakınımda',rad:'Mesafe',fuel:'Yakıt',start:'En hesaplı istasyonu bulmak için posta kodunu yaz veya Yakınımda düğmesine dokun.',load:'Güncel fiyatlar alınıyor. Genelde hızlıdır, ama ilk seferde birkaç dakika sürebilir.',fail:'Fiyatlar yüklenemedi. Birkaç dakika sonra tekrar dene.',soon:'Neredeyse hazır. Gerçek fiyatlar bağlanıyor.',retry:'Tekrar dene',nf:'Bu yeri bulamadık. Posta kodunu veya şehri kontrol et.',net:'Arama şu anda çalışmıyor. Tekrar dene.',noloc:'Konumun kapalı. Telefon ayarlarından izin ver veya posta kodu yaz.',finding:'Konumun bulunuyor',showing:p=>'Yakınındaki istasyonlar: '+p,mine:'konumun',upd:t=>'Fiyatların alındığı saat: '+t+'.',member:'Sadece üyeler',nohrs:'Saatler belirtilmemiş',shutday:'Şu anda kapalı',dir:'Yol tarifi al',off:x=>`Resmi fiyat listesi şu anda yanıt vermiyor (${x}). Yarım saatte bir tekrar deniyoruz, lütfen sonra tekrar bak.`,cty:'Ülke',city:'Şehir',cn:{uk:'Birleşik Krallık',fr:'Fransa',es:'İspanya',it:'İtalya',tr:'Türkiye'},out:'Bulunduğun ülkenin fiyatları henüz yok. Yukarıdan bir ülke seç.',nfc:c=>`Bu yeri bulamadık (${c}). Posta kodunu veya şehri kontrol et.`,l100:'100 km’de kaç litre',carNoteK:'Gidiş dönüşte yaktığın yakıtı hesaplamak için kullanırız. Bilmiyor musun? Birçok benzinli araç için 7 makul bir tahmindir.',carNoteT:'Her firmada deponun kaça dolacağını hesaplamak için kullanırız.',km:d=>d+' km',listT:c=>c+': akaryakıt firmaları',startC:'En hesaplı istasyonu bulmak için posta kodu veya şehir yaz ya da Yakınımda düğmesine dokun.',startT:'En ucuz akaryakıt firmasını görmek için şehrini seç.',lag:'İtalya fiyatları günde bir kez yayımlar, bu yüzden bir gün eski olabilir.',nofr:'Fransız listesinde sokak yazar, marka yazmaz.',goT:n=>'En ucuzu: '+n,saveT:(v,l,n)=>`${l} litrede ${v} tasarruf edersin. Buradaki en pahalı firma olan ${n} ile karşılaştırıldı.`,oneT:'Buradaki bütün firmalar aynı fiyatı bildiriyor.',costT:(l,c)=>`${l} litre ${c} tutar.`,noteT:'Bunlar, firmaların bu şehirdeki istasyonları için bildirdiği fiyatlardır. Tek tek istasyon fiyatı değildir, bu yüzden yakıt almadan önce pompayı kontrol et. İstasyonları Google Haritalar’da bulmak için firmaya dokun.',updT:d=>'Fiyatların tarihi: '+d+'.',saveN:(v,n)=>`Yol masrafından sonra ${v} tasarruf edersin. En yakın istasyon olan ${n} ile karşılaştırıldı.`,nearN:x=>`En yakın istasyon. Daha uzağa gitmenin kazancı ${x} tutarından az.`,srcs:{uk:'Yakıt fiyatları: Crown copyright, GOV.UK Fuel Finder hizmeti,',fr:'Yakıt fiyatları: Fransa Ekonomi Bakanlığı, data.economie.gouv.fr,',es:'Yakıt fiyatları: İspanya Ekolojik Dönüşüm Bakanlığı, Geoportal Gasolineras.',it:'Yakıt fiyatları: İtalya Sanayi Bakanlığı (MIMIT),',tr:'Yakıt fiyatları: EPDK, Akaryakıt Bayi Fiyatı Raporu.'},privE:'Ayarların bu cihazda kalır. Harita görselleri OpenStreetMap sitesinden gelir. Konumunu bir sunucuda saklamayız.',fx:{fr:['Benzin 95 (E10)','Benzin 95 (E5)','Benzin 98','Dizel'],es:['Benzin 95','Benzin 98','Dizel','Premium dizel'],it:['Benzin 95','Premium benzin','Dizel','Premium dizel'],tr:['Benzin 95','Benzin 98','Motorin (dizel)']},priv:'Ayarların bu cihazda kalır. Aradığın posta kodu veya şehir, haritada bulunması için postcodes.io sitesine gönderilir. Harita görselleri OpenStreetMap sitesinden gelir. Konumunu bir sunucuda saklamayız.',car:'Alacağın yakıt',litres:'Kaç litre',mpg:'Aracının mpg değeri',
 carNote:'Gidiş dönüşte yaktığın yakıtı hesaplamak için kullanırız. Mpg değerini bilmiyor musun? Birçok benzinli araç için 40 makul bir tahmindir.',list:'Yakındaki istasyonlar',oValue:'En hesaplı',oPrice:'En düşük fiyat',oNear:'En yakın',saved:'Kayıtlı',
 note:'Mesafeler tahminidir. Yakıt almadan önce pompadaki fiyatı mutlaka kontrol et. "Şu tarihten beri aynı", istasyonun fiyatını en son değiştirdiği gündür.',
-go:n=>'En iyisi: '+n,save:(v,n)=>`Yol masrafından sonra ${v} tasarruf edersin. En yakın açık istasyon olan ${n} ile karşılaştırıldı.`,near:'En yakın açık istasyon. Daha uzağa gitmek 50 peniden az kazandırır.',cost:(l,c,d)=>`${l} litre ${c} tutar. Gidiş dönüş yaklaşık ${d} değerinde yakıt harcar.`,
+go:n=>'En iyisi: '+n,save:(v,n)=>`Yol masrafından sonra ${v} tasarruf edersin. En yakın açık istasyon olan ${n} ile karşılaştırıldı.`,near:x=>`En yakın açık istasyon. Daha uzağa gitmenin kazancı ${x} tutarından az.`,cost:(l,c,d)=>`${l} litre ${c} tutar. Gidiş dönüş yaklaşık ${d} değerinde yakıt harcar.`,
 mi:d=>d+' mil',you:'Sen',open:'Açık',h24:'24 saat açık',until:t=>'Kapanış: '+t,shut:t=>'Kapalı, açılış: '+t,same:'Hemen hemen aynı',less:v=>v+' az',more:v=>v+' fazla',best:'En hesaplı',none:'Bu mesafede bu yakıtı satan açık istasyon yok. Mesafeyi artır.',noSaved:'Burada kayıtlı istasyon yok. İstasyonun yanındaki yıldıza dokun.',close:'Kapat',today:'Bugün değişti',since:d=>d+' tarihinden beri aynı',noFuel:'Burada satılmıyor',star:n=>n+' istasyonunu kaydet',pinl:'peni / litre',tot:'Yol dahil toplam maliyetin',
 f:{E10:'Benzin (E10)',E5:'Süper benzin (E5)',B7_STANDARD:'Dizel',B7_PREMIUM:'Premium dizel'}}};
 
 const FU=['E10','E5','B7_STANDARD','B7_PREMIUM'];
-// ---- Data from our own helper ----
-let S=null,Pr=null,state='load';
-async function get(u){const r=await fetch(u);if(!r.ok)throw Error((await r.json().catch(()=>({}))).error||r.status);return r.json()}
-const SAVED='https://raw.githubusercontent.com/platinoo/value-pick/fuel-data/';
-// Show the saved copy straight away. Only ask the slower helper if that copy is missing or over 75 minutes old.
-async function load(){if(!S)state='load';draw();
- try{const[a,b]=await Promise.all([get(SAVED+'stations.json'),get(SAVED+'prices.json')]);if(!Pr||b.at>=Pr.at){S=a;Pr=b}state='ok';draw()}catch{}
- if(state==='ok'&&Date.now()-Pr.at<45e5)return;
- try{const a=S||await get('api/stations'),b=await get('api/prices');S=a;if(!Pr||b.at>Pr.at)Pr=b;state='ok'}catch(e){if(!S||!Pr)state=e.message==='keys-missing'?'soon':'fail'}draw()}
-let st={l:(navigator.language||'').startsWith('tr')?'tr':'en',at:null,rad:5,fuel:'E10',litres:40,mpg:40,o:'value',fav:[],only:false};
-try{Object.assign(st,JSON.parse(localStorage.getItem('pfuel2')||'{}'))}catch{}
-if(!T[st.l])st.l='en';if(!Array.isArray(st.at?.p))st.at=null;if(![2,5,10,20].includes(st.rad))st.rad=5;if(!T.en.f[st.fuel])st.fuel='E10';if(!Array.isArray(st.fav))st.fav=[];
+const LIC={uk:['Open Government Licence v3.0','https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/'],fr:['Licence Ouverte 2.0','https://www.etalab.gouv.fr/licence-ouverte-open-licence/'],it:['IODL 2.0','https://www.dati.gov.it/iodl/2.0/']};
+// box: rough edges of each country (south, north, west, east), used only to choose which list to open
+const C={uk:{cur:'£',tz:'Europe/London',box:[49.8,61,-8.7,1.9],die:2},fr:{cur:'€',km:1,tz:'Europe/Paris',box:[41.3,51.2,-5.2,9.7],die:3},es:{cur:'€',km:1,tz:'Europe/Madrid',box:[27.5,43.9,-18.3,4.4],die:2},it:{cur:'€',km:1,nohrs:1,tz:'Europe/Rome',box:[35.4,47.2,6.5,18.6],die:2},tr:{cur:'₺',km:1,tz:'Europe/Istanbul',box:[35.8,42.2,25.6,44.9],die:2}};
+// Turkey: city centres, only used by "Near me"
+const TC={ADANA:[37,35.32],ADIYAMAN:[37.76,38.28],AFYONKARAHİSAR:[38.76,30.54],AĞRI:[39.72,43.05],AKSARAY:[38.37,34.03],AMASYA:[40.65,35.83],ANKARA:[39.93,32.86],ANTALYA:[36.9,30.7],ARDAHAN:[41.11,42.7],ARTVİN:[41.18,41.82],AYDIN:[37.85,27.85],BALIKESİR:[39.65,27.88],BARTIN:[41.64,32.34],BATMAN:[37.88,41.13],BAYBURT:[40.26,40.23],BİLECİK:[40.14,29.98],BİNGÖL:[38.88,40.5],BİTLİS:[38.4,42.11],BOLU:[40.74,31.61],BURDUR:[37.72,30.29],BURSA:[40.19,29.06],ÇANAKKALE:[40.15,26.41],ÇANKIRI:[40.6,33.62],ÇORUM:[40.55,34.95],DENİZLİ:[37.78,29.09],DİYARBAKIR:[37.91,40.24],DÜZCE:[40.84,31.16],EDİRNE:[41.68,26.56],ELAZIĞ:[38.68,39.22],ERZİNCAN:[39.75,39.49],ERZURUM:[39.9,41.27],ESKİŞEHİR:[39.78,30.52],GAZİANTEP:[37.06,37.38],GİRESUN:[40.91,38.39],GÜMÜŞHANE:[40.46,39.48],HAKKARİ:[37.58,43.74],HATAY:[36.2,36.16],IĞDIR:[39.92,44.04],ISPARTA:[37.76,30.56],'İSTANBUL (ANADOLU)':[40.98,29.12],'İSTANBUL (AVRUPA)':[41.05,28.85],İZMİR:[38.42,27.14],KAHRAMANMARAŞ:[37.58,36.93],KARABÜK:[41.2,32.63],KARAMAN:[37.18,33.22],KARS:[40.6,43.1],KASTAMONU:[41.38,33.78],KAYSERİ:[38.73,35.48],KIRIKKALE:[39.85,33.51],KIRKLARELİ:[41.74,27.22],KIRŞEHİR:[39.15,34.17],KİLİS:[36.72,37.12],KOCAELİ:[40.77,29.94],KONYA:[37.87,32.48],KÜTAHYA:[39.42,29.98],MALATYA:[38.35,38.31],MANİSA:[38.61,27.43],MARDİN:[37.31,40.74],MERSİN:[36.8,34.63],MUĞLA:[37.21,28.36],MUŞ:[38.73,41.49],NEVŞEHİR:[38.62,34.71],NİĞDE:[37.97,34.68],ORDU:[40.98,37.88],OSMANİYE:[37.07,36.25],RİZE:[41.02,40.52],SAKARYA:[40.77,30.4],SAMSUN:[41.29,36.33],SİİRT:[37.93,41.94],SİNOP:[42.03,35.15],SİVAS:[39.75,37.02],ŞANLIURFA:[37.16,38.8],ŞIRNAK:[37.52,42.46],TEKİRDAĞ:[40.98,27.51],TOKAT:[40.31,36.55],TRABZON:[41,39.72],TUNCELİ:[39.11,39.55],UŞAK:[38.68,29.41],VAN:[38.49,43.38],YALOVA:[40.65,29.27],YOZGAT:[39.82,34.81],ZONGULDAK:[41.45,31.79]};
+// ---- Your choices, kept on this device ----
+const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch{return''}})();
+const guess={'Europe/Paris':'fr','Europe/Madrid':'es','Atlantic/Canary':'es','Africa/Ceuta':'es','Europe/Rome':'it','Europe/Istanbul':'tr'}[TZ]||'uk';
+let st={l:(navigator.language||'').startsWith('tr')?'tr':'en',c:guess,ats:{},city:'',rad:5,rk:10,fi:0,litres:40,mpg:40,lk:7,o:'value',fav:[],only:false};
+try{const o=JSON.parse(localStorage.getItem('pfuel2')||'{}');if(o.at&&!o.ats){o.ats={uk:o.at};o.c='uk'}if(o.fuel&&o.fi==null)o.fi=FU.indexOf(o.fuel);delete o.at;delete o.fuel;Object.assign(st,o)}catch{}
+if(!T[st.l])st.l='en';if(!C[st.c])st.c='uk';if(!st.ats||typeof st.ats!=='object')st.ats={};for(const k in st.ats)if(!Array.isArray(st.ats[k]?.p))delete st.ats[k];
+if(![2,5,10,20].includes(st.rad))st.rad=5;if(![5,10,20,30].includes(st.rk))st.rk=10;if(!Array.isArray(st.fav))st.fav=[];if(!(st.lk>=2&&st.lk<=40))st.lk=7;
 const keep=()=>{try{localStorage.setItem('pfuel2',JSON.stringify(st))}catch{}};
-const L=()=>T[st.l],gbp=p=>'£'+(p/100).toFixed(2),dist=d=>d.toLocaleString(st.l==='tr'?'tr':'en-GB',{minimumFractionDigits:1,maximumFractionDigits:1});
-const day=d=>new Date(d).toLocaleDateString(st.l==='tr'?'tr-TR':'en-GB',{day:'numeric',month:'long',timeZone:'Europe/London'});
-const hm=()=>new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
+const L=()=>T[st.l],c=()=>C[st.c],loc=()=>st.l==='tr'?'tr':'en-GB',fuels=()=>st.c==='uk'?FU.map(k=>L().f[k]):L().fx[st.c];
+if(!(st.fi>=0&&st.fi<fuels().length))st.fi=0;
+const tz=()=>st.c==='es'&&st.ats.es?.p[1]<-12?'Atlantic/Canary':c().tz;
+const gbp=p=>c().cur+(p/100).toLocaleString(loc(),{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:p>=1e6}),dist=d=>L()[c().km?'km':'mi'](d.toLocaleString(loc(),{minimumFractionDigits:1,maximumFractionDigits:1}));
+const num=p=>st.c==='uk'?p.toFixed(1):st.c==='tr'?(p/100).toFixed(2):(p/100).toFixed(3),unit=p=>st.c==='uk'?num(p)+'p':c().cur+num(p);
+const day=d=>new Date(d).toLocaleDateString(st.l==='tr'?'tr-TR':'en-GB',{day:'numeric',month:'long',timeZone:tz()});
+const hm=()=>new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:tz()});
 const ok=(v,d)=>v>=5&&v<=150?+v:d;
+// ---- Prices. D holds one entry for each country that has been opened ----
+const D={},SAVED='https://raw.githubusercontent.com/platinoo/value-pick/fuel-data/';
+const data=k=>D[k]||(D[k]={state:'load'});
+async function get(u){const r=await fetch(u);if(!r.ok)throw Error((await r.json().catch(()=>({}))).error||r.status);return r.json()}
+// Show the saved copy straight away. In the UK, ask the slower helper if that copy is missing or over 75 minutes old.
+async function load(k=st.c){const d=data(k);if(!d.P)d.state='load';draw();const f=k==='uk'?'':k+'-';
+ try{const[a,b]=await Promise.all([k==='tr'?0:get(SAVED+f+'stations.json'),get(SAVED+f+'prices.json')]);if(!d.P||b.at>=d.P.at){d.S=a;d.P=b}d.state='ok';d.seen=Date.now();draw()}catch{if(k!=='uk'&&!d.P)d.state='fail'}
+ if(k!=='uk'||d.state==='ok'&&Date.now()-d.P.at<45e5)return draw();
+ try{const a=d.S||await get('api/stations'),b=await get('api/prices');d.S=a;if(!d.P||b.at>d.P.at)d.P=b;d.state='ok';d.seen=Date.now()}catch(e){if(!d.P)d.state=e.message==='keys-missing'?'soon':'fail'}draw()}
 // Straight-line miles x 1.3, a common rough allowance for real roads
-function miles([a,b],[c,d]){const r=Math.PI/180,h=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 3958.8*2*Math.asin(Math.sqrt(h))*1.3}
-// Opening hours: '24', '0600-2300', '' (not given), or a list of seven from Monday
-function open(h){const n=new Date(),d=(['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(n.toLocaleDateString('en-GB',{weekday:'short',timeZone:'Europe/London'}))),t=hm().replace(':','');
- const x=k=>Array.isArray(h)?h[(k+7)%7]:h,a=x(d),y=x(d-1),c=v=>v.slice(0,2)+':'+v.slice(2);
+function miles([a,b],[x,y]){const r=Math.PI/180,h=Math.sin((x-a)*r/2)**2+Math.cos(a*r)*Math.cos(x*r)*Math.sin((y-b)*r/2)**2;return 3958.8*2*Math.asin(Math.sqrt(h))*1.3}
+// Opening hours: '24', '0600-2300', '0800-1200,1400-1900', 'x' (closed), '' (not given), or a list of seven from Monday
+function open(h){const n=new Date(),d=(['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(n.toLocaleDateString('en-GB',{weekday:'short',timeZone:tz()}))),t=hm().replace(':','');
+ const x=k=>(Array.isArray(h)?h[(k+7)%7]:h)||'',cl=v=>v.slice(0,2)+':'+v.slice(2),sp=v=>v.includes('-')?v.split(',').map(z=>z.split('-')):[],a=x(d);
  if(a==='24')return{on:true,x:L().h24};
- if(y?.includes('-')){const[o,e]=y.split('-');if(e<o&&t<e)return{on:true,x:L().until(c(e))}}
+ for(const[o,e]of sp(x(d-1)))if(e<o&&t<e)return{on:true,x:L().until(cl(e))};
  if(!a)return{on:true,x:L().nohrs};
- const[o,e]=a.split('-');if(t>=o&&(t<e||e<o))return{on:true,x:L().until(c(e))};
- return{on:false,x:t<o?L().shut(c(o)):L().shutday}}
+ for(const[o,e]of sp(a)){if(t>=o&&(t<e||e<o))return{on:true,x:L().until(cl(e))};if(t<o)return{on:false,x:L().shut(cl(o))}}
+ return{on:false,x:L().shutday}}
 let all=[],byId={};
-function calc(){all=[];byId={};const l=ok(st.litres,40),g=ok(st.mpg,40),k=FU.indexOf(st.fuel);if(state!=='ok'||!st.at)return{l};
- const [la,lo]=st.at.p,q=st.rad/50,q2=q/Math.cos(la*Math.PI/180);
- for(const[id,name,brand,a,b,adr,pc,h]of S.s){if(Math.abs(a-la)>q||Math.abs(b-lo)>q2)continue;const pr=Pr.p[id];if(!pr)continue;const d=miles(st.at.p,[a,b]);if(d>st.rad)continue;
-  const f=pr[k]?{price:pr[k][0]}:null,o=open(h),drive=f?2*d*4.54609/g*f.price:0;
-  all.push({node_id:id,trading_name:name,brand,adr,pc,ll:[a,b],pr,f,d,open:o.on,hrs:o.x,mem:/costco/i.test(brand+name),fill:f?l*f.price:0,drive,tot:f?l*f.price+drive:0})}
+function calc(){all=[];byId={};const l=ok(st.litres,40),{S,P,state}=data(st.c),A=st.ats[st.c],K=c().km;if(state!=='ok'||!A||!S)return{l};
+ const [la,lo]=A.p,R=K?st.rk/1.609344:st.rad,q=R/50,q2=q/Math.cos(la*Math.PI/180),gal=ok(st.mpg,40);
+ for(const[id,name,brand,a,b,adr,pc,h,town]of S.s){if(Math.abs(a-la)>q||Math.abs(b-lo)>q2)continue;const pr=P.p[id];if(!pr)continue;const m=miles(A.p,[a,b]);if(m>R)continue;
+  const v=pr[st.fi],f=v?{price:v[0]}:null,o=open(h),d=K?m*1.609344:m,drive=f?(K?2*d*st.lk/100:2*d*4.54609/gal)*f.price:0;
+  all.push({node_id:id,trading_name:name,brand,adr,pc,town,ll:[a,b],pr,f,d,open:o.on,hrs:c().nohrs?'':o.x,mem:/costco/i.test(brand+name),fill:f?l*f.price:0,drive,tot:f?l*f.price+drive:0})}
  byId=Object.fromEntries(all.map(s=>[s.node_id,s]));
- const c=all.filter(s=>s.f&&s.open&&!s.mem),near=[...c].sort((a,b)=>a.d-b.d)[0];let best=[...c].sort((a,b)=>a.tot-b.tot)[0];
- if(best&&near.tot-best.tot<50)best=near; // not worth a longer drive for under 50p
+ const g=all.filter(s=>s.f&&s.open&&!s.mem),near=[...g].sort((a,b)=>a.d-b.d)[0];let best=[...g].sort((a,b)=>a.tot-b.tot)[0];
+ if(best&&near.tot-best.tot<50)best=near; // not worth a longer drive for under 50p (or 50 cents)
  return{l,best,near}}
-const hours=s=>s.hrs+(s.mem?', '+L().member:'');
+const hours=s=>[s.hrs,s.mem&&L().member].filter(Boolean).join(', ');
+const spot=s=>st.c==='uk'?'':[s.adr,s.town].filter(Boolean).join(', ');
+const line=(s,e=1)=>[spot(s),dist(s.d)].filter(Boolean).join('. ')+(hours(s)?', '+(e?`<span class="${s.open?'':'bad'}">${esc(hours(s))}</span>`:esc(hours(s))):'');
 const age=m=>!m?'':day(m*6e4)===day(Date.now())?L().today:L().since(day(m*6e4));
 const full=s=>s.trading_name+(s.brand&&!s.trading_name.toLowerCase().includes(s.brand.toLowerCase())?' ('+s.brand+')':'');
+const cityName=s=>s.toLocaleLowerCase('tr').replace(/(^|[ (])(\S)/g,(_,p,x)=>p+x.toLocaleUpperCase('tr'));
+const opts=(e,a,v)=>{const h=a.map(([k,x])=>`<option value="${esc(k)}">${esc(x)}</option>`).join('');if(e._h!==h)e.innerHTML=e._h=h;e.value=v};
 function draw(){
- const {l,best,near}=calc(),t=L();document.documentElement.lang=st.l==='tr'?'tr':'en-GB';
+ const t=L(),k=st.c,tr=k==='tr',d=data(k),{l,best,near}=calc();document.documentElement.lang=st.l==='tr'?'tr':'en-GB';
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===st.l));
  document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===st.o));$('fav').setAttribute('aria-pressed',st.only);
- $('fuel').innerHTML=Object.entries(t.f).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');$('fuel').value=st.fuel;
- $('rad').innerHTML=[2,5,10,20].map(m=>`<option value="${m}">${t.mi(m)}</option>`).join('');$('rad').value=st.rad;
- $('upd').textContent=state==='ok'?t.upd(new Date(Pr.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'})+(day(Pr.at)===day(Date.now())?'':', '+day(Pr.at))):'';
- if(!busy)$('where').textContent=msg?t[msg]:st.at?t.showing(st.at.n||t.mine):'';
- const w=state!=='ok'?state:!st.at?'start':'';$('body').hidden=!!w;$('map').hidden=!!w;
- if(w){$('best').innerHTML=`<div class="wait">${t[w]}${w==='fail'?`<button id="again">${t.retry}</button>`:''}</div>`;keep();return}
- const sv=best?near.tot-best.tot:0;
- $('best').innerHTML=best?`<button class="best" data-id="${best.node_id}"><span><span class="n go">${esc(t.go(full(best)))}</span>${t.mi(dist(best.d))}, ${esc(hours(best))}</span><span class="n pp">${best.f.price.toFixed(1)}p</span><span class="sv">${best===near?t.near:esc(t.save(gbp(sv),full(near)))}</span><small>${t.cost(l,gbp(best.fill),gbp(best.drive))}</small></button>`:`<div class="best"><span class="sv">${t.none}</span></div>`;
+ opts($('cty'),Object.keys(C).map(x=>[x,t.cn[x]]),k);opts($('fuel'),fuels().map((v,i)=>[i,v]),st.fi);
+ opts($('rad'),(c().km?[5,10,20,30]:[2,5,10,20]).map(m=>[m,t[c().km?'km':'mi'](m)]),c().km?st.rk:st.rad);
+ $('ql').hidden=$('go2').hidden=$('rl').hidden=$('ml').hidden=$('bar').hidden=tr;$('cl').hidden=!tr;$('find').classList.toggle('tr',tr);
+ if(tr)opts($('city'),[['',t.city],...Object.keys(d.P?.c||TC).sort((a,b)=>a.localeCompare(b,'tr')).map(x=>[x,cityName(x)])],st.city);
+ $('mt').textContent=c().km?t.l100:t.mpg;$('cn').textContent=tr?t.carNoteT:c().km?t.carNoteK:t.carNote;$('lt').textContent=tr?t.listT(cityName(st.city)):t.list;$('nt').textContent=tr?t.noteT:t.note+(k==='fr'?' '+t.nofr:'');
+ $('src').innerHTML=esc(t.srcs[k])+(LIC[k]?` <a href="${LIC[k][1]}" target="_blank" rel="noopener">${LIC[k][0]}</a>.`:'');$('pv').textContent=k==='uk'?t.priv:t.privE;
+ const A=st.ats[k];
+ $('upd').textContent=d.state!=='ok'?'':tr?t.updT(day(d.P.day+'T09:00:00Z')):t.upd(new Date(d.P.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:tz()})+(day(d.P.at)===day(Date.now())?'':', '+day(d.P.at)))+(k==='it'?' '+t.lag:'');
+ if(!busy)$('where').textContent=msg==='nf'&&k!=='uk'?t.nfc(t.cn[k]):msg?t[msg]:!tr&&A?t.showing(A.n||t.mine):'';
+ const w=d.state!=='ok'?d.state:tr?(d.P.c[st.city]?'':'startT'):!A?(k==='uk'?'start':'startC'):'';$('body').hidden=!!w;$('map').hidden=!!w||tr;
+ if(w){$('best').innerHTML=`<div class="wait">${w==='fail'&&k!=='uk'?t.off(t.cn[k]):t[w]}${w==='fail'?`<button id="again">${t.retry}</button>`:''}</div>`;keep();return}
+ if(tr){turkey(d,l,t);keep();return}
+ const sv=best?near.tot-best.tot:0,half=k==='uk'?'50p':gbp(50),nh=c().nohrs;
+ $('best').innerHTML=best?`<button class="best" data-id="${best.node_id}"><span><span class="n go">${esc(t.go(full(best)))}</span>${line(best,0)}</span><span class="n pp">${unit(best.f.price)}</span><span class="sv">${best===near?(nh?t.nearN:t.near)(half):esc((nh?t.saveN:t.save)(gbp(sv),full(near)))}</span><small>${t.cost(l,gbp(best.fill),gbp(best.drive))}</small></button>`:`<div class="best"><span class="sv">${t.none}</span></div>`;
  const sold=all.filter(s=>s.f);paint(sold,best,t);
  const key={value:s=>s.tot,price:s=>s.f.price,near:s=>s.d}[st.o]||(s=>s.tot);
  const a=sold.filter(s=>!st.only||st.fav.includes(s.node_id)).sort((x,y)=>y.open-x.open||(st.o==='value'?(y===best)-(x===best):0)||key(x)-key(y));
- $('list').innerHTML=a.slice(0,40).map(s=>`<div class="r"><button class="star" data-f="${s.node_id}" aria-pressed="${st.fav.includes(s.node_id)}" aria-label="${esc(t.star(s.trading_name))}">${st.fav.includes(s.node_id)?'★':'☆'}</button><button class="o" data-id="${s.node_id}"><b>${esc(full(s))}</b><span class="s">${t.mi(dist(s.d))}, <span class="${s.open?'':'bad'}">${esc(hours(s))}</span></span></button><span class="n p">${s.f.price.toFixed(1)}p<small class="${s===best?'ok':'s'}">${!s.open||!best?'':s===best?t.best:Math.abs(s.tot-best.tot)<10?t.same:s.tot<best.tot?t.less(gbp(best.tot-s.tot)):t.more(gbp(s.tot-best.tot))}</small></span></div>`).join('')||`<div class="none">${st.only?t.noSaved:t.none}</div>`;
+ $('list').innerHTML=a.slice(0,40).map(s=>`<div class="r"><button class="star" data-f="${s.node_id}" aria-pressed="${st.fav.includes(s.node_id)}" aria-label="${esc(t.star(s.trading_name))}">${st.fav.includes(s.node_id)?'★':'☆'}</button><button class="o" data-id="${s.node_id}"><b>${esc(full(s))}</b><span class="s">${line(s)}</span></button><span class="n p">${unit(s.f.price)}<small class="${s===best?'ok':'s'}">${!s.open||!best?'':s===best?t.best:Math.abs(s.tot-best.tot)<10?t.same:s.tot<best.tot?t.less(gbp(best.tot-s.tot)):t.more(gbp(s.tot-best.tot))}</small></span></div>`).join('')||`<div class="none">${st.only?t.noSaved:t.none}</div>`;
  keep()}
+// Turkey has no public price for each station, so compare the companies in one city
+function turkey(d,l,t){const a=d.P.c[st.city].map(r=>({n:r[0],v:r[st.fi+1]*100})).filter(x=>x.v).sort((x,y)=>x.v-y.v||x.n.localeCompare(y.n,'tr')),b=a[0],z=a[a.length-1];
+ const u=n=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(n+' akaryakıt istasyonu '+cityName(st.city).replace(/[()]/g,''));
+ $('best').innerHTML=b?`<a class="best" style="text-decoration:none" target="_blank" rel="noopener" href="${esc(u(b.n))}"><span><span class="n go">${esc(t.goT(b.n))}</span>${esc(cityName(st.city))}</span><span class="n pp">${unit(b.v)}</span><span class="sv">${z.v-b.v<1?t.oneT:esc(t.saveT(gbp(l*(z.v-b.v)),l,z.n))}</span><small>${t.costT(l,gbp(l*b.v))}</small></a>`:`<div class="best"><span class="sv">${t.none}</span></div>`;
+ $('list').innerHTML=a.map(x=>`<div class="r two"><a class="o" target="_blank" rel="noopener" href="${esc(u(x.n))}"><b>${esc(x.n)}</b><span class="s">${t.costT(l,gbp(l*x.v))}</span></a><span class="n p">${unit(x.v)}<small class="${x.v===b.v?'ok':'s'}">${x.v===b.v?t.oPrice:t.more(gbp(l*(x.v-b.v)))}</small></span></div>`).join('')}
 let map,layer,seen='';
-function paint(sold,best,t){if(!window.L)return $('map').hidden=true;
- if(!map){map=window.L.map('map',{zoomControl:false,scrollWheelZoom:false});window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);layer=window.L.layerGroup().addTo(map);map.setView(st.at.p,12);map.on('zoomend',()=>setTimeout(draw))}
+function paint(sold,best,t){if(!window.L)return $('map').hidden=true;const at=st.ats[st.c].p;
+ if(!map){map=window.L.map('map',{zoomControl:false,scrollWheelZoom:false});window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);layer=window.L.layerGroup().addTo(map);map.setView(at,12);map.on('zoomend',()=>setTimeout(draw))}
  layer.clearLayers();const ic=h=>window.L.divIcon({html:h,className:'',iconSize:[0,0]});
- window.L.marker(st.at.p,{icon:ic(`<span class="you">${t.you}</span>`),interactive:false,keyboard:false}).addTo(layer);
+ window.L.marker(at,{icon:ic(`<span class="you">${t.you}</span>`),interactive:false,keyboard:false}).addTo(layer);
  const show=[...sold].sort((a,b)=>(b===best)-(a===best)||b.open-a.open||a.tot-b.tot).slice(0,60);
- const k=st.at.p+'|'+st.rad+'|'+st.fuel;if(k!==seen){seen=k;map.invalidateSize();map.fitBounds(window.L.latLngBounds([st.at.p,...show.slice(0,8).map(s=>s.ll)]).pad(.15),{maxZoom:14,animate:false})}
- const put=[map.latLngToContainerPoint(st.at.p)]; // leave out prices that would sit on top of each other; zooming in shows them
- for(const s of show){const q=map.latLngToContainerPoint(s.ll);if(s!==best&&put.some(z=>Math.abs(z.x-q.x)<72&&Math.abs(z.y-q.y)<38))continue;put.push(q);window.L.marker(s.ll,{icon:ic(`<span class="pin${s===best?' top':''}${s.open?'':' shut'}">${s.f.price.toFixed(1)}</span>`),zIndexOffset:s===best?1000:0,title:full(s)}).on('click',()=>sheet(s.node_id)).addTo(layer)}}
+ const k=[at,st.rad,st.rk,st.fi]+'';if(k!==seen){seen=k;map.invalidateSize();map.fitBounds(window.L.latLngBounds([at,...show.slice(0,8).map(s=>s.ll)]).pad(.15),{maxZoom:14,animate:false})}
+ const put=[map.latLngToContainerPoint(at)]; // leave out prices that would sit on top of each other; zooming in shows them
+ for(const s of show){const q=map.latLngToContainerPoint(s.ll);if(s!==best&&put.some(z=>Math.abs(z.x-q.x)<72&&Math.abs(z.y-q.y)<38))continue;put.push(q);window.L.marker(s.ll,{icon:ic(`<span class="pin${s===best?' top':''}${s.open?'':' shut'}">${num(s.f.price)}</span>`),zIndexOffset:s===best?1000:0,title:full(s)}).on('click',()=>sheet(s.node_id)).addTo(layer)}}
 function sheet(id){const s=byId[id],t=L();if(!s)return;$('dlg').setAttribute('aria-label',s.trading_name);
- $('dlg').innerHTML=`<div class="dh"><div><h2>${esc(full(s))}</h2><p>${t.mi(dist(s.d))}, ${esc(hours(s))}</p><p>${esc([s.adr,s.pc].filter(Boolean).join(', '))}</p></div><button id="shut">${t.close}</button></div><div class="db">${Object.entries(t.f).map(([k,v])=>{const f=s.pr[FU.indexOf(k)];return`<div class="f"><span><b>${v}</b><span class="s">${f?age(f[1]):t.noFuel}</span></span><span class="n">${f?f[0].toFixed(1)+'p':''}</span></div>`}).join('')}${s.f?`<div class="f" style="border:0"><span><b>${t.tot}</b><span class="s">${t.cost(ok(st.litres,40),gbp(s.fill),gbp(s.drive))}</span></span><span class="n">${gbp(s.tot)}</span></div>`:''}<a class="dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.ll}">${t.dir}</a></div>`;$('dlg').showModal()}
+ $('dlg').innerHTML=`<div class="dh"><div><h2>${esc(full(s))}</h2><p>${[dist(s.d),esc(hours(s))].filter(Boolean).join(', ')}</p><p>${esc([s.adr,[s.pc,s.town].filter(Boolean).join(' ')].filter(Boolean).join(', '))}</p></div><button id="shut">${t.close}</button></div><div class="db">${fuels().map((v,i)=>{const f=s.pr[i];return`<div class="f"><span><b>${v}</b><span class="s">${f?age(f[1]):t.noFuel}</span></span><span class="n">${f?unit(f[0]):''}</span></div>`}).join('')}${s.f?`<div class="f" style="border:0"><span><b>${t.tot}</b><span class="s">${t.cost(ok(st.litres,40),gbp(s.fill),gbp(s.drive))}</span></span><span class="n">${gbp(s.tot)}</span></div>`:''}<a class="dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.ll}">${t.dir}</a></div>`;$('dlg').showModal()}
 let busy=false,msg='';
-function at(p,n){st.at={p,n};msg='';busy=false;draw()}
+function at(p,n){st.ats[st.c]={p,n};msg='';busy=false;draw()}
 function bad(m){busy=false;msg=m;draw()}
-$('find').onsubmit=async e=>{e.preventDefault();const v=$('q').value.trim();if(!v)return $('q').focus();$('q').blur();
+// Change country and keep petrol as petrol, diesel as diesel
+function country(k){if(k===st.c)return;const die=st.fi>=c().die;st.c=k;st.fi=die?C[k].die:0;msg='';seen='';$('q').value='';$('mpg').value=C[k].km?st.lk:st.mpg;if(D[k]?.P)draw();else load(k)}
+// ---- Find a town or postcode in the station list itself (France, Spain, Italy) ----
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').toLowerCase().replace(/\((.*?)\)/g,' ').replace(/[^a-z0-9/]+/g,' ').trim().replace(/\bst\b/g,'saint').replace(/\bste\b/g,'sainte').replace(/^(la|las|los|el|le|les|l|a) (?=\S{3})/,'');
+const ALSO={rome:'roma',milan:'milano',turin:'torino',florence:'firenze',floransa:'firenze',venice:'venezia',venedik:'venezia',naples:'napoli',napoli:'napoli',genoa:'genova',cenova:'genova',padua:'padova',leghorn:'livorno',seville:'sevilla',barselona:'barcelona',valensiya:'valencia',ibiza:'eivissa',majorca:'palma',mallorca:'palma',marsilya:'marseille',nis:'nice',strazburg:'strasbourg',bordo:'bordeaux',tuluz:'toulouse',saragossa:'zaragoza',corunna:'coruna',syracuse:'siracusa',mantua:'mantova'};
+function town(v){const S=data(st.c).S?.s||[],mid=a=>{const m=i=>a.map(r=>r[i]).sort((x,y)=>x-y)[a.length>>1];return[m(3),m(4)]};
+ const n=v.replace(/\s/g,'');if(/^\d{5}$/.test(n)){for(const k of[5,4,3,2]){const a=S.filter(r=>r[6]&&r[6].slice(0,k)===n.slice(0,k));if(a.length)return{p:mid(a),n}}return null}
+ let w=plain(v);w=ALSO[w]||w;if(w.length<2)return null;
+ for(const test of[t=>t===w,t=>t.startsWith(w+' '),t=>(' '+t+' ').includes(' '+w+' '),t=>w.length>3&&t.startsWith(w)]){
+  const g={};for(const r of S)if((r[8]||'').split('/').some(x=>test(plain(x))))(g[(r[6]||'').slice(0,2)+(r[6]?'':r[8])]??=[]).push(r);
+  const a=Object.values(g).sort((x,y)=>y.length-x.length)[0];if(a)return{p:mid(a),n:a[0][8]}}
+ return null}
+$('find').onsubmit=async e=>{e.preventDefault();const v=$('q').value.trim();if(!v||st.c==='tr')return $('q').focus();$('q').blur();
+ if(st.c!=='uk'){if(!data(st.c).S)return;const r=town(v);return r?at(r.p,r.n):bad('nf')}
  const j=async u=>{const r=await fetch('https://api.postcodes.io/'+u);if(r.status===404)return null;if(!r.ok)throw 0;return(await r.json()).result};
  try{const c=v.toUpperCase().replace(/\s/g,'');let x=null;
   if(/^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(c))x=await j('postcodes/'+c);else if(/^[A-Z]{1,2}\d[A-Z\d]?$/.test(c))x=await j('outcodes/'+c);
   else{const a=await j('places?limit=20&q='+encodeURIComponent(v))||[],w=y=>['City','Town','Suburban Area','Village'].indexOf(y.local_type);
    x=a.filter(y=>w(y)>=0).sort((p,q)=>(q.name_1.toLowerCase()===v.toLowerCase())-(p.name_1.toLowerCase()===v.toLowerCase())||w(p)-w(q))[0]||null}
-  if(!x?.latitude)return bad('nf');at([x.latitude,x.longitude],x.name_1||x.postcode||x.outcode)}catch{bad('net')}};
+  if(st.c!=='uk')return;if(!x?.latitude)return bad('nf');at([x.latitude,x.longitude],x.name_1||x.postcode||x.outcode)}catch{bad('net')}};
+// Which country is this place in? Near a border more than one fits, so take the one with the closest station (within 40 miles).
+async function here(p){const k=Object.keys(C).filter(k=>{const b=C[k].box;return p[0]>b[0]&&p[0]<b[1]&&p[1]>b[2]&&p[1]<b[3]});
+ let win=null,far=40,broke=false;for(const x of k){if(x==='tr'){const[n,d]=Object.entries(TC).map(([n,q])=>[n,miles(p,q)]).sort((a,b)=>a[1]-b[1])[0];if(d<150){win='tr';st.city=n;far=0}continue}
+  if(!data(x).S)await load(x);if(!data(x).S){broke=true;continue}for(const r of data(x).S.s){const d=miles(p,[r[3],r[4]]);if(d<far){far=d;win=x}}}
+ busy=false;if(!win)return bad(broke?'fail':'out');if(win!=='tr')st.ats[win]={p,n:''};if(win!==st.c)country(win);seen='';msg='';draw()}
 $('me').onclick=()=>{if(!navigator.geolocation)return bad('noloc');busy=true;$('where').textContent=L().finding;
- navigator.geolocation.getCurrentPosition(g=>at([+g.coords.latitude.toFixed(3),+g.coords.longitude.toFixed(3)],''),()=>bad('noloc'),{timeout:12000,maximumAge:6e4})};
-$('rad').onchange=e=>{st.rad=+e.target.value;draw()};$('litres').value=st.litres;$('mpg').value=st.mpg;
-$('fuel').onchange=e=>{st.fuel=e.target.value;draw()};
-for(const k of['litres','mpg']){$(k).oninput=e=>{const v=+e.target.value;if(v>=5&&v<=150){st[k]=v;draw()}};$(k).onblur=()=>$(k).value=st[k]}
+ navigator.geolocation.getCurrentPosition(g=>here([+g.coords.latitude.toFixed(3),+g.coords.longitude.toFixed(3)]),()=>bad('noloc'),{timeout:12000,maximumAge:6e4})};
+$('cty').onchange=e=>country(e.target.value);$('city').onchange=e=>{st.city=e.target.value;msg='';draw()};
+$('rad').onchange=e=>{st[c().km?'rk':'rad']=+e.target.value;draw()};$('litres').value=st.litres;$('mpg').value=c().km?st.lk:st.mpg;
+$('fuel').onchange=e=>{st.fi=+e.target.value;draw()};
+$('litres').oninput=e=>{const v=+e.target.value;if(v>=5&&v<=150){st.litres=v;draw()}};$('litres').onblur=()=>$('litres').value=st.litres;
+$('mpg').oninput=e=>{const v=+e.target.value,k=c().km;if(k?v>=2&&v<=40:v>=5&&v<=150){st[k?'lk':'mpg']=v;draw()}};$('mpg').onblur=()=>$('mpg').value=c().km?st.lk:st.mpg;
 document.addEventListener('click',e=>{if(e.target===$('dlg'))return $('dlg').close();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.l){st.l=d.l;draw()}else if(d.o){st.o=d.o;draw()}else if(b.id==='fav'){st.only=!st.only;draw()}
  else if(d.f){st.fav=st.fav.includes(d.f)?st.fav.filter(x=>x!==d.f):[...st.fav,d.f];draw();document.querySelector(`[data-f="${d.f}"]`)?.focus()}
  else if(d.id)sheet(d.id);else if(b.id==='shut')$('dlg').close();else if(b.id==='again')load()});
-load();let last=Date.now();setInterval(()=>{if(document.hidden)return;if(Date.now()-last>9e5){last=Date.now();load()}else draw()},60000);
+load();setInterval(()=>{if(document.hidden)return;if(Date.now()-(data(st.c).seen||0)>9e5)load();else draw()},60000);
 }
 </script>
 </body>

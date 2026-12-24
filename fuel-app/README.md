@@ -13,3 +13,8 @@ environment variables: `FUEL_CLIENT_ID` and `FUEL_CLIENT_SECRET`. Never put the 
 - Test: `node test.js`
 
 Fuel data: Crown copyright, Open Government Licence v3.0.
+
+## Countries
+UK prices come through the private helper in `api/`. France, Spain and Italy (`fuel/europe.py`) and Turkey (`fuel/turkey.py`) are
+collected by the "Update fuel" job from official public sources and saved on the `fuel-data` branch. Turkey has no public price for
+each station, so the app compares the prices the companies report for each city. Prices that are old or far from all the others are left out.
