@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T13:04:57+00:00",
+ "generated_at": "2026-12-24T13:07:30+00:00",
  "status": "ok",
  "min_edge_pct": 2.0,
  "fixtures_checked": 164,
@@ -32539,10 +32539,16 @@
   }
  ],
  "trends_unmatched": {
-  "Turkish Super Lig": [
-   "Amed SK",
-   "Erzurum BB"
-  ]
+  "Turkish Super Lig": {
+   "teams": [
+    "Amed SK",
+    "Erzurum BB"
+   ],
+   "results_names_left": [
+    "Amedspor",
+    "Erzurumspor"
+   ]
+  }
  },
  "acca": {
   "week_start": "2026-12-21",
@@ -33084,7 +33090,7 @@
     "status": "building"
    }
   ],
-  "updated_at": "2026-12-24T13:04+00:00",
+  "updated_at": "2026-12-24T13:07+00:00",
   "lost": [
    {
     "id": "big",
