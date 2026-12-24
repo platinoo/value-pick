@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Collect UK prices from our own helper
         run: |
           mkdir -p out/fuel-app
@@ -49,7 +49,7 @@ jobs:
         timeout-minutes: 8
         run: |
           [ -d out ] || exit 0
-          if python3 -c "import json,time; exit(time.time()*1000-json.load(open('out/tr-prices.json'))['at'] > 5*36e5)" 2>/dev/null; then echo "tr: saved copy is recent"; exit 0; fi
+          if python3 -c "import json,time,datetime as d; o=json.load(open('out/tr-prices.json')); new=o['day']==str((d.datetime.now(d.timezone.utc)+d.timedelta(hours=3)).date()); exit(time.time()*1000-o['at'] > (5 if new else 1)*36e5)" 2>/dev/null; then echo "tr: saved copy is recent"; exit 0; fi
           pip install -q playwright openpyxl xlrd && playwright install --with-deps chromium >/dev/null 2>&1
           python3 fuel/turkey.py out
       - name: Save the copy

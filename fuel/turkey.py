@@ -34,27 +34,36 @@ def table(b):
     raise ValueError('unknown report format %r' % b[:12])
 
 
-def report(day):
+def report(days):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         b = p.chromium.launch()
         g = b.new_page(locale='tr-TR', accept_downloads=True)
         g.set_default_timeout(150000)
         g.goto(URL)
-        boxes = g.locator('input.hasDatepicker')
-        for i in range(2):
-            boxes.nth(i).click()
-            boxes.nth(i).press_sequentially(day)
-            boxes.nth(i).press('Tab')
-        g.get_by_role('button', name='Sorgula').click()
-        g.wait_for_function("()=>{const m=document.body.innerText.match(/Toplam Kayıt Sayısı: (\\d+)/);return m&&+m[1]>1000}")
-        print('tr:', re.search(r'Toplam Kayıt Sayısı: \d+', g.inner_text('body'))[0])
+        for day in days:                                    # just after midnight the new day is still empty
+            boxes = g.locator('input.hasDatepicker')
+            for i in range(2):
+                boxes.nth(i).click()
+                boxes.nth(i).fill('')
+                boxes.nth(i).press_sequentially(day.strftime('%d.%m.%Y'))
+                boxes.nth(i).press('Tab')
+            g.wait_for_timeout(1500)
+            with g.expect_response(lambda r: r.request.method == 'POST'):
+                g.get_by_role('button', name='Sorgula').click()
+            g.wait_for_timeout(1500)
+            m = re.search(r'Toplam Kayıt Sayısı: (\d+)', g.inner_text('body'))
+            print('tr:', day, boxes.nth(0).input_value(), m and m[0])
+            if m and int(m[1]) > 5000:
+                break
+        else:
+            raise ValueError('no report yet')
         with g.expect_download() as d:
             g.get_by_role('button', name='Raporu İndir').click()
         data = open(d.value.path(), 'rb').read()
         print('tr: report', d.value.suggested_filename, len(data), data[:4])
         b.close()
-    return data
+    return data, day
 
 
 def build(rows):
@@ -82,21 +91,22 @@ def build(rows):
 
 
 def main(out):
-    day = dt.datetime.now(ZoneInfo('Europe/Istanbul'))
+    today = dt.datetime.now(ZoneInfo('Europe/Istanbul')).date()
     f = os.path.join(out, 'tr-prices.json')
     try:
         old = json.load(open(f))
-        if old.get('day') == day.strftime('%Y-%m-%d') and time.time() * 1000 - old['at'] < 5 * 36e5:
+        if time.time() * 1000 - old['at'] < (5 if old['day'] == str(today) else 1) * 36e5:
             return print('tr: saved copy is recent')
     except (OSError, ValueError):
         pass
     try:
-        rows = table(report(day.strftime('%d.%m.%Y')))
+        data, day = report([today, today - dt.timedelta(days=1)])
+        rows = table(data)
         print('tr: first rows', rows[:4])
         c = build(rows)
         if len(c) < 75 or sum(map(len, c.values())) < 500:
             raise ValueError('only %d cities' % len(c))
-        json.dump({'at': int(time.time() * 1000), 'day': day.strftime('%Y-%m-%d'), 'c': c}, open(f, 'w'), ensure_ascii=False, separators=(',', ':'))
+        json.dump({'at': int(time.time() * 1000), 'day': str(day), 'c': c}, open(f, 'w'), ensure_ascii=False, separators=(',', ':'))
         print('tr: updated,', len(c), 'cities', sum(map(len, c.values())), 'prices; İzmir:', c.get('İZMİR', [])[:6])
     except Exception as e:
         print('::warning::tr could not be updated, keeping the last copy (%s: %s)' % (type(e).__name__, str(e)[:200].replace('\n', ' ')))
