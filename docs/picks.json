@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-24T13:22:25+00:00",
+ "generated_at": "2026-12-24T16:04:00+00:00",
  "status": "ok",
  "min_edge_pct": 2.0,
- "fixtures_checked": 164,
+ "fixtures_checked": 166,
  "matches_by_league": {
   "Premier League": 21,
   "La Liga": 20,
@@ -11,7 +11,7 @@
   "Ligue 1": 18,
   "Scottish Premiership": 12,
   "Turkish Super Lig": 9,
-  "Championship": 24,
+  "Championship": 26,
   "Eredivisie": 9,
   "Primeira Liga": 7,
   "Swiss Super League": 6,
@@ -43,55 +43,51 @@
    "time": "12:30",
    "league": "Premier League",
    "home": "Aston Villa",
-   "away": "Leeds United",
+   "away": "Leeds",
    "vs": "Betfair Exchange",
    "markets": [
     {
      "prices": [
       [
-       "Unibet",
-       2.25
-      ],
-      [
-       "Ladbrokes",
-       2.2
-      ],
-      [
-       "Coral",
-       2.2
-      ],
-      [
        "Betfred",
        2.2
       ],
       [
-       "888sport",
-       2.2
+       "Bet365",
+       2.15
       ],
       [
-       "William Hill",
-       2.2
+       "bwin",
+       2.15
+      ],
+      [
+       "BetVictor",
+       2.15
+      ],
+      [
+       "Paddy Power",
+       2.15
+      ],
+      [
+       "Sky Bet",
+       2.15
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 2.29,
-     "odds": 2.25,
-     "bookmaker": "Unibet",
-     "edge_pct": -1.9,
+     "fair_odds": 2.27,
+     "odds": 2.2,
+     "bookmaker": "Betfred",
+     "edge_pct": -3.2,
      "value": false
     },
     {
      "prices": [
       [
-       "Unibet",
+       "Bet365",
        3.5
       ],
       [
-       "Ladbrokes",
-       3.5
-      ],
-      [
-       "Coral",
+       "bwin",
        3.5
       ],
       [
@@ -99,67 +95,99 @@
        3.5
       ],
       [
-       "Betway",
-       3.5
+       "BetVictor",
+       3.4
       ],
       [
-       "BoyleSports",
-       3.5
+       "Paddy Power",
+       3.4
+      ],
+      [
+       "Sky Bet",
+       3.4
       ]
      ],
      "bet": "Draw",
      "fair_odds": 3.57,
      "odds": 3.5,
-     "bookmaker": "Unibet",
+     "bookmaker": "Bet365",
      "edge_pct": -2.0,
      "value": false
     },
     {
      "prices": [
       [
-       "Betfair Sportsbook",
-       3.4
+       "Bet365",
+       3.25
       ],
       [
-       "Grosvenor",
-       3.35
+       "bwin",
+       3.25
+      ],
+      [
+       "BetVictor",
+       3.2
+      ],
+      [
+       "Betfred",
+       3.2
       ],
       [
        "Paddy Power",
-       3.3
-      ],
-      [
-       "BoyleSports",
-       3.3
-      ],
-      [
-       "Unibet",
-       3.25
+       3.2
       ],
       [
        "Sky Bet",
-       3.25
+       3.2
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 3.52,
-     "odds": 3.4,
-     "bookmaker": "Betfair Sportsbook",
-     "edge_pct": -3.4,
+     "fair_odds": 3.57,
+     "odds": 3.25,
+     "bookmaker": "Bet365",
+     "edge_pct": -9.0,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.91
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.96,
+     "odds": 1.91,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.6,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.91
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.04,
+     "odds": 1.91,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.4,
      "value": false
     }
    ],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 1.48,
-    "away_xg": 1.16,
-    "home": 43.6,
+    "home_xg": 1.51,
+    "away_xg": 1.17,
+    "home": 44.0,
     "draw": 28.0,
-    "away": 28.4,
-    "over25": 49.9,
-    "btts": 53.0,
+    "away": 28.0,
+    "over25": 51.0,
+    "btts": 53.7,
     "likely_score": "1-1",
-    "based_on": "Betfair Exchange, average of 2 bookmakers"
+    "based_on": "Betfair Exchange"
    },
    "trends": {
     "home": {
@@ -292,56 +320,52 @@
    "date": "2026-12-26",
    "time": "12:30",
    "league": "Championship",
-   "home": "Bolton Wanderers",
+   "home": "Bolton",
    "away": "Burnley",
    "vs": "Betfair Exchange",
    "markets": [
     {
      "prices": [
       [
-       "Grosvenor",
+       "Bet365",
        2.3
       ],
       [
-       "Virgin Bet",
-       2.3
-      ],
-      [
-       "Betfair Sportsbook",
-       2.3
-      ],
-      [
-       "Coral",
-       2.3
-      ],
-      [
-       "LiveScore Bet",
-       2.28
-      ],
-      [
-       "Casumo",
+       "bwin",
        2.25
+      ],
+      [
+       "Paddy Power",
+       2.25
+      ],
+      [
+       "Sky Bet",
+       2.25
+      ],
+      [
+       "BetVictor",
+       2.2
+      ],
+      [
+       "Betfred",
+       2.2
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 2.42,
+     "fair_odds": 2.39,
      "odds": 2.3,
-     "bookmaker": "Grosvenor",
-     "edge_pct": -4.9,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.9,
      "value": false
     },
     {
      "prices": [
       [
-       "Betfair Sportsbook",
+       "bwin",
        3.7
       ],
       [
-       "Coral",
-       3.7
-      ],
-      [
-       "Unibet",
+       "Bet365",
        3.6
       ],
       [
@@ -349,31 +373,27 @@
        3.6
       ],
       [
-       "Betway",
-       3.6
+       "BetVictor",
+       3.5
       ],
       [
-       "Ladbrokes",
-       3.6
+       "Betfred",
+       3.5
+      ],
+      [
+       "Sky Bet",
+       3.5
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 3.86,
+     "fair_odds": 3.82,
      "odds": 3.7,
-     "bookmaker": "Betfair Sportsbook",
-     "edge_pct": -4.2,
+     "bookmaker": "bwin",
+     "edge_pct": -3.2,
      "value": false
     },
     {
      "prices": [
-      [
-       "Betfair Sportsbook",
-       3.0
-      ],
-      [
-       "Unibet",
-       2.9
-      ],
       [
        "Paddy Power",
        2.9
@@ -383,33 +403,69 @@
        2.9
       ],
       [
-       "888sport",
+       "Bet365",
        2.88
       ],
       [
-       "William Hill",
+       "BetVictor",
        2.88
+      ],
+      [
+       "bwin",
+       2.87
+      ],
+      [
+       "Betfred",
+       2.8
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 3.05,
-     "odds": 3.0,
-     "bookmaker": "Betfair Sportsbook",
-     "edge_pct": -1.6,
+     "fair_odds": 3.12,
+     "odds": 2.9,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -7.0,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.67
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.73,
+     "odds": 1.67,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.4,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.2
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.37,
+     "odds": 2.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.3,
      "value": false
     }
    ],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 1.58,
-    "away_xg": 1.39,
-    "home": 41.3,
-    "draw": 25.9,
-    "away": 32.8,
-    "over25": 57.4,
-    "btts": 59.5,
+    "home_xg": 1.6,
+    "away_xg": 1.38,
+    "home": 41.8,
+    "draw": 26.2,
+    "away": 32.1,
+    "over25": 57.9,
+    "btts": 59.8,
     "likely_score": "1-1",
-    "based_on": "Betfair Exchange, 1 bookmaker"
+    "based_on": "Betfair Exchange"
    },
    "trends": {
     "home": {
@@ -549,117 +605,145 @@
     {
      "prices": [
       [
-       "Unibet",
+       "Bet365",
        3.25
       ],
       [
-       "Grosvenor",
+       "bwin",
        3.2
       ],
       [
-       "LiveScore Bet",
-       3.2
+       "BetVictor",
+       3.13
       ],
       [
-       "Virgin Bet",
-       3.2
+       "Betfred",
+       3.1
       ],
       [
-       "Ladbrokes",
-       3.2
+       "Paddy Power",
+       3.1
       ],
       [
-       "Coral",
-       3.2
+       "Sky Bet",
+       3.1
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 3.4,
+     "fair_odds": 3.35,
      "odds": 3.25,
-     "bookmaker": "Unibet",
-     "edge_pct": -4.4,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.0,
      "value": false
     },
     {
      "prices": [
       [
-       "Betfair Sportsbook",
-       3.6
+       "bwin",
+       3.5
       ],
       [
        "Paddy Power",
-       3.5
-      ],
-      [
-       "Betway",
-       3.5
-      ],
-      [
-       "Ladbrokes",
-       3.5
-      ],
-      [
-       "Coral",
        3.5
       ],
       [
        "Sky Bet",
        3.5
+      ],
+      [
+       "Bet365",
+       3.4
+      ],
+      [
+       "BetVictor",
+       3.4
+      ],
+      [
+       "Betfred",
+       3.4
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 3.7,
-     "odds": 3.6,
-     "bookmaker": "Betfair Sportsbook",
-     "edge_pct": -2.8,
+     "fair_odds": 3.71,
+     "odds": 3.5,
+     "bookmaker": "bwin",
+     "edge_pct": -5.6,
      "value": false
     },
     {
      "prices": [
       [
-       "Unibet",
+       "bwin",
        2.2
       ],
       [
-       "Coral",
-       2.2
-      ],
-      [
-       "Betfair Sportsbook",
-       2.2
+       "Bet365",
+       2.15
       ],
       [
        "Paddy Power",
        2.15
       ],
       [
-       "Betway",
+       "Sky Bet",
        2.15
       ],
       [
-       "Ladbrokes",
-       2.15
+       "BetVictor",
+       2.1
+      ],
+      [
+       "Betfred",
+       2.1
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 2.29,
+     "fair_odds": 2.32,
      "odds": 2.2,
-     "bookmaker": "Unibet",
-     "edge_pct": -4.1,
+     "bookmaker": "bwin",
+     "edge_pct": -5.0,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.91
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.97,
+     "odds": 1.91,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.0,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.91
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.03,
+     "odds": 1.91,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.0,
      "value": false
     }
    ],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 1.22,
-    "away_xg": 1.53,
-    "home": 29.4,
+    "home_xg": 1.2,
+    "away_xg": 1.49,
+    "home": 29.8,
     "draw": 27.0,
-    "away": 43.6,
-    "over25": 52.3,
-    "btts": 55.2,
+    "away": 43.2,
+    "over25": 50.8,
+    "btts": 54.1,
     "likely_score": "1-1",
-    "based_on": "Betfair Exchange, average of 2 bookmakers"
+    "based_on": "Betfair Exchange"
    },
    "trends": {
     "home": {
@@ -792,128 +876,228 @@
    "date": "2026-12-26",
    "time": "15:00",
    "league": "Premier League",
-   "home": "Tottenham Hotspur",
-   "away": "Bournemouth",
+   "home": "Everton",
+   "away": "Sunderland",
    "vs": "Betfair Exchange",
    "markets": [
     {
      "prices": [
       [
-       "Unibet",
-       2.3
-      ],
-      [
        "Betfred",
-       2.25
+       1.9
       ],
       [
-       "Coral",
-       2.25
+       "Bet365",
+       1.85
       ],
       [
-       "Betfair Sportsbook",
-       2.25
+       "bwin",
+       1.85
       ],
       [
-       "Casumo",
-       2.2
+       "Paddy Power",
+       1.85
       ],
       [
-       "Ladbrokes",
-       2.2
+       "Sky Bet",
+       1.85
+      ],
+      [
+       "BetVictor",
+       1.83
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 2.37,
-     "odds": 2.3,
-     "bookmaker": "Unibet",
-     "edge_pct": -3.1,
+     "fair_odds": 1.94,
+     "odds": 1.9,
+     "bookmaker": "Betfred",
+     "edge_pct": -2.0,
      "value": false
     },
     {
      "prices": [
       [
-       "Grosvenor",
-       3.65
+       "Bet365",
+       3.5
       ],
       [
-       "LiveScore Bet",
-       3.55
+       "bwin",
+       3.5
       ],
       [
-       "Virgin Bet",
-       3.55
+       "BetVictor",
+       3.4
       ],
       [
        "Betfred",
-       3.5
+       3.4
       ],
       [
-       "Unibet",
-       3.5
+       "Paddy Power",
+       3.4
       ],
       [
-       "Coral",
-       3.5
+       "Sky Bet",
+       3.3
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 3.67,
-     "odds": 3.65,
-     "bookmaker": "Grosvenor",
-     "edge_pct": -0.5,
+     "fair_odds": 3.62,
+     "odds": 3.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.2,
      "value": false
     },
     {
      "prices": [
       [
-       "Grosvenor",
-       3.2
+       "Bet365",
+       4.33
       ],
       [
-       "BoyleSports",
-       3.2
+       "bwin",
+       4.33
       ],
       [
        "Betfred",
-       3.1
+       4.33
       ],
       [
-       "Unibet",
-       3.1
+       "Paddy Power",
+       4.33
       ],
       [
-       "Coral",
-       3.1
+       "Sky Bet",
+       4.33
       ],
       [
-       "LiveScore Bet",
-       3.1
+       "BetVictor",
+       4.2
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 3.27,
-     "odds": 3.2,
-     "bookmaker": "Grosvenor",
-     "edge_pct": -2.1,
+     "fair_odds": 4.82,
+     "odds": 4.33,
+     "bookmaker": "Bet365",
+     "edge_pct": -10.2,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.1
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 2.26,
+     "odds": 2.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.0,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.73
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 1.79,
+     "odds": 1.73,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.6,
      "value": false
     }
    ],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 1.52,
-    "away_xg": 1.27,
-    "home": 42.1,
-    "draw": 27.3,
-    "away": 30.6,
-    "over25": 53.5,
-    "btts": 56.2,
-    "likely_score": "1-1",
-    "based_on": "Betfair Exchange, 1 bookmaker"
+    "home_xg": 1.53,
+    "away_xg": 0.89,
+    "home": 51.6,
+    "draw": 27.7,
+    "away": 20.7,
+    "over25": 44.3,
+    "btts": 46.2,
+    "likely_score": "1-0",
+    "based_on": "Betfair Exchange"
    },
    "trends": {
     "home": {
      "last5": [
+      [
+       "L",
+       "1-2",
+       "Nott'm Forest",
+       "A"
+      ],
+      [
+       "L",
+       "1-2",
+       "Brighton",
+       "A"
+      ],
+      [
+       "D",
+       "2-2",
+       "Fulham",
+       "H"
+      ],
+      [
+       "L",
+       "1-2",
+       "Aston Villa",
+       "A"
+      ],
+      [
+       "D",
+       "1-1",
+       "Liverpool",
+       "H"
+      ]
+     ],
+     "over25": [
+      6,
+      10
+     ],
+     "btts": [
+      6,
+      10
+     ],
+     "venue_wins": [
+      3,
+      10
+     ],
+     "venue_losses": [
+      3,
+      10
+     ],
+     "scored": 1.0,
+     "conceded": 1.8,
+     "corners": 4.9,
+     "cards": 2.3
+    },
+    "away": {
+     "last5": [
+      [
+       "D",
+       "2-2",
+       "Crystal Palace",
+       "H"
+      ],
+      [
+       "D",
+       "2-2",
+       "Nott'm Forest",
+       "H"
+      ],
+      [
+       "W",
+       "1-0",
+       "Newcastle",
+       "A"
+      ],
       [
        "L",
        "1-2",
@@ -923,30 +1107,12 @@
       [
        "L",
        "0-2",
-       "Hull",
-       "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Arsenal",
+       "Tottenham",
        "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Fulham",
-       "H"
-      ],
-      [
-       "W",
-       "2-0",
-       "Sunderland",
-       "A"
       ]
      ],
      "over25": [
-      2,
+      4,
       10
      ],
      "btts": [
@@ -954,99 +1120,32 @@
       10
      ],
      "venue_wins": [
-      4,
+      2,
       10
      ],
      "venue_losses": [
-      2,
-      10
-     ],
-     "scored": 1.4,
-     "conceded": 0.8,
-     "corners": 7.1,
-     "cards": 2.2
-    },
-    "away": {
-     "last5": [
-      [
-       "D",
-       "1-1",
-       "Coventry",
-       "H"
-      ],
-      [
-       "L",
-       "1-4",
-       "Arsenal",
-       "A"
-      ],
-      [
-       "L",
-       "0-2",
-       "Hull",
-       "H"
-      ],
-      [
-       "D",
-       "0-0",
-       "Brighton",
-       "H"
-      ],
-      [
-       "W",
-       "2-1",
-       "Fulham",
-       "A"
-      ]
-     ],
-     "over25": [
-      4,
-      10
-     ],
-     "btts": [
-      4,
-      10
-     ],
-     "venue_wins": [
       5,
       10
      ],
-     "venue_losses": [
-      3,
-      10
-     ],
-     "scored": 1.5,
-     "conceded": 0.9,
-     "corners": 6.2,
-     "cards": 2.0
+     "scored": 0.8,
+     "conceded": 1.3,
+     "corners": 2.8,
+     "cards": 2.5
     },
-    "list": [
-     {
-      "bet": "Under 2.5 goals",
-      "home": [
-       8,
-       10
-      ],
-      "away": [
-       6,
-       10
-      ],
-      "rate": 70
-     }
-    ],
+    "list": [],
     "upto": "2026-12-21",
     "meetings": [
      [
-      "2026-01-07",
-      "Bournemouth",
-      "3-2",
-      "Tottenham"
+      "2026-05-17",
+      "Everton",
+      "1-3",
+      "Sunderland"
      ],
      [
-      "2025-08-30",
-      "Tottenham",
-      "0-1",
-      "Bournemouth"
+      "2025-11-03",
+      "Sunderland",
+      "1-1",
+      "Everton"
      ]
     ]
    }
@@ -1055,297 +1154,60 @@
    "date": "2026-12-26",
    "time": "15:00",
    "league": "Premier League",
-   "home": "Ipswich Town",
-   "away": "Brentford",
+   "home": "Fulham",
+   "away": "Brighton",
    "vs": "Betfair Exchange",
    "markets": [
     {
      "prices": [
       [
        "Paddy Power",
-       4.75
-      ],
-      [
-       "Betfair Sportsbook",
-       4.75
-      ],
-      [
-       "Betfred",
-       4.6
+       4.0
       ],
       [
        "Sky Bet",
-       4.6
-      ],
-      [
-       "Grosvenor",
-       4.6
-      ],
-      [
-       "Unibet",
-       4.5
-      ]
-     ],
-     "bet": "Home win",
-     "fair_odds": 5.03,
-     "odds": 4.75,
-     "bookmaker": "Paddy Power",
-     "edge_pct": -5.5,
-     "value": false
-    },
-    {
-     "prices": [
-      [
-       "Unibet",
-       4.25
-      ],
-      [
-       "Coral",
-       4.2
-      ],
-      [
-       "Ladbrokes",
-       4.2
-      ],
-      [
-       "Betway",
-       4.2
-      ],
-      [
-       "BoyleSports",
-       4.2
-      ],
-      [
-       "Betfair Sportsbook",
-       4.2
-      ]
-     ],
-     "bet": "Draw",
-     "fair_odds": 4.42,
-     "odds": 4.25,
-     "bookmaker": "Unibet",
-     "edge_pct": -3.9,
-     "value": false
-    },
-    {
-     "prices": [
-      [
-       "Unibet",
-       1.7
-      ],
-      [
-       "888sport",
-       1.7
-      ],
-      [
-       "Coral",
-       1.7
-      ],
-      [
-       "Betfred",
-       1.7
-      ],
-      [
-       "Ladbrokes",
-       1.7
-      ],
-      [
-       "Grosvenor",
-       1.68
-      ]
-     ],
-     "bet": "Away win",
-     "fair_odds": 1.74,
-     "odds": 1.7,
-     "bookmaker": "Unibet",
-     "edge_pct": -2.3,
-     "value": false
-    }
-   ],
-   "source": "The Odds API",
-   "prediction": {
-    "home_xg": 1.07,
-    "away_xg": 1.95,
-    "home": 19.9,
-    "draw": 22.6,
-    "away": 57.5,
-    "over25": 58.5,
-    "btts": 56.5,
-    "likely_score": "1-1",
-    "based_on": "Betfair Exchange, 1 bookmaker"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "L",
-       "0-4",
-       "Brighton",
-       "A"
-      ],
-      [
-       "L",
-       "0-3",
-       "Newcastle",
-       "H"
-      ],
-      [
-       "L",
-       "1-2",
-       "Leeds",
-       "A"
-      ],
-      [
-       "L",
-       "0-2",
-       "Coventry",
-       "A"
-      ],
-      [
-       "D",
-       "2-2",
-       "Aston Villa",
-       "H"
-      ]
-     ],
-     "over25": [
-      7,
-      10
-     ],
-     "btts": [
-      6,
-      10
-     ],
-     "venue_wins": [
-      2,
-      7
-     ],
-     "venue_losses": [
-      3,
-      7
-     ],
-     "scored": 0.9,
-     "conceded": 2.3,
-     "corners": 3.3,
-     "cards": 2.2
-    },
-    "away": {
-     "last5": [
-      [
-       "L",
-       "1-4",
-       "Newcastle",
-       "H"
-      ],
-      [
-       "W",
-       "2-0",
-       "Fulham",
-       "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Man City",
-       "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Arsenal",
-       "H"
-      ],
-      [
-       "W",
-       "4-0",
-       "Man United",
-       "A"
-      ]
-     ],
-     "over25": [
-      4,
-      10
-     ],
-     "btts": [
-      5,
-      10
-     ],
-     "venue_wins": [
-      2,
-      10
-     ],
-     "venue_losses": [
-      3,
-      10
-     ],
-     "scored": 1.7,
-     "conceded": 1.1,
-     "corners": 4.1,
-     "cards": 1.6
-    },
-    "list": [],
-    "upto": "2026-12-21",
-    "meetings": []
-   }
-  },
-  {
-   "date": "2026-12-26",
-   "time": "15:00",
-   "league": "Premier League",
-   "home": "Fulham",
-   "away": "Brighton and Hove Albion",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "prices": [
-      [
-       "Paddy Power",
        4.0
       ],
       [
-       "Betfred",
-       4.0
-      ],
-      [
-       "Grosvenor",
-       4.0
-      ],
-      [
-       "BoyleSports",
-       4.0
-      ],
-      [
-       "Betfair Sportsbook",
-       4.0
-      ],
-      [
-       "Unibet",
+       "Bet365",
        3.9
+      ],
+      [
+       "bwin",
+       3.9
+      ],
+      [
+       "BetVictor",
+       3.8
+      ],
+      [
+       "Betfred",
+       3.75
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 4.32,
+     "fair_odds": 4.34,
      "odds": 4.0,
      "bookmaker": "Paddy Power",
-     "edge_pct": -7.5,
+     "edge_pct": -7.9,
      "value": false
     },
     {
      "prices": [
       [
-       "Grosvenor",
+       "Betfred",
+       3.75
+      ],
+      [
+       "Bet365",
        3.7
       ],
       [
-       "Betfair Sportsbook",
-       3.7
-      ],
-      [
-       "Unibet",
+       "bwin",
        3.6
       ],
       [
-       "Ladbrokes",
+       "BetVictor",
        3.6
       ],
       [
@@ -1353,63 +1215,91 @@
        3.6
       ],
       [
-       "Coral",
+       "Sky Bet",
        3.6
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 3.87,
-     "odds": 3.7,
-     "bookmaker": "Grosvenor",
-     "edge_pct": -4.4,
+     "fair_odds": 3.89,
+     "odds": 3.75,
+     "bookmaker": "Betfred",
+     "edge_pct": -3.6,
      "value": false
     },
     {
      "prices": [
       [
-       "Unibet",
-       1.93
-      ],
-      [
-       "888sport",
+       "Bet365",
        1.91
       ],
       [
-       "Betfair Sportsbook",
-       1.91
+       "bwin",
+       1.9
       ],
       [
        "Betfred",
        1.9
       ],
       [
-       "Paddy Power",
+       "BetVictor",
        1.87
       ],
       [
-       "Grosvenor",
-       1.87
+       "Paddy Power",
+       1.85
+      ],
+      [
+       "Sky Bet",
+       1.83
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 1.96,
-     "odds": 1.93,
-     "bookmaker": "Unibet",
-     "edge_pct": -1.5,
+     "fair_odds": 1.95,
+     "odds": 1.91,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.1,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.8
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.91,
+     "odds": 1.8,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.7,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.0
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.1,
+     "odds": 2.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.8,
      "value": false
     }
    ],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 1.08,
-    "away_xg": 1.69,
-    "home": 23.1,
-    "draw": 25.8,
-    "away": 51.0,
-    "over25": 52.7,
-    "btts": 53.7,
+    "home_xg": 1.07,
+    "away_xg": 1.68,
+    "home": 23.0,
+    "draw": 25.7,
+    "away": 51.3,
+    "over25": 52.4,
+    "btts": 53.4,
     "likely_score": "1-1",
-    "based_on": "Betfair Exchange, average of 2 bookmakers"
+    "based_on": "Betfair Exchange"
    },
    "trends": {
     "home": {
@@ -1555,718 +1445,239 @@
    "date": "2026-12-26",
    "time": "15:00",
    "league": "Premier League",
-   "home": "Everton",
-   "away": "Sunderland",
+   "home": "Ipswich",
+   "away": "Brentford",
    "vs": "Betfair Exchange",
    "markets": [
     {
      "prices": [
       [
-       "Unibet",
-       1.88
+       "Bet365",
+       4.75
       ],
       [
-       "BoyleSports",
-       1.87
-      ],
-      [
-       "Betfair Sportsbook",
-       1.87
-      ],
-      [
-       "Coral",
-       1.85
-      ],
-      [
-       "Betway",
-       1.85
-      ],
-      [
-       "Paddy Power",
-       1.85
-      ]
-     ],
-     "bet": "Home win",
-     "fair_odds": 1.95,
-     "odds": 1.88,
-     "bookmaker": "Unibet",
-     "edge_pct": -3.4,
-     "value": false
-    },
-    {
-     "prices": [
-      [
-       "Unibet",
-       3.5
-      ],
-      [
-       "Coral",
-       3.5
-      ],
-      [
-       "Ladbrokes",
-       3.5
-      ],
-      [
-       "Grosvenor",
-       3.5
-      ],
-      [
-       "Betfair Sportsbook",
-       3.5
-      ],
-      [
-       "888sport",
-       3.4
-      ]
-     ],
-     "bet": "Draw",
-     "fair_odds": 3.63,
-     "odds": 3.5,
-     "bookmaker": "Unibet",
-     "edge_pct": -3.6,
-     "value": false
-    },
-    {
-     "prices": [
-      [
-       "Grosvenor",
+       "Betfred",
        4.6
       ],
       [
-       "Betfred",
+       "BetVictor",
        4.5
-      ],
-      [
-       "LiveScore Bet",
-       4.5
-      ],
-      [
-       "Virgin Bet",
-       4.5
-      ],
-      [
-       "BoyleSports",
-       4.5
-      ],
-      [
-       "Betfair Sportsbook",
-       4.5
-      ]
-     ],
-     "bet": "Away win",
-     "fair_odds": 4.74,
-     "odds": 4.6,
-     "bookmaker": "Grosvenor",
-     "edge_pct": -3.0,
-     "value": false
-    }
-   ],
-   "source": "The Odds API",
-   "prediction": {
-    "home_xg": 1.54,
-    "away_xg": 0.91,
-    "home": 51.4,
-    "draw": 27.5,
-    "away": 21.1,
-    "over25": 44.9,
-    "btts": 46.9,
-    "likely_score": "1-0",
-    "based_on": "Betfair Exchange, 1 bookmaker"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "L",
-       "1-2",
-       "Nott'm Forest",
-       "A"
-      ],
-      [
-       "L",
-       "1-2",
-       "Brighton",
-       "A"
-      ],
-      [
-       "D",
-       "2-2",
-       "Fulham",
-       "H"
-      ],
-      [
-       "L",
-       "1-2",
-       "Aston Villa",
-       "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Liverpool",
-       "H"
-      ]
-     ],
-     "over25": [
-      6,
-      10
-     ],
-     "btts": [
-      6,
-      10
-     ],
-     "venue_wins": [
-      3,
-      10
-     ],
-     "venue_losses": [
-      3,
-      10
-     ],
-     "scored": 1.0,
-     "conceded": 1.8,
-     "corners": 4.9,
-     "cards": 2.3
-    },
-    "away": {
-     "last5": [
-      [
-       "D",
-       "2-2",
-       "Crystal Palace",
-       "H"
-      ],
-      [
-       "D",
-       "2-2",
-       "Nott'm Forest",
-       "H"
-      ],
-      [
-       "W",
-       "1-0",
-       "Newcastle",
-       "A"
-      ],
-      [
-       "L",
-       "1-2",
-       "Liverpool",
-       "A"
-      ],
-      [
-       "L",
-       "0-2",
-       "Tottenham",
-       "H"
-      ]
-     ],
-     "over25": [
-      4,
-      10
-     ],
-     "btts": [
-      4,
-      10
-     ],
-     "venue_wins": [
-      2,
-      10
-     ],
-     "venue_losses": [
-      5,
-      10
-     ],
-     "scored": 0.8,
-     "conceded": 1.3,
-     "corners": 2.8,
-     "cards": 2.5
-    },
-    "list": [],
-    "upto": "2026-12-21",
-    "meetings": [
-     [
-      "2026-05-17",
-      "Everton",
-      "1-3",
-      "Sunderland"
-     ],
-     [
-      "2025-11-03",
-      "Sunderland",
-      "1-1",
-      "Everton"
-     ]
-    ]
-   }
-  },
-  {
-   "date": "2026-12-26",
-   "time": "15:00",
-   "league": "Scottish Premiership",
-   "home": "St Johnstone",
-   "away": "Aberdeen",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "prices": [
-      [
-       "Virgin Bet",
-       2.45
-      ],
-      [
-       "LiveScore Bet",
-       2.45
-      ],
-      [
-       "Grosvenor",
-       2.43
       ],
       [
        "Paddy Power",
-       2.4
-      ],
-      [
-       "Unibet",
-       2.38
+       4.5
       ],
       [
        "Sky Bet",
-       2.38
+       4.5
+      ],
+      [
+       "bwin",
+       4.4
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 2.54,
-     "odds": 2.45,
-     "bookmaker": "Virgin Bet",
-     "edge_pct": -3.6,
+     "fair_odds": 5.03,
+     "odds": 4.75,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.5,
      "value": false
     },
     {
      "prices": [
       [
-       "Coral",
-       3.6
+       "bwin",
+       4.2
       ],
       [
-       "Unibet",
-       3.5
+       "Bet365",
+       4.1
       ],
       [
-       "Ladbrokes",
-       3.5
-      ],
-      [
-       "Virgin Bet",
-       3.45
-      ],
-      [
-       "LiveScore Bet",
-       3.45
+       "BetVictor",
+       4.0
       ],
       [
        "Betfred",
-       3.4
+       4.0
+      ],
+      [
+       "Paddy Power",
+       4.0
+      ],
+      [
+       "Sky Bet",
+       4.0
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 3.67,
-     "odds": 3.6,
-     "bookmaker": "Coral",
-     "edge_pct": -1.8,
+     "fair_odds": 4.42,
+     "odds": 4.2,
+     "bookmaker": "bwin",
+     "edge_pct": -5.0,
      "value": false
     },
     {
      "prices": [
       [
-       "Unibet",
-       2.8
+       "bwin",
+       1.7
       ],
       [
-       "William Hill",
-       2.8
+       "Betfred",
+       1.7
       ],
       [
-       "888sport",
-       2.8
+       "BetVictor",
+       1.67
       ],
       [
        "Paddy Power",
-       2.8
+       1.67
       ],
       [
-       "Coral",
-       2.8
+       "Sky Bet",
+       1.67
       ],
       [
-       "Ladbrokes",
-       2.8
+       "Bet365",
+       1.65
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 3.0,
-     "odds": 2.8,
-     "bookmaker": "Unibet",
-     "edge_pct": -6.5,
+     "fair_odds": 1.74,
+     "odds": 1.7,
+     "bookmaker": "bwin",
+     "edge_pct": -2.3,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.62
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.67,
+     "odds": 1.62,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.0,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.3
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.49,
+     "odds": 2.3,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.8,
      "value": false
     }
    ],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 1.49,
-    "away_xg": 1.36,
-    "home": 39.4,
-    "draw": 27.3,
-    "away": 33.4,
-    "over25": 54.8,
-    "btts": 57.4,
+    "home_xg": 1.1,
+    "away_xg": 1.98,
+    "home": 19.9,
+    "draw": 22.6,
+    "away": 57.5,
+    "over25": 59.9,
+    "btts": 57.6,
     "likely_score": "1-1",
-    "based_on": "Betfair Exchange, 1 bookmaker"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "D",
-       "2-2",
-       "Hibernian",
-       "A"
-      ],
-      [
-       "L",
-       "1-5",
-       "Celtic",
-       "A"
-      ],
-      [
-       "L",
-       "1-4",
-       "St Mirren",
-       "H"
-      ],
-      [
-       "W",
-       "7-2",
-       "Dundee United",
-       "A"
-      ],
-      [
-       "L",
-       "1-2",
-       "Falkirk",
-       "A"
-      ]
-     ],
-     "over25": [
-      9,
-      10
-     ],
-     "btts": [
-      9,
-      10
-     ],
-     "venue_wins": [
-      3,
-      8
-     ],
-     "venue_losses": [
-      2,
-      8
-     ],
-     "scored": 1.9,
-     "conceded": 2.5,
-     "corners": 4.0,
-     "cards": 1.9
-    },
-    "away": {
-     "last5": [
-      [
-       "L",
-       "0-3",
-       "Celtic",
-       "H"
-      ],
-      [
-       "D",
-       "0-0",
-       "Falkirk",
-       "A"
-      ],
-      [
-       "L",
-       "1-2",
-       "Dundee United",
-       "H"
-      ],
-      [
-       "L",
-       "1-4",
-       "Hearts",
-       "A"
-      ],
-      [
-       "W",
-       "2-0",
-       "Dundee",
-       "H"
-      ]
-     ],
-     "over25": [
-      7,
-      10
-     ],
-     "btts": [
-      5,
-      10
-     ],
-     "venue_wins": [
-      2,
-      10
-     ],
-     "venue_losses": [
-      6,
-      10
-     ],
-     "scored": 1.2,
-     "conceded": 2.2,
-     "corners": 5.4,
-     "cards": 1.6
-    },
-    "list": [
-     {
-      "bet": "Over 2.5 goals",
-      "home": [
-       9,
-       10
-      ],
-      "away": [
-       7,
-       10
-      ],
-      "rate": 80
-     }
-    ],
-    "upto": "2026-12-20",
-    "meetings": [
-     [
-      "2026-10-11",
-      "Aberdeen",
-      "0-1",
-      "St Johnstone"
-     ]
-    ]
-   }
-  },
-  {
-   "date": "2026-12-26",
-   "time": "15:00",
-   "league": "Scottish Premiership",
-   "home": "Celtic",
-   "away": "Motherwell",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "prices": [
-      [
-       "Ladbrokes",
-       1.22
-      ],
-      [
-       "Coral",
-       1.22
-      ],
-      [
-       "888sport",
-       1.2
-      ],
-      [
-       "Unibet",
-       1.2
-      ],
-      [
-       "William Hill",
-       1.2
-      ],
-      [
-       "Betway",
-       1.2
-      ]
-     ],
-     "bet": "Home win",
-     "fair_odds": 1.22,
-     "odds": 1.22,
-     "bookmaker": "Ladbrokes",
-     "edge_pct": 0.3,
-     "value": false
-    },
-    {
-     "prices": [
-      [
-       "Paddy Power",
-       8.0
-      ],
-      [
-       "Ladbrokes",
-       7.5
-      ],
-      [
-       "Coral",
-       7.5
-      ],
-      [
-       "Virgin Bet",
-       7.0
-      ],
-      [
-       "Grosvenor",
-       7.0
-      ],
-      [
-       "Unibet",
-       7.0
-      ]
-     ],
-     "bet": "Draw",
-     "fair_odds": 9.12,
-     "odds": 8.0,
-     "bookmaker": "Paddy Power",
-     "edge_pct": -12.3,
-     "value": false
-    },
-    {
-     "prices": [
-      [
-       "Paddy Power",
-       13.0
-      ],
-      [
-       "Virgin Bet",
-       12.0
-      ],
-      [
-       "LiveScore Bet",
-       12.0
-      ],
-      [
-       "Grosvenor",
-       11.5
-      ],
-      [
-       "Unibet",
-       11.0
-      ],
-      [
-       "Betfred",
-       11.0
-      ]
-     ],
-     "bet": "Away win",
-     "fair_odds": 14.69,
-     "odds": 13.0,
-     "bookmaker": "Paddy Power",
-     "edge_pct": -11.5,
-     "value": false
-    }
-   ],
-   "source": "The Odds API",
-   "prediction": {
-    "home_xg": 3.23,
-    "away_xg": 0.89,
-    "home": 82.2,
-    "draw": 11.0,
-    "away": 6.8,
-    "over25": 77.8,
-    "btts": 56.6,
-    "likely_score": "3-0",
     "based_on": "Betfair Exchange"
    },
    "trends": {
     "home": {
      "last5": [
       [
-       "W",
-       "3-0",
-       "Aberdeen",
-       "A"
-      ],
-      [
-       "W",
-       "5-1",
-       "St Johnstone",
-       "H"
-      ],
-      [
-       "W",
-       "3-1",
-       "Dundee",
-       "A"
-      ],
-      [
        "L",
-       "1-3",
-       "Hearts",
+       "0-4",
+       "Brighton",
        "A"
-      ],
-      [
-       "W",
-       "4-1",
-       "St Mirren",
-       "H"
-      ]
-     ],
-     "over25": [
-      8,
-      10
-     ],
-     "btts": [
-      7,
-      10
-     ],
-     "venue_wins": [
-      8,
-      10
-     ],
-     "venue_losses": [
-      1,
-      10
-     ],
-     "scored": 2.8,
-     "conceded": 1.2,
-     "corners": 8.5,
-     "cards": 1.9
-    },
-    "away": {
-     "last5": [
-      [
-       "W",
-       "2-0",
-       "Dundee",
-       "H"
       ],
       [
        "L",
        "0-3",
-       "Hearts",
+       "Newcastle",
+       "H"
+      ],
+      [
+       "L",
+       "1-2",
+       "Leeds",
        "A"
       ],
       [
        "L",
-       "0-1",
-       "Kilmarnock",
+       "0-2",
+       "Coventry",
+       "A"
+      ],
+      [
+       "D",
+       "2-2",
+       "Aston Villa",
+       "H"
+      ]
+     ],
+     "over25": [
+      7,
+      10
+     ],
+     "btts": [
+      6,
+      10
+     ],
+     "venue_wins": [
+      2,
+      7
+     ],
+     "venue_losses": [
+      3,
+      7
+     ],
+     "scored": 0.9,
+     "conceded": 2.3,
+     "corners": 3.3,
+     "cards": 2.2
+    },
+    "away": {
+     "last5": [
+      [
+       "L",
+       "1-4",
+       "Newcastle",
+       "H"
+      ],
+      [
+       "W",
+       "2-0",
+       "Fulham",
+       "A"
+      ],
+      [
+       "D",
+       "1-1",
+       "Man City",
        "H"
       ],
       [
        "D",
        "1-1",
-       "Falkirk",
-       "A"
+       "Arsenal",
+       "H"
       ],
       [
        "W",
-       "3-0",
-       "Hibernian",
-       "H"
+       "4-0",
+       "Man United",
+       "A"
       ]
      ],
      "over25": [
@@ -2274,7 +1685,7 @@
       10
      ],
      "btts": [
-      4,
+      5,
       10
      ],
      "venue_wins": [
@@ -2282,457 +1693,210 @@
       10
      ],
      "venue_losses": [
-      4,
-      10
-     ],
-     "scored": 1.1,
-     "conceded": 1.2,
-     "corners": 5.9,
-     "cards": 2.3
-    },
-    "list": [],
-    "upto": "2026-12-20",
-    "meetings": [
-     [
-      "2026-10-11",
-      "Motherwell",
-      "0-2",
-      "Celtic"
-     ],
-     [
-      "2026-05-13",
-      "Motherwell",
-      "2-3",
-      "Celtic"
-     ],
-     [
-      "2026-03-14",
-      "Celtic",
-      "3-1",
-      "Motherwell"
-     ]
-    ]
-   }
-  },
-  {
-   "date": "2026-12-26",
-   "time": "15:00",
-   "league": "Scottish Premiership",
-   "home": "Dundee FC",
-   "away": "St Mirren",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "prices": [
-      [
-       "William Hill",
-       2.5
-      ],
-      [
-       "Betfred",
-       2.5
-      ],
-      [
-       "888sport",
-       2.5
-      ],
-      [
-       "Paddy Power",
-       2.5
-      ],
-      [
-       "Coral",
-       2.5
-      ],
-      [
-       "Ladbrokes",
-       2.5
-      ]
-     ],
-     "bet": "Home win",
-     "fair_odds": 2.78,
-     "odds": 2.5,
-     "bookmaker": "William Hill",
-     "edge_pct": -9.9,
-     "value": false
-    },
-    {
-     "prices": [
-      [
-       "Unibet",
-       3.5
-      ],
-      [
-       "BoyleSports",
-       3.5
-      ],
-      [
-       "Coral",
-       3.5
-      ],
-      [
-       "Ladbrokes",
-       3.5
-      ],
-      [
-       "Betway",
-       3.5
-      ],
-      [
-       "Paddy Power",
-       3.4
-      ]
-     ],
-     "bet": "Draw",
-     "fair_odds": 3.65,
-     "odds": 3.5,
-     "bookmaker": "Unibet",
-     "edge_pct": -4.1,
-     "value": false
-    },
-    {
-     "prices": [
-      [
-       "Unibet",
-       2.7
-      ],
-      [
-       "Coral",
-       2.7
-      ],
-      [
-       "Ladbrokes",
-       2.7
-      ],
-      [
-       "Virgin Bet",
-       2.7
-      ],
-      [
-       "LiveScore Bet",
-       2.7
-      ],
-      [
-       "Grosvenor",
-       2.65
-      ]
-     ],
-     "bet": "Away win",
-     "fair_odds": 2.73,
-     "odds": 2.7,
-     "bookmaker": "Unibet",
-     "edge_pct": -1.3,
-     "value": false
-    }
-   ],
-   "source": "The Odds API",
-   "prediction": {
-    "home_xg": 1.4,
-    "away_xg": 1.41,
-    "home": 36.0,
-    "draw": 27.4,
-    "away": 36.6,
-    "over25": 53.9,
-    "btts": 56.8,
-    "likely_score": "1-1",
-    "based_on": "Betfair Exchange, 1 bookmaker"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "L",
-       "0-2",
-       "Motherwell",
-       "A"
-      ],
-      [
-       "L",
-       "1-3",
-       "Kilmarnock",
-       "A"
-      ],
-      [
-       "W",
-       "1-0",
-       "Falkirk",
-       "H"
-      ],
-      [
-       "L",
-       "1-3",
-       "Celtic",
-       "H"
-      ],
-      [
-       "L",
-       "0-2",
-       "Aberdeen",
-       "A"
-      ]
-     ],
-     "over25": [
-      7,
-      10
-     ],
-     "btts": [
-      6,
-      10
-     ],
-     "venue_wins": [
-      5,
-      10
-     ],
-     "venue_losses": [
       3,
       10
      ],
-     "scored": 0.9,
-     "conceded": 2.5,
-     "corners": 3.8,
-     "cards": 1.4
-    },
-    "away": {
-     "last5": [
-      [
-       "D",
-       "2-2",
-       "Falkirk",
-       "H"
-      ],
-      [
-       "W",
-       "2-0",
-       "Dundee United",
-       "A"
-      ],
-      [
-       "L",
-       "0-5",
-       "Hearts",
-       "H"
-      ],
-      [
-       "W",
-       "4-1",
-       "St Johnstone",
-       "A"
-      ],
-      [
-       "L",
-       "1-4",
-       "Kilmarnock",
-       "H"
-      ]
-     ],
-     "over25": [
-      6,
-      10
-     ],
-     "btts": [
-      6,
-      10
-     ],
-     "venue_wins": [
-      5,
-      10
-     ],
-     "venue_losses": [
-      5,
-      10
-     ],
-     "scored": 1.3,
-     "conceded": 2.1,
-     "corners": 4.2,
-     "cards": 2.7
+     "scored": 1.7,
+     "conceded": 1.1,
+     "corners": 4.1,
+     "cards": 1.6
     },
     "list": [],
-    "upto": "2026-12-20",
-    "meetings": [
-     [
-      "2026-10-24",
-      "St Mirren",
-      "2-1",
-      "Dundee"
-     ],
-     [
-      "2026-05-02",
-      "Dundee",
-      "1-0",
-      "St Mirren"
-     ],
-     [
-      "2026-01-31",
-      "St Mirren",
-      "0-0",
-      "Dundee"
-     ]
-    ]
+    "upto": "2026-12-21",
+    "meetings": []
    }
   },
   {
    "date": "2026-12-26",
    "time": "15:00",
-   "league": "Scottish Premiership",
-   "home": "Falkirk F.C.",
-   "away": "Dundee United",
+   "league": "Premier League",
+   "home": "Tottenham",
+   "away": "Bournemouth",
    "vs": "Betfair Exchange",
    "markets": [
     {
      "prices": [
       [
-       "Coral",
-       2.62
+       "Bet365",
+       2.25
       ],
       [
-       "Unibet",
-       2.6
+       "Betfred",
+       2.25
+      ],
+      [
+       "bwin",
+       2.2
+      ],
+      [
+       "BetVictor",
+       2.2
       ],
       [
        "Paddy Power",
-       2.6
+       2.2
       ],
       [
-       "LiveScore Bet",
-       2.6
-      ],
-      [
-       "Virgin Bet",
-       2.6
-      ],
-      [
-       "Ladbrokes",
-       2.6
+       "Sky Bet",
+       2.2
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 2.72,
-     "odds": 2.62,
-     "bookmaker": "Coral",
-     "edge_pct": -3.6,
-     "value": false
-    },
-    {
-     "prices": [
-      [
-       "Coral",
-       3.75
-      ],
-      [
-       "Ladbrokes",
-       3.7
-      ],
-      [
-       "BoyleSports",
-       3.6
-      ],
-      [
-       "Unibet",
-       3.6
-      ],
-      [
-       "Paddy Power",
-       3.6
-      ],
-      [
-       "LiveScore Bet",
-       3.6
-      ]
-     ],
-     "bet": "Draw",
-     "fair_odds": 3.92,
-     "odds": 3.75,
-     "bookmaker": "Coral",
+     "fair_odds": 2.35,
+     "odds": 2.25,
+     "bookmaker": "Bet365",
      "edge_pct": -4.3,
      "value": false
     },
     {
      "prices": [
       [
-       "Betway",
-       2.5
+       "Bet365",
+       3.6
       ],
       [
-       "888sport",
-       2.45
+       "bwin",
+       3.5
       ],
       [
-       "William Hill",
-       2.45
+       "BetVictor",
+       3.5
       ],
       [
-       "Unibet",
-       2.45
+       "Betfred",
+       3.5
       ],
       [
        "Paddy Power",
-       2.45
+       3.4
       ],
       [
        "Sky Bet",
-       2.45
+       3.4
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 3.67,
+     "odds": 3.6,
+     "bookmaker": "Bet365",
+     "edge_pct": -1.8,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Betfred",
+       3.1
+      ],
+      [
+       "Bet365",
+       3.0
+      ],
+      [
+       "bwin",
+       3.0
+      ],
+      [
+       "BetVictor",
+       3.0
+      ],
+      [
+       "Paddy Power",
+       3.0
+      ],
+      [
+       "Sky Bet",
+       3.0
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 2.65,
-     "odds": 2.5,
-     "bookmaker": "Betway",
+     "fair_odds": 3.31,
+     "odds": 3.1,
+     "bookmaker": "Betfred",
+     "edge_pct": -6.5,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.73
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.81,
+     "odds": 1.73,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.6,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.1
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.23,
+     "odds": 2.1,
+     "bookmaker": "Bet365",
      "edge_pct": -5.8,
      "value": false
     }
    ],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 1.53,
-    "away_xg": 1.55,
-    "home": 36.8,
-    "draw": 25.5,
-    "away": 37.7,
-    "over25": 59.9,
-    "btts": 61.7,
+    "home_xg": 1.56,
+    "away_xg": 1.29,
+    "home": 42.5,
+    "draw": 27.3,
+    "away": 30.2,
+    "over25": 55.1,
+    "btts": 57.3,
     "likely_score": "1-1",
-    "based_on": "Betfair Exchange, 1 bookmaker"
+    "based_on": "Betfair Exchange"
    },
    "trends": {
     "home": {
      "last5": [
       [
-       "D",
-       "2-2",
-       "St Mirren",
+       "L",
+       "1-2",
+       "Liverpool",
        "A"
       ],
       [
-       "D",
-       "0-0",
-       "Aberdeen",
-       "H"
-      ],
-      [
        "L",
-       "0-1",
-       "Dundee",
+       "0-2",
+       "Hull",
        "A"
       ],
       [
        "D",
        "1-1",
-       "Motherwell",
+       "Arsenal",
        "H"
       ],
       [
-       "L",
-       "1-2",
-       "Rangers",
+       "D",
+       "1-1",
+       "Fulham",
+       "H"
+      ],
+      [
+       "W",
+       "2-0",
+       "Sunderland",
        "A"
       ]
      ],
      "over25": [
-      5,
+      2,
       10
      ],
      "btts": [
-      5,
+      4,
       10
      ],
      "venue_wins": [
@@ -2740,88 +1904,95 @@
       10
      ],
      "venue_losses": [
-      4,
+      2,
       10
      ],
-     "scored": 1.7,
-     "conceded": 0.9,
-     "corners": 4.1,
-     "cards": 2.4
+     "scored": 1.4,
+     "conceded": 0.8,
+     "corners": 7.1,
+     "cards": 2.2
     },
     "away": {
      "last5": [
       [
-       "W",
-       "1-0",
-       "Kilmarnock",
+       "D",
+       "1-1",
+       "Coventry",
        "H"
       ],
       [
        "L",
+       "1-4",
+       "Arsenal",
+       "A"
+      ],
+      [
+       "L",
        "0-2",
-       "St Mirren",
+       "Hull",
+       "H"
+      ],
+      [
+       "D",
+       "0-0",
+       "Brighton",
        "H"
       ],
       [
        "W",
        "2-1",
-       "Aberdeen",
+       "Fulham",
        "A"
-      ],
-      [
-       "L",
-       "0-3",
-       "Rangers",
-       "A"
-      ],
-      [
-       "L",
-       "2-7",
-       "St Johnstone",
-       "H"
       ]
      ],
      "over25": [
-      6,
+      4,
       10
      ],
      "btts": [
-      6,
+      4,
       10
      ],
      "venue_wins": [
-      4,
+      5,
       10
      ],
      "venue_losses": [
       3,
       10
      ],
-     "scored": 1.6,
-     "conceded": 1.9,
-     "corners": 7.2,
-     "cards": 1.4
+     "scored": 1.5,
+     "conceded": 0.9,
+     "corners": 6.2,
+     "cards": 2.0
     },
-    "list": [],
-    "upto": "2026-12-20",
+    "list": [
+     {
+      "bet": "Under 2.5 goals",
+      "home": [
+       8,
+       10
+      ],
+      "away": [
+       6,
+       10
+      ],
+      "rate": 70
+     }
+    ],
+    "upto": "2026-12-21",
     "meetings": [
      [
-      "2026-09-05",
-      "Dundee United",
-      "1-1",
-      "Falkirk"
+      "2026-01-07",
+      "Bournemouth",
+      "3-2",
+      "Tottenham"
      ],
      [
-      "2026-02-14",
-      "Falkirk",
-      "2-3",
-      "Dundee United"
-     ],
-     [
-      "2025-11-22",
-      "Dundee United",
-      "0-3",
-      "Falkirk"
+      "2025-08-30",
+      "Tottenham",
+      "0-1",
+      "Bournemouth"
      ]
     ]
    }
@@ -2830,26 +2001,22 @@
    "date": "2026-12-26",
    "time": "15:00",
    "league": "Championship",
-   "home": "Blackburn Rovers",
-   "away": "Birmingham City",
+   "home": "Blackburn",
+   "away": "Birmingham",
    "vs": "Betfair Exchange",
    "markets": [
     {
      "prices": [
       [
-       "Betfair Sportsbook",
-       3.5
+       "Bet365",
+       3.6
+      ],
+      [
+       "bwin",
+       3.4
       ],
       [
        "Paddy Power",
-       3.4
-      ],
-      [
-       "Unibet",
-       3.4
-      ],
-      [
-       "Coral",
        3.4
       ],
       [
@@ -2857,97 +2024,129 @@
        3.4
       ],
       [
-       "Ladbrokes",
-       3.4
+       "BetVictor",
+       3.3
+      ],
+      [
+       "Betfred",
+       3.3
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 3.59,
-     "odds": 3.5,
-     "bookmaker": "Betfair Sportsbook",
-     "edge_pct": -2.5,
+     "fair_odds": 3.68,
+     "odds": 3.6,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.1,
      "value": false
     },
     {
      "prices": [
+      [
+       "bwin",
+       3.6
+      ],
       [
        "Paddy Power",
        3.6
       ],
       [
-       "Coral",
-       3.6
-      ],
-      [
-       "Ladbrokes",
-       3.6
-      ],
-      [
-       "Betway",
-       3.6
-      ],
-      [
-       "Betfair Sportsbook",
-       3.6
-      ],
-      [
-       "Unibet",
+       "Bet365",
        3.5
+      ],
+      [
+       "Sky Bet",
+       3.5
+      ],
+      [
+       "BetVictor",
+       3.4
+      ],
+      [
+       "Betfred",
+       3.4
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 3.79,
+     "fair_odds": 3.78,
      "odds": 3.6,
-     "bookmaker": "Paddy Power",
-     "edge_pct": -5.1,
+     "bookmaker": "bwin",
+     "edge_pct": -4.8,
      "value": false
     },
     {
      "prices": [
       [
-       "Grosvenor",
-       2.1
-      ],
-      [
-       "Unibet",
-       2.1
-      ],
-      [
-       "LiveScore Bet",
-       2.07
-      ],
-      [
-       "Virgin Bet",
-       2.07
-      ],
-      [
-       "Casumo",
+       "bwin",
        2.05
+      ],
+      [
+       "BetVictor",
+       2.05
+      ],
+      [
+       "Sky Bet",
+       2.05
+      ],
+      [
+       "Bet365",
+       2.0
       ],
       [
        "Betfred",
-       2.05
+       2.0
+      ],
+      [
+       "Paddy Power",
+       2.0
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 2.18,
-     "odds": 2.1,
-     "bookmaker": "Grosvenor",
-     "edge_pct": -3.9,
+     "fair_odds": 2.16,
+     "odds": 2.05,
+     "bookmaker": "bwin",
+     "edge_pct": -5.0,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.8
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.89,
+     "odds": 1.8,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.5,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.0
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.13,
+     "odds": 2.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.1,
      "value": false
     }
    ],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 1.17,
-    "away_xg": 1.55,
-    "home": 27.9,
-    "draw": 26.4,
-    "away": 45.8,
-    "over25": 51.6,
-    "btts": 54.3,
+    "home_xg": 1.18,
+    "away_xg": 1.6,
+    "home": 27.2,
+    "draw": 26.5,
+    "away": 46.4,
+    "over25": 53.0,
+    "btts": 55.2,
     "likely_score": "1-1",
-    "based_on": "Betfair Exchange, average of 2 bookmakers"
+    "based_on": "Betfair Exchange"
    },
    "trends": {
     "home": {
@@ -3080,372 +2279,150 @@
    "date": "2026-12-26",
    "time": "15:00",
    "league": "Championship",
-   "home": "Queens Park Rangers",
-   "away": "Bristol City",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "prices": [
-      [
-       "Paddy Power",
-       1.67
-      ],
-      [
-       "Betfred",
-       1.67
-      ],
-      [
-       "Sky Bet",
-       1.67
-      ],
-      [
-       "Betway",
-       1.67
-      ],
-      [
-       "888sport",
-       1.67
-      ],
-      [
-       "William Hill",
-       1.67
-      ]
-     ],
-     "bet": "Home win",
-     "fair_odds": 1.76,
-     "odds": 1.67,
-     "bookmaker": "Paddy Power",
-     "edge_pct": -5.2,
-     "value": false
-    },
-    {
-     "prices": [
-      [
-       "Unibet",
-       4.0
-      ],
-      [
-       "Paddy Power",
-       4.0
-      ],
-      [
-       "Ladbrokes",
-       4.0
-      ],
-      [
-       "Coral",
-       4.0
-      ],
-      [
-       "Betway",
-       4.0
-      ],
-      [
-       "Sky Bet",
-       3.9
-      ]
-     ],
-     "bet": "Draw",
-     "fair_odds": 4.17,
-     "odds": 4.0,
-     "bookmaker": "Unibet",
-     "edge_pct": -4.2,
-     "value": false
-    },
-    {
-     "prices": [
-      [
-       "Unibet",
-       5.0
-      ],
-      [
-       "Grosvenor",
-       4.75
-      ],
-      [
-       "Virgin Bet",
-       4.7
-      ],
-      [
-       "LiveScore Bet",
-       4.6
-      ],
-      [
-       "Casumo",
-       4.6
-      ],
-      [
-       "Ladbrokes",
-       4.6
-      ]
-     ],
-     "bet": "Away win",
-     "fair_odds": 5.19,
-     "odds": 5.0,
-     "bookmaker": "Unibet",
-     "edge_pct": -3.7,
-     "value": false
-    }
-   ],
-   "source": "The Odds API",
-   "prediction": {
-    "home_xg": 1.87,
-    "away_xg": 1.02,
-    "home": 56.8,
-    "draw": 24.0,
-    "away": 19.3,
-    "over25": 55.7,
-    "btts": 54.2,
-    "likely_score": "1-1",
-    "based_on": "Betfair Exchange, 1 bookmaker"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "L",
-       "1-2",
-       "Wrexham",
-       "A"
-      ],
-      [
-       "W",
-       "3-2",
-       "Watford",
-       "H"
-      ],
-      [
-       "L",
-       "0-1",
-       "Wolves",
-       "H"
-      ],
-      [
-       "L",
-       "0-1",
-       "Stoke",
-       "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Sheffield United",
-       "H"
-      ]
-     ],
-     "over25": [
-      4,
-      10
-     ],
-     "btts": [
-      7,
-      10
-     ],
-     "venue_wins": [
-      5,
-      10
-     ],
-     "venue_losses": [
-      2,
-      10
-     ],
-     "scored": 1.1,
-     "conceded": 1.4,
-     "corners": 6.4,
-     "cards": 1.6
-    },
-    "away": {
-     "last5": [
-      [
-       "L",
-       "1-4",
-       "Cardiff",
-       "H"
-      ],
-      [
-       "L",
-       "0-2",
-       "West Ham",
-       "A"
-      ],
-      [
-       "L",
-       "0-3",
-       "Derby",
-       "A"
-      ],
-      [
-       "L",
-       "2-4",
-       "Swansea",
-       "H"
-      ],
-      [
-       "L",
-       "0-1",
-       "West Brom",
-       "A"
-      ]
-     ],
-     "over25": [
-      6,
-      10
-     ],
-     "btts": [
-      5,
-      10
-     ],
-     "venue_wins": [
-      3,
-      10
-     ],
-     "venue_losses": [
-      5,
-      10
-     ],
-     "scored": 0.8,
-     "conceded": 2.6,
-     "corners": 4.0,
-     "cards": 2.1
-    },
-    "list": [],
-    "upto": "2026-12-19",
-    "meetings": [
-     [
-      "2026-04-11",
-      "QPR",
-      "0-0",
-      "Bristol City"
-     ],
-     [
-      "2025-10-04",
-      "Bristol City",
-      "1-2",
-      "QPR"
-     ]
-    ]
-   }
-  },
-  {
-   "date": "2026-12-26",
-   "time": "15:00",
-   "league": "Championship",
-   "home": "Cardiff City",
+   "home": "Cardiff",
    "away": "Millwall",
    "vs": "Betfair Exchange",
    "markets": [
     {
      "prices": [
       [
-       "Unibet",
+       "Bet365",
        2.1
       ],
       [
-       "Coral",
+       "bwin",
        2.1
       ],
       [
-       "Ladbrokes",
-       2.1
-      ],
-      [
-       "Betfair Sportsbook",
-       2.1
-      ],
-      [
-       "Casumo",
+       "BetVictor",
        2.05
+      ],
+      [
+       "Betfred",
+       2.0
       ],
       [
        "Paddy Power",
-       2.05
+       2.0
+      ],
+      [
+       "Sky Bet",
+       2.0
       ]
      ],
      "bet": "Home win",
      "fair_odds": 2.15,
      "odds": 2.1,
-     "bookmaker": "Unibet",
+     "bookmaker": "Bet365",
      "edge_pct": -2.3,
      "value": false
     },
     {
      "prices": [
       [
-       "Betfair Sportsbook",
-       4.0
-      ],
-      [
-       "Coral",
+       "bwin",
        3.9
       ],
       [
-       "Bet Victor",
-       3.9
-      ],
-      [
-       "Betano",
-       3.9
-      ],
-      [
-       "Casumo",
+       "BetVictor",
        3.8
       ],
       [
        "Paddy Power",
        3.8
+      ],
+      [
+       "Sky Bet",
+       3.8
+      ],
+      [
+       "Bet365",
+       3.7
+      ],
+      [
+       "Betfred",
+       3.6
       ]
      ],
      "bet": "Draw",
      "fair_odds": 4.16,
-     "odds": 4.0,
-     "bookmaker": "Betfair Sportsbook",
-     "edge_pct": -3.8,
+     "odds": 3.9,
+     "bookmaker": "bwin",
+     "edge_pct": -6.2,
      "value": false
     },
     {
      "prices": [
       [
-       "Betfair Sportsbook",
-       3.25
-      ],
-      [
-       "Grosvenor",
-       3.15
-      ],
-      [
-       "Virgin Bet",
-       3.1
-      ],
-      [
-       "LiveScore Bet",
-       3.1
-      ],
-      [
-       "Unibet",
-       3.1
-      ],
-      [
        "Paddy Power",
+       3.2
+      ],
+      [
+       "Bet365",
        3.1
+      ],
+      [
+       "bwin",
+       3.1
+      ],
+      [
+       "Betfred",
+       3.1
+      ],
+      [
+       "Sky Bet",
+       3.1
+      ],
+      [
+       "BetVictor",
+       3.0
       ]
      ],
      "bet": "Away win",
      "fair_odds": 3.4,
-     "odds": 3.25,
-     "bookmaker": "Betfair Sportsbook",
-     "edge_pct": -4.3,
+     "odds": 3.2,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -5.8,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.5
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.51,
+     "odds": 1.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -0.5,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.63
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.97,
+     "odds": 2.63,
+     "bookmaker": "Bet365",
+     "edge_pct": -11.5,
      "value": false
     }
    ],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 1.67,
-    "away_xg": 1.28,
+    "home_xg": 1.9,
+    "away_xg": 1.49,
     "home": 46.5,
     "draw": 24.1,
     "away": 29.4,
-    "over25": 56.5,
-    "btts": 58.6,
+    "over25": 66.4,
+    "btts": 65.9,
     "likely_score": "1-1",
     "based_on": "Betfair Exchange"
    },
@@ -3580,22 +2557,14 @@
    "date": "2026-12-26",
    "time": "15:00",
    "league": "Championship",
-   "home": "Charlton Athletic",
+   "home": "Charlton",
    "away": "Southampton",
    "vs": "Betfair Exchange",
    "markets": [
     {
      "prices": [
       [
-       "Grosvenor",
-       3.8
-      ],
-      [
-       "Betfair Sportsbook",
-       3.8
-      ],
-      [
-       "Virgin Bet",
+       "Bet365",
        3.75
       ],
       [
@@ -3603,101 +2572,137 @@
        3.75
       ],
       [
-       "LiveScore Bet",
+       "bwin",
        3.7
       ],
       [
-       "Coral",
+       "BetVictor",
        3.7
+      ],
+      [
+       "Betfred",
+       3.6
+      ],
+      [
+       "Sky Bet",
+       3.6
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 4.03,
-     "odds": 3.8,
-     "bookmaker": "Grosvenor",
-     "edge_pct": -5.6,
+     "fair_odds": 4.01,
+     "odds": 3.75,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.6,
      "value": false
     },
     {
      "prices": [
-      [
-       "Betfair Sportsbook",
-       3.9
-      ],
       [
        "Paddy Power",
        3.8
       ],
       [
-       "Betway",
-       3.8
-      ],
-      [
-       "Unibet",
+       "bwin",
        3.75
       ],
       [
-       "Ladbrokes",
+       "Sky Bet",
        3.75
       ],
       [
-       "Coral",
-       3.75
+       "Bet365",
+       3.6
+      ],
+      [
+       "BetVictor",
+       3.6
+      ],
+      [
+       "Betfred",
+       3.6
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 4.03,
-     "odds": 3.9,
-     "bookmaker": "Betfair Sportsbook",
-     "edge_pct": -3.1,
+     "fair_odds": 4.06,
+     "odds": 3.8,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -6.5,
      "value": false
     },
     {
      "prices": [
       [
-       "Unibet",
+       "bwin",
        1.93
       ],
       [
-       "Casumo",
-       1.91
-      ],
-      [
-       "Ladbrokes",
-       1.91
-      ],
-      [
-       "Coral",
-       1.91
-      ],
-      [
-       "Betfair Sportsbook",
+       "Bet365",
        1.91
       ],
       [
        "Paddy Power",
        1.87
+      ],
+      [
+       "BetVictor",
+       1.85
+      ],
+      [
+       "Sky Bet",
+       1.85
+      ],
+      [
+       "Betfred",
+       1.83
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 1.99,
+     "fair_odds": 1.98,
      "odds": 1.93,
-     "bookmaker": "Unibet",
+     "bookmaker": "bwin",
+     "edge_pct": -2.6,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.73
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.78,
+     "odds": 1.73,
+     "bookmaker": "Bet365",
      "edge_pct": -2.9,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.1
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.28,
+     "odds": 2.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.9,
      "value": false
     }
    ],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
     "home_xg": 1.17,
-    "away_xg": 1.74,
-    "home": 24.8,
-    "draw": 24.8,
-    "away": 50.3,
+    "away_xg": 1.75,
+    "home": 24.9,
+    "draw": 24.6,
+    "away": 50.5,
     "over25": 56.1,
-    "btts": 56.9,
+    "btts": 57.0,
     "likely_score": "1-1",
-    "based_on": "Betfair Exchange, 1 bookmaker"
+    "based_on": "Betfair Exchange"
    },
    "trends": {
     "home": {
@@ -3830,340 +2835,82 @@
    "date": "2026-12-26",
    "time": "15:00",
    "league": "Championship",
-   "home": "Preston North End",
-   "away": "Derby County",
+   "home": "Lincoln",
+   "away": "West Brom",
    "vs": "Betfair Exchange",
    "markets": [
     {
      "prices": [
       [
-       "Unibet",
-       2.45
-      ],
-      [
-       "Ladbrokes",
-       2.45
-      ],
-      [
-       "Coral",
-       2.45
-      ],
-      [
-       "Betfair Sportsbook",
-       2.45
-      ],
-      [
-       "Casumo",
-       2.4
+       "Bet365",
+       4.2
       ],
       [
        "Paddy Power",
-       2.4
-      ]
-     ],
-     "bet": "Home win",
-     "fair_odds": 2.61,
-     "odds": 2.45,
-     "bookmaker": "Unibet",
-     "edge_pct": -6.3,
-     "value": false
-    },
-    {
-     "prices": [
-      [
-       "Unibet",
-       3.4
-      ],
-      [
-       "Betfair Sportsbook",
-       3.4
-      ],
-      [
-       "Grosvenor",
-       3.3
-      ],
-      [
-       "Paddy Power",
-       3.3
-      ],
-      [
-       "Ladbrokes",
-       3.3
-      ],
-      [
-       "Coral",
-       3.3
-      ]
-     ],
-     "bet": "Draw",
-     "fair_odds": 3.49,
-     "odds": 3.4,
-     "bookmaker": "Unibet",
-     "edge_pct": -2.7,
-     "value": false
-    },
-    {
-     "prices": [
-      [
-       "Unibet",
-       2.9
-      ],
-      [
-       "Betfair Sportsbook",
-       2.9
-      ],
-      [
-       "Paddy Power",
-       2.88
-      ],
-      [
-       "Coral",
-       2.87
-      ],
-      [
-       "Grosvenor",
-       2.85
-      ],
-      [
-       "Virgin Bet",
-       2.8
-      ]
-     ],
-     "bet": "Away win",
-     "fair_odds": 3.02,
-     "odds": 2.9,
-     "bookmaker": "Unibet",
-     "edge_pct": -3.9,
-     "value": false
-    }
-   ],
-   "source": "The Odds API",
-   "prediction": {
-    "home_xg": 1.34,
-    "away_xg": 1.23,
-    "home": 38.3,
-    "draw": 28.6,
-    "away": 33.1,
-    "over25": 48.3,
-    "btts": 52.4,
-    "likely_score": "1-1",
-    "based_on": "Betfair Exchange, average of 2 bookmakers"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "D",
-       "1-1",
-       "Swansea",
-       "A"
-      ],
-      [
-       "L",
-       "1-3",
-       "Middlesbrough",
-       "H"
-      ],
-      [
-       "L",
-       "0-1",
-       "Portsmouth",
-       "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Burnley",
-       "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Norwich",
-       "H"
-      ]
-     ],
-     "over25": [
-      3,
-      10
-     ],
-     "btts": [
-      6,
-      10
-     ],
-     "venue_wins": [
-      2,
-      10
-     ],
-     "venue_losses": [
-      6,
-      10
-     ],
-     "scored": 1.2,
-     "conceded": 1.3,
-     "corners": 5.3,
-     "cards": 2.8
-    },
-    "away": {
-     "last5": [
-      [
-       "D",
-       "1-1",
-       "Lincoln",
-       "H"
-      ],
-      [
-       "W",
-       "1-0",
-       "Blackburn",
-       "A"
-      ],
-      [
-       "W",
-       "3-0",
-       "Bristol City",
-       "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Middlesbrough",
-       "A"
-      ],
-      [
-       "D",
-       "0-0",
-       "Watford",
-       "H"
-      ]
-     ],
-     "over25": [
-      5,
-      10
-     ],
-     "btts": [
-      4,
-      10
-     ],
-     "venue_wins": [
-      2,
-      10
-     ],
-     "venue_losses": [
-      5,
-      10
-     ],
-     "scored": 1.0,
-     "conceded": 1.6,
-     "corners": 4.1,
-     "cards": 1.3
-    },
-    "list": [],
-    "upto": "2026-12-19",
-    "meetings": [
-     [
-      "2026-01-17",
-      "Preston",
-      "0-1",
-      "Derby"
-     ],
-     [
-      "2025-09-20",
-      "Derby",
-      "0-1",
-      "Preston"
-     ]
-    ]
-   }
-  },
-  {
-   "date": "2026-12-26",
-   "time": "15:00",
-   "league": "Championship",
-   "home": "Lincoln City",
-   "away": "West Bromwich Albion",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "prices": [
-      [
-       "Coral",
        4.0
       ],
       [
-       "Betfair Sportsbook",
+       "Sky Bet",
        4.0
       ],
       [
-       "Unibet",
+       "bwin",
        3.9
       ],
       [
-       "Ladbrokes",
+       "BetVictor",
        3.9
       ],
       [
-       "Casumo",
-       3.8
-      ],
-      [
-       "Paddy Power",
-       3.8
+       "Betfred",
+       3.75
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 4.28,
-     "odds": 4.0,
-     "bookmaker": "Coral",
-     "edge_pct": -6.5,
+     "fair_odds": 4.43,
+     "odds": 4.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.2,
      "value": false
     },
     {
      "prices": [
       [
+       "bwin",
+       3.4
+      ],
+      [
+       "Bet365",
+       3.3
+      ],
+      [
        "Paddy Power",
-       3.4
+       3.3
       ],
       [
-       "Unibet",
-       3.4
+       "BetVictor",
+       3.25
       ],
       [
-       "Coral",
-       3.4
+       "Betfred",
+       3.25
       ],
       [
-       "Betway",
-       3.4
-      ],
-      [
-       "Betfair Sportsbook",
-       3.4
-      ],
-      [
-       "Grosvenor",
-       3.35
+       "Sky Bet",
+       3.25
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 3.57,
+     "fair_odds": 3.48,
      "odds": 3.4,
-     "bookmaker": "Paddy Power",
-     "edge_pct": -4.7,
+     "bookmaker": "bwin",
+     "edge_pct": -2.2,
      "value": false
     },
     {
      "prices": [
       [
-       "Betfair Sportsbook",
-       2.0
-      ],
-      [
-       "Unibet",
-       1.98
-      ],
-      [
-       "Casumo",
+       "bwin",
        1.95
       ],
       [
@@ -4175,29 +2922,65 @@
        1.95
       ],
       [
-       "Ladbrokes",
-       1.95
+       "Betfred",
+       1.91
+      ],
+      [
+       "Bet365",
+       1.9
+      ],
+      [
+       "BetVictor",
+       1.9
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 2.06,
-     "odds": 2.0,
-     "bookmaker": "Betfair Sportsbook",
-     "edge_pct": -2.8,
+     "fair_odds": 2.05,
+     "odds": 1.95,
+     "bookmaker": "bwin",
+     "edge_pct": -5.1,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.2
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 2.32,
+     "odds": 2.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.1,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.67
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 1.76,
+     "odds": 1.67,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.0,
      "value": false
     }
    ],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 1.01,
-    "away_xg": 1.53,
-    "home": 23.4,
-    "draw": 28.0,
-    "away": 48.6,
-    "over25": 47.6,
-    "btts": 49.8,
-    "likely_score": "1-1",
-    "based_on": "Betfair Exchange, 1 bookmaker"
+    "home_xg": 0.92,
+    "away_xg": 1.45,
+    "home": 22.6,
+    "draw": 28.8,
+    "away": 48.7,
+    "over25": 43.1,
+    "btts": 46.1,
+    "likely_score": "0-1",
+    "based_on": "Betfair Exchange"
    },
    "trends": {
     "home": {
@@ -4317,243 +3100,6 @@
    "date": "2026-12-26",
    "time": "15:00",
    "league": "Championship",
-   "home": "West Ham United",
-   "away": "Norwich City",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "prices": [
-      [
-       "Unibet",
-       1.73
-      ],
-      [
-       "Casumo",
-       1.7
-      ],
-      [
-       "Betfred",
-       1.7
-      ],
-      [
-       "Paddy Power",
-       1.7
-      ],
-      [
-       "Sky Bet",
-       1.7
-      ],
-      [
-       "Betway",
-       1.7
-      ]
-     ],
-     "bet": "Home win",
-     "fair_odds": 1.78,
-     "odds": 1.73,
-     "bookmaker": "Unibet",
-     "edge_pct": -3.0,
-     "value": false
-    },
-    {
-     "prices": [
-      [
-       "Unibet",
-       4.0
-      ],
-      [
-       "Ladbrokes",
-       4.0
-      ],
-      [
-       "Coral",
-       4.0
-      ],
-      [
-       "Betway",
-       4.0
-      ],
-      [
-       "Grosvenor",
-       3.95
-      ],
-      [
-       "Virgin Bet",
-       3.95
-      ]
-     ],
-     "bet": "Draw",
-     "fair_odds": 4.23,
-     "odds": 4.0,
-     "bookmaker": "Unibet",
-     "edge_pct": -5.4,
-     "value": false
-    },
-    {
-     "prices": [
-      [
-       "Paddy Power",
-       4.5
-      ],
-      [
-       "Sky Bet",
-       4.5
-      ],
-      [
-       "Coral",
-       4.5
-      ],
-      [
-       "Ladbrokes",
-       4.4
-      ],
-      [
-       "Unibet",
-       4.35
-      ],
-      [
-       "Casumo",
-       4.33
-      ]
-     ],
-     "bet": "Away win",
-     "fair_odds": 4.94,
-     "odds": 4.5,
-     "bookmaker": "Paddy Power",
-     "edge_pct": -8.8,
-     "value": false
-    }
-   ],
-   "source": "The Odds API",
-   "prediction": {
-    "home_xg": 1.73,
-    "away_xg": 0.94,
-    "home": 56.1,
-    "draw": 23.6,
-    "away": 20.3,
-    "over25": 50.0,
-    "btts": 50.2,
-    "likely_score": "1-0",
-    "based_on": "Betfair Exchange"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "W",
-       "2-0",
-       "Birmingham",
-       "A"
-      ],
-      [
-       "W",
-       "2-0",
-       "Bristol City",
-       "H"
-      ],
-      [
-       "L",
-       "0-2",
-       "Middlesbrough",
-       "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Sheffield United",
-       "A"
-      ],
-      [
-       "W",
-       "1-0",
-       "Stoke",
-       "H"
-      ]
-     ],
-     "over25": [
-      3,
-      10
-     ],
-     "btts": [
-      5,
-      10
-     ],
-     "venue_wins": [
-      5,
-      10
-     ],
-     "venue_losses": [
-      3,
-      10
-     ],
-     "scored": 1.2,
-     "conceded": 1.3,
-     "corners": 7.2,
-     "cards": 1.8
-    },
-    "away": {
-     "last5": [
-      [
-       "W",
-       "3-1",
-       "Wolves",
-       "H"
-      ],
-      [
-       "D",
-       "2-2",
-       "Lincoln",
-       "A"
-      ],
-      [
-       "D",
-       "2-2",
-       "Blackburn",
-       "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Wrexham",
-       "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Preston",
-       "A"
-      ]
-     ],
-     "over25": [
-      7,
-      10
-     ],
-     "btts": [
-      8,
-      10
-     ],
-     "venue_wins": [
-      4,
-      10
-     ],
-     "venue_losses": [
-      3,
-      10
-     ],
-     "scored": 2.4,
-     "conceded": 1.1,
-     "corners": 5.1,
-     "cards": 1.9
-    },
-    "list": [],
-    "upto": "2026-12-19",
-    "meetings": []
-   }
-  },
-  {
-   "date": "2026-12-26",
-   "time": "15:00",
-   "league": "Championship",
    "home": "Portsmouth",
    "away": "Watford",
    "vs": "Betfair Exchange",
@@ -4561,43 +3107,39 @@
     {
      "prices": [
       [
-       "Unibet",
-       1.98
-      ],
-      [
-       "Ladbrokes",
+       "bwin",
        1.95
       ],
       [
-       "Coral",
-       1.95
-      ],
-      [
-       "Betfair Sportsbook",
-       1.95
-      ],
-      [
-       "Grosvenor",
+       "Bet365",
        1.91
       ],
       [
-       "Casumo",
+       "Paddy Power",
        1.91
+      ],
+      [
+       "Sky Bet",
+       1.91
+      ],
+      [
+       "BetVictor",
+       1.87
+      ],
+      [
+       "Betfred",
+       1.83
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 2.02,
-     "odds": 1.98,
-     "bookmaker": "Unibet",
-     "edge_pct": -2.2,
+     "fair_odds": 2.03,
+     "odds": 1.95,
+     "bookmaker": "bwin",
+     "edge_pct": -3.8,
      "value": false
     },
     {
      "prices": [
-      [
-       "Betfair Sportsbook",
-       3.6
-      ],
       [
        "Paddy Power",
        3.5
@@ -4607,37 +3149,41 @@
        3.5
       ],
       [
-       "Betway",
-       3.5
-      ],
-      [
-       "BoyleSports",
-       3.5
-      ],
-      [
-       "Grosvenor",
+       "Bet365",
        3.4
+      ],
+      [
+       "bwin",
+       3.4
+      ],
+      [
+       "Betfred",
+       3.4
+      ],
+      [
+       "BetVictor",
+       3.3
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 3.69,
-     "odds": 3.6,
-     "bookmaker": "Betfair Sportsbook",
-     "edge_pct": -2.5,
+     "fair_odds": 3.67,
+     "odds": 3.5,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -4.5,
      "value": false
     },
     {
      "prices": [
       [
-       "Betfair Sportsbook",
+       "Bet365",
        4.0
       ],
       [
-       "Ladbrokes",
+       "bwin",
        3.9
       ],
       [
-       "Coral",
+       "BetVictor",
        3.9
       ],
       [
@@ -4645,33 +3191,61 @@
        3.9
       ],
       [
-       "Casumo",
+       "Paddy Power",
        3.8
       ],
       [
-       "Paddy Power",
-       3.8
+       "Betfred",
+       3.75
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 4.25,
+     "fair_odds": 4.28,
      "odds": 4.0,
-     "bookmaker": "Betfair Sportsbook",
-     "edge_pct": -5.9,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.5,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.1
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 2.15,
+     "odds": 2.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.4,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.73
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 1.87,
+     "odds": 1.73,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.4,
      "value": false
     }
    ],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 1.57,
-    "away_xg": 1.02,
-    "home": 49.4,
-    "draw": 27.1,
-    "away": 23.5,
-    "over25": 48.4,
-    "btts": 50.6,
-    "likely_score": "1-1",
-    "based_on": "Betfair Exchange, 1 bookmaker"
+    "home_xg": 1.53,
+    "away_xg": 0.98,
+    "home": 49.3,
+    "draw": 27.3,
+    "away": 23.4,
+    "over25": 46.5,
+    "btts": 49.0,
+    "likely_score": "1-0",
+    "based_on": "Betfair Exchange"
    },
    "trends": {
     "home": {
@@ -4804,124 +3378,708 @@
    "date": "2026-12-26",
    "time": "15:00",
    "league": "Championship",
-   "home": "Stoke City",
-   "away": "Wrexham AFC",
+   "home": "Preston",
+   "away": "Derby",
    "vs": "Betfair Exchange",
    "markets": [
     {
      "prices": [
       [
-       "Betfair Sportsbook",
-       2.3
+       "Bet365",
+       2.45
       ],
       [
-       "Casumo",
-       2.25
-      ],
-      [
-       "Unibet",
-       2.25
+       "bwin",
+       2.45
       ],
       [
        "Paddy Power",
-       2.25
+       2.4
       ],
       [
-       "Ladbrokes",
-       2.25
+       "Sky Bet",
+       2.4
       ],
       [
-       "Coral",
-       2.25
+       "BetVictor",
+       2.38
+      ],
+      [
+       "Betfred",
+       2.38
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 2.37,
-     "odds": 2.3,
-     "bookmaker": "Betfair Sportsbook",
-     "edge_pct": -3.0,
+     "fair_odds": 2.56,
+     "odds": 2.45,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.2,
      "value": false
     },
     {
      "prices": [
       [
-       "Virgin Bet",
+       "bwin",
+       3.3
+      ],
+      [
+       "Paddy Power",
+       3.3
+      ],
+      [
+       "Bet365",
+       3.25
+      ],
+      [
+       "Sky Bet",
+       3.25
+      ],
+      [
+       "BetVictor",
+       3.2
+      ],
+      [
+       "Betfred",
+       3.2
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 3.5,
+     "odds": 3.3,
+     "bookmaker": "bwin",
+     "edge_pct": -5.7,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.88
+      ],
+      [
+       "Paddy Power",
+       2.88
+      ],
+      [
+       "bwin",
+       2.85
+      ],
+      [
+       "BetVictor",
+       2.8
+      ],
+      [
+       "Betfred",
+       2.8
+      ],
+      [
+       "Sky Bet",
+       2.8
+      ]
+     ],
+     "bet": "Away win",
+     "fair_odds": 3.09,
+     "odds": 2.88,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.9,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.0
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 2.11,
+     "odds": 2.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.1,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.8
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 1.9,
+     "odds": 1.8,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.5,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk",
+   "prediction": {
+    "home_xg": 1.34,
+    "away_xg": 1.2,
+    "home": 39.1,
+    "draw": 28.6,
+    "away": 32.3,
+    "over25": 47.5,
+    "btts": 51.7,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange"
+   },
+   "trends": {
+    "home": {
+     "last5": [
+      [
+       "D",
+       "1-1",
+       "Swansea",
+       "A"
+      ],
+      [
+       "L",
+       "1-3",
+       "Middlesbrough",
+       "H"
+      ],
+      [
+       "L",
+       "0-1",
+       "Portsmouth",
+       "H"
+      ],
+      [
+       "D",
+       "1-1",
+       "Burnley",
+       "A"
+      ],
+      [
+       "D",
+       "1-1",
+       "Norwich",
+       "H"
+      ]
+     ],
+     "over25": [
+      3,
+      10
+     ],
+     "btts": [
+      6,
+      10
+     ],
+     "venue_wins": [
+      2,
+      10
+     ],
+     "venue_losses": [
+      6,
+      10
+     ],
+     "scored": 1.2,
+     "conceded": 1.3,
+     "corners": 5.3,
+     "cards": 2.8
+    },
+    "away": {
+     "last5": [
+      [
+       "D",
+       "1-1",
+       "Lincoln",
+       "H"
+      ],
+      [
+       "W",
+       "1-0",
+       "Blackburn",
+       "A"
+      ],
+      [
+       "W",
+       "3-0",
+       "Bristol City",
+       "H"
+      ],
+      [
+       "D",
+       "1-1",
+       "Middlesbrough",
+       "A"
+      ],
+      [
+       "D",
+       "0-0",
+       "Watford",
+       "H"
+      ]
+     ],
+     "over25": [
+      5,
+      10
+     ],
+     "btts": [
+      4,
+      10
+     ],
+     "venue_wins": [
+      2,
+      10
+     ],
+     "venue_losses": [
+      5,
+      10
+     ],
+     "scored": 1.0,
+     "conceded": 1.6,
+     "corners": 4.1,
+     "cards": 1.3
+    },
+    "list": [],
+    "upto": "2026-12-19",
+    "meetings": [
+     [
+      "2026-01-17",
+      "Preston",
+      "0-1",
+      "Derby"
+     ],
+     [
+      "2025-09-20",
+      "Derby",
+      "0-1",
+      "Preston"
+     ]
+    ]
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:00",
+   "league": "Championship",
+   "home": "QPR",
+   "away": "Bristol City",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "prices": [
+      [
+       "bwin",
+       1.68
+      ],
+      [
+       "Bet365",
+       1.67
+      ],
+      [
+       "Betfred",
+       1.67
+      ],
+      [
+       "Paddy Power",
+       1.67
+      ],
+      [
+       "Sky Bet",
+       1.67
+      ],
+      [
+       "BetVictor",
+       1.65
+      ]
+     ],
+     "bet": "Home win",
+     "fair_odds": 1.76,
+     "odds": 1.68,
+     "bookmaker": "bwin",
+     "edge_pct": -4.6,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "bwin",
+       4.0
+      ],
+      [
+       "Paddy Power",
+       4.0
+      ],
+      [
+       "Sky Bet",
+       3.9
+      ],
+      [
+       "Bet365",
+       3.8
+      ],
+      [
+       "BetVictor",
+       3.8
+      ],
+      [
+       "Betfred",
+       3.75
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 4.17,
+     "odds": 4.0,
+     "bookmaker": "bwin",
+     "edge_pct": -4.2,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       5.0
+      ],
+      [
+       "bwin",
+       4.6
+      ],
+      [
+       "Sky Bet",
+       4.6
+      ],
+      [
+       "BetVictor",
+       4.5
+      ],
+      [
+       "Betfred",
+       4.5
+      ],
+      [
+       "Paddy Power",
+       4.5
+      ]
+     ],
+     "bet": "Away win",
+     "fair_odds": 5.19,
+     "odds": 5.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.7,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.73
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.79,
+     "odds": 1.73,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.5,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.1
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.26,
+     "odds": 2.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.1,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk",
+   "prediction": {
+    "home_xg": 1.87,
+    "away_xg": 1.02,
+    "home": 56.8,
+    "draw": 24.0,
+    "away": 19.3,
+    "over25": 55.8,
+    "btts": 54.2,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange"
+   },
+   "trends": {
+    "home": {
+     "last5": [
+      [
+       "L",
+       "1-2",
+       "Wrexham",
+       "A"
+      ],
+      [
+       "W",
+       "3-2",
+       "Watford",
+       "H"
+      ],
+      [
+       "L",
+       "0-1",
+       "Wolves",
+       "H"
+      ],
+      [
+       "L",
+       "0-1",
+       "Stoke",
+       "A"
+      ],
+      [
+       "D",
+       "1-1",
+       "Sheffield United",
+       "H"
+      ]
+     ],
+     "over25": [
+      4,
+      10
+     ],
+     "btts": [
+      7,
+      10
+     ],
+     "venue_wins": [
+      5,
+      10
+     ],
+     "venue_losses": [
+      2,
+      10
+     ],
+     "scored": 1.1,
+     "conceded": 1.4,
+     "corners": 6.4,
+     "cards": 1.6
+    },
+    "away": {
+     "last5": [
+      [
+       "L",
+       "1-4",
+       "Cardiff",
+       "H"
+      ],
+      [
+       "L",
+       "0-2",
+       "West Ham",
+       "A"
+      ],
+      [
+       "L",
+       "0-3",
+       "Derby",
+       "A"
+      ],
+      [
+       "L",
+       "2-4",
+       "Swansea",
+       "H"
+      ],
+      [
+       "L",
+       "0-1",
+       "West Brom",
+       "A"
+      ]
+     ],
+     "over25": [
+      6,
+      10
+     ],
+     "btts": [
+      5,
+      10
+     ],
+     "venue_wins": [
+      3,
+      10
+     ],
+     "venue_losses": [
+      5,
+      10
+     ],
+     "scored": 0.8,
+     "conceded": 2.6,
+     "corners": 4.0,
+     "cards": 2.1
+    },
+    "list": [],
+    "upto": "2026-12-19",
+    "meetings": [
+     [
+      "2026-04-11",
+      "QPR",
+      "0-0",
+      "Bristol City"
+     ],
+     [
+      "2025-10-04",
+      "Bristol City",
+      "1-2",
+      "QPR"
+     ]
+    ]
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:00",
+   "league": "Championship",
+   "home": "Stoke",
+   "away": "Wrexham",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "prices": [
+      [
+       "bwin",
+       2.25
+      ],
+      [
+       "Sky Bet",
+       2.25
+      ],
+      [
+       "Bet365",
+       2.2
+      ],
+      [
+       "Betfred",
+       2.2
+      ],
+      [
+       "Paddy Power",
+       2.2
+      ],
+      [
+       "BetVictor",
+       2.15
+      ]
+     ],
+     "bet": "Home win",
+     "fair_odds": 2.35,
+     "odds": 2.25,
+     "bookmaker": "bwin",
+     "edge_pct": -4.3,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
        3.1
       ],
       [
-       "Grosvenor",
+       "bwin",
        3.1
       ],
       [
-       "Unibet",
-       3.1
+       "BetVictor",
+       3.0
       ],
       [
-       "Ladbrokes",
-       3.1
+       "Betfred",
+       3.0
       ],
       [
-       "Coral",
-       3.1
+       "Paddy Power",
+       3.0
       ],
       [
-       "Betfair Sportsbook",
-       3.1
+       "Sky Bet",
+       3.0
       ]
      ],
      "bet": "Draw",
      "fair_odds": 3.24,
      "odds": 3.1,
-     "bookmaker": "Virgin Bet",
+     "bookmaker": "Bet365",
      "edge_pct": -4.4,
      "value": false
     },
     {
      "prices": [
       [
-       "Unibet",
+       "Bet365",
        3.5
+      ],
+      [
+       "bwin",
+       3.5
+      ],
+      [
+       "BetVictor",
+       3.4
       ],
       [
        "Paddy Power",
-       3.5
-      ],
-      [
-       "Coral",
-       3.5
-      ],
-      [
-       "Betfair Sportsbook",
-       3.5
-      ],
-      [
-       "Casumo",
        3.4
       ],
       [
-       "Ladbrokes",
+       "Sky Bet",
        3.4
+      ],
+      [
+       "Betfred",
+       3.3
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 3.7,
+     "fair_odds": 3.75,
      "odds": 3.5,
-     "bookmaker": "Unibet",
-     "edge_pct": -5.4,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.7,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.63
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 2.61,
+     "odds": 2.63,
+     "bookmaker": "Bet365",
+     "edge_pct": 0.8,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.5
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 1.62,
+     "odds": 1.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.5,
      "value": false
     }
    ],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 1.29,
-    "away_xg": 0.99,
-    "home": 42.2,
+    "home_xg": 1.25,
+    "away_xg": 0.94,
+    "home": 42.5,
     "draw": 30.8,
-    "away": 27.0,
-    "over25": 41.1,
-    "btts": 45.6,
+    "away": 26.7,
+    "over25": 38.3,
+    "btts": 43.4,
     "likely_score": "1-0",
-    "based_on": "Betfair Exchange, 1 bookmaker"
+    "based_on": "Betfair Exchange"
    },
    "trends": {
     "home": {
@@ -5067,53 +4225,314 @@
    "date": "2026-12-26",
    "time": "15:00",
    "league": "Championship",
-   "home": "Wolverhampton Wanderers",
-   "away": "Swansea City",
+   "home": "West Ham",
+   "away": "Norwich",
    "vs": "Betfair Exchange",
    "markets": [
     {
      "prices": [
       [
-       "Unibet",
-       1.54
+       "Bet365",
+       1.73
+      ],
+      [
+       "bwin",
+       1.71
+      ],
+      [
+       "Betfred",
+       1.7
+      ],
+      [
+       "Paddy Power",
+       1.7
+      ],
+      [
+       "Sky Bet",
+       1.7
+      ],
+      [
+       "BetVictor",
+       1.67
+      ]
+     ],
+     "bet": "Home win",
+     "fair_odds": 1.8,
+     "odds": 1.73,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.0,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       4.1
+      ],
+      [
+       "bwin",
+       4.0
+      ],
+      [
+       "BetVictor",
+       3.9
+      ],
+      [
+       "Paddy Power",
+       3.8
+      ],
+      [
+       "Sky Bet",
+       3.8
+      ],
+      [
+       "Betfred",
+       3.75
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 4.25,
+     "odds": 4.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.6,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "bwin",
+       4.5
+      ],
+      [
+       "Paddy Power",
+       4.5
+      ],
+      [
+       "Sky Bet",
+       4.5
+      ],
+      [
+       "Bet365",
+       4.33
+      ],
+      [
+       "BetVictor",
+       4.33
+      ],
+      [
+       "Betfred",
+       4.2
+      ]
+     ],
+     "bet": "Away win",
+     "fair_odds": 4.76,
+     "odds": 4.5,
+     "bookmaker": "bwin",
+     "edge_pct": -5.5,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.62
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.67,
+     "odds": 1.62,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.9,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.3
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.5,
+     "odds": 2.3,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.9,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk",
+   "prediction": {
+    "home_xg": 1.94,
+    "away_xg": 1.14,
+    "home": 55.5,
+    "draw": 23.5,
+    "away": 21.0,
+    "over25": 60.0,
+    "btts": 58.3,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange"
+   },
+   "trends": {
+    "home": {
+     "last5": [
+      [
+       "W",
+       "2-0",
+       "Birmingham",
+       "A"
+      ],
+      [
+       "W",
+       "2-0",
+       "Bristol City",
+       "H"
+      ],
+      [
+       "L",
+       "0-2",
+       "Middlesbrough",
+       "H"
+      ],
+      [
+       "D",
+       "1-1",
+       "Sheffield United",
+       "A"
+      ],
+      [
+       "W",
+       "1-0",
+       "Stoke",
+       "H"
+      ]
+     ],
+     "over25": [
+      3,
+      10
+     ],
+     "btts": [
+      5,
+      10
+     ],
+     "venue_wins": [
+      5,
+      10
+     ],
+     "venue_losses": [
+      3,
+      10
+     ],
+     "scored": 1.2,
+     "conceded": 1.3,
+     "corners": 7.2,
+     "cards": 1.8
+    },
+    "away": {
+     "last5": [
+      [
+       "W",
+       "3-1",
+       "Wolves",
+       "H"
+      ],
+      [
+       "D",
+       "2-2",
+       "Lincoln",
+       "A"
+      ],
+      [
+       "D",
+       "2-2",
+       "Blackburn",
+       "A"
+      ],
+      [
+       "D",
+       "1-1",
+       "Wrexham",
+       "H"
+      ],
+      [
+       "D",
+       "1-1",
+       "Preston",
+       "A"
+      ]
+     ],
+     "over25": [
+      7,
+      10
+     ],
+     "btts": [
+      8,
+      10
+     ],
+     "venue_wins": [
+      4,
+      10
+     ],
+     "venue_losses": [
+      3,
+      10
+     ],
+     "scored": 2.4,
+     "conceded": 1.1,
+     "corners": 5.1,
+     "cards": 1.9
+    },
+    "list": [],
+    "upto": "2026-12-19",
+    "meetings": []
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:00",
+   "league": "Championship",
+   "home": "Wolves",
+   "away": "Swansea",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.55
+      ],
+      [
+       "bwin",
+       1.53
       ],
       [
        "Sky Bet",
        1.53
       ],
       [
-       "888sport",
-       1.53
-      ],
-      [
-       "William Hill",
-       1.53
-      ],
-      [
-       "Grosvenor",
+       "BetVictor",
        1.5
       ],
       [
-       "Casumo",
+       "Betfred",
+       1.5
+      ],
+      [
+       "Paddy Power",
        1.5
       ]
      ],
      "bet": "Home win",
      "fair_odds": 1.6,
-     "odds": 1.54,
-     "bookmaker": "Unibet",
-     "edge_pct": -3.7,
+     "odds": 1.55,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.3,
      "value": false
     },
     {
      "prices": [
       [
-       "Coral",
+       "bwin",
        4.4
-      ],
-      [
-       "Unibet",
-       4.35
       ],
       [
        "Paddy Power",
@@ -5124,67 +4543,99 @@
        4.33
       ],
       [
-       "Ladbrokes",
-       4.33
+       "BetVictor",
+       4.1
       ],
       [
-       "Betway",
-       4.33
+       "Bet365",
+       4.0
+      ],
+      [
+       "Betfred",
+       4.0
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 4.45,
+     "fair_odds": 4.43,
      "odds": 4.4,
-     "bookmaker": "Coral",
-     "edge_pct": -1.2,
+     "bookmaker": "bwin",
+     "edge_pct": -0.8,
      "value": false
     },
     {
      "prices": [
       [
-       "Grosvenor",
+       "Bet365",
+       6.0
+      ],
+      [
+       "bwin",
        5.75
       ],
       [
-       "Coral",
-       5.75
-      ],
-      [
-       "Virgin Bet",
-       5.6
-      ],
-      [
-       "LiveScore Bet",
-       5.5
-      ],
-      [
-       "Casumo",
+       "BetVictor",
        5.5
       ],
       [
        "Betfred",
        5.5
+      ],
+      [
+       "Paddy Power",
+       5.5
+      ],
+      [
+       "Sky Bet",
+       5.5
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 6.68,
-     "odds": 5.75,
-     "bookmaker": "Grosvenor",
-     "edge_pct": -13.9,
+     "fair_odds": 6.65,
+     "odds": 6.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -9.8,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.67
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.75,
+     "odds": 1.67,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.6,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.2
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.33,
+     "odds": 2.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.7,
      "value": false
     }
    ],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 2.04,
-    "away_xg": 0.94,
-    "home": 62.6,
-    "draw": 22.5,
+    "home_xg": 2.03,
+    "away_xg": 0.93,
+    "home": 62.4,
+    "draw": 22.6,
     "away": 15.0,
-    "over25": 57.7,
-    "btts": 52.9,
+    "over25": 57.1,
+    "btts": 52.5,
     "likely_score": "2-0",
-    "based_on": "Betfair Exchange, 1 bookmaker"
+    "based_on": "Betfair Exchange"
    },
    "trends": {
     "home": {
@@ -5327,126 +4778,1511 @@
   },
   {
    "date": "2026-12-26",
-   "time": "17:30",
-   "league": "Premier League",
-   "home": "Hull City",
-   "away": "Liverpool",
+   "time": "15:00",
+   "league": "Scottish Premiership",
+   "home": "Celtic",
+   "away": "Motherwell",
    "vs": "Betfair Exchange",
    "markets": [
     {
      "prices": [
       [
-       "Grosvenor",
-       6.25
+       "bwin",
+       1.22
+      ],
+      [
+       "Bet365",
+       1.2
+      ],
+      [
+       "BetVictor",
+       1.17
       ],
       [
        "Betfred",
-       6.0
-      ],
-      [
-       "Virgin Bet",
-       6.0
-      ],
-      [
-       "LiveScore Bet",
-       6.0
-      ],
-      [
-       "Betfair Sportsbook",
-       6.0
+       1.17
       ],
       [
        "Sky Bet",
-       5.75
+       1.17
+      ],
+      [
+       "Paddy Power",
+       1.14
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 6.22,
-     "odds": 6.25,
-     "bookmaker": "Grosvenor",
-     "edge_pct": 0.4,
+     "fair_odds": 1.21,
+     "odds": 1.22,
+     "bookmaker": "bwin",
+     "edge_pct": 0.8,
      "value": false
     },
     {
      "prices": [
       [
-       "Grosvenor",
-       4.6
+       "Paddy Power",
+       8.0
+      ],
+      [
+       "Sky Bet",
+       7.5
+      ],
+      [
+       "bwin",
+       7.25
+      ],
+      [
+       "Bet365",
+       7.0
+      ],
+      [
+       "BetVictor",
+       7.0
       ],
       [
        "Betfred",
-       4.5
-      ],
-      [
-       "Unibet",
-       4.5
-      ],
-      [
-       "Betway",
-       4.5
-      ],
-      [
-       "Virgin Bet",
-       4.5
-      ],
-      [
-       "LiveScore Bet",
-       4.5
+       6.5
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 4.62,
-     "odds": 4.6,
-     "bookmaker": "Grosvenor",
-     "edge_pct": -0.4,
+     "fair_odds": 9.08,
+     "odds": 8.0,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -11.9,
      "value": false
     },
     {
      "prices": [
       [
-       "BoyleSports",
-       1.55
+       "Paddy Power",
+       13.0
       ],
       [
-       "Betfair Sportsbook",
-       1.55
+       "BetVictor",
+       11.5
       ],
+      [
+       "Bet365",
+       11.0
+      ],
+      [
+       "Betfred",
+       11.0
+      ],
+      [
+       "bwin",
+       9.75
+      ],
+      [
+       "Sky Bet",
+       9.5
+      ]
+     ],
+     "bet": "Away win",
+     "fair_odds": 15.64,
+     "odds": 13.0,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -16.9,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.33
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.37,
+     "odds": 1.33,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.2,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       3.4
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 3.67,
+     "odds": 3.4,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.3,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk",
+   "prediction": {
+    "home_xg": 3.03,
+    "away_xg": 0.75,
+    "home": 82.6,
+    "draw": 11.0,
+    "away": 6.4,
+    "over25": 72.7,
+    "btts": 50.2,
+    "likely_score": "3-0",
+    "based_on": "Betfair Exchange"
+   },
+   "trends": {
+    "home": {
+     "last5": [
+      [
+       "W",
+       "3-0",
+       "Aberdeen",
+       "A"
+      ],
+      [
+       "W",
+       "5-1",
+       "St Johnstone",
+       "H"
+      ],
+      [
+       "W",
+       "3-1",
+       "Dundee",
+       "A"
+      ],
+      [
+       "L",
+       "1-3",
+       "Hearts",
+       "A"
+      ],
+      [
+       "W",
+       "4-1",
+       "St Mirren",
+       "H"
+      ]
+     ],
+     "over25": [
+      8,
+      10
+     ],
+     "btts": [
+      7,
+      10
+     ],
+     "venue_wins": [
+      8,
+      10
+     ],
+     "venue_losses": [
+      1,
+      10
+     ],
+     "scored": 2.8,
+     "conceded": 1.2,
+     "corners": 8.5,
+     "cards": 1.9
+    },
+    "away": {
+     "last5": [
+      [
+       "W",
+       "2-0",
+       "Dundee",
+       "H"
+      ],
+      [
+       "L",
+       "0-3",
+       "Hearts",
+       "A"
+      ],
+      [
+       "L",
+       "0-1",
+       "Kilmarnock",
+       "H"
+      ],
+      [
+       "D",
+       "1-1",
+       "Falkirk",
+       "A"
+      ],
+      [
+       "W",
+       "3-0",
+       "Hibernian",
+       "H"
+      ]
+     ],
+     "over25": [
+      4,
+      10
+     ],
+     "btts": [
+      4,
+      10
+     ],
+     "venue_wins": [
+      2,
+      10
+     ],
+     "venue_losses": [
+      4,
+      10
+     ],
+     "scored": 1.1,
+     "conceded": 1.2,
+     "corners": 5.9,
+     "cards": 2.3
+    },
+    "list": [],
+    "upto": "2026-12-20",
+    "meetings": [
+     [
+      "2026-10-11",
+      "Motherwell",
+      "0-2",
+      "Celtic"
+     ],
+     [
+      "2026-05-13",
+      "Motherwell",
+      "2-3",
+      "Celtic"
+     ],
+     [
+      "2026-03-14",
+      "Celtic",
+      "3-1",
+      "Motherwell"
+     ]
+    ]
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:00",
+   "league": "Scottish Premiership",
+   "home": "Dundee",
+   "away": "St Mirren",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.55
+      ],
+      [
+       "bwin",
+       2.5
+      ],
+      [
+       "BetVictor",
+       2.5
+      ],
+      [
+       "Betfred",
+       2.5
+      ],
+      [
+       "Paddy Power",
+       2.5
+      ],
+      [
+       "Sky Bet",
+       2.45
+      ]
+     ],
+     "bet": "Home win",
+     "fair_odds": 2.72,
+     "odds": 2.55,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.1,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       3.5
+      ],
+      [
+       "bwin",
+       3.4
+      ],
+      [
+       "BetVictor",
+       3.4
+      ],
+      [
+       "Paddy Power",
+       3.4
+      ],
+      [
+       "Betfred",
+       3.3
+      ],
+      [
+       "Sky Bet",
+       3.3
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 3.68,
+     "odds": 3.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.9,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Paddy Power",
+       2.63
+      ],
+      [
+       "Bet365",
+       2.6
+      ],
+      [
+       "bwin",
+       2.6
+      ],
+      [
+       "Sky Bet",
+       2.6
+      ],
+      [
+       "BetVictor",
+       2.55
+      ],
+      [
+       "Betfred",
+       2.5
+      ]
+     ],
+     "bet": "Away win",
+     "fair_odds": 2.78,
+     "odds": 2.63,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -5.3,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.8
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.86,
+     "odds": 1.8,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.3,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.0
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.16,
+     "odds": 2.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.4,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk",
+   "prediction": {
+    "home_xg": 1.41,
+    "away_xg": 1.39,
+    "home": 36.8,
+    "draw": 27.2,
+    "away": 36.0,
+    "over25": 53.7,
+    "btts": 56.8,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange"
+   },
+   "trends": {
+    "home": {
+     "last5": [
+      [
+       "L",
+       "0-2",
+       "Motherwell",
+       "A"
+      ],
+      [
+       "L",
+       "1-3",
+       "Kilmarnock",
+       "A"
+      ],
+      [
+       "W",
+       "1-0",
+       "Falkirk",
+       "H"
+      ],
+      [
+       "L",
+       "1-3",
+       "Celtic",
+       "H"
+      ],
+      [
+       "L",
+       "0-2",
+       "Aberdeen",
+       "A"
+      ]
+     ],
+     "over25": [
+      7,
+      10
+     ],
+     "btts": [
+      6,
+      10
+     ],
+     "venue_wins": [
+      5,
+      10
+     ],
+     "venue_losses": [
+      3,
+      10
+     ],
+     "scored": 0.9,
+     "conceded": 2.5,
+     "corners": 3.8,
+     "cards": 1.4
+    },
+    "away": {
+     "last5": [
+      [
+       "D",
+       "2-2",
+       "Falkirk",
+       "H"
+      ],
+      [
+       "W",
+       "2-0",
+       "Dundee United",
+       "A"
+      ],
+      [
+       "L",
+       "0-5",
+       "Hearts",
+       "H"
+      ],
+      [
+       "W",
+       "4-1",
+       "St Johnstone",
+       "A"
+      ],
+      [
+       "L",
+       "1-4",
+       "Kilmarnock",
+       "H"
+      ]
+     ],
+     "over25": [
+      6,
+      10
+     ],
+     "btts": [
+      6,
+      10
+     ],
+     "venue_wins": [
+      5,
+      10
+     ],
+     "venue_losses": [
+      5,
+      10
+     ],
+     "scored": 1.3,
+     "conceded": 2.1,
+     "corners": 4.2,
+     "cards": 2.7
+    },
+    "list": [],
+    "upto": "2026-12-20",
+    "meetings": [
+     [
+      "2026-10-24",
+      "St Mirren",
+      "2-1",
+      "Dundee"
+     ],
+     [
+      "2026-05-02",
+      "Dundee",
+      "1-0",
+      "St Mirren"
+     ],
+     [
+      "2026-01-31",
+      "St Mirren",
+      "0-0",
+      "Dundee"
+     ]
+    ]
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:00",
+   "league": "Scottish Premiership",
+   "home": "Falkirk",
+   "away": "Dundee United",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.6
+      ],
+      [
+       "bwin",
+       2.6
+      ],
+      [
+       "Paddy Power",
+       2.6
+      ],
+      [
+       "BetVictor",
+       2.55
+      ],
+      [
+       "Betfred",
+       2.5
+      ],
+      [
+       "Sky Bet",
+       2.5
+      ]
+     ],
+     "bet": "Home win",
+     "fair_odds": 2.72,
+     "odds": 2.6,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.3,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "bwin",
+       3.7
+      ],
+      [
+       "Bet365",
+       3.6
+      ],
+      [
+       "BetVictor",
+       3.6
+      ],
+      [
+       "Paddy Power",
+       3.6
+      ],
+      [
+       "Betfred",
+       3.5
+      ],
+      [
+       "Sky Bet",
+       3.5
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 3.92,
+     "odds": 3.7,
+     "bookmaker": "bwin",
+     "edge_pct": -5.6,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.5
+      ],
+      [
+       "Paddy Power",
+       2.45
+      ],
+      [
+       "Sky Bet",
+       2.45
+      ],
+      [
+       "bwin",
+       2.4
+      ],
+      [
+       "BetVictor",
+       2.4
+      ],
+      [
+       "Betfred",
+       2.4
+      ]
+     ],
+     "bet": "Away win",
+     "fair_odds": 2.65,
+     "odds": 2.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.8,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk",
+   "prediction": {
+    "home_xg": 1.54,
+    "away_xg": 1.56,
+    "home": 36.8,
+    "draw": 25.5,
+    "away": 37.7,
+    "over25": 60.3,
+    "btts": 62.0,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, 1 bookmaker"
+   },
+   "trends": {
+    "home": {
+     "last5": [
+      [
+       "D",
+       "2-2",
+       "St Mirren",
+       "A"
+      ],
+      [
+       "D",
+       "0-0",
+       "Aberdeen",
+       "H"
+      ],
+      [
+       "L",
+       "0-1",
+       "Dundee",
+       "A"
+      ],
+      [
+       "D",
+       "1-1",
+       "Motherwell",
+       "H"
+      ],
+      [
+       "L",
+       "1-2",
+       "Rangers",
+       "A"
+      ]
+     ],
+     "over25": [
+      5,
+      10
+     ],
+     "btts": [
+      5,
+      10
+     ],
+     "venue_wins": [
+      4,
+      10
+     ],
+     "venue_losses": [
+      4,
+      10
+     ],
+     "scored": 1.7,
+     "conceded": 0.9,
+     "corners": 4.1,
+     "cards": 2.4
+    },
+    "away": {
+     "last5": [
+      [
+       "W",
+       "1-0",
+       "Kilmarnock",
+       "H"
+      ],
+      [
+       "L",
+       "0-2",
+       "St Mirren",
+       "H"
+      ],
+      [
+       "W",
+       "2-1",
+       "Aberdeen",
+       "A"
+      ],
+      [
+       "L",
+       "0-3",
+       "Rangers",
+       "A"
+      ],
+      [
+       "L",
+       "2-7",
+       "St Johnstone",
+       "H"
+      ]
+     ],
+     "over25": [
+      6,
+      10
+     ],
+     "btts": [
+      6,
+      10
+     ],
+     "venue_wins": [
+      4,
+      10
+     ],
+     "venue_losses": [
+      3,
+      10
+     ],
+     "scored": 1.6,
+     "conceded": 1.9,
+     "corners": 7.2,
+     "cards": 1.4
+    },
+    "list": [],
+    "upto": "2026-12-20",
+    "meetings": [
+     [
+      "2026-09-05",
+      "Dundee United",
+      "1-1",
+      "Falkirk"
+     ],
+     [
+      "2026-02-14",
+      "Falkirk",
+      "2-3",
+      "Dundee United"
+     ],
+     [
+      "2025-11-22",
+      "Dundee United",
+      "0-3",
+      "Falkirk"
+     ]
+    ]
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:00",
+   "league": "Scottish Premiership",
+   "home": "St Johnstone",
+   "away": "Aberdeen",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "prices": [
+      [
+       "Paddy Power",
+       2.4
+      ],
+      [
+       "Sky Bet",
+       2.38
+      ],
+      [
+       "Bet365",
+       2.35
+      ],
+      [
+       "bwin",
+       2.35
+      ],
+      [
+       "BetVictor",
+       2.3
+      ],
+      [
+       "Betfred",
+       2.3
+      ]
+     ],
+     "bet": "Home win",
+     "fair_odds": 2.49,
+     "odds": 2.4,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -3.8,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       3.6
+      ],
+      [
+       "bwin",
+       3.5
+      ],
+      [
+       "BetVictor",
+       3.5
+      ],
+      [
+       "Betfred",
+       3.4
+      ],
+      [
+       "Paddy Power",
+       3.4
+      ],
+      [
+       "Sky Bet",
+       3.3
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 3.7,
+     "odds": 3.6,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.7,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.8
+      ],
+      [
+       "Paddy Power",
+       2.8
+      ],
+      [
+       "bwin",
+       2.75
+      ],
+      [
+       "Betfred",
+       2.75
+      ],
+      [
+       "Sky Bet",
+       2.75
+      ],
+      [
+       "BetVictor",
+       2.7
+      ]
+     ],
+     "bet": "Away win",
+     "fair_odds": 3.04,
+     "odds": 2.8,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.9,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.73
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.8,
+     "odds": 1.73,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.0,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.1
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.25,
+     "odds": 2.1,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.5,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk",
+   "prediction": {
+    "home_xg": 1.52,
+    "away_xg": 1.36,
+    "home": 40.1,
+    "draw": 27.0,
+    "away": 32.9,
+    "over25": 55.5,
+    "btts": 57.9,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange"
+   },
+   "trends": {
+    "home": {
+     "last5": [
+      [
+       "D",
+       "2-2",
+       "Hibernian",
+       "A"
+      ],
+      [
+       "L",
+       "1-5",
+       "Celtic",
+       "A"
+      ],
+      [
+       "L",
+       "1-4",
+       "St Mirren",
+       "H"
+      ],
+      [
+       "W",
+       "7-2",
+       "Dundee United",
+       "A"
+      ],
+      [
+       "L",
+       "1-2",
+       "Falkirk",
+       "A"
+      ]
+     ],
+     "over25": [
+      9,
+      10
+     ],
+     "btts": [
+      9,
+      10
+     ],
+     "venue_wins": [
+      3,
+      8
+     ],
+     "venue_losses": [
+      2,
+      8
+     ],
+     "scored": 1.9,
+     "conceded": 2.5,
+     "corners": 4.0,
+     "cards": 1.9
+    },
+    "away": {
+     "last5": [
+      [
+       "L",
+       "0-3",
+       "Celtic",
+       "H"
+      ],
+      [
+       "D",
+       "0-0",
+       "Falkirk",
+       "A"
+      ],
+      [
+       "L",
+       "1-2",
+       "Dundee United",
+       "H"
+      ],
+      [
+       "L",
+       "1-4",
+       "Hearts",
+       "A"
+      ],
+      [
+       "W",
+       "2-0",
+       "Dundee",
+       "H"
+      ]
+     ],
+     "over25": [
+      7,
+      10
+     ],
+     "btts": [
+      5,
+      10
+     ],
+     "venue_wins": [
+      2,
+      10
+     ],
+     "venue_losses": [
+      6,
+      10
+     ],
+     "scored": 1.2,
+     "conceded": 2.2,
+     "corners": 5.4,
+     "cards": 1.6
+    },
+    "list": [
+     {
+      "bet": "Over 2.5 goals",
+      "home": [
+       9,
+       10
+      ],
+      "away": [
+       7,
+       10
+      ],
+      "rate": 80
+     }
+    ],
+    "upto": "2026-12-20",
+    "meetings": [
+     [
+      "2026-10-11",
+      "Aberdeen",
+      "0-1",
+      "St Johnstone"
+     ]
+    ]
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:00",
+   "league": "Championship",
+   "home": "Queens Park Rangers",
+   "away": "Bristol City",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "prices": [
+      [
+       "Paddy Power",
+       1.67
+      ],
+      [
+       "Betfred",
+       1.67
+      ],
+      [
+       "Sky Bet",
+       1.67
+      ],
+      [
+       "Betway",
+       1.67
+      ],
+      [
+       "888sport",
+       1.67
+      ],
+      [
+       "William Hill",
+       1.67
+      ]
+     ],
+     "bet": "Home win",
+     "fair_odds": 1.76,
+     "odds": 1.67,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -5.2,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Unibet",
+       4.0
+      ],
+      [
+       "Paddy Power",
+       4.0
+      ],
+      [
+       "Ladbrokes",
+       4.0
+      ],
+      [
+       "Coral",
+       4.0
+      ],
+      [
+       "Betway",
+       4.0
+      ],
+      [
+       "Sky Bet",
+       3.9
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 4.17,
+     "odds": 4.0,
+     "bookmaker": "Unibet",
+     "edge_pct": -4.2,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Unibet",
+       5.0
+      ],
+      [
+       "Grosvenor",
+       4.75
+      ],
+      [
+       "Virgin Bet",
+       4.7
+      ],
+      [
+       "LiveScore Bet",
+       4.6
+      ],
+      [
+       "Casumo",
+       4.6
+      ],
+      [
+       "Ladbrokes",
+       4.6
+      ]
+     ],
+     "bet": "Away win",
+     "fair_odds": 5.19,
+     "odds": 5.0,
+     "bookmaker": "Unibet",
+     "edge_pct": -3.7,
+     "value": false
+    }
+   ],
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.87,
+    "away_xg": 1.02,
+    "home": 56.8,
+    "draw": 24.0,
+    "away": 19.3,
+    "over25": 55.7,
+    "btts": 54.2,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, 1 bookmaker"
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "time": "15:00",
+   "league": "Championship",
+   "home": "Wolverhampton Wanderers",
+   "away": "Swansea City",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "prices": [
       [
        "Unibet",
        1.54
+      ],
+      [
+       "Sky Bet",
+       1.53
       ],
       [
        "888sport",
        1.53
       ],
       [
-       "Sky Bet",
+       "William Hill",
        1.53
       ],
       [
-       "Betfred",
+       "Grosvenor",
+       1.5
+      ],
+      [
+       "Casumo",
        1.5
       ]
      ],
+     "bet": "Home win",
+     "fair_odds": 1.6,
+     "odds": 1.54,
+     "bookmaker": "Unibet",
+     "edge_pct": -3.7,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Coral",
+       4.4
+      ],
+      [
+       "Unibet",
+       4.35
+      ],
+      [
+       "Paddy Power",
+       4.33
+      ],
+      [
+       "Sky Bet",
+       4.33
+      ],
+      [
+       "Ladbrokes",
+       4.33
+      ],
+      [
+       "Betway",
+       4.33
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 4.45,
+     "odds": 4.4,
+     "bookmaker": "Coral",
+     "edge_pct": -1.2,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Grosvenor",
+       5.75
+      ],
+      [
+       "Coral",
+       5.75
+      ],
+      [
+       "Virgin Bet",
+       5.6
+      ],
+      [
+       "LiveScore Bet",
+       5.5
+      ],
+      [
+       "Casumo",
+       5.5
+      ],
+      [
+       "Betfred",
+       5.5
+      ]
+     ],
      "bet": "Away win",
-     "fair_odds": 1.61,
-     "odds": 1.55,
-     "bookmaker": "BoyleSports",
-     "edge_pct": -3.5,
+     "fair_odds": 6.68,
+     "odds": 5.75,
+     "bookmaker": "Grosvenor",
+     "edge_pct": -13.9,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 0.97,
-    "away_xg": 2.06,
-    "home": 16.1,
-    "draw": 21.7,
-    "away": 62.3,
-    "over25": 58.8,
-    "btts": 54.3,
-    "likely_score": "0-2",
+    "home_xg": 2.04,
+    "away_xg": 0.94,
+    "home": 62.6,
+    "draw": 22.5,
+    "away": 15.0,
+    "over25": 57.7,
+    "btts": 52.9,
+    "likely_score": "2-0",
     "based_on": "Betfair Exchange, 1 bookmaker"
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "time": "17:30",
+   "league": "Premier League",
+   "home": "Hull",
+   "away": "Liverpool",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "prices": [
+      [
+       "Bet365",
+       5.5
+      ],
+      [
+       "BetVictor",
+       5.5
+      ],
+      [
+       "Betfred",
+       5.5
+      ],
+      [
+       "Paddy Power",
+       5.5
+      ],
+      [
+       "Sky Bet",
+       5.5
+      ],
+      [
+       "bwin",
+       5.25
+      ]
+     ],
+     "bet": "Home win",
+     "fair_odds": 6.25,
+     "odds": 5.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -12.0,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       4.5
+      ],
+      [
+       "bwin",
+       4.5
+      ],
+      [
+       "Betfred",
+       4.5
+      ],
+      [
+       "Paddy Power",
+       4.4
+      ],
+      [
+       "BetVictor",
+       4.33
+      ],
+      [
+       "Sky Bet",
+       4.33
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 4.64,
+     "odds": 4.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.9,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.57
+      ],
+      [
+       "bwin",
+       1.55
+      ],
+      [
+       "Betfred",
+       1.53
+      ],
+      [
+       "Sky Bet",
+       1.53
+      ],
+      [
+       "BetVictor",
+       1.5
+      ],
+      [
+       "Paddy Power",
+       1.5
+      ]
+     ],
+     "bet": "Away win",
+     "fair_odds": 1.6,
+     "odds": 1.57,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.0,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.57
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.65,
+     "odds": 1.57,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.0,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.38
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.53,
+     "odds": 2.38,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.1,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk",
+   "prediction": {
+    "home_xg": 1.0,
+    "away_xg": 2.11,
+    "home": 16.0,
+    "draw": 21.6,
+    "away": 62.4,
+    "over25": 60.5,
+    "btts": 55.6,
+    "likely_score": "1-2",
+    "based_on": "Betfair Exchange"
    },
    "trends": {
     "home": {
@@ -5573,19 +6409,7 @@
     {
      "prices": [
       [
-       "LiveScore Bet",
-       9.0
-      ],
-      [
-       "Virgin Bet",
-       9.0
-      ],
-      [
-       "Ladbrokes",
-       8.5
-      ],
-      [
-       "Coral",
+       "BetVictor",
        8.5
       ],
       [
@@ -5593,29 +6417,41 @@
        8.5
       ],
       [
-       "Grosvenor",
-       8.5
+       "Bet365",
+       8.0
+      ],
+      [
+       "bwin",
+       8.0
+      ],
+      [
+       "Betfred",
+       8.0
+      ],
+      [
+       "Sky Bet",
+       7.5
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 10.0,
-     "odds": 9.0,
-     "bookmaker": "LiveScore Bet",
-     "edge_pct": -10.0,
+     "fair_odds": 9.77,
+     "odds": 8.5,
+     "bookmaker": "BetVictor",
+     "edge_pct": -13.0,
      "value": false
     },
     {
      "prices": [
       [
-       "Unibet",
+       "Bet365",
        5.75
       ],
       [
-       "Betway",
+       "bwin",
        5.75
       ],
       [
-       "Ladbrokes",
+       "BetVictor",
        5.5
       ],
       [
@@ -5623,65 +6459,93 @@
        5.5
       ],
       [
-       "Coral",
+       "Paddy Power",
        5.5
       ],
       [
-       "LiveScore Bet",
+       "Sky Bet",
        5.5
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 6.33,
+     "fair_odds": 6.31,
      "odds": 5.75,
-     "bookmaker": "Unibet",
-     "edge_pct": -9.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -8.8,
      "value": false
     },
     {
      "prices": [
       [
-       "Ladbrokes",
-       1.33
+       "bwin",
+       1.31
       ],
       [
-       "Coral",
-       1.33
-      ],
-      [
-       "Unibet",
+       "Bet365",
        1.3
       ],
       [
-       "William Hill",
-       1.3
+       "Sky Bet",
+       1.29
       ],
       [
-       "888sport",
-       1.3
+       "BetVictor",
+       1.25
+      ],
+      [
+       "Betfred",
+       1.25
       ],
       [
        "Paddy Power",
-       1.3
+       1.25
       ]
      ],
      "bet": "Away win",
      "fair_odds": 1.35,
-     "odds": 1.33,
-     "bookmaker": "Ladbrokes",
-     "edge_pct": -1.3,
+     "odds": 1.31,
+     "bookmaker": "bwin",
+     "edge_pct": -3.2,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.44
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.48,
+     "odds": 1.44,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.9,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.75
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 3.07,
+     "odds": 2.75,
+     "bookmaker": "Bet365",
+     "edge_pct": -10.4,
      "value": false
     }
    ],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 0.8,
-    "away_xg": 2.49,
-    "home": 10.0,
-    "draw": 15.8,
-    "away": 74.2,
-    "over25": 63.9,
-    "btts": 50.6,
+    "home_xg": 0.88,
+    "away_xg": 2.59,
+    "home": 10.2,
+    "draw": 15.9,
+    "away": 73.9,
+    "over25": 67.4,
+    "btts": 54.2,
     "likely_score": "0-2",
     "based_on": "Betfair Exchange"
    },
@@ -5835,18 +6699,14 @@
    "date": "2026-12-26",
    "time": "20:00",
    "league": "Premier League",
-   "home": "Newcastle United",
-   "away": "Manchester City",
+   "home": "Newcastle",
+   "away": "Man City",
    "vs": "Betfair Exchange",
    "markets": [
     {
      "prices": [
       [
-       "Grosvenor",
-       3.9
-      ],
-      [
-       "Betfair Sportsbook",
+       "Bet365",
        3.9
       ],
       [
@@ -5854,103 +6714,135 @@
        3.8
       ],
       [
-       "BoyleSports",
+       "Sky Bet",
        3.8
       ],
       [
+       "bwin",
+       3.75
+      ],
+      [
        "Betfred",
        3.75
       ],
       [
-       "Unibet",
-       3.75
+       "BetVictor",
+       3.7
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 4.12,
+     "fair_odds": 4.04,
      "odds": 3.9,
-     "bookmaker": "Grosvenor",
-     "edge_pct": -5.4,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.4,
      "value": false
     },
     {
      "prices": [
+      [
+       "bwin",
+       4.0
+      ],
       [
        "Betfred",
        4.0
       ],
       [
-       "Unibet",
+       "Paddy Power",
        4.0
       ],
       [
-       "Betway",
-       4.0
+       "Bet365",
+       3.9
       ],
       [
-       "Grosvenor",
-       4.0
+       "BetVictor",
+       3.9
       ],
       [
-       "BoyleSports",
-       4.0
-      ],
-      [
-       "Coral",
-       4.0
+       "Sky Bet",
+       3.9
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 4.32,
+     "fair_odds": 4.24,
      "odds": 4.0,
-     "bookmaker": "Betfred",
-     "edge_pct": -7.5,
+     "bookmaker": "bwin",
+     "edge_pct": -5.6,
      "value": false
     },
     {
      "prices": [
       [
-       "Unibet",
-       1.88
-      ],
-      [
-       "888sport",
+       "Bet365",
        1.85
       ],
       [
-       "Ladbrokes",
+       "bwin",
        1.85
       ],
       [
-       "Coral",
-       1.85
-      ],
-      [
-       "Betfair Sportsbook",
-       1.85
+       "BetVictor",
+       1.83
       ],
       [
        "Betfred",
        1.83
+      ],
+      [
+       "Paddy Power",
+       1.8
+      ],
+      [
+       "Sky Bet",
+       1.8
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 1.9,
-     "odds": 1.88,
-     "bookmaker": "Unibet",
-     "edge_pct": -1.1,
+     "fair_odds": 1.94,
+     "odds": 1.85,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.5,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.53
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.6,
+     "odds": 1.53,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.5,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.5
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.66,
+     "odds": 2.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -6.0,
      "value": false
     }
    ],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 1.15,
-    "away_xg": 1.8,
-    "home": 24.3,
-    "draw": 23.1,
-    "away": 52.6,
-    "over25": 56.6,
-    "btts": 57.1,
+    "home_xg": 1.29,
+    "away_xg": 1.92,
+    "home": 24.8,
+    "draw": 23.6,
+    "away": 51.6,
+    "over25": 62.4,
+    "btts": 61.7,
     "likely_score": "1-1",
     "based_on": "Betfair Exchange"
    },
@@ -6087,19 +6979,122 @@
    "league": "Scottish Premiership",
    "home": "Hearts",
    "away": "Hibernian",
-   "vs": null,
-   "markets": [],
-   "source": "The Odds API",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "prices": [
+      [
+       "bwin",
+       1.58
+      ],
+      [
+       "Bet365",
+       1.57
+      ],
+      [
+       "Sky Bet",
+       1.55
+      ],
+      [
+       "BetVictor",
+       1.53
+      ],
+      [
+       "Betfred",
+       1.53
+      ],
+      [
+       "Paddy Power",
+       1.53
+      ]
+     ],
+     "bet": "Home win",
+     "fair_odds": 1.64,
+     "odds": 1.58,
+     "bookmaker": "bwin",
+     "edge_pct": -3.4,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       4.2
+      ],
+      [
+       "bwin",
+       4.2
+      ],
+      [
+       "Paddy Power",
+       4.2
+      ],
+      [
+       "Sky Bet",
+       4.2
+      ],
+      [
+       "BetVictor",
+       4.1
+      ],
+      [
+       "Betfred",
+       4.0
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 4.53,
+     "odds": 4.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.2,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       5.25
+      ],
+      [
+       "BetVictor",
+       5.25
+      ],
+      [
+       "bwin",
+       5.0
+      ],
+      [
+       "Betfred",
+       5.0
+      ],
+      [
+       "Paddy Power",
+       5.0
+      ],
+      [
+       "Sky Bet",
+       5.0
+      ]
+     ],
+     "bet": "Away win",
+     "fair_odds": 5.97,
+     "odds": 5.25,
+     "bookmaker": "Bet365",
+     "edge_pct": -12.0,
+     "value": false
+    }
+   ],
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 1.88,
-    "away_xg": 0.94,
-    "home": 59.5,
-    "draw": 22.2,
-    "away": 18.3,
-    "over25": 53.4,
-    "btts": 51.5,
-    "likely_score": "1-0",
-    "based_on": "average of 14 bookmakers"
+    "home_xg": 2.07,
+    "away_xg": 1.02,
+    "home": 61.1,
+    "draw": 22.1,
+    "away": 16.8,
+    "over25": 60.3,
+    "btts": 56.0,
+    "likely_score": "2-1",
+    "based_on": "Betfair Exchange, 1 bookmaker"
    },
    "trends": {
     "home": {
@@ -6251,18 +7246,14 @@
    "date": "2026-12-27",
    "time": "14:00",
    "league": "Premier League",
-   "home": "Coventry City",
+   "home": "Coventry",
    "away": "Chelsea",
    "vs": "Betfair Exchange",
    "markets": [
     {
      "prices": [
       [
-       "Betfred",
-       5.0
-      ],
-      [
-       "Unibet",
+       "bwin",
        4.75
       ],
       [
@@ -6270,75 +7261,79 @@
        4.75
       ],
       [
-       "Grosvenor",
-       4.75
+       "BetVictor",
+       4.6
       ],
       [
-       "BoyleSports",
-       4.75
+       "Betfred",
+       4.6
       ],
       [
-       "Betfair Sportsbook",
-       4.75
+       "Sky Bet",
+       4.6
+      ],
+      [
+       "Bet365",
+       4.5
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 5.12,
-     "odds": 5.0,
-     "bookmaker": "Betfred",
-     "edge_pct": -2.3,
+     "fair_odds": 5.13,
+     "odds": 4.75,
+     "bookmaker": "bwin",
+     "edge_pct": -7.5,
      "value": false
     },
     {
      "prices": [
       [
-       "Grosvenor",
+       "Bet365",
        4.5
       ],
       [
-       "Unibet",
-       4.35
-      ],
-      [
        "Betfred",
        4.33
       ],
       [
-       "Betway",
-       4.33
+       "bwin",
+       4.2
       ],
       [
-       "BoyleSports",
-       4.33
+       "BetVictor",
+       4.2
       ],
       [
-       "Virgin Bet",
-       4.3
+       "Paddy Power",
+       4.2
+      ],
+      [
+       "Sky Bet",
+       4.2
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 4.51,
+     "fair_odds": 4.53,
      "odds": 4.5,
-     "bookmaker": "Grosvenor",
-     "edge_pct": -0.3,
+     "bookmaker": "Bet365",
+     "edge_pct": -0.6,
      "value": false
     },
     {
      "prices": [
       [
-       "888sport",
+       "Betfred",
+       1.67
+      ],
+      [
+       "Bet365",
        1.65
       ],
       [
-       "Betfred",
-       1.62
+       "bwin",
+       1.65
       ],
       [
-       "Unibet",
-       1.62
-      ],
-      [
-       "William Hill",
+       "BetVictor",
        1.62
       ],
       [
@@ -6351,23 +7346,51 @@
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 1.72,
-     "odds": 1.65,
-     "bookmaker": "888sport",
+     "fair_odds": 1.71,
+     "odds": 1.67,
+     "bookmaker": "Betfred",
+     "edge_pct": -2.4,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.53
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.59,
+     "odds": 1.53,
+     "bookmaker": "Bet365",
      "edge_pct": -3.8,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.5
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.69,
+     "odds": 2.5,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.2,
      "value": false
     }
    ],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 1.0,
-    "away_xg": 1.89,
+    "home_xg": 1.15,
+    "away_xg": 2.08,
     "home": 19.5,
-    "draw": 22.2,
-    "away": 58.3,
-    "over25": 55.3,
-    "btts": 53.7,
-    "likely_score": "0-1",
+    "draw": 22.1,
+    "away": 58.4,
+    "over25": 62.9,
+    "btts": 59.7,
+    "likely_score": "1-2",
     "based_on": "Betfair Exchange"
    },
    "trends": {
@@ -6489,123 +7512,123 @@
    "time": "15:30",
    "league": "Primeira Liga",
    "home": "Santa Clara",
-   "away": "CF Estrela",
+   "away": "Estrela",
    "vs": "Betfair Exchange",
    "markets": [
     {
      "prices": [
       [
-       "888sport",
-       2.0
-      ],
-      [
-       "William Hill",
-       2.0
-      ],
-      [
-       "Ladbrokes",
-       2.0
-      ],
-      [
-       "Coral",
-       2.0
-      ],
-      [
        "Paddy Power",
        2.0
       ],
       [
-       "Betfair Sportsbook",
-       2.0
+       "bwin",
+       1.98
+      ],
+      [
+       "BetVictor",
+       1.95
+      ],
+      [
+       "Betfred",
+       1.95
+      ],
+      [
+       "Sky Bet",
+       1.95
+      ],
+      [
+       "Bet365",
+       1.9
       ]
      ],
      "bet": "Home win",
      "fair_odds": 2.04,
      "odds": 2.0,
-     "bookmaker": "888sport",
+     "bookmaker": "Paddy Power",
      "edge_pct": -1.8,
      "value": false
     },
     {
      "prices": [
       [
-       "Unibet",
-       3.5
-      ],
-      [
-       "Virgin Bet",
+       "Bet365",
        3.4
       ],
       [
-       "Grosvenor",
+       "bwin",
        3.4
       ],
       [
-       "Betway",
+       "Paddy Power",
        3.4
       ],
       [
-       "Ladbrokes",
-       3.4
+       "BetVictor",
+       3.3
       ],
       [
-       "Coral",
-       3.4
+       "Betfred",
+       3.3
+      ],
+      [
+       "Sky Bet",
+       3.2
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 3.76,
-     "odds": 3.5,
-     "bookmaker": "Unibet",
-     "edge_pct": -6.8,
+     "fair_odds": 3.81,
+     "odds": 3.4,
+     "bookmaker": "Bet365",
+     "edge_pct": -10.7,
      "value": false
     },
     {
      "prices": [
       [
-       "Unibet",
+       "Bet365",
        3.9
       ],
       [
-       "Virgin Bet",
-       3.85
+       "bwin",
+       3.6
       ],
       [
-       "Grosvenor",
-       3.85
+       "BetVictor",
+       3.6
       ],
       [
-       "LiveScore Bet",
-       3.7
+       "Betfred",
+       3.6
       ],
       [
-       "Ladbrokes",
-       3.7
+       "Paddy Power",
+       3.6
       ],
       [
-       "Coral",
-       3.7
+       "Sky Bet",
+       3.4
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 4.12,
+     "fair_odds": 4.06,
      "odds": 3.9,
-     "bookmaker": "Unibet",
-     "edge_pct": -5.2,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.0,
      "value": false
     }
    ],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 1.52,
-    "away_xg": 0.99,
+    "home_xg": 1.51,
+    "away_xg": 1.0,
     "home": 49.1,
-    "draw": 26.6,
-    "away": 24.3,
-    "over25": 46.2,
-    "btts": 49.1,
+    "draw": 26.3,
+    "away": 24.6,
+    "over25": 46.1,
+    "btts": 49.2,
     "likely_score": "1-0",
-    "based_on": "Betfair Exchange, average of 2 bookmakers"
+    "based_on": "Betfair Exchange, 1 bookmaker"
    },
    "trends": {
     "home": {
@@ -6738,124 +7761,152 @@
    "date": "2026-12-27",
    "time": "16:30",
    "league": "Premier League",
-   "home": "Manchester United",
-   "away": "Nottingham Forest",
+   "home": "Man United",
+   "away": "Nott'm Forest",
    "vs": "Betfair Exchange",
    "markets": [
     {
      "prices": [
       [
-       "Grosvenor",
-       2.06
-      ],
-      [
        "Betfred",
        2.05
       ],
       [
-       "Unibet",
-       2.05
-      ],
-      [
-       "LiveScore Bet",
-       2.02
-      ],
-      [
-       "Virgin Bet",
-       2.02
-      ],
-      [
-       "888sport",
+       "bwin",
        2.0
-      ]
-     ],
-     "bet": "Home win",
-     "fair_odds": 2.11,
-     "odds": 2.06,
-     "bookmaker": "Grosvenor",
-     "edge_pct": -2.5,
-     "value": false
-    },
-    {
-     "prices": [
-      [
-       "Unibet",
-       3.75
       ],
       [
-       "Grosvenor",
-       3.75
+       "Sky Bet",
+       2.0
       ],
       [
-       "BoyleSports",
-       3.75
+       "Bet365",
+       1.95
       ],
       [
-       "Coral",
-       3.7
-      ],
-      [
-       "Ladbrokes",
-       3.7
-      ],
-      [
-       "Betano",
-       3.7
-      ]
-     ],
-     "bet": "Draw",
-     "fair_odds": 3.93,
-     "odds": 3.75,
-     "bookmaker": "Unibet",
-     "edge_pct": -4.5,
-     "value": false
-    },
-    {
-     "prices": [
-      [
-       "BoyleSports",
-       3.5
-      ],
-      [
-       "Betfred",
-       3.4
-      ],
-      [
-       "Unibet",
-       3.4
+       "BetVictor",
+       1.95
       ],
       [
        "Paddy Power",
+       1.95
+      ]
+     ],
+     "bet": "Home win",
+     "fair_odds": 2.09,
+     "odds": 2.05,
+     "bookmaker": "Betfred",
+     "edge_pct": -1.9,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       3.8
+      ],
+      [
+       "bwin",
+       3.7
+      ],
+      [
+       "BetVictor",
+       3.7
+      ],
+      [
+       "Betfred",
+       3.6
+      ],
+      [
+       "Paddy Power",
+       3.6
+      ],
+      [
+       "Sky Bet",
+       3.6
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 3.97,
+     "odds": 3.8,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.2,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       3.6
+      ],
+      [
+       "Paddy Power",
+       3.5
+      ],
+      [
+       "bwin",
+       3.4
+      ],
+      [
+       "BetVictor",
+       3.4
+      ],
+      [
+       "Betfred",
        3.4
       ],
       [
        "Sky Bet",
        3.4
-      ],
-      [
-       "Betfair Sportsbook",
-       3.4
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 3.67,
-     "odds": 3.5,
-     "bookmaker": "BoyleSports",
+     "fair_odds": 3.72,
+     "odds": 3.6,
+     "bookmaker": "Bet365",
+     "edge_pct": -3.1,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.62
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.7,
+     "odds": 1.62,
+     "bookmaker": "Bet365",
      "edge_pct": -4.7,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.3
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.43,
+     "odds": 2.3,
+     "bookmaker": "Bet365",
+     "edge_pct": -5.3,
      "value": false
     }
    ],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 1.7,
-    "away_xg": 1.25,
-    "home": 47.3,
-    "draw": 25.5,
-    "away": 27.2,
-    "over25": 57.1,
-    "btts": 58.4,
+    "home_xg": 1.75,
+    "away_xg": 1.28,
+    "home": 47.9,
+    "draw": 25.2,
+    "away": 26.9,
+    "over25": 58.8,
+    "btts": 59.6,
     "likely_score": "1-1",
-    "based_on": "Betfair Exchange, 1 bookmaker"
+    "based_on": "Betfair Exchange"
    },
    "trends": {
     "home": {
@@ -6995,8 +8046,12 @@
     {
      "prices": [
       [
-       "Grosvenor",
-       7.5
+       "Bet365",
+       7.0
+      ],
+      [
+       "BetVictor",
+       7.0
       ],
       [
        "Paddy Power",
@@ -7007,67 +8062,63 @@
        7.0
       ],
       [
-       "Virgin Bet",
-       7.0
+       "Betfred",
+       6.5
       ],
       [
-       "LiveScore Bet",
-       7.0
-      ],
-      [
-       "BoyleSports",
-       7.0
+       "bwin",
+       6.25
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 8.09,
-     "odds": 7.5,
-     "bookmaker": "Grosvenor",
-     "edge_pct": -7.2,
+     "fair_odds": 7.87,
+     "odds": 7.0,
+     "bookmaker": "Bet365",
+     "edge_pct": -11.1,
      "value": false
     },
     {
      "prices": [
       [
-       "Unibet",
-       5.0
-      ],
-      [
-       "Ladbrokes",
+       "bwin",
        4.8
       ],
       [
-       "Coral",
-       4.8
+       "Bet365",
+       4.75
       ],
       [
        "Paddy Power",
        4.75
       ],
       [
-       "BoyleSports",
+       "Sky Bet",
        4.75
       ],
       [
-       "Grosvenor",
-       4.7
+       "BetVictor",
+       4.6
+      ],
+      [
+       "Betfred",
+       4.6
       ]
      ],
      "bet": "Draw",
      "fair_odds": 5.15,
-     "odds": 5.0,
-     "bookmaker": "Unibet",
-     "edge_pct": -3.0,
+     "odds": 4.8,
+     "bookmaker": "bwin",
+     "edge_pct": -6.7,
      "value": false
     },
     {
      "prices": [
       [
-       "Unibet",
-       1.45
+       "Bet365",
+       1.44
       ],
       [
-       "888sport",
+       "bwin",
        1.44
       ],
       [
@@ -7075,37 +8126,65 @@
        1.44
       ],
       [
-       "Grosvenor",
-       1.42
+       "BetVictor",
+       1.4
       ],
       [
-       "Virgin Bet",
-       1.41
+       "Paddy Power",
+       1.4
       ],
       [
-       "LiveScore Bet",
-       1.41
+       "Sky Bet",
+       1.4
       ]
      ],
      "bet": "Away win",
      "fair_odds": 1.47,
-     "odds": 1.45,
-     "bookmaker": "Unibet",
-     "edge_pct": -1.1,
+     "odds": 1.44,
+     "bookmaker": "Bet365",
+     "edge_pct": -2.3,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       1.57
+      ]
+     ],
+     "bet": "Over 2.5 goals",
+     "fair_odds": 1.64,
+     "odds": 1.57,
+     "bookmaker": "Bet365",
+     "edge_pct": -4.1,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Bet365",
+       2.38
+      ]
+     ],
+     "bet": "Under 2.5 goals",
+     "fair_odds": 2.57,
+     "odds": 2.38,
+     "bookmaker": "Bet365",
+     "edge_pct": -7.3,
      "value": false
     }
    ],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 0.87,
+    "home_xg": 0.89,
     "away_xg": 2.25,
-    "home": 12.4,
+    "home": 12.7,
     "draw": 19.4,
-    "away": 68.2,
-    "over25": 60.6,
-    "btts": 52.1,
+    "away": 67.9,
+    "over25": 61.1,
+    "btts": 52.8,
     "likely_score": "0-2",
-    "based_on": "Betfair Exchange, 1 bookmaker"
+    "based_on": "Betfair Exchange"
    },
    "trends": {
     "home": {
@@ -7238,21 +8317,21 @@
    "date": "2026-12-28",
    "time": "18:00",
    "league": "Primeira Liga",
-   "home": "CS Maritimo",
-   "away": "Braga",
+   "home": "Maritimo",
+   "away": "Sp Braga",
    "vs": null,
    "markets": [],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
     "home_xg": 0.89,
-    "away_xg": 1.74,
-    "home": 18.3,
-    "draw": 24.8,
-    "away": 57.0,
-    "over25": 49.3,
-    "btts": 48.7,
+    "away_xg": 1.71,
+    "home": 18.6,
+    "draw": 24.9,
+    "away": 56.5,
+    "over25": 48.7,
+    "btts": 48.4,
     "likely_score": "0-1",
-    "based_on": "average of 14 bookmakers, 1 bookmaker"
+    "based_on": "average of 6 bookmakers, 1 bookmaker"
    },
    "trends": {
     "home": {
@@ -7376,17 +8455,17 @@
    "away": "Arouca",
    "vs": null,
    "markets": [],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 1.44,
-    "away_xg": 1.05,
+    "home_xg": 1.43,
+    "away_xg": 1.03,
     "home": 45.5,
     "draw": 28.2,
     "away": 26.2,
-    "over25": 46.0,
-    "btts": 49.5,
+    "over25": 45.4,
+    "btts": 49.1,
     "likely_score": "1-1",
-    "based_on": "average of 15 bookmakers, 1 bookmaker"
+    "based_on": "average of 6 bookmakers, 1 bookmaker"
    },
    "trends": {
     "home": {
@@ -7519,124 +8598,124 @@
    "date": "2026-12-28",
    "time": "20:45",
    "league": "Primeira Liga",
-   "home": "FC Porto",
+   "home": "Porto",
    "away": "Nacional",
    "vs": "Betfair Exchange",
    "markets": [
     {
      "prices": [
       [
-       "Ladbrokes",
-       1.12
+       "bwin",
+       1.11
       ],
       [
-       "Coral",
-       1.12
+       "Bet365",
+       1.08
       ],
       [
-       "William Hill",
-       1.1
+       "Betfred",
+       1.08
       ],
       [
-       "888sport",
-       1.1
+       "Paddy Power",
+       1.08
       ],
       [
-       "BoyleSports",
-       1.1
+       "BetVictor",
+       1.06
       ],
       [
-       "Grosvenor",
-       1.09
+       "Sky Bet",
+       1.06
       ]
      ],
      "bet": "Home win",
      "fair_odds": 1.14,
-     "odds": 1.12,
-     "bookmaker": "Ladbrokes",
-     "edge_pct": -1.5,
+     "odds": 1.11,
+     "bookmaker": "bwin",
+     "edge_pct": -2.5,
      "value": false
     },
     {
      "prices": [
       [
-       "Betfair Sportsbook",
+       "Bet365",
        11.0
       ],
       [
-       "Grosvenor",
-       10.0
-      ],
-      [
-       "Virgin Bet",
-       10.0
-      ],
-      [
-       "Betway",
-       10.0
-      ],
-      [
        "Paddy Power",
-       10.0
+       11.0
       ],
       [
-       "Ladbrokes",
-       9.5
+       "bwin",
+       9.75
+      ],
+      [
+       "BetVictor",
+       9.0
+      ],
+      [
+       "Sky Bet",
+       9.0
+      ],
+      [
+       "Betfred",
+       8.5
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 11.68,
+     "fair_odds": 12.31,
      "odds": 11.0,
-     "bookmaker": "Betfair Sportsbook",
-     "edge_pct": -5.8,
+     "bookmaker": "Bet365",
+     "edge_pct": -10.6,
      "value": false
     },
     {
      "prices": [
       [
-       "William Hill",
-       26.0
+       "BetVictor",
+       22.0
       ],
       [
-       "888sport",
-       26.0
+       "Paddy Power",
+       20.0
       ],
       [
-       "Grosvenor",
-       23.0
+       "bwin",
+       19.5
       ],
       [
-       "Virgin Bet",
-       23.0
+       "Bet365",
+       19.0
       ],
       [
-       "BoyleSports",
-       21.0
+       "Betfred",
+       17.0
       ],
       [
-       "Betfair Sportsbook",
-       21.0
+       "Sky Bet",
+       15.0
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 28.43,
-     "odds": 26.0,
-     "bookmaker": "William Hill",
-     "edge_pct": -8.6,
+     "fair_odds": 24.62,
+     "odds": 22.0,
+     "bookmaker": "BetVictor",
+     "edge_pct": -10.6,
      "value": false
     }
    ],
-   "source": "The Odds API",
+   "source": "football-data.co.uk",
    "prediction": {
-    "home_xg": 3.24,
-    "away_xg": 0.56,
-    "home": 87.9,
-    "draw": 8.6,
-    "away": 3.5,
-    "over25": 73.0,
-    "btts": 41.1,
+    "home_xg": 3.19,
+    "away_xg": 0.54,
+    "home": 87.8,
+    "draw": 8.1,
+    "away": 4.1,
+    "over25": 71.9,
+    "btts": 39.9,
     "likely_score": "3-0",
-    "based_on": "Betfair Exchange"
+    "based_on": "Betfair Exchange, 1 bookmaker"
    },
    "trends": {
     "home": {
@@ -7797,138 +8876,6 @@
     "btts": 50.2,
     "likely_score": "1-1",
     "based_on": "average of 4 bookmakers, 1 bookmaker"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "W",
-       "2-1",
-       "QPR",
-       "H"
-      ],
-      [
-       "L",
-       "0-1",
-       "Bolton",
-       "A"
-      ],
-      [
-       "W",
-       "2-0",
-       "Charlton",
-       "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Norwich",
-       "A"
-      ],
-      [
-       "W",
-       "1-0",
-       "Portsmouth",
-       "H"
-      ]
-     ],
-     "over25": [
-      1,
-      10
-     ],
-     "btts": [
-      4,
-      10
-     ],
-     "venue_wins": [
-      6,
-      10
-     ],
-     "venue_losses": [
-      2,
-      10
-     ],
-     "scored": 1.1,
-     "conceded": 0.6,
-     "corners": 3.8,
-     "cards": 1.2
-    },
-    "away": {
-     "last5": [
-      [
-       "L",
-       "2-3",
-       "Southampton",
-       "A"
-      ],
-      [
-       "L",
-       "0-1",
-       "Derby",
-       "H"
-      ],
-      [
-       "D",
-       "2-2",
-       "Norwich",
-       "H"
-      ],
-      [
-       "L",
-       "1-3",
-       "Bolton",
-       "A"
-      ],
-      [
-       "W",
-       "1-0",
-       "Charlton",
-       "H"
-      ]
-     ],
-     "over25": [
-      7,
-      10
-     ],
-     "btts": [
-      6,
-      10
-     ],
-     "venue_wins": [
-      2,
-      10
-     ],
-     "venue_losses": [
-      5,
-      10
-     ],
-     "scored": 1.2,
-     "conceded": 1.8,
-     "corners": 4.5,
-     "cards": 2.4
-    },
-    "list": [],
-    "upto": "2026-12-19",
-    "meetings": [
-     [
-      "2026-10-24",
-      "Blackburn",
-      "2-0",
-      "Wrexham"
-     ],
-     [
-      "2026-01-01",
-      "Blackburn",
-      "0-2",
-      "Wrexham"
-     ],
-     [
-      "2025-11-29",
-      "Wrexham",
-      "1-1",
-      "Blackburn"
-     ]
-    ]
    }
   },
   {
@@ -8303,157 +9250,6 @@
     "btts": 56.2,
     "likely_score": "1-1",
     "based_on": "Betfair Exchange, 1 bookmaker"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "L",
-       "1-2",
-       "Liverpool",
-       "A"
-      ],
-      [
-       "L",
-       "0-2",
-       "Hull",
-       "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Arsenal",
-       "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Fulham",
-       "H"
-      ],
-      [
-       "W",
-       "2-0",
-       "Sunderland",
-       "A"
-      ]
-     ],
-     "over25": [
-      2,
-      10
-     ],
-     "btts": [
-      4,
-      10
-     ],
-     "venue_wins": [
-      4,
-      10
-     ],
-     "venue_losses": [
-      2,
-      10
-     ],
-     "scored": 1.4,
-     "conceded": 0.8,
-     "corners": 7.1,
-     "cards": 2.2
-    },
-    "away": {
-     "last5": [
-      [
-       "W",
-       "4-0",
-       "Ipswich",
-       "H"
-      ],
-      [
-       "W",
-       "2-1",
-       "Everton",
-       "H"
-      ],
-      [
-       "D",
-       "0-0",
-       "Nott'm Forest",
-       "A"
-      ],
-      [
-       "D",
-       "0-0",
-       "Bournemouth",
-       "A"
-      ],
-      [
-       "L",
-       "0-1",
-       "Newcastle",
-       "H"
-      ]
-     ],
-     "over25": [
-      3,
-      10
-     ],
-     "btts": [
-      1,
-      10
-     ],
-     "venue_wins": [
-      3,
-      10
-     ],
-     "venue_losses": [
-      5,
-      10
-     ],
-     "scored": 1.4,
-     "conceded": 0.6,
-     "corners": 5.0,
-     "cards": 2.6
-    },
-    "list": [
-     {
-      "bet": "Under 2.5 goals",
-      "home": [
-       8,
-       10
-      ],
-      "away": [
-       7,
-       10
-      ],
-      "rate": 75
-     },
-     {
-      "bet": "BTTS no",
-      "home": [
-       6,
-       10
-      ],
-      "away": [
-       9,
-       10
-      ],
-      "rate": 75
-     }
-    ],
-    "upto": "2026-12-21",
-    "meetings": [
-     [
-      "2026-04-18",
-      "Tottenham",
-      "2-2",
-      "Brighton"
-     ],
-     [
-      "2025-09-20",
-      "Brighton",
-      "2-2",
-      "Tottenham"
-     ]
-    ]
    }
   },
   {
@@ -8578,119 +9374,6 @@
     "btts": 47.3,
     "likely_score": "0-1",
     "based_on": "Betfair Exchange, average of 2 bookmakers"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "L",
-       "1-2",
-       "Man City",
-       "A"
-      ],
-      [
-       "W",
-       "2-0",
-       "Tottenham",
-       "H"
-      ],
-      [
-       "W",
-       "2-0",
-       "Bournemouth",
-       "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Nott'm Forest",
-       "H"
-      ],
-      [
-       "W",
-       "3-2",
-       "Crystal Palace",
-       "A"
-      ]
-     ],
-     "over25": [
-      3,
-      10
-     ],
-     "btts": [
-      5,
-      10
-     ],
-     "venue_wins": [
-      3,
-      8
-     ],
-     "venue_losses": [
-      0,
-      8
-     ],
-     "scored": 1.4,
-     "conceded": 1.0,
-     "corners": 4.4,
-     "cards": 2.7
-    },
-    "away": {
-     "last5": [
-      [
-       "W",
-       "3-0",
-       "Fulham",
-       "H"
-      ],
-      [
-       "D",
-       "0-0",
-       "Liverpool",
-       "A"
-      ],
-      [
-       "W",
-       "2-1",
-       "Ipswich",
-       "H"
-      ],
-      [
-       "L",
-       "0-2",
-       "Man City",
-       "A"
-      ],
-      [
-       "W",
-       "3-0",
-       "Coventry",
-       "H"
-      ]
-     ],
-     "over25": [
-      4,
-      10
-     ],
-     "btts": [
-      3,
-      10
-     ],
-     "venue_wins": [
-      2,
-      10
-     ],
-     "venue_losses": [
-      4,
-      10
-     ],
-     "scored": 1.4,
-     "conceded": 0.7,
-     "corners": 4.4,
-     "cards": 1.7
-    },
-    "list": [],
-    "upto": "2026-12-21",
-    "meetings": []
    }
   },
   {
@@ -8712,126 +9395,6 @@
     "btts": 50.9,
     "likely_score": "2-0",
     "based_on": "average of 4 bookmakers"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "W",
-       "1-0",
-       "Portsmouth",
-       "H"
-      ],
-      [
-       "W",
-       "3-1",
-       "Preston",
-       "A"
-      ],
-      [
-       "W",
-       "2-0",
-       "West Ham",
-       "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Derby",
-       "H"
-      ],
-      [
-       "L",
-       "0-2",
-       "Southampton",
-       "A"
-      ]
-     ],
-     "over25": [
-      3,
-      10
-     ],
-     "btts": [
-      3,
-      10
-     ],
-     "venue_wins": [
-      7,
-      10
-     ],
-     "venue_losses": [
-      0,
-      10
-     ],
-     "scored": 1.4,
-     "conceded": 0.7,
-     "corners": 4.8,
-     "cards": 1.8
-    },
-    "away": {
-     "last5": [
-      [
-       "L",
-       "2-3",
-       "Watford",
-       "A"
-      ],
-      [
-       "W",
-       "1-0",
-       "Wrexham",
-       "H"
-      ],
-      [
-       "W",
-       "2-1",
-       "Swansea",
-       "A"
-      ],
-      [
-       "W",
-       "3-1",
-       "Blackburn",
-       "H"
-      ],
-      [
-       "W",
-       "4-2",
-       "Birmingham",
-       "A"
-      ]
-     ],
-     "over25": [
-      7,
-      10
-     ],
-     "btts": [
-      8,
-      10
-     ],
-     "venue_wins": [
-      5,
-      10
-     ],
-     "venue_losses": [
-      4,
-      10
-     ],
-     "scored": 1.8,
-     "conceded": 1.7,
-     "corners": 5.4,
-     "cards": 1.7
-    },
-    "list": [],
-    "upto": "2026-12-19",
-    "meetings": [
-     [
-      "2026-10-23",
-      "Bolton",
-      "1-5",
-      "Middlesbrough"
-     ]
-    ]
    }
   },
   {
@@ -8853,138 +9416,6 @@
     "btts": 51.4,
     "likely_score": "1-1",
     "based_on": "average of 4 bookmakers, 1 bookmaker"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "L",
-       "1-4",
-       "Cardiff",
-       "H"
-      ],
-      [
-       "L",
-       "0-2",
-       "West Ham",
-       "A"
-      ],
-      [
-       "L",
-       "0-3",
-       "Derby",
-       "A"
-      ],
-      [
-       "L",
-       "2-4",
-       "Swansea",
-       "H"
-      ],
-      [
-       "L",
-       "0-1",
-       "West Brom",
-       "A"
-      ]
-     ],
-     "over25": [
-      6,
-      10
-     ],
-     "btts": [
-      5,
-      10
-     ],
-     "venue_wins": [
-      2,
-      10
-     ],
-     "venue_losses": [
-      7,
-      10
-     ],
-     "scored": 0.8,
-     "conceded": 2.6,
-     "corners": 4.0,
-     "cards": 2.1
-    },
-    "away": {
-     "last5": [
-      [
-       "D",
-       "3-3",
-       "Burnley",
-       "A"
-      ],
-      [
-       "W",
-       "1-0",
-       "West Brom",
-       "H"
-      ],
-      [
-       "L",
-       "0-2",
-       "Lincoln",
-       "A"
-      ],
-      [
-       "W",
-       "1-0",
-       "QPR",
-       "H"
-      ],
-      [
-       "L",
-       "0-1",
-       "West Ham",
-       "A"
-      ]
-     ],
-     "over25": [
-      4,
-      10
-     ],
-     "btts": [
-      4,
-      10
-     ],
-     "venue_wins": [
-      5,
-      10
-     ],
-     "venue_losses": [
-      3,
-      10
-     ],
-     "scored": 1.4,
-     "conceded": 0.9,
-     "corners": 4.3,
-     "cards": 2.1
-    },
-    "list": [],
-    "upto": "2026-12-19",
-    "meetings": [
-     [
-      "2026-10-24",
-      "Stoke",
-      "0-0",
-      "Bristol City"
-     ],
-     [
-      "2026-05-02",
-      "Bristol City",
-      "2-0",
-      "Stoke"
-     ],
-     [
-      "2025-11-01",
-      "Stoke",
-      "5-1",
-      "Bristol City"
-     ]
-    ]
    }
   },
   {
@@ -9006,126 +9437,6 @@
     "btts": 55.0,
     "likely_score": "1-1",
     "based_on": "average of 4 bookmakers, 1 bookmaker"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "D",
-       "3-3",
-       "Stoke",
-       "H"
-      ],
-      [
-       "L",
-       "0-3",
-       "Sheffield United",
-       "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Southampton",
-       "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Preston",
-       "H"
-      ],
-      [
-       "W",
-       "1-0",
-       "Millwall",
-       "A"
-      ]
-     ],
-     "over25": [
-      4,
-      10
-     ],
-     "btts": [
-      6,
-      10
-     ],
-     "venue_wins": [
-      0,
-      10
-     ],
-     "venue_losses": [
-      3,
-      10
-     ],
-     "scored": 1.3,
-     "conceded": 1.8,
-     "corners": 4.8,
-     "cards": 2.3
-    },
-    "away": {
-     "last5": [
-      [
-       "D",
-       "1-1",
-       "Derby",
-       "A"
-      ],
-      [
-       "D",
-       "2-2",
-       "Norwich",
-       "H"
-      ],
-      [
-       "W",
-       "2-0",
-       "Stoke",
-       "H"
-      ],
-      [
-       "L",
-       "2-3",
-       "Cardiff",
-       "A"
-      ],
-      [
-       "D",
-       "0-0",
-       "Wolves",
-       "H"
-      ]
-     ],
-     "over25": [
-      5,
-      10
-     ],
-     "btts": [
-      5,
-      10
-     ],
-     "venue_wins": [
-      3,
-      10
-     ],
-     "venue_losses": [
-      5,
-      10
-     ],
-     "scored": 0.9,
-     "conceded": 1.7,
-     "corners": 4.5,
-     "cards": 1.7
-    },
-    "list": [],
-    "upto": "2026-12-19",
-    "meetings": [
-     [
-      "2026-10-24",
-      "Lincoln",
-      "4-1",
-      "Burnley"
-     ]
-    ]
    }
   },
   {
@@ -9147,138 +9458,6 @@
     "btts": 54.7,
     "likely_score": "2-0",
     "based_on": "average of 4 bookmakers, 1 bookmaker"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "W",
-       "3-1",
-       "Wolves",
-       "H"
-      ],
-      [
-       "D",
-       "2-2",
-       "Lincoln",
-       "A"
-      ],
-      [
-       "D",
-       "2-2",
-       "Blackburn",
-       "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Wrexham",
-       "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Preston",
-       "A"
-      ]
-     ],
-     "over25": [
-      7,
-      10
-     ],
-     "btts": [
-      8,
-      10
-     ],
-     "venue_wins": [
-      5,
-      10
-     ],
-     "venue_losses": [
-      3,
-      10
-     ],
-     "scored": 2.4,
-     "conceded": 1.1,
-     "corners": 5.1,
-     "cards": 1.9
-    },
-    "away": {
-     "last5": [
-      [
-       "D",
-       "1-1",
-       "Millwall",
-       "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Swansea",
-       "H"
-      ],
-      [
-       "L",
-       "0-2",
-       "Wrexham",
-       "A"
-      ],
-      [
-       "W",
-       "2-1",
-       "Birmingham",
-       "H"
-      ],
-      [
-       "L",
-       "0-1",
-       "Blackburn",
-       "A"
-      ]
-     ],
-     "over25": [
-      5,
-      10
-     ],
-     "btts": [
-      5,
-      10
-     ],
-     "venue_wins": [
-      0,
-      10
-     ],
-     "venue_losses": [
-      7,
-      10
-     ],
-     "scored": 1.1,
-     "conceded": 1.3,
-     "corners": 4.7,
-     "cards": 2.5
-    },
-    "list": [],
-    "upto": "2026-12-19",
-    "meetings": [
-     [
-      "2026-10-24",
-      "Charlton",
-      "1-3",
-      "Norwich"
-     ],
-     [
-      "2026-03-21",
-      "Charlton",
-      "0-1",
-      "Norwich"
-     ],
-     [
-      "2025-12-26",
-      "Norwich",
-      "1-0",
-      "Charlton"
-     ]
-    ]
    }
   },
   {
@@ -9300,138 +9479,6 @@
     "btts": 52.1,
     "likely_score": "1-1",
     "based_on": "average of 4 bookmakers, 1 bookmaker"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "D",
-       "1-1",
-       "Lincoln",
-       "H"
-      ],
-      [
-       "W",
-       "1-0",
-       "Blackburn",
-       "A"
-      ],
-      [
-       "W",
-       "3-0",
-       "Bristol City",
-       "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Middlesbrough",
-       "A"
-      ],
-      [
-       "D",
-       "0-0",
-       "Watford",
-       "H"
-      ]
-     ],
-     "over25": [
-      5,
-      10
-     ],
-     "btts": [
-      4,
-      10
-     ],
-     "venue_wins": [
-      2,
-      10
-     ],
-     "venue_losses": [
-      5,
-      10
-     ],
-     "scored": 1.0,
-     "conceded": 1.6,
-     "corners": 4.1,
-     "cards": 1.3
-    },
-    "away": {
-     "last5": [
-      [
-       "L",
-       "0-2",
-       "West Brom",
-       "A"
-      ],
-      [
-       "W",
-       "3-0",
-       "Burnley",
-       "H"
-      ],
-      [
-       "D",
-       "2-2",
-       "Millwall",
-       "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "West Ham",
-       "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "QPR",
-       "A"
-      ]
-     ],
-     "over25": [
-      5,
-      10
-     ],
-     "btts": [
-      6,
-      10
-     ],
-     "venue_wins": [
-      3,
-      10
-     ],
-     "venue_losses": [
-      4,
-      10
-     ],
-     "scored": 1.7,
-     "conceded": 1.1,
-     "corners": 4.5,
-     "cards": 3.0
-    },
-    "list": [],
-    "upto": "2026-12-19",
-    "meetings": [
-     [
-      "2026-10-24",
-      "Sheffield United",
-      "1-1",
-      "Derby"
-     ],
-     [
-      "2026-05-02",
-      "Derby",
-      "1-2",
-      "Sheffield United"
-     ],
-     [
-      "2025-11-01",
-      "Sheffield United",
-      "1-3",
-      "Derby"
-     ]
-    ]
    }
   },
   {
@@ -9606,138 +9653,6 @@
     "btts": 50.3,
     "likely_score": "2-0",
     "based_on": "average of 4 bookmakers, 1 bookmaker"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "W",
-       "2-0",
-       "Sheffield United",
-       "H"
-      ],
-      [
-       "L",
-       "0-1",
-       "Stoke",
-       "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Cardiff",
-       "H"
-      ],
-      [
-       "W",
-       "2-0",
-       "Portsmouth",
-       "A"
-      ],
-      [
-       "W",
-       "1-0",
-       "Bristol City",
-       "H"
-      ]
-     ],
-     "over25": [
-      4,
-      10
-     ],
-     "btts": [
-      5,
-      10
-     ],
-     "venue_wins": [
-      5,
-      10
-     ],
-     "venue_losses": [
-      1,
-      10
-     ],
-     "scored": 1.8,
-     "conceded": 0.7,
-     "corners": 6.7,
-     "cards": 1.5
-    },
-    "away": {
-     "last5": [
-      [
-       "D",
-       "1-1",
-       "Swansea",
-       "A"
-      ],
-      [
-       "L",
-       "1-3",
-       "Middlesbrough",
-       "H"
-      ],
-      [
-       "L",
-       "0-1",
-       "Portsmouth",
-       "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Burnley",
-       "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Norwich",
-       "H"
-      ]
-     ],
-     "over25": [
-      3,
-      10
-     ],
-     "btts": [
-      6,
-      10
-     ],
-     "venue_wins": [
-      1,
-      10
-     ],
-     "venue_losses": [
-      5,
-      10
-     ],
-     "scored": 1.2,
-     "conceded": 1.3,
-     "corners": 5.3,
-     "cards": 2.8
-    },
-    "list": [],
-    "upto": "2026-12-19",
-    "meetings": [
-     [
-      "2026-10-24",
-      "Preston",
-      "1-1",
-      "West Brom"
-     ],
-     [
-      "2026-04-18",
-      "Preston",
-      "0-2",
-      "West Brom"
-     ],
-     [
-      "2025-10-18",
-      "West Brom",
-      "2-1",
-      "Preston"
-     ]
-    ]
    }
   },
   {
@@ -9759,151 +9674,6 @@
     "btts": 55.9,
     "likely_score": "1-1",
     "based_on": "average of 4 bookmakers, 1 bookmaker"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "D",
-       "1-1",
-       "Preston",
-       "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Charlton",
-       "A"
-      ],
-      [
-       "L",
-       "1-2",
-       "Bolton",
-       "H"
-      ],
-      [
-       "W",
-       "4-2",
-       "Bristol City",
-       "A"
-      ],
-      [
-       "W",
-       "3-0",
-       "Cardiff",
-       "H"
-      ]
-     ],
-     "over25": [
-      8,
-      10
-     ],
-     "btts": [
-      8,
-      10
-     ],
-     "venue_wins": [
-      5,
-      10
-     ],
-     "venue_losses": [
-      2,
-      10
-     ],
-     "scored": 1.9,
-     "conceded": 1.5,
-     "corners": 5.8,
-     "cards": 1.5
-    },
-    "away": {
-     "last5": [
-      [
-       "L",
-       "1-2",
-       "Wrexham",
-       "A"
-      ],
-      [
-       "W",
-       "3-2",
-       "Watford",
-       "H"
-      ],
-      [
-       "L",
-       "0-1",
-       "Wolves",
-       "H"
-      ],
-      [
-       "L",
-       "0-1",
-       "Stoke",
-       "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Sheffield United",
-       "H"
-      ]
-     ],
-     "over25": [
-      4,
-      10
-     ],
-     "btts": [
-      7,
-      10
-     ],
-     "venue_wins": [
-      2,
-      10
-     ],
-     "venue_losses": [
-      4,
-      10
-     ],
-     "scored": 1.1,
-     "conceded": 1.4,
-     "corners": 6.4,
-     "cards": 1.6
-    },
-    "list": [
-     {
-      "bet": "BTTS yes",
-      "home": [
-       8,
-       10
-      ],
-      "away": [
-       7,
-       10
-      ],
-      "rate": 75
-     }
-    ],
-    "upto": "2026-12-19",
-    "meetings": [
-     [
-      "2026-10-24",
-      "QPR",
-      "5-0",
-      "Swansea"
-     ],
-     [
-      "2026-04-21",
-      "QPR",
-      "1-2",
-      "Swansea"
-     ],
-     [
-      "2025-10-22",
-      "Swansea",
-      "0-1",
-      "QPR"
-     ]
-    ]
    }
   },
   {
@@ -9925,126 +9695,6 @@
     "btts": 53.2,
     "likely_score": "0-1",
     "based_on": "average of 4 bookmakers, 1 bookmaker"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "W",
-       "3-2",
-       "Bolton",
-       "H"
-      ],
-      [
-       "L",
-       "2-3",
-       "QPR",
-       "A"
-      ],
-      [
-       "D",
-       "3-3",
-       "Birmingham",
-       "A"
-      ],
-      [
-       "L",
-       "1-2",
-       "Millwall",
-       "H"
-      ],
-      [
-       "D",
-       "0-0",
-       "Derby",
-       "A"
-      ]
-     ],
-     "over25": [
-      6,
-      10
-     ],
-     "btts": [
-      5,
-      10
-     ],
-     "venue_wins": [
-      4,
-      10
-     ],
-     "venue_losses": [
-      4,
-      10
-     ],
-     "scored": 1.2,
-     "conceded": 1.8,
-     "corners": 4.7,
-     "cards": 3.3
-    },
-    "away": {
-     "last5": [
-      [
-       "L",
-       "1-3",
-       "Norwich",
-       "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Millwall",
-       "H"
-      ],
-      [
-       "W",
-       "1-0",
-       "QPR",
-       "A"
-      ],
-      [
-       "W",
-       "4-1",
-       "Southampton",
-       "H"
-      ],
-      [
-       "D",
-       "0-0",
-       "Lincoln",
-       "A"
-      ]
-     ],
-     "over25": [
-      6,
-      10
-     ],
-     "btts": [
-      6,
-      10
-     ],
-     "venue_wins": [
-      4,
-      10
-     ],
-     "venue_losses": [
-      3,
-      10
-     ],
-     "scored": 1.8,
-     "conceded": 0.8,
-     "corners": 6.8,
-     "cards": 2.1
-    },
-    "list": [],
-    "upto": "2026-12-19",
-    "meetings": [
-     [
-      "2026-10-24",
-      "Wolves",
-      "1-0",
-      "Watford"
-     ]
-    ]
    }
   },
   {
@@ -10066,139 +9716,6 @@
     "btts": 55.2,
     "likely_score": "1-1",
     "based_on": "average of 4 bookmakers"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "L",
-       "0-2",
-       "West Ham",
-       "H"
-      ],
-      [
-       "W",
-       "1-0",
-       "Portsmouth",
-       "A"
-      ],
-      [
-       "D",
-       "3-3",
-       "Watford",
-       "H"
-      ],
-      [
-       "L",
-       "1-2",
-       "Charlton",
-       "A"
-      ],
-      [
-       "L",
-       "2-4",
-       "Bolton",
-       "H"
-      ]
-     ],
-     "over25": [
-      6,
-      10
-     ],
-     "btts": [
-      5,
-      10
-     ],
-     "venue_wins": [
-      4,
-      10
-     ],
-     "venue_losses": [
-      2,
-      10
-     ],
-     "scored": 1.7,
-     "conceded": 1.4,
-     "corners": 4.8,
-     "cards": 1.5
-    },
-    "away": {
-     "last5": [
-      [
-       "W",
-       "4-1",
-       "Bristol City",
-       "A"
-      ],
-      [
-       "W",
-       "4-1",
-       "Southampton",
-       "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "West Brom",
-       "A"
-      ],
-      [
-       "W",
-       "3-2",
-       "Lincoln",
-       "H"
-      ],
-      [
-       "L",
-       "0-3",
-       "Swansea",
-       "A"
-      ]
-     ],
-     "over25": [
-      9,
-      10
-     ],
-     "btts": [
-      7,
-      10
-     ],
-     "venue_wins": [
-      1,
-      10
-     ],
-     "venue_losses": [
-      7,
-      10
-     ],
-     "scored": 2.1,
-     "conceded": 2.4,
-     "corners": 6.3,
-     "cards": 1.8
-    },
-    "list": [
-     {
-      "bet": "Over 2.5 goals",
-      "home": [
-       6,
-       10
-      ],
-      "away": [
-       9,
-       10
-      ],
-      "rate": 75
-     }
-    ],
-    "upto": "2026-12-19",
-    "meetings": [
-     [
-      "2026-10-24",
-      "Cardiff",
-      "1-0",
-      "Birmingham"
-     ]
-    ]
    }
   },
   {
@@ -10323,145 +9840,6 @@
     "btts": 57.2,
     "likely_score": "1-1",
     "based_on": "Betfair Exchange, 1 bookmaker"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "L",
-       "1-2",
-       "Nott'm Forest",
-       "A"
-      ],
-      [
-       "L",
-       "1-2",
-       "Brighton",
-       "A"
-      ],
-      [
-       "D",
-       "2-2",
-       "Fulham",
-       "H"
-      ],
-      [
-       "L",
-       "1-2",
-       "Aston Villa",
-       "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Liverpool",
-       "H"
-      ]
-     ],
-     "over25": [
-      6,
-      10
-     ],
-     "btts": [
-      6,
-      10
-     ],
-     "venue_wins": [
-      3,
-      10
-     ],
-     "venue_losses": [
-      3,
-      10
-     ],
-     "scored": 1.0,
-     "conceded": 1.8,
-     "corners": 4.9,
-     "cards": 2.3
-    },
-    "away": {
-     "last5": [
-      [
-       "W",
-       "2-1",
-       "Hull",
-       "H"
-      ],
-      [
-       "D",
-       "3-3",
-       "Chelsea",
-       "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Brentford",
-       "A"
-      ],
-      [
-       "W",
-       "2-0",
-       "Leeds",
-       "H"
-      ],
-      [
-       "D",
-       "2-2",
-       "Arsenal",
-       "A"
-      ]
-     ],
-     "over25": [
-      6,
-      10
-     ],
-     "btts": [
-      8,
-      10
-     ],
-     "venue_wins": [
-      4,
-      10
-     ],
-     "venue_losses": [
-      2,
-      10
-     ],
-     "scored": 1.6,
-     "conceded": 1.6,
-     "corners": 6.2,
-     "cards": 1.6
-    },
-    "list": [
-     {
-      "bet": "BTTS yes",
-      "home": [
-       6,
-       10
-      ],
-      "away": [
-       8,
-       10
-      ],
-      "rate": 70
-     }
-    ],
-    "upto": "2026-12-21",
-    "meetings": [
-     [
-      "2026-05-04",
-      "Everton",
-      "3-3",
-      "Man City"
-     ],
-     [
-      "2025-10-18",
-      "Man City",
-      "2-0",
-      "Everton"
-     ]
-    ]
    }
   },
   {
@@ -10483,126 +9861,6 @@
     "btts": 61.3,
     "likely_score": "1-1",
     "based_on": "average of 4 bookmakers, 1 bookmaker"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "W",
-       "3-2",
-       "Blackburn",
-       "H"
-      ],
-      [
-       "L",
-       "1-4",
-       "Cardiff",
-       "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Burnley",
-       "H"
-      ],
-      [
-       "L",
-       "1-4",
-       "Wolves",
-       "A"
-      ],
-      [
-       "W",
-       "2-0",
-       "Middlesbrough",
-       "H"
-      ]
-     ],
-     "over25": [
-      4,
-      10
-     ],
-     "btts": [
-      7,
-      10
-     ],
-     "venue_wins": [
-      8,
-      10
-     ],
-     "venue_losses": [
-      0,
-      10
-     ],
-     "scored": 1.6,
-     "conceded": 1.5,
-     "corners": 7.0,
-     "cards": 2.0
-    },
-    "away": {
-     "last5": [
-      [
-       "W",
-       "2-0",
-       "Birmingham",
-       "A"
-      ],
-      [
-       "W",
-       "2-0",
-       "Bristol City",
-       "H"
-      ],
-      [
-       "L",
-       "0-2",
-       "Middlesbrough",
-       "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Sheffield United",
-       "A"
-      ],
-      [
-       "W",
-       "1-0",
-       "Stoke",
-       "H"
-      ]
-     ],
-     "over25": [
-      3,
-      10
-     ],
-     "btts": [
-      5,
-      10
-     ],
-     "venue_wins": [
-      4,
-      10
-     ],
-     "venue_losses": [
-      2,
-      10
-     ],
-     "scored": 1.2,
-     "conceded": 1.3,
-     "corners": 7.2,
-     "cards": 1.8
-    },
-    "list": [],
-    "upto": "2026-12-19",
-    "meetings": [
-     [
-      "2026-10-24",
-      "West Ham",
-      "2-3",
-      "Southampton"
-     ]
-    ]
    }
   },
   {
@@ -11490,119 +10748,6 @@
     "btts": 59.4,
     "likely_score": "1-1",
     "based_on": "Betfair Exchange, 1 bookmaker"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "D",
-       "1-1",
-       "Bournemouth",
-       "A"
-      ],
-      [
-       "L",
-       "0-6",
-       "Aston Villa",
-       "H"
-      ],
-      [
-       "L",
-       "1-3",
-       "Man United",
-       "A"
-      ],
-      [
-       "W",
-       "2-0",
-       "Ipswich",
-       "H"
-      ],
-      [
-       "L",
-       "0-3",
-       "Leeds",
-       "A"
-      ]
-     ],
-     "over25": [
-      7,
-      10
-     ],
-     "btts": [
-      6,
-      10
-     ],
-     "venue_wins": [
-      4,
-      8
-     ],
-     "venue_losses": [
-      4,
-      8
-     ],
-     "scored": 1.2,
-     "conceded": 2.3,
-     "corners": 3.7,
-     "cards": 1.3
-    },
-    "away": {
-     "last5": [
-      [
-       "L",
-       "1-4",
-       "Newcastle",
-       "H"
-      ],
-      [
-       "W",
-       "2-0",
-       "Fulham",
-       "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Man City",
-       "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Arsenal",
-       "H"
-      ],
-      [
-       "W",
-       "4-0",
-       "Man United",
-       "A"
-      ]
-     ],
-     "over25": [
-      4,
-      10
-     ],
-     "btts": [
-      5,
-      10
-     ],
-     "venue_wins": [
-      2,
-      10
-     ],
-     "venue_losses": [
-      3,
-      10
-     ],
-     "scored": 1.7,
-     "conceded": 1.1,
-     "corners": 4.1,
-     "cards": 1.6
-    },
-    "list": [],
-    "upto": "2026-12-21",
-    "meetings": []
    }
   },
   {
@@ -11727,132 +10872,6 @@
     "btts": 52.1,
     "likely_score": "1-0",
     "based_on": "Betfair Exchange, 1 bookmaker"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "L",
-       "2-3",
-       "Arsenal",
-       "A"
-      ],
-      [
-       "L",
-       "1-2",
-       "Crystal Palace",
-       "A"
-      ],
-      [
-       "W",
-       "3-1",
-       "Coventry",
-       "H"
-      ],
-      [
-       "L",
-       "1-2",
-       "Newcastle",
-       "A"
-      ],
-      [
-       "L",
-       "0-4",
-       "Brentford",
-       "H"
-      ]
-     ],
-     "over25": [
-      8,
-      10
-     ],
-     "btts": [
-      6,
-      10
-     ],
-     "venue_wins": [
-      5,
-      10
-     ],
-     "venue_losses": [
-      3,
-      10
-     ],
-     "scored": 1.2,
-     "conceded": 2.6,
-     "corners": 5.6,
-     "cards": 2.7
-    },
-    "away": {
-     "last5": [
-      [
-       "D",
-       "2-2",
-       "Crystal Palace",
-       "H"
-      ],
-      [
-       "D",
-       "2-2",
-       "Nott'm Forest",
-       "H"
-      ],
-      [
-       "W",
-       "1-0",
-       "Newcastle",
-       "A"
-      ],
-      [
-       "L",
-       "1-2",
-       "Liverpool",
-       "A"
-      ],
-      [
-       "L",
-       "0-2",
-       "Tottenham",
-       "H"
-      ]
-     ],
-     "over25": [
-      4,
-      10
-     ],
-     "btts": [
-      4,
-      10
-     ],
-     "venue_wins": [
-      2,
-      10
-     ],
-     "venue_losses": [
-      5,
-      10
-     ],
-     "scored": 0.8,
-     "conceded": 1.3,
-     "corners": 2.8,
-     "cards": 2.5
-    },
-    "list": [],
-    "upto": "2026-12-21",
-    "meetings": [
-     [
-      "2026-05-09",
-      "Sunderland",
-      "0-0",
-      "Man United"
-     ],
-     [
-      "2025-10-04",
-      "Man United",
-      "2-0",
-      "Sunderland"
-     ]
-    ]
    }
   },
   {
@@ -11977,132 +10996,6 @@
     "btts": 56.2,
     "likely_score": "1-1",
     "based_on": "Betfair Exchange, 1 bookmaker"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "W",
-       "4-1",
-       "Brentford",
-       "A"
-      ],
-      [
-       "W",
-       "3-0",
-       "Ipswich",
-       "A"
-      ],
-      [
-       "L",
-       "0-1",
-       "Sunderland",
-       "H"
-      ],
-      [
-       "W",
-       "2-1",
-       "Man United",
-       "H"
-      ],
-      [
-       "W",
-       "1-0",
-       "Brighton",
-       "A"
-      ]
-     ],
-     "over25": [
-      4,
-      10
-     ],
-     "btts": [
-      4,
-      10
-     ],
-     "venue_wins": [
-      4,
-      10
-     ],
-     "venue_losses": [
-      3,
-      10
-     ],
-     "scored": 1.5,
-     "conceded": 0.8,
-     "corners": 5.8,
-     "cards": 3.9
-    },
-    "away": {
-     "last5": [
-      [
-       "W",
-       "2-1",
-       "Everton",
-       "H"
-      ],
-      [
-       "D",
-       "2-2",
-       "Sunderland",
-       "A"
-      ],
-      [
-       "D",
-       "0-0",
-       "Brighton",
-       "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Hull",
-       "A"
-      ],
-      [
-       "W",
-       "3-2",
-       "Chelsea",
-       "H"
-      ]
-     ],
-     "over25": [
-      4,
-      10
-     ],
-     "btts": [
-      6,
-      10
-     ],
-     "venue_wins": [
-      2,
-      10
-     ],
-     "venue_losses": [
-      4,
-      10
-     ],
-     "scored": 1.2,
-     "conceded": 1.3,
-     "corners": 3.8,
-     "cards": 1.7
-    },
-    "list": [],
-    "upto": "2026-12-21",
-    "meetings": [
-     [
-      "2026-05-10",
-      "Nott'm Forest",
-      "1-1",
-      "Newcastle"
-     ],
-     [
-      "2025-10-05",
-      "Newcastle",
-      "2-0",
-      "Nott'm Forest"
-     ]
-    ]
    }
   },
   {
@@ -12443,163 +11336,6 @@
     "btts": 47.3,
     "likely_score": "2-0",
     "based_on": "average of 14 bookmakers"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "W",
-       "4-1",
-       "Hearts",
-       "H"
-      ],
-      [
-       "W",
-       "2-1",
-       "Hibernian",
-       "A"
-      ],
-      [
-       "W",
-       "3-0",
-       "Dundee United",
-       "H"
-      ],
-      [
-       "W",
-       "2-1",
-       "Falkirk",
-       "H"
-      ],
-      [
-       "W",
-       "3-2",
-       "Aberdeen",
-       "H"
-      ]
-     ],
-     "over25": [
-      9,
-      10
-     ],
-     "btts": [
-      7,
-      10
-     ],
-     "venue_wins": [
-      8,
-      10
-     ],
-     "venue_losses": [
-      2,
-      10
-     ],
-     "scored": 2.6,
-     "conceded": 1.0,
-     "corners": 6.9,
-     "cards": 1.9
-    },
-    "away": {
-     "last5": [
-      [
-       "L",
-       "0-2",
-       "Motherwell",
-       "A"
-      ],
-      [
-       "L",
-       "1-3",
-       "Kilmarnock",
-       "A"
-      ],
-      [
-       "W",
-       "1-0",
-       "Falkirk",
-       "H"
-      ],
-      [
-       "L",
-       "1-3",
-       "Celtic",
-       "H"
-      ],
-      [
-       "L",
-       "0-2",
-       "Aberdeen",
-       "A"
-      ]
-     ],
-     "over25": [
-      7,
-      10
-     ],
-     "btts": [
-      6,
-      10
-     ],
-     "venue_wins": [
-      2,
-      10
-     ],
-     "venue_losses": [
-      8,
-      10
-     ],
-     "scored": 0.9,
-     "conceded": 2.5,
-     "corners": 3.8,
-     "cards": 1.4
-    },
-    "list": [
-     {
-      "bet": "Over 2.5 goals",
-      "home": [
-       9,
-       10
-      ],
-      "away": [
-       7,
-       10
-      ],
-      "rate": 80
-     },
-     {
-      "bet": "Home win",
-      "home": [
-       8,
-       10
-      ],
-      "away": [
-       8,
-       10
-      ],
-      "rate": 80
-     }
-    ],
-    "upto": "2026-12-20",
-    "meetings": [
-     [
-      "2026-10-17",
-      "Dundee",
-      "2-2",
-      "Rangers"
-     ],
-     [
-      "2026-01-25",
-      "Rangers",
-      "3-0",
-      "Dundee"
-     ],
-     [
-      "2025-11-09",
-      "Dundee",
-      "0-3",
-      "Rangers"
-     ]
-    ]
    }
   },
   {
@@ -12621,138 +11357,6 @@
     "btts": 59.3,
     "likely_score": "1-1",
     "based_on": "average of 14 bookmakers, 1 bookmaker"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "L",
-       "0-1",
-       "Dundee United",
-       "A"
-      ],
-      [
-       "W",
-       "3-1",
-       "Dundee",
-       "H"
-      ],
-      [
-       "W",
-       "1-0",
-       "Motherwell",
-       "A"
-      ],
-      [
-       "L",
-       "1-2",
-       "Hibernian",
-       "H"
-      ],
-      [
-       "W",
-       "4-1",
-       "St Mirren",
-       "A"
-      ]
-     ],
-     "over25": [
-      7,
-      10
-     ],
-     "btts": [
-      6,
-      10
-     ],
-     "venue_wins": [
-      3,
-      10
-     ],
-     "venue_losses": [
-      5,
-      10
-     ],
-     "scored": 1.4,
-     "conceded": 1.8,
-     "corners": 5.5,
-     "cards": 2.3
-    },
-    "away": {
-     "last5": [
-      [
-       "D",
-       "2-2",
-       "St Mirren",
-       "A"
-      ],
-      [
-       "D",
-       "0-0",
-       "Aberdeen",
-       "H"
-      ],
-      [
-       "L",
-       "0-1",
-       "Dundee",
-       "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Motherwell",
-       "H"
-      ],
-      [
-       "L",
-       "1-2",
-       "Rangers",
-       "A"
-      ]
-     ],
-     "over25": [
-      5,
-      10
-     ],
-     "btts": [
-      5,
-      10
-     ],
-     "venue_wins": [
-      3,
-      10
-     ],
-     "venue_losses": [
-      3,
-      10
-     ],
-     "scored": 1.7,
-     "conceded": 0.9,
-     "corners": 4.1,
-     "cards": 2.4
-    },
-    "list": [],
-    "upto": "2026-12-20",
-    "meetings": [
-     [
-      "2026-10-24",
-      "Falkirk",
-      "3-0",
-      "Kilmarnock"
-     ],
-     [
-      "2026-02-28",
-      "Falkirk",
-      "5-1",
-      "Kilmarnock"
-     ],
-     [
-      "2025-12-20",
-      "Kilmarnock",
-      "0-1",
-      "Falkirk"
-     ]
-    ]
    }
   },
   {
@@ -13459,119 +12063,6 @@
     "btts": 58.4,
     "likely_score": "1-1",
     "based_on": "Betfair Exchange, 1 bookmaker"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "L",
-       "0-4",
-       "Brighton",
-       "A"
-      ],
-      [
-       "L",
-       "0-3",
-       "Newcastle",
-       "H"
-      ],
-      [
-       "L",
-       "1-2",
-       "Leeds",
-       "A"
-      ],
-      [
-       "L",
-       "0-2",
-       "Coventry",
-       "A"
-      ],
-      [
-       "D",
-       "2-2",
-       "Aston Villa",
-       "H"
-      ]
-     ],
-     "over25": [
-      7,
-      10
-     ],
-     "btts": [
-      6,
-      10
-     ],
-     "venue_wins": [
-      2,
-      7
-     ],
-     "venue_losses": [
-      3,
-      7
-     ],
-     "scored": 0.9,
-     "conceded": 2.3,
-     "corners": 3.3,
-     "cards": 2.2
-    },
-    "away": {
-     "last5": [
-      [
-       "L",
-       "0-2",
-       "Aston Villa",
-       "H"
-      ],
-      [
-       "D",
-       "3-3",
-       "Man City",
-       "A"
-      ],
-      [
-       "W",
-       "3-0",
-       "Liverpool",
-       "H"
-      ],
-      [
-       "W",
-       "2-1",
-       "Crystal Palace",
-       "H"
-      ],
-      [
-       "L",
-       "2-3",
-       "Nott'm Forest",
-       "A"
-      ]
-     ],
-     "over25": [
-      5,
-      10
-     ],
-     "btts": [
-      4,
-      10
-     ],
-     "venue_wins": [
-      2,
-      10
-     ],
-     "venue_losses": [
-      6,
-      10
-     ],
-     "scored": 1.5,
-     "conceded": 1.6,
-     "corners": 5.8,
-     "cards": 2.9
-    },
-    "list": [],
-    "upto": "2026-12-21",
-    "meetings": []
    }
   },
   {
@@ -14765,119 +13256,6 @@
     "btts": 44.2,
     "likely_score": "1-0",
     "based_on": "average of 9 bookmakers"
-   },
-   "trends": {
-    "home": {
-     "last5": [
-      [
-       "D",
-       "2-2",
-       "Crystal Palace",
-       "H"
-      ],
-      [
-       "D",
-       "2-2",
-       "Nott'm Forest",
-       "H"
-      ],
-      [
-       "W",
-       "1-0",
-       "Newcastle",
-       "A"
-      ],
-      [
-       "L",
-       "1-2",
-       "Liverpool",
-       "A"
-      ],
-      [
-       "L",
-       "0-2",
-       "Tottenham",
-       "H"
-      ]
-     ],
-     "over25": [
-      4,
-      10
-     ],
-     "btts": [
-      4,
-      10
-     ],
-     "venue_wins": [
-      3,
-      10
-     ],
-     "venue_losses": [
-      3,
-      10
-     ],
-     "scored": 0.8,
-     "conceded": 1.3,
-     "corners": 2.8,
-     "cards": 2.5
-    },
-    "away": {
-     "last5": [
-      [
-       "L",
-       "1-2",
-       "Man City",
-       "A"
-      ],
-      [
-       "W",
-       "2-0",
-       "Tottenham",
-       "H"
-      ],
-      [
-       "W",
-       "2-0",
-       "Bournemouth",
-       "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Nott'm Forest",
-       "H"
-      ],
-      [
-       "W",
-       "3-2",
-       "Crystal Palace",
-       "A"
-      ]
-     ],
-     "over25": [
-      3,
-      10
-     ],
-     "btts": [
-      5,
-      10
-     ],
-     "venue_wins": [
-      3,
-      8
-     ],
-     "venue_losses": [
-      4,
-      8
-     ],
-     "scored": 1.4,
-     "conceded": 1.0,
-     "corners": 4.4,
-     "cards": 2.7
-    },
-    "list": [],
-    "upto": "2026-12-21",
-    "meetings": []
    }
   },
   {
@@ -32777,7 +31155,51 @@
    }
   }
  ],
- "trends_unmatched": {},
+ "trends_unmatched": {
+  "Premier League": {
+   "teams": [
+    "Brighton and Hove Albion",
+    "Coventry City",
+    "Hull City",
+    "Ipswich Town",
+    "Leeds United",
+    "Manchester City",
+    "Manchester United",
+    "Newcastle United",
+    "Nottingham Forest",
+    "Tottenham Hotspur"
+   ],
+   "results_names_left": []
+  },
+  "Championship": {
+   "teams": [
+    "Birmingham City",
+    "Blackburn Rovers",
+    "Bolton Wanderers",
+    "Cardiff City",
+    "Charlton Athletic",
+    "Derby County",
+    "Lincoln City",
+    "Norwich City",
+    "Preston North End",
+    "Queens Park Rangers",
+    "Stoke City",
+    "Swansea City",
+    "West Bromwich Albion",
+    "West Ham United",
+    "Wolverhampton Wanderers",
+    "Wrexham AFC"
+   ],
+   "results_names_left": []
+  },
+  "Scottish Premiership": {
+   "teams": [
+    "Dundee FC",
+    "Falkirk F.C."
+   ],
+   "results_names_left": []
+  }
+ },
  "acca": {
   "week_start": "2026-12-21",
   "week_end": "2026-12-27",
@@ -33036,30 +31458,19 @@
       "kickoff": "2026-12-26T15:00:00+00:00",
       "div": "E0",
       "league": "Premier League",
-      "home": "Ipswich Town",
+      "home": "Ipswich",
       "away": "Brentford",
       "market": "A",
       "bet": "Away win",
       "chance": 57.5,
       "fair_odds": 1.74,
       "prices": {
-       "Unibet": 1.7,
-       "Casumo": 1.67,
-       "888sport": 1.7,
-       "Coral": 1.7,
+       "Bet365": 1.65,
+       "bwin": 1.7,
+       "BetVictor": 1.67,
        "Betfred": 1.7,
-       "Ladbrokes": 1.7,
-       "Paddy Power": 1.65,
-       "Sky Bet": 1.67,
-       "Betway": 1.67,
-       "William Hill": 1.67,
-       "Betano": 1.6,
-       "Bet Victor": 1.6,
-       "LiveScore Bet": 1.65,
-       "Virgin Bet": 1.65,
-       "Grosvenor": 1.68,
-       "BoyleSports": 1.67,
-       "Betfair Sportsbook": 1.67
+       "Paddy Power": 1.67,
+       "Sky Bet": 1.67
       },
       "based_on": "Betfair Exchange",
       "best_odds": 1.7,
@@ -33103,39 +31514,53 @@
      },
      {
       "date": "2026-12-26",
-      "time": "17:30",
-      "kickoff": "2026-12-26T17:30:00+00:00",
-      "div": "E0",
-      "league": "Premier League",
-      "home": "Hull City",
-      "away": "Liverpool",
-      "market": "A",
-      "bet": "Away win",
-      "chance": 62.3,
-      "fair_odds": 1.61,
+      "time": "15:00",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "div": "E1",
+      "league": "Championship",
+      "home": "Wolves",
+      "away": "Swansea",
+      "market": "H",
+      "bet": "Home win",
+      "chance": 62.4,
+      "fair_odds": 1.6,
       "prices": {
-       "888sport": 1.53,
+       "Bet365": 1.55,
+       "bwin": 1.53,
+       "BetVictor": 1.5,
        "Betfred": 1.5,
-       "Unibet": 1.54,
-       "Betway": 1.5,
-       "William Hill": 1.5,
-       "Casumo": 1.5,
        "Paddy Power": 1.5,
-       "Betano": 1.47,
-       "Bet Victor": 1.47,
-       "Sky Bet": 1.53,
-       "Virgin Bet": 1.45,
-       "Grosvenor": 1.48,
-       "LiveScore Bet": 1.45,
-       "BoyleSports": 1.55,
-       "Ladbrokes": 1.5,
-       "Coral": 1.5,
-       "Betfair Sportsbook": 1.55
+       "Sky Bet": 1.53
       },
       "based_on": "Betfair Exchange",
       "best_odds": 1.5,
       "best_book": "Betfred",
-      "edge_pct": -6.6
+      "edge_pct": -6.4
+     },
+     {
+      "date": "2026-12-26",
+      "time": "17:30",
+      "kickoff": "2026-12-26T17:30:00+00:00",
+      "div": "E0",
+      "league": "Premier League",
+      "home": "Hull",
+      "away": "Liverpool",
+      "market": "A",
+      "bet": "Away win",
+      "chance": 62.4,
+      "fair_odds": 1.6,
+      "prices": {
+       "Bet365": 1.57,
+       "bwin": 1.55,
+       "BetVictor": 1.5,
+       "Betfred": 1.53,
+       "Paddy Power": 1.5,
+       "Sky Bet": 1.53
+      },
+      "based_on": "Betfair Exchange",
+      "best_odds": 1.53,
+      "best_book": "Betfred",
+      "edge_pct": -4.5
      },
      {
       "date": "2026-12-26",
@@ -33147,28 +31572,20 @@
       "away": "Rangers",
       "market": "A",
       "bet": "Away win",
-      "chance": 74.2,
+      "chance": 73.9,
       "fair_odds": 1.35,
       "prices": {
-       "Unibet": 1.3,
-       "Ladbrokes": 1.33,
-       "Casumo": 1.29,
-       "William Hill": 1.3,
-       "888sport": 1.3,
+       "Bet365": 1.3,
+       "bwin": 1.31,
+       "BetVictor": 1.25,
        "Betfred": 1.25,
-       "Coral": 1.33,
-       "BoyleSports": 1.29,
-       "Paddy Power": 1.3,
-       "Sky Bet": 1.3,
-       "LiveScore Bet": 1.29,
-       "Grosvenor": 1.28,
-       "Virgin Bet": 1.29,
-       "Betway": 1.3
+       "Paddy Power": 1.25,
+       "Sky Bet": 1.29
       },
       "based_on": "Betfair Exchange",
       "best_odds": 1.25,
       "best_book": "Betfred",
-      "edge_pct": -7.2
+      "edge_pct": -7.6
      },
      {
       "date": "2026-12-27",
@@ -33180,28 +31597,20 @@
       "away": "Hibernian",
       "market": "H",
       "bet": "Home win",
-      "chance": 59.5,
-      "fair_odds": 1.68,
+      "chance": 61.1,
+      "fair_odds": 1.64,
       "prices": {
+       "Bet365": 1.57,
+       "bwin": 1.58,
+       "BetVictor": 1.53,
        "Betfred": 1.53,
-       "Virgin Bet": 1.52,
-       "Grosvenor": 1.5,
-       "Casumo": 1.53,
-       "Unibet": 1.58,
-       "888sport": 1.57,
-       "LiveScore Bet": 1.52,
-       "William Hill": 1.57,
-       "BoyleSports": 1.53,
-       "Ladbrokes": 1.6,
-       "Coral": 1.6,
        "Paddy Power": 1.53,
-       "Sky Bet": 1.5,
-       "Betway": 1.55
+       "Sky Bet": 1.55
       },
-      "based_on": "bookmaker average",
+      "based_on": "Betfair Exchange",
       "best_odds": 1.53,
       "best_book": "Betfred",
-      "edge_pct": -9.0
+      "edge_pct": -6.5
      },
      {
       "date": "2026-12-27",
@@ -33209,35 +31618,24 @@
       "kickoff": "2026-12-27T14:00:00+00:00",
       "div": "E0",
       "league": "Premier League",
-      "home": "Coventry City",
+      "home": "Coventry",
       "away": "Chelsea",
       "market": "A",
       "bet": "Away win",
-      "chance": 58.3,
-      "fair_odds": 1.72,
+      "chance": 58.4,
+      "fair_odds": 1.71,
       "prices": {
-       "Casumo": 1.57,
-       "888sport": 1.65,
-       "Betfred": 1.62,
-       "Unibet": 1.62,
-       "Betway": 1.6,
-       "William Hill": 1.62,
+       "Bet365": 1.65,
+       "bwin": 1.65,
+       "BetVictor": 1.62,
+       "Betfred": 1.67,
        "Paddy Power": 1.62,
-       "Sky Bet": 1.62,
-       "Virgin Bet": 1.58,
-       "Grosvenor": 1.61,
-       "LiveScore Bet": 1.58,
-       "Ladbrokes": 1.6,
-       "Coral": 1.6,
-       "Betano": 1.53,
-       "Bet Victor": 1.53,
-       "BoyleSports": 1.62,
-       "Betfair Sportsbook": 1.62
+       "Sky Bet": 1.62
       },
       "based_on": "Betfair Exchange",
-      "best_odds": 1.62,
+      "best_odds": 1.67,
       "best_book": "Betfred",
-      "edge_pct": -5.6
+      "edge_pct": -2.4
      },
      {
       "date": "2026-12-27",
@@ -33249,38 +31647,28 @@
       "away": "Arsenal",
       "market": "A",
       "bet": "Away win",
-      "chance": 68.2,
+      "chance": 67.9,
       "fair_odds": 1.47,
       "prices": {
-       "888sport": 1.44,
+       "Bet365": 1.44,
+       "bwin": 1.44,
+       "BetVictor": 1.4,
        "Betfred": 1.44,
-       "Unibet": 1.45,
-       "Betway": 1.4,
-       "Casumo": 1.4,
-       "Paddy Power": 1.36,
-       "Sky Bet": 1.4,
-       "Ladbrokes": 1.4,
-       "Coral": 1.4,
-       "Virgin Bet": 1.41,
-       "Grosvenor": 1.42,
-       "LiveScore Bet": 1.41,
-       "Betano": 1.36,
-       "Bet Victor": 1.36,
-       "William Hill": 1.4,
-       "BoyleSports": 1.4
+       "Paddy Power": 1.4,
+       "Sky Bet": 1.4
       },
       "based_on": "Betfair Exchange",
       "best_odds": 1.44,
       "best_book": "Betfred",
-      "edge_pct": -1.7
+      "edge_pct": -2.3
      }
     ],
     "bookmaker": "Betfred",
     "created_at": "2026-12-22T18:03+00:00",
     "attempt": 2,
-    "total_odds": 23.89,
-    "chance_pct": 2.62,
-    "edge_pct": -37.5,
+    "total_odds": 37.68,
+    "chance_pct": 1.67,
+    "edge_pct": -37.1,
     "status": "building"
    },
    {
@@ -33307,18 +31695,98 @@
       "edge_pct": -3.4,
       "score": "3-2",
       "result": "won"
+     },
+     {
+      "date": "2026-12-26",
+      "time": "15:00",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "div": "E1",
+      "league": "Championship",
+      "home": "Cardiff",
+      "away": "Millwall",
+      "market": "O2.5",
+      "bet": "Over 2.5 goals",
+      "chance": 66.4,
+      "fair_odds": 1.51,
+      "prices": {
+       "Bet365": 1.5
+      },
+      "based_on": "Betfair Exchange",
+      "best_odds": 1.5,
+      "best_book": "Bet365",
+      "edge_pct": -0.5
+     },
+     {
+      "date": "2026-12-26",
+      "time": "15:00",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "div": "E1",
+      "league": "Championship",
+      "home": "West Ham",
+      "away": "Norwich",
+      "market": "O2.5",
+      "bet": "Over 2.5 goals",
+      "chance": 60.0,
+      "fair_odds": 1.67,
+      "prices": {
+       "Bet365": 1.62
+      },
+      "based_on": "Betfair Exchange",
+      "best_odds": 1.62,
+      "best_book": "Bet365",
+      "edge_pct": -2.9
+     },
+     {
+      "date": "2026-12-26",
+      "time": "15:00",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "div": "E0",
+      "league": "Premier League",
+      "home": "Ipswich",
+      "away": "Brentford",
+      "market": "O2.5",
+      "bet": "Over 2.5 goals",
+      "chance": 59.9,
+      "fair_odds": 1.67,
+      "prices": {
+       "Bet365": 1.62
+      },
+      "based_on": "Betfair Exchange",
+      "best_odds": 1.62,
+      "best_book": "Bet365",
+      "edge_pct": -3.0
+     },
+     {
+      "date": "2026-12-26",
+      "time": "17:45",
+      "kickoff": "2026-12-26T17:45:00+00:00",
+      "div": "SC0",
+      "league": "Scottish Premiership",
+      "home": "Kilmarnock",
+      "away": "Rangers",
+      "market": "O2.5",
+      "bet": "Over 2.5 goals",
+      "chance": 67.4,
+      "fair_odds": 1.48,
+      "prices": {
+       "Bet365": 1.44
+      },
+      "based_on": "Betfair Exchange",
+      "best_odds": 1.44,
+      "best_book": "Bet365",
+      "edge_pct": -2.9
      }
     ],
     "bookmaker": "Bet365",
     "created_at": "2026-12-22T18:03+00:00",
     "attempt": 2,
-    "total_odds": 1.65,
-    "chance_pct": 58.5,
-    "edge_pct": -3.5,
-    "status": "building"
+    "total_odds": 9.35,
+    "chance_pct": 9.41,
+    "edge_pct": -12.0,
+    "status": "open"
    }
   ],
-  "updated_at": "2026-12-24T13:21+00:00",
+  "updated_at": "2026-12-24T16:03+00:00",
   "lost": [
    {
     "id": "big",
@@ -33792,7 +32260,7 @@
   "fetched_at": "2026-12-24T01:25:23+00:00",
   "credits_left": "440",
   "events": 164,
-  "added": 164,
+  "added": 134,
   "errors": []
  }
 }
