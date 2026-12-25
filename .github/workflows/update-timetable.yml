@@ -1,9 +1,9 @@
 name: Update timetable
 
-# Each night: turns Network Rail's timetable into small files for Platino Trains, on their own branch (train-data, one commit).
+# Monday, Wednesday and Friday: turns Network Rail's timetable into small files for Platino Trains, on their own branch (train-data, one commit).
 on:
   schedule:
-    - cron: "23 5 * * *"
+    - cron: "23 5 * * 1,3,5"
   workflow_dispatch:
   push:
     branches: [main]

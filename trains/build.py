@@ -70,7 +70,11 @@ def build(lines, names, base):
         if line.startswith('{"TiplocV1"'):
             tiplocs.append(json.loads(line)['TiplocV1'])
         elif line.startswith('{"JsonScheduleV1"'):
-            place = place or stations(tiplocs, names)
+            if place is None:
+                place = stations(tiplocs, names)
+                for c, n in names.items():
+                    if c not in place.values():   # shown in the log, to add to EXTRA
+                        print('unmatched', c, n, [(t['tiploc_code'], t.get('crs_code'), t.get('nalco'), t['tps_description']) for t in tiplocs if (t.get('tps_description') or '').startswith(n.upper().split(' (')[0][:9])])
             s = json.loads(line)['JsonScheduleV1']
             m = days(s['schedule_start_date'], s['schedule_end_date'], s['schedule_days_runs'], base)
             if not m:
