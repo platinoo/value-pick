@@ -1,0 +1,49 @@
+name: Update timetable
+
+# Each night: turns Network Rail's timetable into small files for Platino Trains, on their own branch (train-data, one commit).
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/update-timetable.yml", "trains/**"]
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: update-timetable
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Download the timetable
+        run: |
+          t=$(curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=platino-timetable" | jq -r .value)
+          echo "::add-mask::$t"
+          r=$(curl -s --retry 3 -H "Authorization: Bearer $t" "https://platino-fuel.vercel.app/api/timetable?file=schedule")
+          u=$(jq -r '.url // empty' <<< "$r")
+          if [ -z "$u" ]; then echo "::error::$(jq -r .error <<< "$r")"; exit 1; fi
+          echo "::add-mask::$u"
+          curl -sf --retry 3 "$u" -o /tmp/schedule.gz
+          ls -l /tmp/schedule.gz
+      - name: Build the files
+        run: |
+          (cd trains && python3 test_build.py)
+          time python3 trains/build.py /tmp/schedule.gz docs/trains/index.html /tmp/out
+          du -sh /tmp/out /tmp/out/*; ls -lS /tmp/out/st | head -5
+          tar czf /tmp/o.tgz -C /tmp out && ls -l /tmp/o.tgz; gzip -c /tmp/out/meta.json | wc -c
+      - name: Save them
+        run: |
+          cd /tmp/out
+          git init -q -b train-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Timetable $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" train-data
