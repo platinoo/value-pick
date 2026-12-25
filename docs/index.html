@@ -27,6 +27,8 @@
   .top { display: flex; align-items: center; justify-content: space-between; }
   h1 { font-size: 22px; margin: 0; letter-spacing: -.3px; }
   h1 span { color: var(--accent); }
+  @media (max-width: 389px) { h1 { font-size: 18px; } h1 img { height: 22px; margin-right: 6px !important; } #refresh { padding-inline: 9px; } }
+  @media (max-width: 345px) { h1 img { display: none; } }
   #refresh { background: var(--card); color: var(--text); border: 1px solid var(--line);
     border-radius: 20px; padding: 7px 14px; font-size: 14px; }
   .lsw { display: flex; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 3px; }
@@ -1495,7 +1497,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261225213527";
+const APP_VERSION = "20261225213638";
 async function checkVersion() {
   if (NATIVE) return;   // the store app updates through the store
   try {
