@@ -85,6 +85,7 @@ header svg{position:absolute;right:16px;top:-10px;width:112px}
 <div class="bar">
 <button id="cheap" aria-pressed="false">Cheap time left</button>
 <select id="win" aria-label="How soon"><option value="30">Next 30 minutes</option><option value="60">Next hour</option><option value="120">Next 2 hours</option></select>
+<button data-a="plan">Another day</button>
 </div>
 <p class="sum" id="sum" aria-live="polite"></p>
 <p class="s upd" id="upd"></p>
@@ -132,6 +133,11 @@ nav button[aria-current=page]{color:var(--ink);border-color:var(--g);font-weight
 </style>
 <dialog id="dlg" aria-label="Train details"></dialog>
 <dialog id="find" aria-label="Choose a station"><div class="dh"><h2 id="fh"></h2><button id="fshut">Close</button></div><div class="db"><input id="q" type="search" autocomplete="off" placeholder="Station name or code" aria-label="Station name or code"><div class="hits" id="hits"></div></div></dialog>
+<dialog id="plan" aria-label="Another day"><div class="dh"><h2>Another day</h2><button data-a="pshut">Close</button></div><div class="db">
+<div class="rt"><button data-a="pf"><span>From</span><b id="plf"></b></button><button data-a="pt"><span>To</span><b id="plt"></b></button></div>
+<div class="rt"><label>Date<input id="pd" type="date"></label><label>Leaving after<select id="ph" aria-label="Leaving after"></select></label></div>
+<a class="go" id="pgo" target="_blank" rel="noopener">See times and prices</a><p class="s" id="pn" style="margin-top:10px"></p></div></dialog>
+<style>.rt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.rt button,.rt input,.rt select{width:100%;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px;text-align:left;min-height:52px}.rt button span,.rt label{display:block;font-size:13px;color:var(--soft)}.rt b,.rt input,.rt select{font-size:16px;color:var(--ink);overflow-wrap:anywhere}.rt input{-webkit-appearance:none;appearance:none}#pgo:not([href]){opacity:.5}</style>
 <nav aria-label="Main"><div><button data-v="trains">Trains</button><button data-v="saved" id="nsaved">Saved</button><button data-v="cos">Companies</button></div></nav>
 
 <script>
@@ -291,7 +297,7 @@ function card(t){const s=sale(t),[k,x]=status(t);
  return`<button class="t" data-id="${esc(t.id)}"><span class="top"><span class="time">${t.state==='ok'?clock(t.dep):`<s>${clock(t.dep)}</s>${t.state==='late'?'<br>'+clock(t.exp):''}`}</span><span><b>${esc(t.to)}</b><span class="s">${esc(company(t)[0])}</span></span><span class="st ${k}">${x}${platform(t)}</span></span><span class="cut"><span class="${s.k}">${esc(s.x)}</span><span>${leaves(t)}</span></span></button>`}
 
 function draw(){
- const n=now(),b=board();
+ const n=now(),b=board();plan();
  $('from').textContent=NAME[st.from];$('to').textContent=st.to?NAME[st.to]:'Anywhere';
  $('win').value=st.win;$('cheap').setAttribute('aria-pressed',st.cheap);$('demo').hidden=!!LIVE;
  const all=(b?.ts||[]).filter(t=>t.exp<=n+ +st.win&&(t.exp>=n||t.state==='unk'||t.state==='off'&&t.dep>=n-5)&&(!st.to||t.calls.some(c=>c.c===st.to))).sort((x,y)=>x.dep-y.dep);
@@ -330,6 +336,14 @@ function hits(){const q=flat($('q').value);let a;
  $('hits').innerHTML=(side==='to'&&!q?'<button data-s=""><span>Anywhere</span></button>':'')+a.map(([n,c])=>`<button data-s="${c}"><span>${esc(n)}</span><span class="s">${c}</span></button>`).join('')+(a.length?'':'<p style="padding:16px 0">No station found. Check the spelling.</p>')}
 function pick(w){side=w;$('fh').textContent=w==='from'?'Leaving from':'Going to';$('q').value='';hits();$('find').showModal();$('find').scrollTop=0;$('q').focus()}
 
+// ---- Another day: hands the journey to National Rail's planner, which has future times and prices ----
+const day=n=>new Date(Date.now()+n*864e5).toLocaleDateString('en-CA',{timeZone:'Europe/London'});
+$('ph').innerHTML=Array.from({length:24},(_,h)=>`<option value="${String(h).padStart(2,'0')}"${h===9?' selected':''}>${String(h).padStart(2,'0')}:00</option>`).join('');
+function plan(){const d=$('pd').value,ok=st.to&&/^\d{4}-\d\d-\d\d$/.test(d)&&d>=day(0);
+ $('plf').textContent=NAME[st.from];$('plt').textContent=st.to?NAME[st.to]:'Choose';
+ if(ok)$('pgo').href=`https://www.nationalrail.co.uk/journey-planner/?type=single&origin=${st.from}&destination=${st.to}&leavingType=departing&leavingDate=${d.slice(8)+d.slice(5,7)+d.slice(2,4)}&leavingHour=${$('ph').value}&leavingMin=00&adults=1&extraTime=0#O`;else $('pgo').removeAttribute('href');
+ $('pn').textContent=!st.to?"Choose where you're going first.":!ok?'Choose today or a later date.':'Opens National Rail, for 1 adult, one way. You can change that there.'}
+$('pd').oninput=$('ph').onchange=plan;
 async function refresh(){const saved=[...new Set(st.saved.map(t=>t.crs))].filter(c=>c!==st.from);draw();
  await Promise.all([load(st.from,st.to),...saved.map(c=>load(c,''))]);draw();if($('dlg').open)sheet()}
 $('cos').innerHTML=Object.values(C).map(c=>`<div class="co"><a href="${c[1]}" target="_blank" rel="noopener">${c[0]}</a><span>${c[3]}</span></div>`).join('');
@@ -346,6 +360,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');
  else if(d.id){open=Object.values(boards).flatMap(x=>x.ts).concat(st.saved).find(t=>t.id===d.id);if(open){sheet();$('dlg').showModal();$('dlg').scrollTop=0}}
  else if(b.id==='shut')$('dlg').close();
  else if(b.id==='keep'){st.saved=st.saved.some(t=>t.id===open.id)?st.saved.filter(t=>t.id!==open.id):[...st.saved,open];draw();sheet();$('keep').focus()}
+ else if(d.a==='plan'){$('pd').min=day(0);if(!$('pd').value||$('pd').value<day(0))$('pd').value=day(1);plan();$('plan').showModal()}
+ else if(d.a==='pshut')$('plan').close();
+ else if(d.a==='pf')pick('from');else if(d.a==='pt')pick('to');
  else if(d.a==='retry')refresh();
  else if(d.a==='demo'){st.from='KGX';st.to='';refresh()}
  else if(d.a==='reset'){Object.assign(st,{cheap:false,to:'',win:'120'});refresh()}});
