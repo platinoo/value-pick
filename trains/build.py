@@ -12,6 +12,8 @@ DAYS, SHARD = 86, 400
 TRAIN, BUS = {'P', '1'}, {'B', '5'}
 HIDDEN = {'OL', 'OU', 'XU', 'EE', 'EL', 'ES'}   # Underground, unadvertised and empty trains
 
+LOST = collections.Counter()   # timing points passengers use that we could not place
+
 
 def mins(s):
     return int(s[:2]) * 60 + int(s[2:4]) if s and s[:4].strip().isdigit() else None
@@ -48,7 +50,10 @@ def calls(locs, place):
     for l in locs:
         a, d = mins(l.get('public_arrival')), mins(l.get('public_departure'))
         c = place.get(l['tiploc_code'])
-        if a is None and d is None or not c:
+        if a is None and d is None:
+            continue
+        if not c:
+            LOST[l['tiploc_code']] += 1
             continue
         t = []
         for x in (a, d):
@@ -72,9 +77,6 @@ def build(lines, names, base):
         elif line.startswith('{"JsonScheduleV1"'):
             if place is None:
                 place = stations(tiplocs, names)
-                for c, n in names.items():
-                    if c not in place.values():   # shown in the log, to add to EXTRA
-                        print('unmatched', c, n, [(t['tiploc_code'], t.get('crs_code'), t.get('nalco'), t['tps_description']) for t in tiplocs if (t.get('tps_description') or '').startswith(n.upper().split(' (')[0][:9])])
             s = json.loads(line)['JsonScheduleV1']
             m = days(s['schedule_start_date'], s['schedule_end_date'], s['schedule_days_runs'], base)
             if not m:
@@ -84,6 +86,8 @@ def build(lines, names, base):
             show = stp != 'C' and kind in TRAIN | BUS and seg.get('CIF_train_category') not in HIDDEN
             cs = calls(seg.get('schedule_location') or [], place) if show else []
             by[s['CIF_train_uid']].append((stp, m, s.get('atoc_code') or '', kind in BUS, cs))
+    info = {t['tiploc_code']: (t.get('crs_code'), t.get('nalco'), t.get('tps_description')) for t in tiplocs}
+    print('unplaced', [(k, n, *info.get(k, ())) for k, n in LOST.most_common(60)])
     trains = {}
     for uid, ss in by.items():
         taken = 0
