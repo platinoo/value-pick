@@ -272,7 +272,7 @@
      },
      "based_on": "Betfair Exchange",
      "best_odds": 1.7,
-     "best_book": "Betfred",
+     "best_book": "bwin",
      "edge_pct": -2.3
     },
     {
@@ -285,30 +285,65 @@
      "away": "Swansea City",
      "market": "H",
      "bet": "Home win",
-     "chance": 62.6,
-     "fair_odds": 1.6,
+     "chance": 63.5,
+     "fair_odds": 1.58,
      "prices": {
-      "LiveScore Bet": 1.49,
-      "Grosvenor": 1.5,
-      "Virgin Bet": 1.49,
+      "LiveScore Bet": 1.48,
+      "Grosvenor": 1.49,
+      "Virgin Bet": 1.48,
       "Casumo": 1.5,
       "Betfred": 1.5,
-      "Unibet": 1.54,
-      "Paddy Power": 1.5,
+      "Unibet": 1.52,
+      "Paddy Power": 1.44,
       "Coral": 1.5,
-      "Sky Bet": 1.53,
+      "Sky Bet": 1.44,
       "Ladbrokes": 1.5,
-      "Betway": 1.5,
-      "888sport": 1.53,
-      "William Hill": 1.53,
-      "BoyleSports": 1.5,
-      "Bet Victor": 1.47,
-      "Betano": 1.47
+      "Betway": 1.48,
+      "888sport": 1.5,
+      "William Hill": 1.5,
+      "BoyleSports": 1.44,
+      "Bet Victor": 1.45,
+      "Betano": 1.45
      },
      "based_on": "Betfair Exchange",
-     "best_odds": 1.5,
-     "best_book": "Betfred",
-     "edge_pct": -6.2
+     "best_odds": 1.52,
+     "best_book": "Unibet",
+     "edge_pct": -4.8
+    },
+    {
+     "date": "2026-12-26",
+     "time": "15:00",
+     "kickoff": "2026-12-26T15:00:00+00:00",
+     "div": "E1",
+     "league": "Championship",
+     "home": "Queens Park Rangers",
+     "away": "Bristol City",
+     "market": "H",
+     "bet": "Home win",
+     "chance": 58.3,
+     "fair_odds": 1.72,
+     "prices": {
+      "Grosvenor": 1.64,
+      "Virgin Bet": 1.64,
+      "LiveScore Bet": 1.62,
+      "Casumo": 1.62,
+      "Unibet": 1.65,
+      "Paddy Power": 1.62,
+      "Ladbrokes": 1.61,
+      "Coral": 1.61,
+      "Betfred": 1.62,
+      "Sky Bet": 1.62,
+      "Betway": 1.61,
+      "888sport": 1.61,
+      "William Hill": 1.62,
+      "BoyleSports": 1.57,
+      "Bet Victor": 1.57,
+      "Betano": 1.57
+     },
+     "based_on": "Betfair Exchange",
+     "best_odds": 1.65,
+     "best_book": "Unibet",
+     "edge_pct": -5.6
     },
     {
      "date": "2026-12-26",
@@ -331,8 +366,8 @@
       "Sky Bet": 1.53
      },
      "based_on": "Betfair Exchange",
-     "best_odds": 1.5,
-     "best_book": "Betfred",
+     "best_odds": 1.55,
+     "best_book": "Bet365",
      "edge_pct": -6.4
     },
     {
@@ -356,8 +391,8 @@
       "Sky Bet": 1.53
      },
      "based_on": "Betfair Exchange",
-     "best_odds": 1.53,
-     "best_book": "Betfred",
+     "best_odds": 1.57,
+     "best_book": "Bet365",
      "edge_pct": -4.5
     },
     {
@@ -381,8 +416,8 @@
       "Sky Bet": 1.29
      },
      "based_on": "Betfair Exchange",
-     "best_odds": 1.25,
-     "best_book": "Betfred",
+     "best_odds": 1.31,
+     "best_book": "bwin",
      "edge_pct": -7.6
     },
     {
@@ -406,8 +441,8 @@
       "Sky Bet": 1.55
      },
      "based_on": "Betfair Exchange",
-     "best_odds": 1.53,
-     "best_book": "Betfred",
+     "best_odds": 1.58,
+     "best_book": "bwin",
      "edge_pct": -6.5
     },
     {
@@ -457,16 +492,16 @@
      },
      "based_on": "Betfair Exchange",
      "best_odds": 1.44,
-     "best_book": "Betfred",
+     "best_book": "Bet365",
      "edge_pct": -2.3
     }
    ],
    "bookmaker": "Betfred",
    "created_at": "2026-12-22T18:03+00:00",
    "attempt": 2,
-   "total_odds": 37.68,
-   "chance_pct": 1.67,
-   "edge_pct": -37.1,
+   "total_odds": 61.04,
+   "chance_pct": 0.99,
+   "edge_pct": -39.8,
    "status": "building"
   },
   {
@@ -584,7 +619,7 @@
    "status": "open"
   }
  ],
- "updated_at": "2026-12-25T15:57+00:00",
+ "updated_at": "2026-12-25T19:03+00:00",
  "lost": [
   {
    "id": "big",
