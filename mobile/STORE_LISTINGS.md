@@ -9,6 +9,8 @@ Support URL: https://github.com/platinoo/value-pick/issues
 
 ## Platino Picks
 
+Pictures: `docs/store/` (`pick-en-*` and `pick-tr-*` for Google Play, `pick-iphone-*` for the App Store, `pick-feature-graphic.png`, `pick-icon.png`).
+
 | Field | Value |
 |---|---|
 | App ID / bundle ID | `com.platinoo.pick` |
@@ -22,12 +24,13 @@ Support URL: https://github.com/platinoo/value-pick/issues
 
 **Full description:**
 
-Platino Picks compares bookmaker odds with the sharp market price to show where the odds are better than the true chance, and gives a clear prediction for every match.
+Platino Picks compares bookmaker odds with the sharp market price to show where the odds are better than the true chance, and gives a prediction for every match.
 
 • Value bets: prices that beat the fair price by 2% or more, with the bookmaker and the edge
 • A prediction for every match: result, over/under 2.5 goals, both teams to score and the likely score, with the chance of each
 • A clear verdict for each match: bet, borderline, or no bet
 • Three weekly coupons (safe 6, big 12 and an over 2.5 coupon), with results ticked off as matches finish
+• Trends: recent form next to what the odds say, with an honest warning when a trend is not worth a bet
 • Kick-off reminders
 • 12 leagues: Premier League, Championship, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Primeira Liga, Scottish Premiership, Süper Lig, Swiss Super League and Eliteserien (Norway)
 • English and Turkish
@@ -42,12 +45,13 @@ Platino Picks does not take bets and no prediction is guaranteed. For adults 18+
 - Kısa açıklama: 12 lig için oran analizi: değerli bahisler, maç tahminleri ve haftalık kuponlar.
 - Açıklama:
 
-Platino Picks, bahis şirketlerinin oranlarını keskin piyasa fiyatıyla karşılaştırarak oranın gerçek ihtimalden yüksek olduğu bahisleri gösterir ve her maç için net bir tahmin verir.
+Platino Picks, bahis şirketlerinin oranlarını keskin piyasa fiyatıyla karşılaştırarak oranın gerçek ihtimalden yüksek olduğu bahisleri gösterir ve her maç için bir tahmin verir.
 
 • Değerli bahisler: adil oranı %2 veya daha fazla geçen oranlar, bahis şirketi ve avantajıyla
 • Her maç için tahmin: maç sonucu, 2.5 alt/üst, karşılıklı gol ve olası skor, her birinin ihtimaliyle
 • Her maç için net karar: oyna, sınırda veya oynama
 • Üç haftalık kupon (güvenli 6'lı, büyük 12'li ve üst kuponu); maçlar bitince sonuçlar işaretlenir
+• Trendler: son form ve oranların söylediği yan yana; trend bahse değmiyorsa açık uyarı
 • Maç başlangıç hatırlatmaları
 • 12 lig: Premier Lig, Championship, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Portekiz Ligi, İskoçya Premiership, Süper Lig, İsviçre Süper Ligi ve Norveç Eliteserien
 • Türkçe ve İngilizce
