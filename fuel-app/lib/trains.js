@@ -1,4 +1,4 @@
-// Platino Trains: adds the Rail Data Marketplace key and passes on National Rail's Live Departure Board.
+// Platino Trains: adds the Rail Data Marketplace key and passes on the Live Departure Board from National Rail.
 // The key lives only in Vercel (RAIL_KEY). RAIL_URL is optional: the product's own address, if it ever changes.
 const PATH = '/LDBWS/api/20220120/GetDepBoardWithDetails/';
 const BASES = ['dep1_2', 'dep1_1', 'dep'].map(v => 'https://api1.raildata.org.uk/1010-live-departure-board-' + v + PATH);
