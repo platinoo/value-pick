@@ -302,6 +302,7 @@ function draw(){
  $('msgs').innerHTML=(b?.msgs||[]).map(m=>`<div class="msg"><b>Station notice</b>${esc(m)}</div>`).join('');
  const none=!b?'':b.err&&!b.ts.length?'<div class="empty">Train times did not load. Check your signal and try again.<br><button data-a="retry">Try again</button></div>'
   :!LIVE&&!DEMO.has(st.from)?`<div class="empty">${esc(NAME[st.from])} has no example trains. Its real times will show here once live data is connected.<br><button data-a="demo">Try London Kings Cross</button></div>`
+  :LIVE&&!b.ts.length&&!st.to?`<div class="empty">No trains are due to leave ${esc(NAME[st.from])} in the next 2 hours.${b.msgs.length?' The station notice above may say why.':''}</div>`
   :`<div class="empty">No trains match${st.to?' to '+esc(NAME[st.to]):''}. Direct trains only.<br><button data-a="reset">Show all trains</button></div>`;
  $('list').innerHTML=a.map(card).join('')||none;
  st.saved=st.saved.filter(t=>Math.max(t.exp,t.dep)>=n-10).map(t=>fresh(t));
