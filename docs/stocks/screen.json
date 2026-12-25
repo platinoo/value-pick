@@ -421,8 +421,8 @@
      "entry": 142.1,
      "m3": 6.12,
      "from_high": -10.4,
-     "now": 140.6,
-     "since_pct": -1.06
+     "now": 140.4,
+     "since_pct": -1.2
     },
     {
      "ticker": "TAVHL",
@@ -430,13 +430,13 @@
      "entry": 288.75,
      "m3": 3.87,
      "from_high": -20.23,
-     "now": 281.5,
-     "since_pct": -2.51
+     "now": 283.25,
+     "since_pct": -1.9
     }
    ],
-   "market_avg_since_pct": -1.7,
-   "screen_avg_since_pct": -1.78,
-   "index_since_pct": -0.41
+   "market_avg_since_pct": -2.0,
+   "screen_avg_since_pct": -1.55,
+   "index_since_pct": -0.65
   },
   "GER": {
    "index_entry": 25735.9395,
@@ -534,5 +534,5 @@
    "index_since_pct": 2.21
   }
  },
- "updated_at": "2026-12-25T07:46+00:00"
+ "updated_at": "2026-12-25T09:21+00:00"
 }
