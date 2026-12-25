@@ -12,6 +12,10 @@ DAYS, SHARD = 86, 400
 TRAIN, BUS = {'P', '1'}, {'B', '5'}
 HIDDEN = {'OL', 'OU', 'XU', 'EE', 'EL', 'ES'}   # Underground, unadvertised and empty trains
 
+# Extra platforms that Network Rail lists as separate places with their own number.
+EXTRA = dict(x.split(':') for x in '''STPXBOX:STP STPANCI:STP PADTLL:PAD FRNDXR:ZFD LIVSTLL:LST WCHAPXR:ZLW ABWDXR:ABW WLSDJHL:WIJ WLSDNJL:WIJ
+HIGHBYA:HHY HIGHBYE:HHY RDNG4AB:RDG RICHNLL:RMD ALERTN:LPY EBSFLTI:EBD GLGCLL:GLC STFORDI:SFA LVRPLSL:LIV GLGQLL:GLQ BUSHYDC:BSH
+TMWTHHL:TAM WORCPHL:WOP LCHTTVH:LTV RTFDLL:RET GLNRTHS:GLT'''.split())
 LOST = collections.Counter()   # timing points passengers use that we could not place
 
 
@@ -36,6 +40,9 @@ def stations(tiplocs, names):
             by[t['nalco'][:4]].add(t['crs_code'])
     out = {}
     for t in tiplocs:
+        if EXTRA.get(t['tiploc_code']) in names:
+            out[t['tiploc_code']] = EXTRA[t['tiploc_code']]
+            continue
         c, d = t.get('crs_code'), (t.get('tps_description') or '') + ' '
         if c in names:
             out[t['tiploc_code']] = c
@@ -87,7 +94,7 @@ def build(lines, names, base):
             cs = calls(seg.get('schedule_location') or [], place) if show else []
             by[s['CIF_train_uid']].append((stp, m, s.get('atoc_code') or '', kind in BUS, cs))
     info = {t['tiploc_code']: (t.get('crs_code'), t.get('nalco'), t.get('tps_description')) for t in tiplocs}
-    print('unplaced', [(k, n, *info.get(k, ())) for k, n in LOST.most_common(60)])
+    print('unplaced', [(k, n, *info.get(k, ())) for k, n in LOST.most_common(25)])
     trains = {}
     for uid, ss in by.items():
         taken = 0
@@ -117,6 +124,7 @@ def save(trains, base, made, out):
 
 def main(src, page, out):
     names = dict(x.split('|')[::-1] for x in re.search(r'const STN=`(.*?)`', open(page).read(), re.S).group(1).split(';'))
+    assert set(EXTRA.values()) <= set(names), set(EXTRA.values()) - set(names)
     base = dt.date.today() - dt.timedelta(1)
     with gzip.open(src, 'rt') as f:
         made = json.loads(f.readline())['JsonTimetableV1']['timestamp']
