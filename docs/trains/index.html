@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Platino Trains">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Great+Vibes&family=Playfair+Display:wght@700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1d17);--card:light-dark(#f4f1e6,#1b3027);--ink:light-dark(#10241b,#f8f4e8);--soft:light-dark(#4f5d55,#b9c7be);--line:light-dark(#ddd6c1,#3a5446);--y:#0d3b2a;--k:#f3d98b;--g:#d4a843;--hot:light-dark(#b3131a,#ff9a93);--ok:light-dark(#0b6b3a,#7fdca6);--warn:light-dark(#8a4b00,#ffc46b)}
@@ -31,7 +31,7 @@ button{cursor:pointer}
 header{background:var(--y);color:var(--k);padding-top:calc(20px + env(safe-area-inset-top,0px));overflow:hidden}
 header .in{position:relative;padding-bottom:20px}
 h1{font:400 52px/.92 'Great Vibes','Snell Roundhand',cursive;max-width:3.6em;padding:4px 0 0 2px}
-header svg{position:absolute;right:16px;top:-10px;width:112px}
+header .mark{position:absolute;right:16px;top:14px;width:154px}
 .pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
 .pick button{text-align:left;background:#fff;color:#16181c;border:2px solid var(--g);border-radius:10px;padding:7px 12px;min-height:62px;line-height:1.2}
 .pick span{display:block;font-size:13px;color:#4f5d55}.pick b{display:block;font-size:16px;overflow-wrap:break-word}
@@ -39,17 +39,7 @@ header svg{position:absolute;right:16px;top:-10px;width:112px}
 </style>
 <header><div class="in">
 <h1>Platino Trains</h1>
-<svg viewBox="4 18 178 164" aria-hidden="true">
-<circle cx="100" cy="100" r="74" fill="#fbf6e6" stroke="#d4a843" stroke-width="12"></circle>
-<path d="M100 40v10M100 150v10M150 100h10M40 100h10" stroke="#0d3b2a" stroke-width="8" stroke-linecap="round"></path>
-<path d="M100 100L96 62" stroke="#0d3b2a" stroke-width="11" stroke-linecap="round"></path>
-<g transform="rotate(30 100 100)">
-<path d="M8 113Q34 84 82 82H150Q158 82 158 90V110Q158 118 150 118H14Q4 118 8 113Z" fill="#0d3b2a" stroke="#fbf6e6" stroke-width="5" stroke-linejoin="round"></path>
-<path d="M44 98Q56 89 72 88V98Z" fill="#f3d98b"></path>
-<path d="M84 93H148" stroke="#f3d98b" stroke-width="9" stroke-dasharray="14 6"></path>
-<path d="M20 109H156" stroke="#d4a843" stroke-width="5"></path>
-</g>
-</svg>
+<img class="mark" src="logo.png" alt="">
 <div class="pick">
 <button id="pfrom"><span>From</span><b id="from"></b></button>
 <button id="pto"><span>To</span><b id="to"></b></button>

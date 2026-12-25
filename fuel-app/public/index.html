@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#00495a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Platino Fuel">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-180.png?v=2">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
@@ -37,7 +37,7 @@ select,input[type=number],#q{display:block;width:100%;margin-top:3px;border:0;bo
 .demo{font-size:15px;margin-top:12px;color:#d5e8eb}
 </style>
 <header><div class="in">
-<div class="hd"><h1>Platino Fuel</h1><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="tr">TR</button></div></div>
+<div class="hd"><h1 style="display:flex;align-items:center;gap:10px;line-height:1.05"><img src="icon-192.png?v=2" alt="" width="46" height="46" style="border-radius:11px;flex:none">Platino Fuel</h1><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="tr">TR</button></div></div>
 <div class="sel top"><label for="cty"><span data-t="cty"></span><select id="cty"></select></label><label for="fuel"><span data-t="fuel"></span><select id="fuel"></select></label></div>
 <form class="find" id="find"><label for="q" id="ql"><span data-t="q"></span><input id="q" autocomplete="postal-code" enterkeyhint="search"></label><label for="city" id="cl" hidden><span data-t="city"></span><select id="city"></select></label><button id="go2" data-t="go2"></button><button type="button" id="me" data-t="me"></button></form>
 <p class="where" id="where" role="status"></p>

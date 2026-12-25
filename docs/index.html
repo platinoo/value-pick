@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Platino Pick">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png?v=2">
-<link rel="apple-touch-icon" href="icon-180.png?v=2">
+<link rel="icon" href="icon-192.png?v=3">
+<link rel="apple-touch-icon" href="icon-180.png?v=3">
 <style>
   :root {
     --bg: #0d1117; --card: #161b22; --line: #262d36; --text: #e6edf3;
@@ -288,7 +288,7 @@
 <body>
 <header>
   <div class="top">
-    <h1>Platino<span>Pick</span></h1>
+    <h1 style="display:flex;align-items:center"><img src="logo.png?v=3" alt="" height="30" style="margin-right:9px">Platino<span>Pick</span></h1>
     <div style="display:flex;gap:6px"><div class="lsw" id="lang"><button data-l="tr">TR</button><button data-l="en">EN</button></div><button id="refresh">Refresh</button></div>
   </div>
   <div id="updated">Loading…</div>
@@ -1495,7 +1495,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261224144539";
+const APP_VERSION = "20261225213251";
 async function checkVersion() {
   if (NATIVE) return;   // the store app updates through the store
   try {
