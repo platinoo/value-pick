@@ -55,14 +55,14 @@
      "entry": 123.94,
      "m3": 68.08,
      "from_high": -56.7,
-     "now": 119.85,
-     "since_pct": -3.3
+     "now": 120.39,
+     "since_pct": -2.86
     }
    ],
-   "market_avg_since_pct": -0.21,
-   "screen_avg_since_pct": -3.3,
-   "index_since_pct": 2.37
+   "market_avg_since_pct": 0.44,
+   "screen_avg_since_pct": -2.86,
+   "index_since_pct": 2.92
   }
  },
- "updated_at": "2026-12-25T20:58+00:00"
+ "updated_at": "2026-12-25T21:55+00:00"
 }
