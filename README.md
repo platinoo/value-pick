@@ -39,7 +39,7 @@ football-data.co.uk only posts the next round of fixtures. If the `ODDS_API_KEY`
 
 Backtest (2021/22 to December 2026, 10 leagues, 3,766 priced trend bets, branch `trend-backtest`): trends said 74%, the odds 61.5%, and 62.4% came in; -4.5% at average odds, -1.6% at the best odds. Trends 15+ points above the odds lost 9.6% at average odds, so the app warns on those.
 
-## Phone app (Platino Pick)
+## Phone app (Platino Picks)
 
 The `docs/` folder is a small web app that shows the latest sharp picks. It's served by GitHub Pages at https://platinoo.github.io/value-pick/ and can be added to a phone's home screen.
 
@@ -57,6 +57,6 @@ A separate app at https://platinoo.github.io/value-pick/stocks/ for the FTSE 100
 
 ## Store apps (App Store and Google Play)
 
-`mobile/pick` and `mobile/stocks` are Capacitor projects that bundle the two web apps into native iPhone and Android apps (`com.platinoo.pick`, `com.platinoo.stocks`). The store versions hide bookmaker links, add kick-off reminders, sharing, a watchlist and an 18+ notice (Platino Pick). Store texts are in `mobile/STORE_LISTINGS.md`, the privacy policy is `docs/privacy.html`. `.github/workflows/mobile-build.yml` test-builds both apps for Android and iPhone on every change. Needs Node 24.
+`mobile/pick` and `mobile/stocks` are Capacitor projects that bundle the two web apps into native iPhone and Android apps (`com.platinoo.pick`, `com.platinoo.stocks`). The store versions hide bookmaker links, add kick-off reminders, sharing, a watchlist and an 18+ notice (Platino Picks). Store texts are in `mobile/STORE_LISTINGS.md`, the privacy policy is `docs/privacy.html`. `.github/workflows/mobile-build.yml` test-builds both apps for Android and iPhone on every change. Needs Node 24.
 
     cd mobile/pick && npm install && npm run android   # or: npm run ios

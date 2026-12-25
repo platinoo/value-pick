@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Platino Pick</title>
+<title>Platino Picks</title>
 <meta name="theme-color" content="#0d1117">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Platino Pick">
+<meta name="apple-mobile-web-app-title" content="Platino Picks">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
@@ -288,7 +288,7 @@
 <body>
 <header>
   <div class="top">
-    <h1 style="display:flex;align-items:center"><img src="logo.png?v=3" alt="" height="30" style="margin-right:9px">Platino<span>Pick</span></h1>
+    <h1 style="display:flex;align-items:center"><img src="logo.png?v=3" alt="" height="30" style="margin-right:9px">Platino<span>Picks</span></h1>
     <div style="display:flex;gap:6px"><div class="lsw" id="lang"><button data-l="tr">TR</button><button data-l="en">EN</button></div><button id="refresh">Refresh</button></div>
   </div>
   <div id="updated">Loading…</div>
@@ -322,7 +322,7 @@ const LANG_TEXT = {
       yellows: "Yellow cards", reds: "Red cards", offsides: "Offsides", saves: "Saves", passes: "Completed passes" },
     valueBet: "Value bet", liveNow: "Live now", liveStarted: "Started", liveSoon: "Kicking off", winningNow: "winning now", losingNow: "losing now",
     remind: "Remind me", remTitle: "Kick-off in 30 minutes", share: "Share this coupon",
-    adultTitle: "Platino Pick is for adults (18+)",
+    adultTitle: "Platino Picks is for adults (18+)",
     adultText: "It shows odds analysis and predictions for football matches. It doesn't take bets, and no prediction is guaranteed. If you bet, only stake what you can afford to lose. For free, confidential help: BeGambleAware.org or call 0808 8020 133.",
     adultOk: "I'm 18 or over",
     refresh: "Refresh", loading: "Loading…", matches: "Matches", acca: "🎟️ Coupons", all: "All",
@@ -386,7 +386,7 @@ const LANG_TEXT = {
       yellows: "Sarı kart", reds: "Kırmızı kart", offsides: "Ofsayt", saves: "Kurtarış", passes: "İsabetli pas" },
     valueBet: "Değerli bahis", liveNow: "Canlı", liveStarted: "Başladı", liveSoon: "Başlamak üzere", winningNow: "şu an tutuyor", losingNow: "şu an tutmuyor",
     remind: "Hatırlat", remTitle: "Maç 30 dakika sonra başlıyor", share: "Kuponu paylaş",
-    adultTitle: "Platino Pick 18 yaş ve üzeri içindir",
+    adultTitle: "Platino Picks 18 yaş ve üzeri içindir",
     adultText: "Futbol maçları için oran analizi ve tahminler gösterir. Bahis almaz ve hiçbir tahmin garanti değildir. Bahis yaparsan sadece kaybetmeyi göze alabileceğin parayla oyna. Ücretsiz ve gizli destek için: BeGambleAware.org veya 0808 8020 133.",
     adultOk: "18 yaşından büyüğüm",
     refresh: "Yenile", loading: "Yükleniyor…", matches: "Maçlar", acca: "🎟️ Kuponlar", all: "Tümü",
@@ -587,10 +587,10 @@ document.addEventListener("click", async e => {
   const b = e.target.closest(".sharebtn"); if (!b || !data || !data.acca) return;
   const c = (data.acca.coupons || []).find(x => x.id === b.dataset.c); if (!c) return;
   const lines = c.legs.map(l => `${dispDate(l)} ${dispTime(l)} · ${l.home} v ${l.away}: ${betName(l.bet)} @ ${Number(c.bookmaker && l.prices[c.bookmaker] ? l.prices[c.bookmaker] : l.best_odds).toFixed(2)}`);
-  const text = `${L().cNames[c.id] || ""} · ${Number(c.total_odds).toFixed(2)}\n` + lines.join("\n") + "\n\nPlatino Pick";
+  const text = `${L().cNames[c.id] || ""} · ${Number(c.total_odds).toFixed(2)}\n` + lines.join("\n") + "\n\nPlatino Picks";
   try {
-    if (PLUG.Share) await PLUG.Share.share({ title: "Platino Pick", text });
-    else await navigator.share({ title: "Platino Pick", text });
+    if (PLUG.Share) await PLUG.Share.share({ title: "Platino Picks", text });
+    else await navigator.share({ title: "Platino Picks", text });
   } catch (err) {}
 });
 function adultGate() {
@@ -1495,7 +1495,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261225213251";
+const APP_VERSION = "20261225213527";
 async function checkVersion() {
   if (NATIVE) return;   // the store app updates through the store
   try {

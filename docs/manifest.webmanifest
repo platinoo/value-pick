@@ -1,6 +1,6 @@
 {
-  "name": "Platino Pick",
-  "short_name": "Platino Pick",
+  "name": "Platino Picks",
+  "short_name": "Platino Picks",
   "description": "Football value bets: bookmaker prices that beat the sharp fair price.",
   "start_url": "./",
   "scope": "./",

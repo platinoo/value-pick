@@ -1,4 +1,4 @@
-# Publishing Platino Pick and Platino Stocks
+# Publishing Platino Picks and Platino Stocks
 
 Everything in the code is ready. These are the steps only you can do, because they need your accounts, your Mac and your signing keys. Do them once per app (`pick` and `stocks`).
 
@@ -36,8 +36,8 @@ You already have a Play Console account. Check whether it's personal or organisa
 4. Choose **release → Create**. The file is saved as `android/app/release/app-release.aab`.
 
 **b. Create the app in Play Console**
-1. **Create app** → name "Platino Pick – Football Odds", default language English (UK), **App**, **Free**.
-2. Fill in **App content**: privacy policy URL, ads (No), data safety (no data collected), content rating questionnaire and target audience. For Platino Pick choose **18 and over only**. Use the answers in `STORE_LISTINGS.md`.
+1. **Create app** → name "Platino Picks – Football Odds", default language English (UK), **App**, **Free**.
+2. Fill in **App content**: privacy policy URL, ads (No), data safety (no data collected), content rating questionnaire and target audience. For Platino Picks choose **18 and over only**. Use the answers in `STORE_LISTINGS.md`.
 3. **Store listing**: name, short and full description, the 512×512 icon (`mobile/pick/assets/store-icon-512.png`), a 1024×500 feature graphic and at least 2 phone screenshots.
 
 **c. Closed test (personal accounts made after Nov 2023)**
@@ -56,8 +56,8 @@ For updates: in `android/app/build.gradle`, raise `versionCode` by 1 (and `versi
 2. Install **Xcode** from the Mac App Store, open it once and let it install its extra components.
 
 **b. Create the app in App Store Connect**
-1. https://appstoreconnect.apple.com → **Apps → + → New App**: iOS, name "Platino Pick – Football Odds", language English (UK), bundle ID `com.platinoo.pick` (register it under Certificates, Identifiers & Profiles → Identifiers if it isn't listed), SKU `platino-pick`.
-2. Fill in **App Information** (category Sports, or Finance for Platino Stocks), **Pricing** (Free), **App Privacy** ("Data Not Collected") and **Age Rating** (Platino Pick: answer Yes to Gambling, giving 18+).
+1. https://appstoreconnect.apple.com → **Apps → + → New App**: iOS, name "Platino Picks – Football Odds", language English (UK), bundle ID `com.platinoo.pick` (register it under Certificates, Identifiers & Profiles → Identifiers if it isn't listed), SKU `platino-pick`.
+2. Fill in **App Information** (category Sports, or Finance for Platino Stocks), **Pricing** (Free), **App Privacy** ("Data Not Collected") and **Age Rating** (Platino Picks: answer Yes to Gambling, giving 18+).
 
 **c. Build and upload**
 1. In Terminal, in `value-pick/mobile/pick`: `npm run ios`. Xcode opens.

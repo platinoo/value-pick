@@ -2,7 +2,7 @@
   "name": "platino-pick",
   "version": "1.0.0",
   "private": true,
-  "description": "Platino Pick: native app built from the web app in ../../docs",
+  "description": "Platino Picks: native app built from the web app in ../../docs",
   "scripts": {
     "copy-web": "node scripts/copy-web.mjs",
     "sync": "npm run copy-web && npx cap sync",

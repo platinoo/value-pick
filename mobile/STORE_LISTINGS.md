@@ -7,7 +7,7 @@ Support URL: https://github.com/platinoo/value-pick/issues
 
 ---
 
-## Platino Pick
+## Platino Picks
 
 | Field | Value |
 |---|---|
@@ -16,13 +16,13 @@ Support URL: https://github.com/platinoo/value-pick/issues
 | Price | Free, no in-app purchases |
 | Age rating | 18+ (see answers below) |
 
-**App name (30 max):** Platino Pick – Football Odds
+**App name (30 max):** Platino Picks – Football Odds
 **Subtitle, App Store (30 max):** Value bets & match predictions
 **Short description, Google Play (80 max):** Football odds analysis: value bets, predictions and weekly coupons for 12 leagues.
 
 **Full description:**
 
-Platino Pick compares bookmaker odds with the sharp market price to show where the odds are better than the true chance, and gives a clear prediction for every match.
+Platino Picks compares bookmaker odds with the sharp market price to show where the odds are better than the true chance, and gives a clear prediction for every match.
 
 • Value bets: prices that beat the fair price by 2% or more, with the bookmaker and the edge
 • A prediction for every match: result, over/under 2.5 goals, both teams to score and the likely score, with the chance of each
@@ -32,17 +32,17 @@ Platino Pick compares bookmaker odds with the sharp market price to show where t
 • 12 leagues: Premier League, Championship, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Primeira Liga, Scottish Premiership, Süper Lig, Swiss Super League and Eliteserien (Norway)
 • English and Turkish
 
-Platino Pick does not take bets and no prediction is guaranteed. For adults 18+ only. Please gamble responsibly: BeGambleAware.org.
+Platino Picks does not take bets and no prediction is guaranteed. For adults 18+ only. Please gamble responsibly: BeGambleAware.org.
 
 **Keywords, App Store (100 max):** football,odds,value bet,predictions,betting tips,soccer,coupon,over 2.5,btts,premier league
 
 **Turkish (Türkçe)**
-- Ad: Platino Pick – Futbol Oranları
+- Ad: Platino Picks – Futbol Oranları
 - Alt başlık: Değerli bahis ve maç tahmini
 - Kısa açıklama: 12 lig için oran analizi: değerli bahisler, maç tahminleri ve haftalık kuponlar.
 - Açıklama:
 
-Platino Pick, bahis şirketlerinin oranlarını keskin piyasa fiyatıyla karşılaştırarak oranın gerçek ihtimalden yüksek olduğu bahisleri gösterir ve her maç için net bir tahmin verir.
+Platino Picks, bahis şirketlerinin oranlarını keskin piyasa fiyatıyla karşılaştırarak oranın gerçek ihtimalden yüksek olduğu bahisleri gösterir ve her maç için net bir tahmin verir.
 
 • Değerli bahisler: adil oranı %2 veya daha fazla geçen oranlar, bahis şirketi ve avantajıyla
 • Her maç için tahmin: maç sonucu, 2.5 alt/üst, karşılıklı gol ve olası skor, her birinin ihtimaliyle
@@ -52,7 +52,7 @@ Platino Pick, bahis şirketlerinin oranlarını keskin piyasa fiyatıyla karşı
 • 12 lig: Premier Lig, Championship, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Portekiz Ligi, İskoçya Premiership, Süper Lig, İsviçre Süper Ligi ve Norveç Eliteserien
 • Türkçe ve İngilizce
 
-Platino Pick bahis almaz ve hiçbir tahmin garanti değildir. Sadece 18 yaş ve üzeri içindir. Lütfen sorumlu oyna.
+Platino Picks bahis almaz ve hiçbir tahmin garanti değildir. Sadece 18 yaş ve üzeri içindir. Lütfen sorumlu oyna.
 
 - Anahtar kelimeler: futbol,oran,tahmin,banko,kupon,bahis,maç analizi,2.5 üst,kg var,süper lig
 
@@ -65,7 +65,7 @@ Platino Pick bahis almaz ve hiçbir tahmin garanti değildir. Sadece 18 yaş ve 
 - Google Play "Data safety": the app does **not collect or share** any user data. Data is encrypted in transit: **Yes** (HTTPS). Users can request deletion: not applicable (nothing collected).
 
 **Review notes (App Store, paste into "Notes")**
-Platino Pick is an information app. It does not offer real-money gambling, take bets, or link to betting sites. It shows odds comparisons and statistical predictions for football matches. Native features: kick-off reminders (local notifications), sharing coupons, app screens built into the app (not a website), English/Turkish. The app is rated 18+ and shows an 18+ confirmation and responsible-gambling information on first launch.
+Platino Picks is an information app. It does not offer real-money gambling, take bets, or link to betting sites. It shows odds comparisons and statistical predictions for football matches. Native features: kick-off reminders (local notifications), sharing coupons, app screens built into the app (not a website), English/Turkish. The app is rated 18+ and shows an 18+ confirmation and responsible-gambling information on first launch.
 
 ---
 
@@ -118,6 +118,6 @@ Fiyatlar yaklaşık 15 dakika gecikmelidir. Platino Stocks sadece bilgi amaçlı
 - Anahtar kelimeler: borsa,hisse,bist,bist 30,ftse,dow jones,dax,hang seng,takip listesi,piyasa
 
 **Age rating answers:** no gambling, no objectionable content → 4+ / Everyone.
-**Data / privacy answers:** same as Platino Pick (Data Not Collected).
+**Data / privacy answers:** same as Platino Picks (Data Not Collected).
 
 **Review notes (App Store):** Platino Stocks is an information app showing delayed market data from public sources. It does not offer trading or investment advice. Native features: personal watchlist saved on device, sharing, app screens built into the app (not a website), English/Turkish.
