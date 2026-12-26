@@ -1,0 +1,1 @@
+Platino Fuel's saved prices, replaced about every 30 minutes. Sources: UK GOV.UK Fuel Finder (OGL v3.0), France data.economie.gouv.fr (Licence Ouverte 2.0), Spain MITECO Geoportal Gasolineras, Italy MIMIT (IODL 2.0), Turkey EPDK public price report, EU averages European Commission Weekly Oil Bulletin.
