@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T13:09:00+00:00",
+ "generated_at": "2026-12-26T15:51:13+00:00",
  "status": "ok",
  "min_edge_pct": 2.0,
  "fixtures_checked": 178,
@@ -32922,8 +32922,8 @@
        "Sky Bet": 1.53
       },
       "based_on": "Betfair Exchange",
-      "best_odds": 1.57,
-      "best_book": "Bet365",
+      "best_odds": 1.53,
+      "best_book": "Betfred",
       "edge_pct": -4.5
      },
      {
@@ -32947,8 +32947,8 @@
        "Sky Bet": 1.29
       },
       "based_on": "Betfair Exchange",
-      "best_odds": 1.31,
-      "best_book": "bwin",
+      "best_odds": 1.25,
+      "best_book": "Betfred",
       "edge_pct": -7.6
      },
      {
@@ -32972,8 +32972,8 @@
        "Sky Bet": 1.55
       },
       "based_on": "Betfair Exchange",
-      "best_odds": 1.58,
-      "best_book": "bwin",
+      "best_odds": 1.53,
+      "best_book": "Betfred",
       "edge_pct": -6.5
      },
      {
@@ -33023,7 +33023,7 @@
       },
       "based_on": "Betfair Exchange",
       "best_odds": 1.44,
-      "best_book": "Bet365",
+      "best_book": "Betfred",
       "edge_pct": -2.3
      }
     ],
@@ -33150,7 +33150,7 @@
     "status": "open"
    }
   ],
-  "updated_at": "2026-12-26T13:08+00:00",
+  "updated_at": "2026-12-26T15:50+00:00",
   "lost": [
    {
     "id": "big",
