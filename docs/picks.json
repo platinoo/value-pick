@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T19:00:52+00:00",
+ "generated_at": "2026-12-26T21:50:50+00:00",
  "status": "ok",
  "min_edge_pct": 2.0,
  "fixtures_checked": 178,
@@ -32534,51 +32534,27 @@
   "week_end": "2026-12-27",
   "coupons": [
    {
+    "id": "safe",
     "legs": [
      {
-      "date": "2026-12-27",
-      "time": "19:00",
-      "kickoff": "2026-12-27T19:00:00+00:00",
+      "date": "2026-12-26",
+      "time": "20:00",
+      "kickoff": "2026-12-26T20:00:00+00:00",
       "div": "E0",
       "league": "Premier League",
-      "home": "Crystal Palace",
-      "away": "Arsenal",
-      "market": "A",
-      "bet": "Away win",
-      "chance": 67.9,
-      "fair_odds": 1.47,
-      "prices": {
-       "Bet365": 1.44,
-       "bwin": 1.44,
-       "BetVictor": 1.4,
-       "Betfred": 1.44,
-       "Paddy Power": 1.4,
-       "Sky Bet": 1.4
-      },
-      "based_on": "Betfair Exchange",
-      "best_odds": 1.44,
-      "best_book": "Bet365",
-      "edge_pct": -2.3
-     },
-     {
-      "date": "2026-12-27",
-      "time": "14:00",
-      "kickoff": "2026-12-27T14:00:00+00:00",
-      "div": "E0",
-      "league": "Premier League",
-      "home": "Coventry",
-      "away": "Chelsea",
+      "home": "Newcastle",
+      "away": "Man City",
       "market": "O2.5",
       "bet": "Over 2.5 goals",
-      "chance": 62.9,
-      "fair_odds": 1.59,
+      "chance": 62.4,
+      "fair_odds": 1.6,
       "prices": {
        "Bet365": 1.53
       },
       "based_on": "Betfair Exchange",
       "best_odds": 1.53,
       "best_book": "Bet365",
-      "edge_pct": -3.8
+      "edge_pct": -4.5
      },
      {
       "date": "2026-12-27",
@@ -32606,24 +32582,24 @@
       "edge_pct": -4.0
      },
      {
-      "date": "2026-12-26",
-      "time": "20:00",
-      "kickoff": "2026-12-26T20:00:00+00:00",
+      "date": "2026-12-27",
+      "time": "14:00",
+      "kickoff": "2026-12-27T14:00:00+00:00",
       "div": "E0",
       "league": "Premier League",
-      "home": "Newcastle",
-      "away": "Man City",
+      "home": "Coventry",
+      "away": "Chelsea",
       "market": "O2.5",
       "bet": "Over 2.5 goals",
-      "chance": 62.4,
-      "fair_odds": 1.6,
+      "chance": 62.9,
+      "fair_odds": 1.59,
       "prices": {
        "Bet365": 1.53
       },
       "based_on": "Betfair Exchange",
       "best_odds": 1.53,
       "best_book": "Bet365",
-      "edge_pct": -4.5
+      "edge_pct": -3.8
      },
      {
       "date": "2026-12-27",
@@ -32644,10 +32620,34 @@
       "best_odds": 1.62,
       "best_book": "Bet365",
       "edge_pct": -4.7
+     },
+     {
+      "date": "2026-12-27",
+      "time": "19:00",
+      "kickoff": "2026-12-27T19:00:00+00:00",
+      "div": "E0",
+      "league": "Premier League",
+      "home": "Crystal Palace",
+      "away": "Arsenal",
+      "market": "A",
+      "bet": "Away win",
+      "chance": 67.9,
+      "fair_odds": 1.47,
+      "prices": {
+       "Bet365": 1.44,
+       "bwin": 1.44,
+       "BetVictor": 1.4,
+       "Betfred": 1.44,
+       "Paddy Power": 1.4,
+       "Sky Bet": 1.4
+      },
+      "based_on": "Betfair Exchange",
+      "best_odds": 1.44,
+      "best_book": "Bet365",
+      "edge_pct": -2.3
      }
     ],
     "bookmaker": "Bet365",
-    "id": "safe",
     "created_at": "2026-12-26T19:00+00:00",
     "attempt": 2,
     "total_odds": 8.57,
@@ -32656,51 +32656,27 @@
     "status": "building"
    },
    {
+    "id": "big",
     "legs": [
      {
-      "date": "2026-12-27",
-      "time": "19:00",
-      "kickoff": "2026-12-27T19:00:00+00:00",
+      "date": "2026-12-26",
+      "time": "20:00",
+      "kickoff": "2026-12-26T20:00:00+00:00",
       "div": "E0",
       "league": "Premier League",
-      "home": "Crystal Palace",
-      "away": "Arsenal",
-      "market": "A",
-      "bet": "Away win",
-      "chance": 67.9,
-      "fair_odds": 1.47,
-      "prices": {
-       "Bet365": 1.44,
-       "bwin": 1.44,
-       "BetVictor": 1.4,
-       "Betfred": 1.44,
-       "Paddy Power": 1.4,
-       "Sky Bet": 1.4
-      },
-      "based_on": "Betfair Exchange",
-      "best_odds": 1.44,
-      "best_book": "Bet365",
-      "edge_pct": -2.3
-     },
-     {
-      "date": "2026-12-27",
-      "time": "14:00",
-      "kickoff": "2026-12-27T14:00:00+00:00",
-      "div": "E0",
-      "league": "Premier League",
-      "home": "Coventry",
-      "away": "Chelsea",
+      "home": "Newcastle",
+      "away": "Man City",
       "market": "O2.5",
       "bet": "Over 2.5 goals",
-      "chance": 62.9,
-      "fair_odds": 1.59,
+      "chance": 62.4,
+      "fair_odds": 1.6,
       "prices": {
        "Bet365": 1.53
       },
       "based_on": "Betfair Exchange",
       "best_odds": 1.53,
       "best_book": "Bet365",
-      "edge_pct": -3.8
+      "edge_pct": -4.5
      },
      {
       "date": "2026-12-27",
@@ -32728,6 +32704,83 @@
       "edge_pct": -4.0
      },
      {
+      "date": "2026-12-27",
+      "time": "14:00",
+      "kickoff": "2026-12-27T14:00:00+00:00",
+      "div": "E0",
+      "league": "Premier League",
+      "home": "Coventry",
+      "away": "Chelsea",
+      "market": "O2.5",
+      "bet": "Over 2.5 goals",
+      "chance": 62.9,
+      "fair_odds": 1.59,
+      "prices": {
+       "Bet365": 1.53
+      },
+      "based_on": "Betfair Exchange",
+      "best_odds": 1.53,
+      "best_book": "Bet365",
+      "edge_pct": -3.8
+     },
+     {
+      "date": "2026-12-27",
+      "time": "16:30",
+      "kickoff": "2026-12-27T16:30:00+00:00",
+      "div": "E0",
+      "league": "Premier League",
+      "home": "Man United",
+      "away": "Nott'm Forest",
+      "market": "O2.5",
+      "bet": "Over 2.5 goals",
+      "chance": 58.8,
+      "fair_odds": 1.7,
+      "prices": {
+       "Bet365": 1.62
+      },
+      "based_on": "Betfair Exchange",
+      "best_odds": 1.62,
+      "best_book": "Bet365",
+      "edge_pct": -4.7
+     },
+     {
+      "date": "2026-12-27",
+      "time": "19:00",
+      "kickoff": "2026-12-27T19:00:00+00:00",
+      "div": "E0",
+      "league": "Premier League",
+      "home": "Crystal Palace",
+      "away": "Arsenal",
+      "market": "A",
+      "bet": "Away win",
+      "chance": 67.9,
+      "fair_odds": 1.47,
+      "prices": {
+       "Bet365": 1.44,
+       "bwin": 1.44,
+       "BetVictor": 1.4,
+       "Betfred": 1.44,
+       "Paddy Power": 1.4,
+       "Sky Bet": 1.4
+      },
+      "based_on": "Betfair Exchange",
+      "best_odds": 1.44,
+      "best_book": "Bet365",
+      "edge_pct": -2.3
+     }
+    ],
+    "bookmaker": "Bet365",
+    "created_at": "2026-12-26T19:00+00:00",
+    "attempt": 3,
+    "total_odds": 8.57,
+    "chance_pct": 9.57,
+    "edge_pct": -17.9,
+    "status": "building"
+   },
+   {
+    "id": "over",
+    "legs": [
+     {
       "date": "2026-12-26",
       "time": "20:00",
       "kickoff": "2026-12-26T20:00:00+00:00",
@@ -32749,38 +32802,6 @@
      },
      {
       "date": "2026-12-27",
-      "time": "16:30",
-      "kickoff": "2026-12-27T16:30:00+00:00",
-      "div": "E0",
-      "league": "Premier League",
-      "home": "Man United",
-      "away": "Nott'm Forest",
-      "market": "O2.5",
-      "bet": "Over 2.5 goals",
-      "chance": 58.8,
-      "fair_odds": 1.7,
-      "prices": {
-       "Bet365": 1.62
-      },
-      "based_on": "Betfair Exchange",
-      "best_odds": 1.62,
-      "best_book": "Bet365",
-      "edge_pct": -4.7
-     }
-    ],
-    "bookmaker": "Bet365",
-    "id": "big",
-    "created_at": "2026-12-26T19:00+00:00",
-    "attempt": 3,
-    "total_odds": 8.57,
-    "chance_pct": 9.57,
-    "edge_pct": -17.9,
-    "status": "building"
-   },
-   {
-    "legs": [
-     {
-      "date": "2026-12-27",
       "time": "14:00",
       "kickoff": "2026-12-27T14:00:00+00:00",
       "div": "E0",
@@ -32798,6 +32819,26 @@
       "best_odds": 1.53,
       "best_book": "Bet365",
       "edge_pct": -3.8
+     },
+     {
+      "date": "2026-12-27",
+      "time": "16:30",
+      "kickoff": "2026-12-27T16:30:00+00:00",
+      "div": "E0",
+      "league": "Premier League",
+      "home": "Man United",
+      "away": "Nott'm Forest",
+      "market": "O2.5",
+      "bet": "Over 2.5 goals",
+      "chance": 58.8,
+      "fair_odds": 1.7,
+      "prices": {
+       "Bet365": 1.62
+      },
+      "based_on": "Betfair Exchange",
+      "best_odds": 1.62,
+      "best_book": "Bet365",
+      "edge_pct": -4.7
      },
      {
       "date": "2026-12-27",
@@ -32818,50 +32859,9 @@
       "best_odds": 1.57,
       "best_book": "Bet365",
       "edge_pct": -4.1
-     },
-     {
-      "date": "2026-12-26",
-      "time": "20:00",
-      "kickoff": "2026-12-26T20:00:00+00:00",
-      "div": "E0",
-      "league": "Premier League",
-      "home": "Newcastle",
-      "away": "Man City",
-      "market": "O2.5",
-      "bet": "Over 2.5 goals",
-      "chance": 62.4,
-      "fair_odds": 1.6,
-      "prices": {
-       "Bet365": 1.53
-      },
-      "based_on": "Betfair Exchange",
-      "best_odds": 1.53,
-      "best_book": "Bet365",
-      "edge_pct": -4.5
-     },
-     {
-      "date": "2026-12-27",
-      "time": "16:30",
-      "kickoff": "2026-12-27T16:30:00+00:00",
-      "div": "E0",
-      "league": "Premier League",
-      "home": "Man United",
-      "away": "Nott'm Forest",
-      "market": "O2.5",
-      "bet": "Over 2.5 goals",
-      "chance": 58.8,
-      "fair_odds": 1.7,
-      "prices": {
-       "Bet365": 1.62
-      },
-      "based_on": "Betfair Exchange",
-      "best_odds": 1.62,
-      "best_book": "Bet365",
-      "edge_pct": -4.7
      }
     ],
     "bookmaker": "Bet365",
-    "id": "over",
     "created_at": "2026-12-26T19:00+00:00",
     "attempt": 3,
     "total_odds": 5.95,
@@ -32870,7 +32870,7 @@
     "status": "building"
    }
   ],
-  "updated_at": "2026-12-26T19:00+00:00",
+  "updated_at": "2026-12-26T21:50+00:00",
   "lost": [
    {
     "id": "big",
