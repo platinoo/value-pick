@@ -60,3 +60,7 @@ A separate app at https://platinoo.github.io/value-pick/stocks/ for the FTSE 100
 `mobile/pick` and `mobile/stocks` are Capacitor projects that bundle the two web apps into native iPhone and Android apps (`com.platinoo.pick`, `com.platinoo.stocks`). The store versions hide bookmaker links, add kick-off reminders, sharing, a watchlist and an 18+ notice (Platino Picks). Store texts are in `mobile/STORE_LISTINGS.md`, the privacy policy is `docs/privacy.html`. `.github/workflows/mobile-build.yml` test-builds both apps for Android and iPhone on every change. Needs Node 24.
 
     cd mobile/pick && npm install && npm run android   # or: npm run ios
+
+## Arıza Bul
+
+A separate app at https://platinoo.github.io/value-pick/ariza/ that reads car fault codes through an ELM327 OBD2 adapter (Mazda and Infiniti G37 2013, in Turkish). Everything is in `docs/ariza/index.html`. USB adapters work in Chrome/Edge on a computer, Bluetooth LE adapters in Chrome or, on iPhone, the Bluefy browser.

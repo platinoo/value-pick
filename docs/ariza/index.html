@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arıza Bul</title>
+<meta name="description" content="Mazda ve Infiniti G37 için OBD2 arıza kodu okuyucu.">
+<meta name="theme-color" content="#8c1022">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Arıza Bul">
+<style>
+:root{color-scheme:light dark;--red:#8c1022;--bg:light-dark(#fff,#171314);--ink:light-dark(#1d1718,#f3ecec);--soft:light-dark(#655a5b,#b9abad);--line:light-dark(#e3dada,#3a3032)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button{font:600 17px/1.2 system-ui,-apple-system,sans-serif;min-height:52px;padding:12px 22px;border-radius:10px;border:0;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #ffb84d;outline-offset:3px}
+header{background:var(--red);color:#fff;padding:28px 20px 34px;text-align:center}
+h1{font-size:34px;line-height:1.05;margin:0 0 6px}
+header p{margin:0 auto;max-width:30em}
+#fis{display:block;width:min(340px,86%);margin:26px auto}
+.pin{fill:#0007}.pin.on{fill:#ffd9a0}
+.dizi{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+.ana{background:#fff;color:var(--red)}.sec{display:inline-flex;margin:14px 0 16px;border:2px solid #fff;border-radius:12px;overflow:hidden}.sec button{border-radius:0;min-height:46px;background:none;color:#fff;padding:10px 18px}.sec button[aria-pressed=true]{background:#fff;color:var(--red)}.link{background:none;color:#fff;text-decoration:underline;font-weight:500}
+main{max-width:680px;margin:auto;padding:26px 20px 60px}
+h2{font-size:26px;line-height:1.15;margin:0 0 6px}
+h3{margin:0;font-size:20px;line-height:1.3}
+.az{color:var(--soft);font-size:15px;margin:2px 0}
+.kod{border-top:1px solid var(--line);padding:18px 0}
+ol,ul{margin:8px 0 0;padding-left:22px}
+details{border-top:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;padding:12px 0}
+table{width:100%;border-collapse:collapse}td{padding:8px 0;border-top:1px solid var(--line)}td+td{text-align:right;font-variant-numeric:tabular-nums}
+main .dizi{justify-content:flex-start}
+.ikinci{background:var(--red);color:#fff;border:1px solid #fff5}.bos{background:none;color:inherit;border:1px solid var(--soft)}
+#onay{border:2px solid var(--red);border-radius:10px;padding:16px;margin-top:18px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Arıza Bul</h1>
+<div class="sec" role="group" aria-label="Araç"><button data-a="mazda">Mazda</button><button data-a="g37">Infiniti G37</button></div>
+<p id="durum" role="status">Adaptörü araca tak, kontağı aç, düğmeye bas.</p>
+<svg id="fis" viewBox="0 0 340 130" aria-hidden="true"><path d="M22 8H318Q334 8 330 24L308 108Q304 122 290 122H50Q36 122 32 108L10 24Q6 8 22 8Z" fill="#0004" stroke="#fff" stroke-width="4"/><g id="pinler"></g></svg>
+<div class="dizi"><button class="ana" id="usb">USB ile tara</button><button class="ana" id="ble">Bluetooth ile tara</button></div>
+<div class="dizi" style="margin-top:6px"><button class="link" id="demo">Araçsız dene (örnek)</button></div>
+</header>
+<main>
+<section id="yardim">
+<h2>Nasıl kullanılır?</h2>
+<ol><li>OBD2 adaptörünü direksiyonun altındaki sokete tak.</li><li>Kontağı aç. Motor çalışmasa da olur.</li><li>USB veya Bluetooth düğmesine bas, listeden adaptörü seç.</li></ol>
+<p id="destek" class="az" style="margin-top:14px"></p>
+<div id="ios" hidden><h2 style="margin-top:22px">iPhone'da bağlanmak için</h2><ol><li>App Store'dan <b>Bluefy</b> tarayıcısını yükle.</li><li>Aşağıdaki düğmeyle adresi kopyala, Bluefy'de aç.</li><li>Bluetooth düğmesi orada görünür.</li></ol><p>Safari, Chrome ve ana ekran simgesi adaptöre bağlanamaz.</p><div class="dizi"><button class="ikinci" id="adres">Adresi kopyala</button></div></div>
+</section>
+<section id="sonuc" hidden></section>
+<section id="onay" hidden><h3>Motor kodları silinsin mi?</h3><p>Silmek arızayı onarmaz; sorun sürüyorsa kod geri gelir. Önce raporu kopyala. Kontak açık, motor kapalı olmalı.</p><div class="dizi"><button class="ikinci" id="silEvet">Evet, sil</button><button class="bos" id="silHayir">Vazgeç</button></div></section>
+</main>
+<script>
+{
+const KODLAR={"P0011": ["Emme eksantriği zamanlaması fazla ileri (Bank 1)", "Yağ seviyesi ve kalitesi; VVT/OCV valfi; zamanlama zinciri"], "P0016": ["Krank ve eksantrik konumu uyumsuz", "Uzamış zamanlama zinciri; VVT dişlisi; krank/eksantrik sensörü"], "P0087": ["Yakıt rayı basıncı çok düşük", "Yakıt filtresi; besleme pompası; yüksek basınç pompası; enjektör geri dönüşü"], "P0088": ["Yakıt rayı basıncı çok yüksek", "Basınç regülatörü/emme kontrol valfi; ray basınç sensörü"], "P0101": ["Hava akış (MAF) sensörü değeri mantıksız", "Hava filtresi; emme hortumu kaçağı; kirli MAF sensörü"], "P0102": ["MAF sensörü sinyali düşük", "Soket ve kablo; MAF sensörü"], "P0103": ["MAF sensörü sinyali yüksek", "Soket ve kablo; MAF sensörü"], "P0113": ["Emme havası sıcaklık sensörü sinyali yüksek", "Çıkmış soket; kopuk kablo; sensör"], "P0118": ["Hararet sensörü sinyali yüksek", "Çıkmış soket; kopuk kablo; sensör"], "P0128": ["Motor çalışma sıcaklığına ulaşmıyor", "Açık kalmış termostat; düşük antifriz; hararet sensörü"], "P0131": ["Ön oksijen sensörü voltajı düşük", "Hava/egzoz kaçağı; kablo; oksijen sensörü"], "P0135": ["Ön oksijen sensörü ısıtıcısı arızalı", "Sigorta; kablo; oksijen sensörü"], "P0141": ["Arka oksijen sensörü ısıtıcısı arızalı", "Sigorta; kablo; oksijen sensörü"], "P0171": ["Karışım çok fakir (Bank 1)", "Vakum kaçağı; kirli MAF; düşük yakıt basıncı; tıkalı enjektör"], "P0172": ["Karışım çok zengin (Bank 1)", "Kirli hava filtresi; kaçıran enjektör; MAF; yüksek yakıt basıncı"], "P0234": ["Turbo basıncı fazla", "Sıkışmış turbo geometrisi/wastegate; kontrol solenoidi; basınç sensörü"], "P0299": ["Turbo basıncı düşük", "Intercooler hortumu kaçağı; vakum hortumları; aktüatör; turbo"], "P0300": ["Birden fazla silindirde ateşleme kaçırma", "Bujiler; bobinler; vakum kaçağı; yakıt basıncı; kompresyon"], "P0325": ["Vuruntu sensörü devresi arızalı", "Soket ve kablo; vuruntu sensörü"], "P0335": ["Krank sensörü devresi arızalı", "Soket ve kablo; krank sensörü; tetik dişlisi"], "P0340": ["Eksantrik sensörü devresi arızalı", "Soket ve kablo; eksantrik sensörü; zamanlama"], "P0401": ["EGR akışı yetersiz", "Kurum tutmuş EGR valfi/kanalı; EGR valfi; vakum hortumu"], "P0420": ["Katalizör verimi düşük", "Egzoz kaçağı; arka oksijen sensörü; önce ateşleme sorunları; katalizör"], "P0442": ["Yakıt buharı sisteminde küçük kaçak", "Depo kapağı; EVAP hortumları; purge valfi"], "P0455": ["Yakıt buharı sisteminde büyük kaçak", "Depo kapağı; çıkmış hortum; purge valfi"], "P0456": ["Yakıt buharı sisteminde çok küçük kaçak", "Depo kapağı contası; EVAP hortumları"], "P0500": ["Araç hız sensörü arızalı", "ABS tekerlek sensörleri; kablo; hız sensörü"], "P0506": ["Rölanti devri düşük", "Kirli gaz kelebeği; vakum hortumları"], "P0507": ["Rölanti devri yüksek", "Vakum kaçağı; kirli gaz kelebeği; rölanti öğrenmesi"], "P0562": ["Sistem voltajı düşük", "Akü; alternatör; şase ve kutup başları"], "P0563": ["Sistem voltajı yüksek", "Alternatör voltaj regülatörü"], "P0606": ["Motor beyni (PCM) işlemci hatası", "Akü voltajı ve şaseler; yazılım güncellemesi; en son PCM"], "P0670": ["Kızdırma bujisi modülü devresi arızalı", "Sigorta; kızdırma rölesi/modülü; kablo"], "P0700": ["Şanzıman beyni arıza bildiriyor", "Asıl kod şanzıman modülündedir; önce onu okuyun"], "P0741": ["Tork konvertörü kilidi çalışmıyor", "Şanzıman yağı; kilit solenoidi; konvertör"], "P2002": ["Partikül filtresi (DPF) verimi düşük", "Fark basınç sensörü ve hortumları; egzoz kaçağı; DPF"], "P2004": ["Emme manifoldu kanatçığı açık kalmış", "Vakum hortumu; aktüatör; kurum tutmuş kanatçıklar"], "P2135": ["Gaz kelebeği sensörleri uyumsuz", "Soket ve kablo; gaz kelebeği gövdesi"], "P2138": ["Gaz pedalı sensörleri uyumsuz", "Pedal soketi; pedal sensörü"], "P2263": ["Turbo basınç performansı hatalı", "Hava hortumu kaçağı; turbo aktüatörü; turbo"], "P242F": ["Partikül filtresi (DPF) kül ile dolmuş", "DPF fark basıncı ölçümü; DPF temizliği veya değişimi"], "P2463": ["Partikül filtresinde (DPF) fazla kurum", "Yarım kalan rejenerasyonlar; EGR; enjektör; fark basınç sensörü"], "U0073": ["CAN haberleşme hattı kapalı", "Akü voltajı; CAN kabloları; hattı bozan modül"], "U0100": ["Motor beyni ile haberleşme yok", "PCM sigorta/rölesi; şase; CAN kabloları"], "U0101": ["Şanzıman beyni ile haberleşme yok", "TCM sigortası; şase; CAN kabloları"], "U0121": ["ABS modülü ile haberleşme yok", "ABS sigortası; şase; CAN kabloları"], "U0140": ["Gövde modülü ile haberleşme yok", "BCM sigortası; şase; CAN kabloları"], "U0155": ["Gösterge paneli ile haberleşme yok", "Panel sigortası; soket; CAN kabloları"], "P0301": ["1. silindirde ateşleme kaçırma", "Bujiyi ve bobini başka silindirle değiştirip kodun taşınıp taşınmadığına bakın; enjektör; kompresyon"], "P0201": ["1. silindir enjektör devresi arızalı", "Enjektör soketi; kablo; enjektör"], "P0302": ["2. silindirde ateşleme kaçırma", "Bujiyi ve bobini başka silindirle değiştirip kodun taşınıp taşınmadığına bakın; enjektör; kompresyon"], "P0202": ["2. silindir enjektör devresi arızalı", "Enjektör soketi; kablo; enjektör"], "P0303": ["3. silindirde ateşleme kaçırma", "Bujiyi ve bobini başka silindirle değiştirip kodun taşınıp taşınmadığına bakın; enjektör; kompresyon"], "P0203": ["3. silindir enjektör devresi arızalı", "Enjektör soketi; kablo; enjektör"], "P0304": ["4. silindirde ateşleme kaçırma", "Bujiyi ve bobini başka silindirle değiştirip kodun taşınıp taşınmadığına bakın; enjektör; kompresyon"], "P0204": ["4. silindir enjektör devresi arızalı", "Enjektör soketi; kablo; enjektör"], "P0305": ["5. silindirde ateşleme kaçırma", "Bujiyi ve bobini başka silindirle değiştirip kodun taşınıp taşınmadığına bakın; enjektör; kompresyon"], "P0205": ["5. silindir enjektör devresi arızalı", "Enjektör soketi; kablo; enjektör"], "P0306": ["6. silindirde ateşleme kaçırma", "Bujiyi ve bobini başka silindirle değiştirip kodun taşınıp taşınmadığına bakın; enjektör; kompresyon"], "P0206": ["6. silindir enjektör devresi arızalı", "Enjektör soketi; kablo; enjektör"], "P0307": ["7. silindirde ateşleme kaçırma", "Bujiyi ve bobini başka silindirle değiştirip kodun taşınıp taşınmadığına bakın; enjektör; kompresyon"], "P0207": ["7. silindir enjektör devresi arızalı", "Enjektör soketi; kablo; enjektör"], "P0308": ["8. silindirde ateşleme kaçırma", "Bujiyi ve bobini başka silindirle değiştirip kodun taşınıp taşınmadığına bakın; enjektör; kompresyon"], "P0208": ["8. silindir enjektör devresi arızalı", "Enjektör soketi; kablo; enjektör"], "P0671": ["1. silindir kızdırma bujisi devresi arızalı", "Kızdırma bujisi; kablo; kızdırma modülü"], "P0672": ["2. silindir kızdırma bujisi devresi arızalı", "Kızdırma bujisi; kablo; kızdırma modülü"], "P0673": ["3. silindir kızdırma bujisi devresi arızalı", "Kızdırma bujisi; kablo; kızdırma modülü"], "P0674": ["4. silindir kızdırma bujisi devresi arızalı", "Kızdırma bujisi; kablo; kızdırma modülü"], "P0524": ["Motor yağ basıncı çok düşük", "Motoru hemen durdurun, çalıştırmayın; yağ seviyesi; mekanik göstergeyle yağ basıncı ölçümü"]};
+const ARACLAR={"mazda": {"ad": "Mazda", "renk": "#8c1022", "fark": 8, "istek": ["1902FF", "1800FF00"], "kod": {}, "mod": [["Şanzıman", 2017], ["ABS / DSC", 1888], ["Hava yastığı", 1847], ["Gösterge paneli", 1824], ["Gövde (BCM)", 1830], ["Direksiyon (EPS)", 1840]], "ornek": {"0100": "7E8 06 41 00 BE 3F A8 13", "0101": "7E8 06 41 01 82 07 E5 00", "0120": "7E8 06 41 20 80 00 00 01", "0140": "7E8 06 41 40 40 00 00 00", "0104": "7E8 03 41 04 40", "0105": "7E8 03 41 05 7B", "0106": "7E8 03 41 06 8A", "0107": "7E8 03 41 07 98", "010B": "7E8 03 41 0B 28", "010C": "7E8 04 41 0C 0C 80", "010D": "7E8 03 41 0D 00", "010F": "7E8 03 41 0F 3C", "0110": "7E8 04 41 10 01 2C", "0111": "7E8 03 41 11 26", "011F": "7E8 04 41 1F 02 58", "0121": "7E8 04 41 21 00 2A", "0142": "7E8 04 41 42 36 B0", "03": "7E8 06 43 02 01 71 03 02", "07": "7E8 04 47 01 04 20", "0A": "7E8 02 4A 00", "0902": "7E8 10 14 49 02 01 4A 4D 5A\r7E8 21 44 45 4D 4F 30 30 30\r7E8 22 30 30 30 30 30 30 31", "04": "7E8 01 44"}, "ornekMod": {"760": {"1902FF": "768 03 7F 19 78\r768 07 59 02 FF C1 00 00 08"}, "720": {"1902FF": "728 03 7F 19 11", "1800FF00": "728 02 58 00"}}}, "g37": {"ad": "Infiniti G37 (2013)", "renk": "#22324d", "fark": 32, "istek": ["17FF00", "1902FF"], "kod": {"P0011": ["Emme eksantriği zamanlaması hatalı (Bank 1: 1-3-5. silindirler)", "Yağ seviyesi; mekanik göstergeyle yağ basıncı (bu motorda yağ galeri contası kaçağı bilinen sorun); eksantrik zamanlama solenoidi"], "P0021": ["Emme eksantriği zamanlaması hatalı (Bank 2: 2-4-6. silindirler)", "Yağ seviyesi; mekanik göstergeyle yağ basıncı (bu motorda yağ galeri contası kaçağı bilinen sorun); eksantrik zamanlama solenoidi"], "P0101": ["Hava akış (MAF) sensörü değeri mantıksız (Bank 1: 1-3-5. silindirler)", "Hava filtresi ve emme hortumu; araç normal sürülüyorsa önce Infiniti'de motor beyni yazılım güncellemesi (bülten ITB13-054); MAF sensörü"], "P010B": ["Hava akış (MAF) sensörü değeri mantıksız (Bank 2: 2-4-6. silindirler)", "Hava filtresi ve emme hortumu; araç normal sürülüyorsa önce Infiniti'de motor beyni yazılım güncellemesi (bülten ITB13-054); MAF sensörü"], "P0102": ["MAF sensörü sinyali düşük (Bank 1: 1-3-5. silindirler)", "Soket ve kablo; MAF sensörü"], "P010C": ["MAF sensörü sinyali düşük (Bank 2: 2-4-6. silindirler)", "Soket ve kablo; MAF sensörü"], "P0171": ["Karışım çok fakir (Bank 1: 1-3-5. silindirler)", "Vakum kaçağı; kirli MAF; yakıt basıncı; hava-yakıt (A/F) sensörü"], "P0174": ["Karışım çok fakir (Bank 2: 2-4-6. silindirler)", "Vakum kaçağı; kirli MAF; yakıt basıncı; hava-yakıt (A/F) sensörü"], "P0172": ["Karışım çok zengin (Bank 1: 1-3-5. silindirler)", "Kirli MAF; kaçıran enjektör; yakıt basıncı; hava-yakıt (A/F) sensörü"], "P0175": ["Karışım çok zengin (Bank 2: 2-4-6. silindirler)", "Kirli MAF; kaçıran enjektör; yakıt basıncı; hava-yakıt (A/F) sensörü"], "P0340": ["Eksantrik sensörü devresi arızalı (Bank 1: 1-3-5. silindirler)", "Soket ve kablo; eksantrik sensörü; zamanlama"], "P0345": ["Eksantrik sensörü devresi arızalı (Bank 2: 2-4-6. silindirler)", "Soket ve kablo; eksantrik sensörü; zamanlama"], "P0420": ["Katalizör verimi düşük (Bank 1: 1-3-5. silindirler)", "Egzoz kaçağı; ateşleme sorunları; arka oksijen sensörü; katalizör"], "P0430": ["Katalizör verimi düşük (Bank 2: 2-4-6. silindirler)", "Egzoz kaçağı; ateşleme sorunları; arka oksijen sensörü; katalizör"], "P100A": ["VVEL (değişken supap) yanıtı hatalı (Bank 1: 1-3-5. silindirler)", "Yağ seviyesi ve basıncı; VVEL motoru; VVEL konum sensörü"], "P100B": ["VVEL (değişken supap) yanıtı hatalı (Bank 2: 2-4-6. silindirler)", "Yağ seviyesi ve basıncı; VVEL motoru; VVEL konum sensörü"], "P1087": ["VVEL supap açıklığı hatalı (Bank 1: 1-3-5. silindirler)", "VVEL konum sensörü; VVEL motoru; VVEL kontrol modülü"], "P1088": ["VVEL supap açıklığı hatalı (Bank 2: 2-4-6. silindirler)", "VVEL konum sensörü; VVEL motoru; VVEL kontrol modülü"], "P1089": ["VVEL konum sensörü devresi arızalı (Bank 1: 1-3-5. silindirler)", "Soket ve kablo; VVEL konum sensörü"], "P1092": ["VVEL konum sensörü devresi arızalı (Bank 2: 2-4-6. silindirler)", "Soket ve kablo; VVEL konum sensörü"], "P1090": ["VVEL sistemi doğru çalışmıyor (Bank 1: 1-3-5. silindirler)", "Soket ve kablo; VVEL motoru; VVEL kontrol modülü"], "P1093": ["VVEL sistemi doğru çalışmıyor (Bank 2: 2-4-6. silindirler)", "Soket ve kablo; VVEL motoru; VVEL kontrol modülü"], "P1148": ["Yakıt kapalı çevrim kontrolü çalışmıyor (Bank 1: 1-3-5. silindirler)", "Hava-yakıt (A/F) sensörü ve ısıtıcısı; soket ve kablo"], "P1168": ["Yakıt kapalı çevrim kontrolü çalışmıyor (Bank 2: 2-4-6. silindirler)", "Hava-yakıt (A/F) sensörü ve ısıtıcısı; soket ve kablo"], "P1225": ["Gaz kelebeği kapalı konum öğrenmesi hatalı (Bank 1: 1-3-5. silindirler)", "Kirli gaz kelebeği; öğrenme işleminin tekrarı; gaz kelebeği gövdesi"], "P1234": ["Gaz kelebeği kapalı konum öğrenmesi hatalı (Bank 2: 2-4-6. silindirler)", "Kirli gaz kelebeği; öğrenme işleminin tekrarı; gaz kelebeği gövdesi"], "P1226": ["Gaz kelebeği kapalı konum öğrenmesi hatalı (Bank 1: 1-3-5. silindirler)", "Kirli gaz kelebeği; öğrenme işleminin tekrarı; gaz kelebeği gövdesi"], "P1235": ["Gaz kelebeği kapalı konum öğrenmesi hatalı (Bank 2: 2-4-6. silindirler)", "Kirli gaz kelebeği; öğrenme işleminin tekrarı; gaz kelebeği gövdesi"], "P2101": ["Elektronik gaz kelebeği doğru çalışmıyor (Bank 1: 1-3-5. silindirler)", "Soket ve kablo; gaz kelebeği gövdesi"], "P1233": ["Elektronik gaz kelebeği doğru çalışmıyor (Bank 2: 2-4-6. silindirler)", "Soket ve kablo; gaz kelebeği gövdesi"], "P2118": ["Gaz kelebeği motoru devresinde kısa devre (Bank 1: 1-3-5. silindirler)", "Kablo; gaz kelebeği gövdesi"], "P1236": ["Gaz kelebeği motoru devresinde kısa devre (Bank 2: 2-4-6. silindirler)", "Kablo; gaz kelebeği gövdesi"], "P2119": ["Gaz kelebeği aktüatörü arızalı (Bank 1: 1-3-5. silindirler)", "Kirli gaz kelebeği; gaz kelebeği gövdesi"], "P1238": ["Gaz kelebeği aktüatörü arızalı (Bank 2: 2-4-6. silindirler)", "Kirli gaz kelebeği; gaz kelebeği gövdesi"], "P2135": ["Gaz kelebeği sensörleri uyumsuz (Bank 1: 1-3-5. silindirler)", "Soket ve kablo; gaz kelebeği gövdesi"], "P1239": ["Gaz kelebeği sensörleri uyumsuz (Bank 2: 2-4-6. silindirler)", "Soket ve kablo; gaz kelebeği gövdesi"], "P2100": ["Gaz kelebeği motoru rölesi devresi açık (Bank 1: 1-3-5. silindirler)", "Sigorta ve röle; kablo"], "P1290": ["Gaz kelebeği motoru rölesi devresi açık (Bank 2: 2-4-6. silindirler)", "Sigorta ve röle; kablo"], "P2A00": ["Ön hava-yakıt (A/F) sensörü değeri mantıksız (Bank 1: 1-3-5. silindirler)", "Egzoz/vakum kaçağı; soket ve kablo; A/F sensörü"], "P2A03": ["Ön hava-yakıt (A/F) sensörü değeri mantıksız (Bank 2: 2-4-6. silindirler)", "Egzoz/vakum kaçağı; soket ve kablo; A/F sensörü"], "P0603": ["Motor beyni besleme/hafıza hatası", "Akü ve kutup başları; sigorta; motor beyni besleme kablosu"], "P1091": ["VVEL motoru rölesi devresi arızalı", "VVEL rölesi ve sigortası; kablo"], "P1211": ["Çekiş kontrol (TCS) modülü arıza bildiriyor", "ABS/VDC modülündeki koda bakın"], "P1212": ["Çekiş kontrol (TCS) haberleşme hattı arızalı", "CAN kabloları; ABS/VDC modülü; akü voltajı"], "P1217": ["Motor aşırı ısındı", "Motoru durdurun; soğuyunca antifriz seviyesi; fanlar; termostat; su pompası"], "P1421": ["Soğuk çalışmada emisyon stratejisi hatalı", "Rölanti hava öğrenmesi; kirli gaz kelebeği"], "P1564": ["Hız sabitleyici direksiyon düğmesi arızalı", "Direksiyon düğmesi; spiral kablo"], "P1572": ["Hız sabitleyici fren müşiri arızalı", "Fren pedalı müşiri ve ayarı"], "P1574": ["Hız sabitleyici hız sinyali hatalı", "ABS ve gösterge kodları; CAN hattı"], "P1606": ["VVEL kontrol modülü arızalı", "VVEL modülü beslemesi ve şasesi; en son modül"], "P1607": ["VVEL kontrol modülü devresi arızalı", "VVEL modülü beslemesi ve şasesi; en son modül"], "P1608": ["VVEL sensör beslemesi arızalı", "Kablo; VVEL konum sensörü; VVEL modülü"], "P1610": ["İmmobilizer kilit modunda", "Kayıtlı başka anahtarla deneyin; Infiniti servisi"], "P1611": ["İmmobilizer ve motor beyni kimliği uyuşmuyor", "Infiniti servisi veya yetkili çilingir"], "P1612": ["Motor beyni ile immobilizer haberleşmesi yok", "Akü voltajı; sigortalar; kablo"], "P1615": ["Anahtar tanınmadı", "Diğer anahtarı deneyin; anahtar pili; Infiniti servisi"], "P1805": ["Fren müşiri arızalı", "Stop lambası sigortası; fren müşiri"], "U1000": ["CAN haberleşme hatası", "Akü ve kutup başları; şase; CAN kabloları; silip tekrar gelip gelmediğine bakın"], "U1001": ["Motor beyni CAN haberleşme hatası", "Akü ve kutup başları; şase; CAN kabloları"], "U1003": ["VVEL modülü ile haberleşme yok", "VVEL modülü sigortası; şase; CAN kabloları"], "U1010": ["Modülün kendi CAN birimi arızalı", "Modül beslemesi ve şasesi; modül"], "U1024": ["VVEL CAN haberleşme hatası", "CAN kabloları; VVEL modülü"], "P1550": ["Akü akım sensörü devresi arızalı", "Eksi kutup başındaki sensör soketi; kablo; akü akım sensörü"], "P1551": ["Akü akım sensörü devresi arızalı", "Eksi kutup başındaki sensör soketi; kablo; akü akım sensörü"], "P1552": ["Akü akım sensörü devresi arızalı", "Eksi kutup başındaki sensör soketi; kablo; akü akım sensörü"], "P1553": ["Akü akım sensörü devresi arızalı", "Eksi kutup başındaki sensör soketi; kablo; akü akım sensörü"], "P1554": ["Akü akım sensörü devresi arızalı", "Eksi kutup başındaki sensör soketi; kablo; akü akım sensörü"]}, "mod": [["Şanzıman", 2017], ["ABS / VDC", 1856], ["Hava yastığı", 1874], ["Gösterge paneli", 1859], ["Gövde (BCM)", 1861], ["Sigorta modülü (IPDM)", 1869]], "ornek": {"0100": "7E8 06 41 00 BF 9B 80 03", "0101": "7E8 06 41 01 82 07 E5 00", "0120": "7E8 06 41 20 80 00 00 01", "0140": "7E8 06 41 40 40 00 00 00", "0104": "7E8 03 41 04 40", "0105": "7E8 03 41 05 7B", "0106": "7E8 03 41 06 82", "0107": "7E8 03 41 07 84", "010B": "7E8 03 41 0B 28", "010C": "7E8 04 41 0C 0C 80", "010D": "7E8 03 41 0D 00", "010F": "7E8 03 41 0F 3C", "0110": "7E8 04 41 10 01 2C", "0111": "7E8 03 41 11 26", "011F": "7E8 04 41 1F 02 58", "0121": "7E8 04 41 21 00 2A", "0142": "7E8 04 41 42 36 B0", "03": "7E8 06 43 02 00 11 01 01", "07": "7E8 02 47 00", "0A": "7E8 02 4A 00", "0902": "7E8 10 14 49 02 01 4A 4D 5A\r7E8 21 44 45 4D 4F 30 30 30\r7E8 22 30 30 30 30 30 30 31", "04": "7E8 01 44", "0108": "7E8 03 41 08 83", "0109": "7E8 03 41 09 83"}, "ornekMod": {"740": {"17FF00": "760 05 57 01 D0 00 20"}, "745": {"17FF00": "765 02 57 00"}}}};let arac=ARACLAR.mazda;
+const w=b=>b[0]*256+b[1];
+const PIDLER={0x05:["Hararet","°C",1,b=>b[0]-40],0x0C:["Devir","d/dk",2,b=>w(b)/4],0x0D:["Hız","km/s",1,b=>b[0]],0x04:["Motor yükü","%",1,b=>b[0]*100/255],0x06:["Kısa yakıt düzeltmesi","%",1,b=>b[0]*100/128-100],0x07:["Uzun yakıt düzeltmesi","%",1,b=>b[0]*100/128-100],0x08:["Kısa yakıt düz. (Bank 2)","%",1,b=>b[0]*100/128-100],0x09:["Uzun yakıt düz. (Bank 2)","%",1,b=>b[0]*100/128-100],0x0B:["Manifold basıncı","kPa",1,b=>b[0]],0x0F:["Emme havası","°C",1,b=>b[0]-40],0x10:["Hava akışı (MAF)","g/s",2,b=>w(b)/100],0x11:["Gaz kelebeği","%",1,b=>b[0]*100/255],0x1F:["Çalışma süresi","sn",2,w],0x21:["Lamba yanıkken gidilen","km",2,w],0x23:["Yakıt rayı basıncı","kPa",2,b=>w(b)*10]};
+const $=i=>document.getElementById(i),bekle=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const hx=(n,u=2)=>n.toString(16).toUpperCase().padStart(u,"0");
+class Hata extends Error{}
+
+// --- bağlantılar: yaz(metin), kapat(), al(metin) geri çağrısı ---
+class Seri{
+  constructor(port){this.port=port}
+  async ac(hiz){await this.port.open({baudRate:hiz});this.y=this.port.writable.getWriter();this.o=this.port.readable.getReader();this.dongu=this.oku()}
+  async oku(){const d=new TextDecoder();try{for(;;){const{value,done}=await this.o.read();if(done)break;this.al?.(d.decode(value,{stream:true}))}}catch{this.koptu?.()}}
+  yaz(m){return this.y.write(new TextEncoder().encode(m))}
+  async kapat(){try{await this.o.cancel()}catch{}try{await this.dongu;this.o.releaseLock();this.y.releaseLock();await this.port.close()}catch{}}
+}
+const BLE=[0xfff0,0xffe0,0x18f0,"e7810a71-73ae-499d-8c15-faa9aef0c3f2"];
+class Mavi{
+  constructor(c){this.c=c}
+  async ac(){
+    const s=await this.c.gatt.connect();this.c.ongattserverdisconnected=()=>this.koptu?.();
+    for(const h of await s.getPrimaryServices()){
+      let k;try{k=await h.getCharacteristics()}catch{continue}
+      const n=k.find(x=>x.properties.notify||x.properties.indicate),y=k.find(x=>x.properties.write||x.properties.writeWithoutResponse);
+      if(!n||!y)continue;
+      const d=new TextDecoder();n.oncharacteristicvaluechanged=e=>this.al?.(d.decode(e.target.value));
+      await n.startNotifications();this.y=y;return}
+    throw new Hata("Bu Bluetooth cihazı desteklenmiyor. ELM327 uyumlu, Bluetooth LE bir adaptör gerekli.")}
+  yaz(m){const v=new TextEncoder().encode(m);return this.y.properties.write?this.y.writeValueWithResponse(v):this.y.writeValueWithoutResponse(v)}
+  async kapat(){try{this.c.gatt.disconnect()}catch{}}
+}
+class Ornek{
+  bas="7DF";silindi=false;
+  async yaz(m){
+    const k=m.trim();let c;
+    if(k=="ATZ")c="ELM327 v1.5";else if(k=="ATDPN")c="A6";else if(k=="ATRV")c="14.1V";
+    else if(k.startsWith("ATSH")){this.bas=k.slice(4);c="OK"}else if(k.startsWith("AT"))c="OK";
+    else if(this.bas=="7DF"){if(k=="04")this.silindi=true;
+      c=this.silindi&&{"03":"7E8 02 43 00","07":"7E8 02 47 00","0101":"7E8 06 41 01 00 07 E5 00"}[k]||arac.ornek[k]||"NO DATA"}
+    else c=arac.ornekMod[this.bas]?.[k]||"NO DATA";
+    setTimeout(()=>this.al(c+"\r\r>"),12)}
+  async kapat(){}
+}
+
+// --- ELM327 ---
+class Elm{
+  constructor(hat){this.hat=hat;this.t="";this.proto=0;hat.al=m=>{this.t+=m;if(this.t.includes(">"))this.bitti?.()};hat.koptu=()=>{this.kopuk=true;this.bitti?.()}}
+  async komut(k,sure=5000){
+    if(this.kopuk)throw new Hata("Adaptör bağlantısı koptu.");
+    this.t="";let z;
+    const son=new Promise((r,x)=>{this.bitti=r;z=setTimeout(()=>x(new Hata("Adaptör yanıt vermedi. Fişi çıkarıp tak, yeniden dene.")),sure)});
+    son.catch(()=>{});
+    try{await this.hat.yaz(k+"\r");await son}finally{clearTimeout(z);this.bitti=null}
+    if(this.kopuk)throw new Hata("Adaptör bağlantısı koptu.");
+    return this.t.split(">")[0].replace(/\0/g,"").split(/[\r\n]+/).map(s=>s.trim()).filter(Boolean)}
+  async tanit(){return(await this.komut("ATZ",3000)).some(s=>/ELM/i.test(s))}
+  async baslat(){
+    for(const k of["ATE0","ATL0","ATS1","ATH1","ATAT1","ATSP0"])await this.komut(k);
+    if(!(await this.sor("0100",0x41,15000)).length)throw new Hata("Adaptör bulundu ama araç yanıt vermiyor. Kontağı aç ve fişi iyice oturt.");
+    this.proto=parseInt((await this.komut("ATDPN")).at(-1).at(-1),16)}
+  get can(){return this.proto>=6&&this.proto<=9}
+  async sor(i,b,s){return Elm.coz(await this.komut(i,s)).filter(m=>m[0]==b)}
+  static coz(satirlar){
+    const c=[],p={};
+    for(const s of satirlar){
+      let h=s.replace(/ /g,"").toUpperCase(),e;
+      if(!/^[0-9A-F]+$/.test(h))continue;
+      const bayt=x=>(x.match(/../g)||[]).map(y=>parseInt(y,16));
+      if(h.length%2){e=h.slice(0,3);h=h.slice(3)}
+      else if(h.startsWith("18DAF1")){e=h.slice(0,8);h=h.slice(8)}
+      else{const b=bayt(h);if(b.length>4)c.push(b.slice(3,-1));continue}
+      const b=bayt(h);if(!b.length)continue;
+      const t=b[0]>>4;
+      if(t==0)c.push(b.slice(1,1+(b[0]&15)));
+      else if(t==1)p[e]={n:(b[0]&15)<<8|b[1],v:b.slice(2),s:1};
+      else if(t==2&&p[e]){const q=p[e];if((b[0]&15)!=(q.s&15)){delete p[e];continue}
+        q.v.push(...b.slice(1));q.s++;if(q.v.length>=q.n){c.push(q.v.slice(0,q.n));delete p[e]}}
+    }
+    return c}
+}
+const dtc=(a,b)=>"PCBU"[a>>6]+(a>>4&3)+(a&15).toString(16).toUpperCase()+hx(b);
+const tek=a=>[...new Set(a)];
+
+async function motorKod(elm,s){
+  const y=await elm.sor(s,parseInt(s,16)+0x40),k=[];
+  for(const m of y){const v=m.slice(elm.can?2:1);for(let i=0;i+1<v.length;i+=2)if(v[i]||v[i+1])k.push(dtc(v[i],v[i+1]))}
+  return{okundu:y.length>0,k:tek(k)}}
+async function destek(elm){
+  const s=new Set;
+  for(const t of[0,0x20]){for(const m of await elm.sor("01"+hx(t),0x41))if(m[1]==t&&m.length>5)for(let i=0;i<32;i++)if(m[2+(i>>3)]>>(7-i%8)&1)s.add(t+i+1);if(!s.has(t+32))break}
+  return s}
+async function canli(elm,d){
+  const v={};
+  for(const p of Object.keys(PIDLER).map(Number))if(d.has(p)){const m=(await elm.sor("01"+hx(p),0x41)).find(m=>m[1]==p&&m.length>=2+PIDLER[p][2]);if(m)v[p]=PIDLER[p][3](m.slice(2))}
+  return v}
+async function modul(elm,ad,tx){
+  const rx=tx+(tx>=0x7E0?8:arac.fark);
+  for(const k of["ATSH"+hx(tx,3),"ATCRA"+hx(rx,3),"ATFCSH"+hx(tx,3),"ATFCSD300000","ATFCSM1"])await elm.komut(k);
+  const k=[];let ok=false,ses=false;
+  for(const ist of arac.istek){
+    const y=Elm.coz(await elm.komut(ist));
+    if(!y.length)break;
+    ses=true;
+    for(const m of y){
+      if(m[0]==0x59&&m[1]==2){ok=true;for(let i=3;i+3<m.length;i+=4)if(m[i+3]&0x0D&&(m[i]||m[i+1]))k.push(dtc(m[i],m[i+1]))}
+      else if(m[0]==0x58||m[0]==0x57){ok=true;for(let i=2;i+2<m.length;i+=3)if(m[i]||m[i+1])k.push(dtc(m[i],m[i+1]))}}
+    if(ok)break}
+  return{ad,ok,durum:ok?(k.length?tek(k).length+" kod":"kod yok"):ses?"kod okunamadı":"yanıt yok",k:tek(k)}}
+function yorum(v,V,k){
+  const n=[],c=(v[0x0C]||0)>400,t=[v[6]+v[7],v[8]+v[9]].filter(x=>!isNaN(x)),en=Math.max(...t),az=Math.min(...t);
+  if(V){if(c&&V<13)n.push(`Motor çalışırken voltaj ${V} V, düşük. Alternatörü, kayışı ve kutup başlarını kontrol et.`);
+    else if(c&&V>15.2)n.push(`Şarj voltajı ${V} V, yüksek. Voltaj regülatörünü kontrol et.`);
+    else if(!c&&V<12)n.push(`Akü ${V} V, zayıf. Düşük voltaj sahte kod üretebilir; önce aküyü şarj et.`)}
+  if(c&&en>15)n.push("Karışım fakir görünüyor. Vakum kaçağı, MAF sensörü ve yakıt basıncına bak.");
+  if(c&&az<-15)n.push("Karışım zengin görünüyor. Enjektör kaçağı, hava filtresi ve MAF sensörüne bak.");
+  if(v[5]>=110)n.unshift("Motor çok sıcak. Durdur; soğumadan radyatör kapağını açma.");
+  if(k.includes("P0524"))n.unshift("Yağ basıncı düşük kodu var. Motoru durdur ve basınç ölçülmeden çalıştırma; motor kalıcı hasar görebilir.");
+  else if(arac==ARACLAR.g37&&(k.includes("P0011")||k.includes("P0021")))n.unshift("P0011/P0021 bu motorda düşük yağ basıncından gelebilir (galeri contası). Parça değiştirmeden ve uzun yola çıkmadan önce yağ seviyesine ve basıncına baktır.");
+  const a=k.some(x=>/^P030\d/.test(x));
+  if(a)n.push("Ateşleme kaçırma var. Arıza lambası yanıp sönüyorsa aracı zorlama, katalizör zarar görür.");
+  if(a&&k.includes("P0420"))n.push("Katalizör almadan önce ateşlemeyi düzelt; P0420 bunun sonucu olabilir.");
+  if(k.filter(x=>x[0]=="U").length>1)n.push("Birden fazla haberleşme kodu var. Önce akü, şase ve sigortalara bak.");
+  return n}
+
+// --- ekran ---
+let elm,r,mesgul=false,izle=false,ornekMi=false;
+$("pinler").innerHTML=Array.from({length:16},(_,i)=>`<rect class="pin" x="${46+i%8*32}" y="${i<8?32:78}" width="18" height="24" rx="3"/>`).join("");
+const pin=[...document.querySelectorAll(".pin")],ilerle=o=>pin.forEach((p,i)=>p.classList.toggle("on",i<o*16));
+const yaz=m=>$("durum").textContent=m;
+const usbVar="serial"in navigator,bleVar="bluetooth"in navigator;
+$("usb").hidden=!usbVar;$("ble").hidden=!bleVar;
+const ios=/iPhone|iPad/.test(navigator.userAgent)||navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1;
+$("ios").hidden=!(ios&&!bleVar);
+$("adres").onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split("#")[0]);$("adres").textContent="Kopyalandı"}catch{$("adres").textContent=location.href.split("#")[0]}};
+function sec(a){
+  if(!ARACLAR[a])a="mazda";arac=ARACLAR[a];try{localStorage.setItem("ariza-arac",a)}catch{}
+  document.documentElement.style.setProperty("--red",arac.renk);document.querySelector("meta[name=theme-color]").content=arac.renk;
+  document.querySelectorAll(".sec button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.a==a));
+  $("sonuc").hidden=$("onay").hidden=true;$("yardim").hidden=false;ilerle(0);yaz("Adaptörü araca tak, kontağı aç, düğmeye bas.")}
+document.querySelectorAll(".sec button").forEach(b=>b.onclick=()=>{if(!mesgul)sec(b.dataset.a)});
+{let a;try{a=localStorage.getItem("ariza-arac")}catch{}sec(a)}
+$("destek").textContent=usbVar||bleVar?"Araca hiçbir ayar yazılmaz; yalnızca okunur. Kodlar ancak sen onaylarsan silinir.":"Bu tarayıcı adaptöre bağlanamaz. Bilgisayarda Chrome veya Edge kullan. Örneği burada deneyebilirsin.";
+function kilit(b){mesgul=b;document.querySelectorAll("button").forEach(x=>x.disabled=b)}
+
+async function tara(){
+  r={zaman:new Date,mod:[]};izle=false;$("onay").hidden=true;
+  yaz("Araca bağlanılıyor…");ilerle(.1);await elm.baslat();
+  yaz("Motor kodları okunuyor…");ilerle(.25);
+  const d=(await elm.sor("0101",0x41))[0];r.lamba=d?!!(d[2]&128):null;
+  const a=await motorKod(elm,"03"),b=await motorKod(elm,"07");
+  r.okundu=a.okundu||!!d&&(d[2]&127)==0;
+  const kalici=elm.can?(await motorKod(elm,"0A")).k:[];
+  r.kod=a.k.map(k=>["Motor",k]);
+  b.k.filter(k=>!a.k.includes(k)).forEach(k=>r.kod.push(["Motor, henüz kesinleşmemiş",k]));
+  kalici.filter(k=>!a.k.includes(k)&&!b.k.includes(k)).forEach(k=>r.kod.push(["Motor, kalıcı kayıt",k]));
+  yaz("Motor değerleri okunuyor…");ilerle(.45);
+  r.d=await destek(elm);r.v=await canli(elm,r.d);
+  r.V=parseFloat((await elm.komut("ATRV")).join(" ").match(/\d+\.\d+/)?.[0])||null;
+  if(elm.proto==6){
+    try{for(const[i,[ad,tx]]of arac.mod.entries()){yaz(ad+" taranıyor…");ilerle(.55+i*.07);const m=await modul(elm,ad,tx);r.mod.push(m);m.k.forEach(k=>r.kod.push([ad,k]))}}
+    finally{if(!elm.kopuk)for(const k of["ATFCSM0","ATAR","ATSH7DF"])await elm.komut(k)}}
+  r.not=yorum(r.v,r.V,r.kod.map(x=>x[1]));
+  ilerle(1);yaz(ornekMi?"Örnek tarama bitti. Bunlar gerçek araç verisi değil.":"Tarama bitti.");goster()}
+const bilgi=k=>arac.kod[k]||KODLAR[k]||["Bu kod listede yok, üreticiye özel olabilir","Kodu aracın modeli ve yılıyla birlikte ara"];
+const degerler=()=>Object.entries(r.v).map(([p,x])=>`<tr><td>${PIDLER[p][0]}</td><td>${x.toFixed(PIDLER[p][1]=="g/s"?1:0)} ${PIDLER[p][1]}</td></tr>`).join("")+(r.V?`<tr><td>Voltaj</td><td>${r.V} V</td></tr>`:"");
+const baslik=()=>r.kod.length?`${r.kod.length} arıza kodu bulundu`:r.okundu?"Arıza kodu bulunmadı":"Motor kodları okunamadı";
+function goster(){
+  $("yardim").hidden=true;$("sonuc").hidden=false;
+  $("sonuc").innerHTML=`${ornekMi?'<p class="az">Örnek veri</p>':""}<p class="az">${arac.ad}</p><h2>${baslik()}</h2><p class="az">Arıza lambası: ${r.lamba==null?"okunamadı":r.lamba?"yanıyor":"sönük"}</p>
+${r.not.length?`<ul style="margin-bottom:20px">${r.not.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}
+${r.kod.map(([m,k])=>`<article class="kod"><h3>${esc(bilgi(k)[0])}</h3><p class="az">${k} · ${esc(m)}</p><ol>${bilgi(k)[1].split(";").map(x=>`<li>${esc(x.trim())}</li>`).join("")}</ol></article>`).join("")}
+<details id="deg"><summary>Motor değerleri</summary><table id="tablo">${degerler()}</table><div class="dizi"><button class="bos" id="izle">Canlı izle</button></div><p class="az">Sürerken ekrana bakma.</p></details>
+<details><summary>Taranan modüller</summary><table>${r.mod.map(m=>`<tr><td>${m.ad}</td><td>${m.durum}</td></tr>`).join("")||"<tr><td>Bu araçta yalnızca motor okunabiliyor</td></tr>"}</table><p class="az">Yanıt yoksa modül araçta olmayabilir veya farklı adreste olabilir.</p></details>
+<p class="az" style="margin:14px 0">Kod, sorunlu bölgeyi gösterir. Parça almadan önce ölçerek doğrula.</p>
+<div class="dizi"><button class="ikinci" id="yeniden">Yeniden tara</button><button class="bos" id="kopya">Raporu kopyala</button>${r.kod.some(x=>x[0].startsWith("Motor"))?'<button class="bos" id="sil">Motor kodlarını sil</button>':""}</div>`;
+  $("yeniden").onclick=()=>calis(tara);$("kopya").onclick=kopyala;$("izle").onclick=canliIzle;
+  if($("sil"))$("sil").onclick=()=>{$("onay").hidden=false;$("onay").scrollIntoView({block:"center"})}}
+async function kopyala(){
+  const m=`${arac.ad} arıza raporu${ornekMi?" (ÖRNEK)":""} ${r.zaman.toLocaleString("tr-TR")}\n${baslik()}\n`+r.kod.map(([a,k])=>`\n${k} (${a}): ${bilgi(k)[0]}\n  Kontrol: ${bilgi(k)[1]}`).join("")+"\n\n"+r.not.join("\n");
+  try{await navigator.clipboard.writeText(m);$("kopya").textContent="Kopyalandı"}catch{$("kopya").textContent="Kopyalanamadı"}}
+async function canliIzle(){
+  if(izle){izle=false;return}
+  if(mesgul)return;
+  await calis(async()=>{izle=true;$("izle").disabled=false;$("izle").textContent="Durdur";
+    try{while(izle){r.v=await canli(elm,r.d);$("tablo").innerHTML=degerler();await bekle(200)}}finally{izle=false;$("izle").textContent="Canlı izle"}})}
+async function sil(){
+  const m=(await elm.sor("010C",0x41))[0];
+  if(!ornekMi&&(!m||m[2]||m[3])){$("onay").hidden=true;throw new Hata(m?"Motor çalışıyor. Motoru durdur, kontağı açık bırak, yeniden dene.":"Motorun durduğu doğrulanamadı, kodlar silinmedi.")}
+  if(!(await elm.sor("04",0x44,10000)).length)throw new Hata("Araç silme isteğini kabul etmedi.");
+  await bekle(ornekMi?0:1500);await tara();yaz("Silme isteği kabul edildi ve araç yeniden tarandı.")}
+async function calis(is){
+  if(mesgul)return;kilit(true);
+  try{await is()}
+  catch(e){
+    if(e.name=="NotFoundError")yaz("Adaptör seçilmedi.");
+    else yaz(e instanceof Hata?e.message:e.name=="SecurityError"?"Bu sayfada bağlantıya izin yok. Dosyayı Chrome'da aç.":"Bağlanılamadı. Adaptörü çıkarıp tak ve başka programın kullanmadığından emin ol.");
+    ilerle(0)}
+  finally{kilit(false)}}
+const birak=async()=>{const e=elm;elm=null;if(e)await e.hat.kapat()};
+$("usb").onclick=()=>calis(async()=>{
+  const port=await navigator.serial.requestPort();await birak();ornekMi=false;yaz("Adaptör aranıyor…");
+  for(const hiz of[38400,115200,9600,500000]){
+    const h=new Seri(port);await h.ac(hiz);const e=new Elm(h);
+    let ok=false;try{ok=await e.tanit()}catch{}
+    if(ok){elm=e;return tara()}
+    await h.kapat()}
+  throw new Hata("Seçilen cihaz ELM327 uyumlu bir adaptör gibi yanıt vermedi.")});
+$("ble").onclick=()=>calis(async()=>{
+  const c=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:BLE});await birak();ornekMi=false;yaz("Adaptöre bağlanılıyor…");
+  const h=new Mavi(c);
+  try{await h.ac();const e=new Elm(h);if(!await e.tanit())throw new Hata("Seçilen cihaz ELM327 uyumlu bir adaptör değil.");elm=e}catch(x){await h.kapat();throw x}
+  await tara()});
+$("demo").onclick=()=>calis(async()=>{await birak();ornekMi=true;elm=new Elm(new Ornek);await tara()});
+$("silEvet").onclick=()=>calis(sil);$("silHayir").onclick=()=>$("onay").hidden=true;
+window.__test={Elm,motorKod};
+}
+</script>
+</body>
+</html>
