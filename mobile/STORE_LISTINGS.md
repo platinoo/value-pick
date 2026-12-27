@@ -125,3 +125,49 @@ Fiyatlar yaklaşık 15 dakika gecikmelidir. Platino Stocks sadece bilgi amaçlı
 **Data / privacy answers:** same as Platino Picks (Data Not Collected).
 
 **Review notes (App Store):** Platino Stocks is an information app showing delayed market data from public sources. It does not offer trading or investment advice. Native features: personal watchlist saved on device, sharing, app screens built into the app (not a website), English/Turkish.
+
+## Platino Trains (App Store)
+
+Pictures: `docs/store/trains-iphone-1.png` to `-4.png`. Icon: `mobile/trains/assets/icon-only.png`. Bundle ID: `com.platinoo.trains`.
+
+**Name (max 30):** Platino Trains: UK Live Times
+
+**Subtitle (max 30):** Departures, delays, platforms
+
+**Keywords (max 100):** rail,railway,departures,timetable,station,platform,delay,cheap,advance,ticket,commute,britain,live
+
+**Promotional text (max 170):** See the next trains from any station in Great Britain, with live delays and platforms, and how long is left to buy a cheap Advance ticket.
+
+**Description:**
+
+Platino Trains shows you the next trains from any National Rail station in England, Scotland and Wales, clearly and quickly.
+
+LIVE DEPARTURES
+• The next 2 hours of trains, with delays, cancellations and platforms
+• Every stop, including where a train splits
+• Station notices and disruption messages
+
+CHEAP TICKET COUNTDOWN
+• See how long is left before a train company stops selling Advance tickets for each train, where the company publishes a cut-off
+• Filter to trains you can still buy cheaply
+
+PLAN AHEAD
+• Choose any day in about the next 12 weeks and see direct trains
+• Open National Rail with your journey filled in to check prices
+
+SAVE AND REMIND
+• Save a train and get a reminder before it leaves, and before cheap tickets end
+• Share a train with friends or family
+
+No account, no ads and no tracking.
+
+Platino Trains does not sell tickets or show ticket prices. Advance tickets are limited and can sell out early. Times can change, so check station screens before you travel. Powered by National Rail Enquiries. Contains Network Rail data, Open Government Licence v3.0. Not run by or linked to National Rail, Network Rail or any train company.
+
+**Category:** Travel (second: Navigation). **Age rating:** 4+. **Price:** Free. **Copyright:** 2026, your legal name.
+
+**Privacy policy URL:** https://platinoo.github.io/value-pick/trains/privacy.html
+**Support URL:** https://github.com/platinoo/value-pick/issues
+**App Privacy answer:** Data not collected.
+**Sign-in required:** No.
+
+**Notes for the reviewer:** No account is needed. Pick a station at the top to see live departures. Live times come from National Rail's Live Departure Board through the Rail Data Marketplace (licensed to us), and planned times from Network Rail open data. To test reminders, open a train and tap "Save and remind me".

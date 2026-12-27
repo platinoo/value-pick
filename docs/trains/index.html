@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png?v=2">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Great+Vibes&family=Playfair+Display:wght@700&display=swap">
+<style>@font-face{font-family:'Figtree';font-weight:400;font-display:swap;src:url(fonts/figtree-400.woff2) format('woff2')}@font-face{font-family:'Figtree';font-weight:600;font-display:swap;src:url(fonts/figtree-600.woff2) format('woff2')}@font-face{font-family:'Figtree';font-weight:800;font-display:swap;src:url(fonts/figtree-800.woff2) format('woff2')}@font-face{font-family:'Great Vibes';font-weight:400;font-display:swap;src:url(fonts/great-vibes.woff2) format('woff2')}@font-face{font-family:'Playfair Display';font-weight:700;font-display:swap;src:url(fonts/playfair.woff2) format('woff2')}</style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1d17);--card:light-dark(#f4f1e6,#1b3027);--ink:light-dark(#10241b,#f8f4e8);--soft:light-dark(#4f5d55,#b9c7be);--line:light-dark(#ddd6c1,#3a5446);--y:#0d3b2a;--k:#f3d98b;--g:#d4a843;--hot:light-dark(#b3131a,#ff9a93);--ok:light-dark(#0b6b3a,#7fdca6);--warn:light-dark(#8a4b00,#ffc46b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -98,7 +98,7 @@ header .mark{position:absolute;right:16px;top:14px;width:154px}
 <section id="v-cos" hidden style="padding-top:24px"><h2>When cheap tickets stop</h2>
 <p class="s" style="margin:8px 0 12px;font-size:16px">The latest you can buy an Advance ticket. The listed times are real, from National Rail and East Midlands Railway, checked 22 December 2026. They can change. This app doesn't show ticket prices: check those with the train company.</p>
 <div id="cos"></div>
-<p class="s" style="margin-top:16px">Station names: <a style="color:inherit" href="https://github.com/davwheat/uk-railway-stations" target="_blank" rel="noopener">UK railway stations database</a>, Open Database Licence.</p></section>
+<p class="s" style="margin-top:16px">Station names: <a style="color:inherit" href="https://github.com/davwheat/uk-railway-stations" target="_blank" rel="noopener">UK railway stations database</a>, Open Database Licence.</p><p class="s" style="margin-top:16px">Platino Trains is not run by or linked to National Rail or any train company. <a href="https://platinoo.github.io/value-pick/trains/privacy.html" target="_blank" rel="noopener" style="color:inherit">Privacy policy</a></p></section>
 </main>
 
 <style>
@@ -117,7 +117,7 @@ li::before{content:"";position:absolute;left:5px;top:11px;width:11px;height:11px
 li:not(:last-child)::after{content:"";position:absolute;left:12px;top:20px;bottom:-12px;width:3px;background:var(--ink)}
 li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 .go{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:var(--y);color:var(--k);border:2px solid var(--g);font-weight:800;text-decoration:none;text-align:center;padding:6px 12px}
-#keep{width:100%;margin-top:10px;border:2px solid var(--ink);background:none;border-radius:12px;font-weight:800;min-height:52px}
+#keep,#share{width:100%;margin-top:10px;border:2px solid var(--ink);background:none;border-radius:12px;font-weight:800;min-height:52px}
 #find{height:88%}
 #q{width:100%;border:2px solid var(--g);border-radius:10px;padding:0 12px;min-height:50px;background:#fff;color:#16181c;color-scheme:light}
 .hits{display:grid;margin-top:8px}
@@ -292,6 +292,19 @@ const leaves=t=>t.state==='off'?'':t.state==='unk'?'No new time yet':t.exp-now()
 function card(t){const s=sale(t),[k,x]=status(t);
  return`<button class="t" data-id="${esc(t.id)}"><span class="top"><span class="time">${t.state==='ok'?clock(t.dep):`<s>${clock(t.dep)}</s>${t.state==='late'?'<br>'+clock(t.exp):''}`}</span><span><b>${esc(t.to)}</b><span class="s">${esc(company(t)[0])}</span></span><span class="st ${k}">${x}${platform(t)}</span></span><span class="cut"><span class="${s.k}">${esc(s.x)}</span><span>${leaves(t)}</span></span></button>`}
 
+// ---- iPhone app extras: reminders for saved trains, and sharing ----
+const NATIVE=!!window.Capacitor?.isNativePlatform?.(),PL=NATIVE?window.Capacitor.Plugins||{}:{},LN=PL.LocalNotifications;
+const rid=t=>[...t.id].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7)%1e9*2;
+async function unremind(t){try{await LN?.cancel({notifications:[{id:rid(t)},{id:rid(t)+1}]})}catch{}}
+async function remind(t){if(!LN||t.state==='off')return true;
+ let p=await LN.checkPermissions();if(p.display!=='granted')p=await LN.requestPermissions();if(p.display!=='granted')return false;
+ await unremind(t);const at=m=>new Date(Date.now()+(m-now())*6e4),c=company(t),n=[],to=clock(t.dep)+' to '+t.to;
+ if(sale(t).on&&t.dep-c[2]-10>now())n.push({id:rid(t),title:'10 minutes left to buy a cheap ticket',body:`${to}. ${c[0]} stops selling Advance tickets soon.`,schedule:{at:at(t.dep-c[2]-10),allowWhileIdle:true}});
+ if(t.exp-15>now())n.push({id:rid(t)+1,title:to+' leaves in 15 minutes',body:`From ${NAME[t.crs]}. Open the app to check the platform and delays.`,schedule:{at:at(t.exp-15),allowWhileIdle:true}});
+ if(n.length)await LN.schedule({notifications:n});return true}
+const canShare=NATIVE?!!PL.Share:!!navigator.share;
+const share=t=>{const text=`${clock(t.dep)} ${NAME[t.crs]} to ${t.to}, ${company(t)[0]}. ${status(t)[1]}${t.pf&&t.state!=='off'?', platform '+t.pf:''}. Checked at ${clock(now())} with Platino Trains.`;(NATIVE?PL.Share.share({text}):navigator.share({text})).catch(()=>{})};
+if(NATIVE)PL.StatusBar?.setStyle({style:'DARK'}).catch(()=>{});
 let msgHtml='';
 function draw(){
  const n=now(),b=board();plan();
@@ -308,7 +321,7 @@ function draw(){
   :LIVE&&!b.ts.length&&!st.to?`<div class="empty">No trains are due to leave ${esc(NAME[st.from])} in the next 2 hours.${b.msgs.length?' The station notice above may say why.':''}</div>`
   :`<div class="empty">No trains match${st.to?' to '+esc(NAME[st.to]):''}. Direct trains only.<br><button data-a="reset">Show all trains</button></div>`;
  $('list').innerHTML=a.map(card).join('')||none;
- st.saved=st.saved.filter(t=>Math.max(t.exp,t.dep)>=n-10).map(t=>fresh(t));
+ st.saved=st.saved.filter(t=>Math.max(t.exp,t.dep)>=n-10).map(t=>{const f=fresh(t);if(LN&&(f.exp!==t.exp||f.state!==t.state))f.state==='off'?unremind(f):remind(f).catch(()=>{});return f});
  $('saved').innerHTML=[...st.saved].sort((x,y)=>x.dep-y.dep).map(t=>`<div><p class="s" style="margin-bottom:4px">From ${esc(NAME[t.crs])}</p>${card(t)}</div>`).join('')||'<div class="empty">Nothing saved yet. Open a train and tap Save train.</div>';
  $('nsaved').textContent='Saved'+(st.saved.length?' ('+st.saved.length+')':'');keep()}
 const fresh=t=>Object.values(boards).flatMap(b=>b.ts).find(x=>x.id===t.id)||t;
@@ -321,7 +334,7 @@ ${t.why?`<p class="box">${esc(t.why)}.</p>`:''}
 ${off?'<div class="box"><b>What you can do</b><br>If you have a ticket for this train, ask staff which other train you can use. If you decide not to travel, ask where you bought the ticket about a refund.</div>'
  :`<p class="${s.k}" style="font-weight:800;font-size:18px">${esc(s.x)}</p><p class="s">${esc(c[0])} stops selling Advance tickets: ${esc(c[3][0].toLowerCase()+c[3].slice(1))}. They can sell out sooner.</p>`}
 <h2 style="font-size:18px;margin-top:16px">Stops</h2><ol><li><span>${esc(NAME[t.crs])}</span><span>${clock(t.dep)}</span></li>${t.calls.map((p,i)=>`${i&&(p.g||0)!==(t.calls[i-1].g||0)?'<li><b>The other part of the train</b><span></span></li>':''}<li><span>${esc(p.n)}</span><span>${p.x&&!off?`<s class="s">${esc(p.t)}</s> <b class="hot">Not stopping</b>`:/^\d\d:/.test(p.e)&&p.e!==p.t?`<s class="s">${esc(p.t)}</s> <b class="warn">${esc(p.e)}</b>`:off?`<s class="s">${esc(p.t)}</s>`:esc(p.t)}</span></li>`).join('')}</ol>
-${off?'<a class="go" href="https://www.nationalrail.co.uk" target="_blank" rel="noopener">Find another train at National Rail</a>':`<a class="go" href="${c[1]}" target="_blank" rel="noopener">Check price at ${esc(c[0])}</a>`}<button id="keep">${sv?'Remove from saved':'Save train'}</button></div>`}
+${off?'<a class="go" href="https://www.nationalrail.co.uk" target="_blank" rel="noopener">Find another train at National Rail</a>':`<a class="go" href="${c[1]}" target="_blank" rel="noopener">Check price at ${esc(c[0])}</a>`}<button id="keep">${sv?'Remove from saved':LN&&!off?'Save and remind me':'Save train'}</button>${canShare?'<button id="share">Share train</button>':''}<p class="s" id="rnote" style="margin-top:10px">${sv&&LN&&!off?'We will remind you 15 minutes before it leaves, and before cheap tickets end.':''}</p></div>`}
 function view(v){const w=v==='trains'&&when?'day':v;for(const x of['trains','day','saved','cos'])$('v-'+x).hidden=x!==w;document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 
 // ---- Station search ----
@@ -388,7 +401,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');
  else if(d.v){view(d.v);scrollTo(0,0)}
  else if(d.id){open=Object.values(boards).flatMap(x=>x.ts).concat(st.saved).find(t=>t.id===d.id);if(open){sheet();$('dlg').showModal();$('dlg').scrollTop=0}}
  else if(b.id==='shut')$('dlg').close();
- else if(b.id==='keep'){st.saved=st.saved.some(t=>t.id===open.id)?st.saved.filter(t=>t.id!==open.id):[...st.saved,open];draw();sheet();$('keep').focus()}
+ else if(b.id==='share')share(open);
+ else if(b.id==='keep'){const t=open,had=st.saved.some(x=>x.id===t.id);if(LN)had?unremind(t):remind(t).then(k=>{if(!k&&$('rnote')&&open?.id===t.id)$('rnote').textContent='Saved. To get reminders, turn on notifications for Platino Trains in iPhone Settings.'}).catch(()=>{});st.saved=st.saved.some(t=>t.id===open.id)?st.saved.filter(t=>t.id!==open.id):[...st.saved,open];draw();sheet();$('keep').focus()}
  else if(d.a==='plan'){$('pd').min=day(0);if(!$('pd').value||$('pd').value<day(0))$('pd').value=day(1);plan();$('plan').showModal()}
  else if(d.a==='pshow'){when={d:$('pd').value,h:$('ph').value};$('plan').close();view('trains');scrollTo(0,0);showDay()}
  else if(d.a==='live'){when=null;view('trains');refresh()}
