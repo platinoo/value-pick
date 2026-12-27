@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T19:01:23+00:00",
+ "generated_at": "2026-12-27T21:50:58+00:00",
  "status": "ok",
  "min_edge_pct": 2.0,
  "fixtures_checked": 170,
@@ -34441,7 +34441,7 @@
     "legs": [],
     "bookmaker": null,
     "id": "safe",
-    "created_at": "2026-12-27T19:00+00:00",
+    "created_at": "2026-12-27T21:50+00:00",
     "attempt": 3,
     "total_odds": 1.0,
     "chance_pct": 100.0,
@@ -34452,7 +34452,7 @@
     "legs": [],
     "bookmaker": null,
     "id": "big",
-    "created_at": "2026-12-27T19:00+00:00",
+    "created_at": "2026-12-27T21:50+00:00",
     "attempt": 4,
     "total_odds": 1.0,
     "chance_pct": 100.0,
@@ -34463,7 +34463,7 @@
     "legs": [],
     "bookmaker": null,
     "id": "over",
-    "created_at": "2026-12-27T19:00+00:00",
+    "created_at": "2026-12-27T21:50+00:00",
     "attempt": 4,
     "total_odds": 1.0,
     "chance_pct": 100.0,
@@ -34471,7 +34471,7 @@
     "status": "building"
    }
   ],
-  "updated_at": "2026-12-27T19:00+00:00",
+  "updated_at": "2026-12-27T21:50+00:00",
   "lost": [
    {
     "id": "big",
