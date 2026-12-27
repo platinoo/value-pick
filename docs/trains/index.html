@@ -264,7 +264,7 @@ async function load(crs,to){
  const key=crs+(LIVE?to||'':'');
  try{
   let j;if(LIVE){const r=await fetch(LIVE+'?crs='+crs+(to?'&to='+to:''));if(!r.ok)throw 0;j=await r.json()}else j=example(crs);
-  const ts=[...(j.trainServices||[]),...(LIVE?j.busServices||[]:[])].map(s=>read(s,crs)).filter(t=>t.dep!==null);
+  const ts=[...(j.trainServices||[]),...(LIVE?j.busServices||[]:[])].filter(s=>s.operatorCode||(s.destination||[]).some(d=>NAME[d.crs])).map(s=>read(s,crs)).filter(t=>t.dep!==null);   // drops staff-only movements
   for(const t of ts){const p=plat[t.id];if(t.was)0;else if(p?.pf&&t.pf&&p.pf!==t.pf)t.was=p.pf;else if(p?.was&&p.pf===t.pf)t.was=p.was;if(t.pf)plat[t.id]={pf:t.pf,was:t.was}}
   boards[key]={ts,at:now(),until:j.until??120,err:false,msgs:(j.nrccMessages||[]).map(m=>new DOMParser().parseFromString(m.Value||m.value||'','text/html').body.textContent.trim()).filter(Boolean)};
  }catch{boards[key]={ts:[],msgs:[],...boards[key],err:true}}
