@@ -23,7 +23,9 @@
      "based_on": "Betfair Exchange",
      "best_odds": 1.53,
      "best_book": "Bet365",
-     "edge_pct": -4.5
+     "edge_pct": -4.5,
+     "score": "1-2",
+     "result": "won"
     },
     {
      "date": "2026-12-27",
@@ -145,7 +147,9 @@
      "based_on": "Betfair Exchange",
      "best_odds": 1.53,
      "best_book": "Bet365",
-     "edge_pct": -4.5
+     "edge_pct": -4.5,
+     "score": "1-2",
+     "result": "won"
     },
     {
      "date": "2026-12-27",
@@ -267,7 +271,9 @@
      "based_on": "Betfair Exchange",
      "best_odds": 1.53,
      "best_book": "Bet365",
-     "edge_pct": -4.5
+     "edge_pct": -4.5,
+     "score": "1-2",
+     "result": "won"
     },
     {
      "date": "2026-12-27",
@@ -339,7 +345,7 @@
    "status": "building"
   }
  ],
- "updated_at": "2026-12-26T21:50+00:00",
+ "updated_at": "2026-12-27T01:24+00:00",
  "lost": [
   {
    "id": "big",
