@@ -141,6 +141,88 @@ There are none. The app is free.
 
 ---
 
+## Platino Fuel
+
+Web version: https://platino-fuel.vercel.app/
+
+Pictures: `docs/store/fuel-iphone-medium-1.png` to `-4.png`. Icon: `mobile/fuel/assets/icon-only.png`. Bundle ID: `com.platinoo.fuel`. iPhone only. The iPhone app leaves Turkey out, because EPDK gives no clear permission to reuse its prices; the website still shows it.
+
+**Name (max 30):** Platino Fuel: Petrol Prices
+
+**Subtitle (max 30):** Cheapest petrol near you
+
+**Keywords (max 100):** diesel,petrol,fuel,gas,station,garage,e10,cheap,price,map,car,driving,litre,finder,uk,france,spain
+
+**Promotional text (max 170):** Find the best value petrol or diesel near you. Platino Fuel counts the fuel you burn getting there, so you know if the drive is worth it.
+
+**Description:**
+
+Platino Fuel helps you find the best value petrol and diesel near you.
+
+BEST VALUE, NOT JUST THE LOWEST PRICE
+• See which station costs you least after the drive there and back
+• Type your litres and your car's mpg to see your full cost
+• Sort by best value, lowest price or nearest
+
+EVERY STATION
+• Prices on a map and in a list
+• E10, E5, diesel and premium diesel
+• Opening hours, address and when the price last changed
+• Save your favourite stations, share a price and get directions
+
+ACROSS EUROPE
+• Station prices in the United Kingdom, France, Spain and Italy
+• Weekly average prices for every EU country
+
+In English and Turkish. No account, no ads and no tracking. Your location is used only on your phone.
+
+Prices come from official public sources, including the GOV.UK Fuel Finder, and can change at any time. Always check the price on the pump. Platino Fuel is not run by or linked to any government or fuel company.
+
+**Category:** Navigation. **Price:** Free. **Copyright:** 2026, your legal name.
+**Age rating:** answer as the app is: none of the listed content.
+**Privacy policy URL:** https://platino-fuel.vercel.app/privacy.html
+**Support URL:** https://github.com/platinoo/value-pick/issues
+**App Privacy answer:** Data not collected. **Sign-in required:** No.
+
+**Notes for the reviewer:**
+
+```
+1. Screen recording
+The attached recording was made on an iPhone. It shows opening the app, the location request, the best value station, the map, a station's prices, sorting the list and changing country. The app has no accounts, no user-generated content and no paid content.
+
+2. Purpose and audience
+Platino Fuel is for drivers who want to spend less on petrol or diesel. It compares nearby stations and counts the fuel used driving there and back, so people can see whether a cheaper station is worth the trip.
+
+3. How to use it
+No login, set-up or sample files are needed. An internet connection is required.
+- Tap "Near me" and allow location, or type a UK postcode such as SE1 9AL and tap "Search". Outside the covered countries, please use the postcode.
+- Tap a station in the list or on the map to see all its prices, get directions or share.
+- Tap the star to save a station.
+- "Country" changes to France, Spain, Italy or the average price in another EU country.
+- "About Platino Fuel", at the bottom, has the privacy policy and language choice (English or Turkish).
+Location is optional. It is used only on the phone, while the app is open, and is not sent to us.
+
+4. External services
+- GOV.UK Fuel Finder: UK prices and stations.
+- Official open data from France (data.economie.gouv.fr), Spain (Geoportal Gasolineras) and Italy (MIMIT), and the European Commission's Weekly Oil Bulletin.
+- GitHub and Vercel: host our copy of the prices.
+- postcodes.io: finds a typed UK postcode or town.
+- OpenFreeMap with OpenStreetMap data: the map.
+- Apple Maps: directions.
+No login service, payment processor, AI service, advertising or analytics is used.
+
+5. Regions
+The app works the same way in every region. Station prices cover the UK, France, Spain and Italy; other EU countries show a weekly national average.
+
+6. Regulated industry and third-party material
+The app sells nothing and is not in a regulated industry. The prices are official public data used under open licences such as the UK Open Government Licence v3.0, and the sources are credited in the app. The app is not run by or linked to any government or fuel company.
+
+7. In-App Purchase
+There are none. The app is free.
+```
+
+---
+
 ## Platino Stocks
 
 | Field | Value |
