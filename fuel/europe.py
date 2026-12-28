@@ -213,12 +213,13 @@ def italy(now):
 def sane(s, p):
     """Leave out prices far from everyone else's: usually a typing mistake, and they would always look like the best buy."""
     mid, out = [], 0
+    low = .7 if s and s[0][0][0] == 'e' else .9     # Spain: cheap chains and the low-tax Canary Islands really are far below the middle
     for i in range(4):
         a = sorted(r[i][0] for r in p.values() if r[i])
         mid.append(a[len(a) // 2] if a else 0)
     for r in p.values():
         for i in range(4):
-            if r[i] and not mid[i] * .9 <= r[i][0] <= mid[i] * 1.4:
+            if r[i] and not mid[i] * low <= r[i][0] <= mid[i] * 1.4:
                 r[i], out = 0, out + 1
     ids = {x[0] for x in s}
     p = {k: r for k, r in p.items() if any(r) and k in ids}
