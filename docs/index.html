@@ -935,6 +935,8 @@ document.addEventListener("visibilitychange", autoLoad);
 window.addEventListener("focus", autoLoad);
 window.addEventListener("pageshow", e => { if (e.persisted) { lastLoad = 0; autoLoad(); checkVersion(); } });
 setInterval(() => { if (!document.hidden) { lastLoad = Date.now(); load(); } }, 5 * 60 * 1000);
+// Live scores are only on the website: ESPN has not licensed its feed for a store app.
+const LIVE_ON = !NATIVE;
 // ---- Live scores (ESPN's public scoreboard feed, fetched straight from the phone) ----
 const ESPN = { "Premier League": "eng.1", "Championship": "eng.2", "La Liga": "esp.1", "Serie A": "ita.1",
   "Bundesliga": "ger.1", "Ligue 1": "fra.1", "Eredivisie": "ned.1", "Primeira Liga": "por.1",
@@ -969,7 +971,7 @@ function sameTeam(a, b) {
   return 2 * n / (A.size + B.size || 1);
 }
 function onNow(i) { const k = kickoff(i).getTime(), now = Date.now(); return k <= now && now - k < LIVE_WINDOW; }
-function isLive(i) { const s = live[remKey(i)]; return onNow(i) && !(s && s.state === "post"); }
+function isLive(i) { if (!LIVE_ON) return false; const s = live[remKey(i)]; return onNow(i) && !(s && s.state === "post"); }
 function finished(i) { const s = live[remKey(i)]; return started(i) && ((s && s.state === "post") || Date.now() - kickoff(i).getTime() >= LIVE_WINDOW); }
 function ymd(d) { return isoIn(d).replace(/-/g, ""); }
 let liveBusy = false, lastLiveAt = 0;
@@ -995,7 +997,7 @@ function nextGoal() {
 }
 window.testGoal = () => celebrateGoal("Porto", { home: "Famalicao", away: "Porto" }, 1, 3, { who: "Samu Aghehowa", min: "41'" });
 async function liveTick() {
-  if (!data || liveBusy || document.hidden) return;
+  if (!LIVE_ON || !data || liveBusy || document.hidden) return;
   const pool = [...(data.matches || []), ...(data.picks || []),
     ...((data.acca && data.acca.coupons) || []).flatMap(c => c.legs || [])];
   const want = pool.filter(i => { const k = kickoff(i).getTime(), now = Date.now(); return k - now < 10 * 60000 && now - k < LIVE_WINDOW && ESPN[i.league]; });
@@ -1431,6 +1433,7 @@ const STAT_ROWS = [["possessionPct", "possession", true], ["totalShots", "shots"
   ["wonCorners", "corners"], ["foulsCommitted", "fouls"], ["yellowCards", "yellows"], ["redCards", "reds"],
   ["offsides", "offsides"], ["saves", "saves"], ["accuratePasses", "passes"]];
 async function loadStats(k) {
+  if (!LIVE_ON) return;
   const s = live[k]; if (!s || !s.id) return;
   const c = statCache[k];
   if (c && Date.now() - c.at < 55000 && !c.err) return;
@@ -1497,7 +1500,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.update().catch(() => {}))).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-const APP_VERSION = "20261225213638";
+const APP_VERSION = "20261228100715";
 async function checkVersion() {
   if (NATIVE) return;   // the store app updates through the store
   try {
