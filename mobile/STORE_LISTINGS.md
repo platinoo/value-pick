@@ -58,6 +58,56 @@ Predictions are estimates, not guarantees. Platino Picks takes no bets and has n
 
 ---
 
+## Platino Crypto
+
+Web version of the store app: https://platinoo.github.io/value-pick/coins/
+
+Pictures: `docs/store/crypto-iphone-medium-1.png` to `-4.png`. Icon: `mobile/crypto/assets/icon-only.png`. Bundle ID: `com.platinoo.crypto`. iPhone only.
+
+**Name (max 30):** Platino Crypto: Coin Prices
+
+**Subtitle (max 30):** Prices, charts and converter
+
+**Keywords (max 100):** bitcoin,ethereum,btc,eth,xrp,solana,tracker,portfolio,market,fear greed,altcoin,lira,gbp
+
+**Promotional text (max 170):** Check the 200 biggest coins in pounds, dollars, euros or lira, and see what your own coins are worth.
+
+**Description:**
+
+Platino Crypto shows clear prices for the 200 biggest crypto coins.
+
+PRICES
+• Prices in pounds, dollars, euros or Turkish lira
+• Search, star your favourites, and see today's risers and fallers
+• Total market value, Bitcoin's share and a market mood score
+
+EVERY COIN
+• Price history for 7, 30 or 90 days
+• How the price has moved over the last hour, day, week, month and 90 days
+• Market value, coins in use and the most there can ever be
+
+MY COINS
+• Type how many coins you have and what you paid to see what they are worth now
+• Set a price target. The app checks it each time you open it
+• Your coins are saved only on your phone
+
+CONVERTER
+• Convert between any two coins or currencies
+
+In English and Turkish. No account, no ads and no tracking.
+
+Platino Crypto gives information only. It cannot buy, sell, send or hold crypto, and it is not financial advice. Crypto is high risk: prices can fall fast and you could lose all the money you put in. Data provided by CoinMarketCap.
+
+**Category:** Finance. **Price:** Free. **Copyright:** 2026, your legal name.
+**Age rating:** answer as the app is: no gambling, no contests, no trading.
+**Privacy policy URL:** https://platinoo.github.io/value-pick/coins/privacy.html
+**Support URL:** https://github.com/platinoo/value-pick/issues
+**App Privacy answer:** Data not collected. **Sign-in required:** No.
+
+**Notes for the reviewer:** No account is needed. This is a price tracker for information only. It is not an exchange or a wallet: it cannot buy, sell, send, store or mine crypto, has no links to exchanges, and never asks for wallet keys. Prices come from the CoinMarketCap API and currency rates from the European Central Bank. "My coins" is typed in by the user and stays on the phone. To test price targets, open a coin, type a price and tap "Set target".
+
+---
+
 ## Platino Stocks
 
 | Field | Value |
