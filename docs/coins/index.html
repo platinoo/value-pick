@@ -128,10 +128,10 @@ const CURS=['GBP','USD','EUR','TRY'],fx=c=>c==='USD'?1:mk.fx?.[c],cu=()=>fx(cur)
 const digits=v=>{const x=Math.abs(v);return x>=1000?0:x>=1||x===0?2:Math.min(10,3-Math.floor(Math.log10(x)))};
 const cash=(v,c=cu(),dp=digits(v))=>v.toLocaleString(t().loc,{style:'currency',currency:c,currencyDisplay:'narrowSymbol',minimumFractionDigits:dp,maximumFractionDigits:dp});
 const money=(usd,c=cu())=>usd==null?'–':cash(usd*fx(c),c),large=(usd,c=cu())=>usd==null?'–':(usd*fx(c)).toLocaleString(t().loc,{style:'currency',currency:c,currencyDisplay:'narrowSymbol',notation:'compact',maximumSignificantDigits:3});
-const pct=v=>v==null?'–':(v>0?'+':v<0?'\u2212':'')+(lang==='tr'?'%':'')+Math.abs(v).toLocaleString(t().loc,{minimumFractionDigits:1,maximumFractionDigits:1})+(lang==='tr'?'':'%');
-const cls=v=>v>0?'up':v<0?'dn':'',mv=v=>`<span class="${cls(v)}">${pct(v)}</span>`,num=v=>v.toLocaleString(t().loc,{maximumFractionDigits:v>=1000?0:8}),comp=v=>v.toLocaleString(t().loc,{notation:'compact',maximumSignificantDigits:4});
+const pct=v=>v==null?'–':(v>=.05?'+':v<=-.05?'\u2212':'')+(lang==='tr'?'%':'')+Math.abs(v).toLocaleString(t().loc,{minimumFractionDigits:1,maximumFractionDigits:1})+(lang==='tr'?'':'%');
+const cls=v=>v>=.05?'up':v<=-.05?'dn':'',mv=v=>`<span class="${cls(v)}">${pct(v)}</span>`,num=v=>v.toLocaleString(t().loc,{maximumFractionDigits:v>=1000?0:8}),comp=v=>v.toLocaleString(t().loc,{notation:'compact',maximumSignificantDigits:4});
 // Reads 1,234.5 and 1.234,5 the way people type them
-const read=s=>{s=String(s).replace(/[^\d.,]/g,'');if(!s)return NaN;const d=Math.max(s.lastIndexOf('.'),s.lastIndexOf(',')),many=(s.match(/[.,]/g)||[]).length,both=s.includes('.')&&s.includes(',');if(d<0)return+s;if(many>1&&!both)return+s.replace(/[.,]/g,'');return+(s.slice(0,d).replace(/[.,]/g,'')+'.'+s.slice(d+1))};
+const read=s=>{s=String(s).replace(/[^\d.,]/g,'');if(!s)return NaN;const d=Math.max(s.lastIndexOf('.'),s.lastIndexOf(',')),many=(s.match(/[.,]/g)||[]).length,both=s.includes('.')&&s.includes(',');if(d<0)return+s;if(many===1&&s[d]===(lang==='tr'?'.':',')&&/^[1-9]\d{0,2}[.,]\d{3}$/.test(s))return+s.replace(/[.,]/,'');if(many>1&&!both)return+s.replace(/[.,]/g,'');return+(s.slice(0,d).replace(/[.,]/g,'')+'.'+s.slice(d+1))};
 const plain=v=>String(v).replace('.',lang==='tr'?',':'.');
 const low=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').toLowerCase();
 const when=s=>{const d=new Date(s),same=d.toDateString()===new Date().toDateString();return d.toLocaleString(t().loc,same?{hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
