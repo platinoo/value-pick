@@ -84,6 +84,8 @@ PRICES
 EVERY COIN
 • Price history for 7, 30 or 90 days
 • How the price has moved over the last hour, day, week, month and 90 days
+• Compare two coins on one chart
+• How far it is below its 90-day high, and how much it usually moves in a day
 • Market value, coins in use and the most there can ever be
 
 MY COINS
