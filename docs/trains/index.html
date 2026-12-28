@@ -300,7 +300,7 @@ const loadFares=c=>fares[c]??=fetch(FD+c+'.json').then(r=>r.ok?r.json():r.status
 const price=(from,to,co)=>{const e=fares[from]?.[to];return e&&(e['*']||e[co==='LN'?'LM':co])||null};
 const gbp=p=>'\u00a3'+(p/100).toFixed(2);
 const goal=t=>st.to&&t.calls.some(c=>c.c===st.to)?st.to:t.calls.filter(c=>!c.g).at(-1)?.c;
-function fareLine(v,to){if(!v)return'';const a=[];v[2]?a.push(['Super Off-Peak',v[2]]):v[1]&&v[1]<v[0]&&a.push(['Off-Peak',v[1]]);if(v[0])a.push(['Anytime',v[0]]);
+function fareLine(v,to){if(!v)return'';const a=[];v[2]?a.push(['Super Off-Peak',v[2]]):v[1]&&(!v[0]||v[1]<v[0])&&a.push(['Off-Peak',v[1]]);if(v[0])a.push(['Anytime',v[0]]);
  return a.length?`<span class="fare">${to?esc(to)+': ':''}${a.map(([n,p])=>`${n} <b>${gbp(p)}</b>`).join(', ')}</span>`:''}
 function fareTable(v,adv){if(!v)return'<p class="s">We have no price for this trip. Use the button below to check.</p>';
  const ret=v[3]||v[4]||v[5],no='<span class="s">None</span>',row=(n,s,r)=>s||r?`<tr><th scope="row">${n}</th><td>${s?gbp(s):no}</td>${ret?`<td>${r?gbp(r):no}</td>`:''}</tr>`:'';
