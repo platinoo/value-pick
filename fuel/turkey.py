@@ -109,7 +109,7 @@ def main(out):
     except (OSError, ValueError, KeyError):
         pass
     try:
-        data, day = report([today, today - dt.timedelta(days=1)])
+        data, day = report([today - dt.timedelta(days=n) for n in range(7)])
         rows = table(data)
         print('tr: first rows', rows[:4])
         c = build(rows)

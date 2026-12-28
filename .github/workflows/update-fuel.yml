@@ -41,10 +41,14 @@ jobs:
           fetch prices 0.3
           check out/stations.json && check out/prices.json || { echo "::warning::no complete UK copy yet"; rm -rf out; }
           [ -d out ] || exit 0
-          for f in fr-stations fr-prices es-stations es-prices it-stations it-prices tr-prices eu-prices; do curl -sf --compressed "$old/$f.json" -o "out/$f.json" || rm -f "out/$f.json"; done
+          # last saved copies of the other countries; stop here rather than save without them
+          for i in 1 2 3; do git clone -q --depth 1 -b fuel-data "https://github.com/${{ github.repository }}.git" last && break; sleep 10; done
+          [ -d last ] || { echo "::error::could not read the last saved copies"; exit 1; }
+          for f in fr-stations fr-prices es-stations es-prices it-stations it-prices tr-prices eu-prices; do [ -s "last/$f.json" ] && cp "last/$f.json" out/ || echo "::warning::no saved copy of $f"; done
       - name: Collect France, Spain and Italy
         run: |
           [ -d out ] || exit 0
+          pip install -q xlrd
           for c in fr es it; do timeout 150 python3 fuel/europe.py out $c || echo "::warning::$c took too long, keeping the last copy"; done
       - name: Collect the weekly EU averages
         continue-on-error: true

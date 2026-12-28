@@ -3,12 +3,12 @@
 Writes <out>/<cc>-stations.json and <cc>-prices.json in the same shape as the UK files.
 If a country cannot be read or looks incomplete, its last saved copy is kept.
 Usage: python3 fuel/europe.py OUT_FOLDER [fr|es|it]"""
-import csv, datetime as dt, json, math, os, re, sys, time, urllib.request
+import csv, datetime as dt, hashlib, json, math, os, re, sys, time, unicodedata, urllib.request
 from zoneinfo import ZoneInfo
 
 FR = ('https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/exports/json'
       '?select=id,adresse,cp,ville,geom,horaires,gazole_prix,gazole_maj,sp95_prix,sp95_maj,e10_prix,e10_maj,sp98_prix,sp98_maj')
-ES = 'https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/'
+ES = 'https://geoportalgasolineras.es/resources/files/preciosEESS_es.xls'   # the ministry's own published file, renewed every hour
 IT = 'https://www.mimit.gov.it/images/exportCSV/'
 STALE = {'fr': 21 * 1440, 'it': 9 * 1440}   # minutes: older prices are not shown (Italian stations must confirm theirs weekly)
 DAYS = 'LMXJVSD'
@@ -125,19 +125,35 @@ def france(now):
     return s, p, None
 
 
+def plain(s):
+    return re.sub(r'\s+', ' ', ''.join(c for c in unicodedata.normalize('NFD', str(s)) if not unicodedata.combining(c))).strip().lower()
+
+
 def spain(now):
-    j = json.loads(get(ES))
-    at = minute(j['Fecha'], 'Europe/Madrid', '%d/%m/%Y %H:%M:%S')
+    import xlrd
+    sh = xlrd.open_workbook(file_contents=get(ES)).sheet_by_index(0)
+    top = next(i for i in range(min(15, sh.nrows)) if 'longitud' in map(plain, sh.row_values(i)))
+    head = [plain(h) for h in sh.row_values(top)]
+    d = re.search(r'\d\d/\d\d/\d{4} \d\d?:\d\d', ' '.join(str(v) for i in range(top) for v in sh.row_values(i)))
+    print('es: file dated', d and d[0], 'columns', head)
+    at = minute(d[0], 'Europe/Madrid', '%d/%m/%Y %H:%M') if d else None
+    if at and now - at > 3 * 1440:
+        raise ValueError('file is from %s' % d[0])
     s, p = [], {}
-    for x in j['ListaEESSPrecio']:
-        if x.get('Tipo Venta') != 'P':        # P = open to the public, R = members or companies only
+    for i in range(top + 1, sh.nrows):
+        x = dict(zip(head, sh.row_values(i)))
+        if str(x['tipo venta']).strip().upper() != 'P':        # P = open to the public, R = members or companies only
             continue
-        a, b = (float((x.get(c) or '0').replace(',', '.')) for c in ('Latitud', 'Longitud (WGS84)'))
-        row = [[v, 0] if v else 0 for v in (cents(x.get('Precio ' + f) or '') for f in ('Gasolina 95 E5', 'Gasolina 98 E5', 'Gasoleo A', 'Gasoleo Premium'))]
+        try:
+            a, b = (float(str(x[c]).replace(',', '.')) for c in ('latitud', 'longitud'))
+        except ValueError:
+            continue
+        row = [[v, 0] if v else 0 for v in (cents(x['precio ' + f] or '') for f in ('gasolina 95 e5', 'gasolina 98 e5', 'gasoleo a', 'gasoleo premium'))]
         if not any(row) or not (27 < a < 44.5 and -19 < b < 5):
             continue
-        k = 'e%s' % x['IDEESS']
-        s.append([k, tidy(x.get('Rótulo')) or tidy(x.get('Dirección')), '', round(a, 5), round(b, 5), tidy(x.get('Dirección')), str(x.get('C.P.') or ''), hours_es(x.get('Horario')), tidy(x.get('Municipio'))])
+        adr, pc = tidy(x['direccion']), str(x['codigo postal']).split('.')[0]
+        k = 'e' + hashlib.md5(('%.4f %.4f %s' % (a, b, plain(adr))).encode()).hexdigest()[:11]
+        s.append([k, tidy(x['rotulo']) or adr, '', round(a, 5), round(b, 5), adr, pc.zfill(5) if pc else '', hours_es(str(x['horario'])), tidy(x['municipio'])])
         p[k] = row
     return s, p, at
 
