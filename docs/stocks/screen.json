@@ -423,8 +423,8 @@
      "entry": 337.25,
      "m3": 17.51,
      "from_high": -3.16,
-     "now": 335.25,
-     "since_pct": -0.59
+     "now": 333.0,
+     "since_pct": -1.26
     },
     {
      "ticker": "GARAN",
@@ -432,8 +432,8 @@
      "entry": 139.7,
      "m3": 7.96,
      "from_high": -11.91,
-     "now": 138.7,
-     "since_pct": -0.72
+     "now": 138.9,
+     "since_pct": -0.57
     },
     {
      "ticker": "TAVHL",
@@ -441,13 +441,13 @@
      "entry": 281.5,
      "m3": 5.14,
      "from_high": -22.23,
-     "now": 281.0,
-     "since_pct": -0.18
+     "now": 275.5,
+     "since_pct": -2.13
     }
    ],
-   "market_avg_since_pct": 0.44,
-   "screen_avg_since_pct": -0.5,
-   "index_since_pct": 0.46
+   "market_avg_since_pct": -0.09,
+   "screen_avg_since_pct": -1.32,
+   "index_since_pct": 0.05
   },
   "GER": {
    "index_entry": 26305.6191,
@@ -500,8 +500,8 @@
      "entry": 91.3,
      "m3": 35.56,
      "from_high": 0.0,
-     "now": 90.65,
-     "since_pct": -0.71
+     "now": 90.95,
+     "since_pct": -0.38
     },
     {
      "ticker": "SHL",
@@ -509,8 +509,8 @@
      "entry": 46.03,
      "m3": 21.8,
      "from_high": 0.0,
-     "now": 46.23,
-     "since_pct": 0.43
+     "now": 46.2,
+     "since_pct": 0.37
     },
     {
      "ticker": "ZAL",
@@ -518,8 +518,8 @@
      "entry": 26.46,
      "m3": 20.11,
      "from_high": -12.5,
-     "now": 26.46,
-     "since_pct": 0.0
+     "now": 26.44,
+     "since_pct": -0.08
     },
     {
      "ticker": "HEI",
@@ -527,8 +527,8 @@
      "entry": 171.55,
      "m3": 19.13,
      "from_high": -26.79,
-     "now": 170.1,
-     "since_pct": -0.85
+     "now": 169.85,
+     "since_pct": -0.99
     },
     {
      "ticker": "HEN3",
@@ -536,14 +536,14 @@
      "entry": 86.56,
      "m3": 17.39,
      "from_high": -3.5,
-     "now": 87.24,
-     "since_pct": 0.79
+     "now": 87.48,
+     "since_pct": 1.06
     }
    ],
-   "market_avg_since_pct": 0.15,
-   "screen_avg_since_pct": -0.07,
-   "index_since_pct": 0.16
+   "market_avg_since_pct": 0.25,
+   "screen_avg_since_pct": -0.0,
+   "index_since_pct": 0.26
   }
  },
- "updated_at": "2026-12-28T11:25+00:00"
+ "updated_at": "2026-12-28T13:44+00:00"
 }
