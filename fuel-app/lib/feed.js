@@ -107,7 +107,7 @@ function handler(name, make, count, minimum, seconds) {
         if (count(data) < minimum) throw new Error('too-few-' + count(data));
         kept[name] = data;
       }
-      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.setHeader('Access-Control-Allow-Origin', '*');       res.setHeader('Content-Type', 'application/json; charset=utf-8');
       res.setHeader('Cache-Control', `public, max-age=60, s-maxage=${seconds}, stale-while-revalidate=172800, stale-if-error=172800`);
       res.statusCode = 200; res.end(JSON.stringify(data));
     } catch (e) {
