@@ -338,8 +338,8 @@
      "entry": 136.27,
      "m3": 29.37,
      "from_high": 0.0,
-     "now": 134.97,
-     "since_pct": -0.95
+     "now": 135.445,
+     "since_pct": -0.61
     },
     {
      "ticker": "IBM",
@@ -347,8 +347,8 @@
      "entry": 284.53,
      "m3": 27.04,
      "from_high": -12.36,
-     "now": 284.395,
-     "since_pct": -0.05
+     "now": 282.02,
+     "since_pct": -0.88
     },
     {
      "ticker": "CSCO",
@@ -356,8 +356,8 @@
      "entry": 133.23,
      "m3": 25.35,
      "from_high": 0.0,
-     "now": 132.93,
-     "since_pct": -0.23
+     "now": 132.29,
+     "since_pct": -0.71
     },
     {
      "ticker": "V",
@@ -365,8 +365,8 @@
      "entry": 447.41,
      "m3": 22.01,
      "from_high": 0.0,
-     "now": 448.29,
-     "since_pct": 0.2
+     "now": 448.1,
+     "since_pct": 0.15
     },
     {
      "ticker": "PG",
@@ -374,13 +374,13 @@
      "entry": 176.49,
      "m3": 21.49,
      "from_high": -0.33,
-     "now": 175.91,
-     "since_pct": -0.33
+     "now": 175.96,
+     "since_pct": -0.3
     }
    ],
-   "market_avg_since_pct": -0.14,
-   "screen_avg_since_pct": -0.27,
-   "index_since_pct": -0.19
+   "market_avg_since_pct": -0.04,
+   "screen_avg_since_pct": -0.47,
+   "index_since_pct": -0.06
   },
   "IST": {
    "index_entry": 14020.5303,
@@ -500,8 +500,8 @@
      "entry": 91.3,
      "m3": 35.56,
      "from_high": 0.0,
-     "now": 90.8,
-     "since_pct": -0.55
+     "now": 90.7,
+     "since_pct": -0.66
     },
     {
      "ticker": "SHL",
@@ -509,8 +509,8 @@
      "entry": 46.03,
      "m3": 21.8,
      "from_high": 0.0,
-     "now": 46.36,
-     "since_pct": 0.72
+     "now": 46.3,
+     "since_pct": 0.59
     },
     {
      "ticker": "ZAL",
@@ -518,8 +518,8 @@
      "entry": 26.46,
      "m3": 20.11,
      "from_high": -12.5,
-     "now": 26.63,
-     "since_pct": 0.64
+     "now": 26.45,
+     "since_pct": -0.04
     },
     {
      "ticker": "HEI",
@@ -527,8 +527,8 @@
      "entry": 171.55,
      "m3": 19.13,
      "from_high": -26.79,
-     "now": 170.6,
-     "since_pct": -0.55
+     "now": 171.65,
+     "since_pct": 0.06
     },
     {
      "ticker": "HEN3",
@@ -536,14 +536,14 @@
      "entry": 86.56,
      "m3": 17.39,
      "from_high": -3.5,
-     "now": 87.48,
-     "since_pct": 1.06
+     "now": 87.04,
+     "since_pct": 0.55
     }
    ],
-   "market_avg_since_pct": 0.42,
-   "screen_avg_since_pct": 0.26,
-   "index_since_pct": 0.44
+   "market_avg_since_pct": 0.45,
+   "screen_avg_since_pct": 0.1,
+   "index_since_pct": 0.57
   }
  },
- "updated_at": "2026-12-28T15:23+00:00"
+ "updated_at": "2026-12-28T17:25+00:00"
 }
