@@ -729,7 +729,8 @@
    ],
    "bookmaker": "LeoVegas",
    "id": "over",
-   "created_at": "2026-12-28T01:31+00:00",
+   "created_at": "2026-12-28T04:20+00:00",
+   "attempt": 1,
    "total_odds": 3.1,
    "chance_pct": 28.62,
    "edge_pct": -11.3,
@@ -738,5 +739,5 @@
  ],
  "lost": [],
  "week_end": "2027-01-03",
- "updated_at": "2026-12-28T01:31+00:00"
+ "updated_at": "2026-12-28T04:20+00:00"
 }
