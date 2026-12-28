@@ -106,7 +106,38 @@ Platino Crypto gives information only. It cannot buy, sell, send or hold crypto,
 **Support URL:** https://github.com/platinoo/value-pick/issues
 **App Privacy answer:** Data not collected. **Sign-in required:** No.
 
-**Notes for the reviewer:** No account is needed. This is a price tracker for information only. It is not an exchange or a wallet: it cannot buy, sell, send, store or mine crypto, has no links to exchanges, and never asks for wallet keys. Prices come from the CoinMarketCap API and currency rates from the European Central Bank. "My coins" is typed in by the user and stays on the phone. To test price targets, open a coin, type a price and tap "Set target".
+**Notes for the reviewer** (Apple asked for this format on Platino Trains, 28 Dec 2026):
+
+```
+1. Screen recording
+The attached recording was made on an iPhone. It shows opening the app, the price list, a coin's price history, comparing two coins, adding coins to My coins, setting a price target, the converter and the About page. The amounts shown are examples. The app has no accounts, no user-generated content and no paid content.
+
+2. Purpose and audience
+Platino Crypto is for adults who want to check crypto prices. It shows prices for the 200 biggest coins in pounds, dollars, euros or Turkish lira, price history, and what the user's own coins are worth. It gives information only. It is not an exchange, broker or wallet: it cannot buy, sell, send, store or mine crypto, has no links to exchanges, gives no buying advice and never asks for wallet keys.
+
+3. How to use it
+No login, set-up or sample files are needed. An internet connection is required.
+- Tap a coin to see its price history. Use "Compare with" to add a second coin to the chart.
+- Under "Your coins", type an amount and what was paid, then tap "Save to My coins".
+- Under "Price target", type a price and tap "Set target". Targets are checked when the app is open. The app does not send notifications.
+- "Convert" changes an amount between coins and currencies.
+- "About" has the risk warning, sources and language choice (English or Turkish).
+
+4. External services
+- CoinMarketCap API: prices, market data and price history.
+- European Central Bank reference rates, through frankfurter.dev: currency rates.
+- Vercel: hosts our server, which requests the prices.
+No login service, payment processor, AI service, advertising or analytics is used.
+
+5. Regions
+The app works the same way in every region.
+
+6. Regulated industry and third-party material
+The app provides no financial service, trading, advice or custody, so no licence is held. It shows a high-risk warning. Prices are used under our CoinMarketCap API plan, and CoinMarketCap is credited in the app.
+
+7. In-App Purchase
+There are none. The app is free.
+```
 
 ---
 
