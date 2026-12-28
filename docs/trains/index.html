@@ -297,12 +297,15 @@ function card(t){const s=sale(t),[k,x]=status(t);
 const NATIVE=!!window.Capacitor?.isNativePlatform?.(),PL=NATIVE?window.Capacitor.Plugins||{}:{},LN=PL.LocalNotifications;
 const rid=t=>[...t.id].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7)%1e9*2;
 async function unremind(t){try{await LN?.cancel({notifications:[{id:rid(t)},{id:rid(t)+1}]})}catch{}}
+// When each reminder is due (minutes since 1970), so the app can show the real times.
+const due=t=>{const n=now(),x=sale(t),c=company(t),cheap=x.on&&t.dep-c[2]-10>n?t.dep-c[2]-10:0,mins=[15,5].find(m=>t.exp-m>n);return{cheap,mins,leave:mins?t.exp-mins:0}};
+const duetext=t=>{const n=now(),d=st.rem?.[t.id];if(!d)return'';const a=[];if(d.cheap>n)a.push(clock(d.cheap)+' (cheap tickets end 10 minutes later)');if(d.leave>n)a.push(clock(d.leave)+' ('+d.mins+' minutes before it leaves)');return a.length?'We will remind you at '+a.join(' and ')+'.':d.leave?'Reminder sent.':'Saved. This train leaves too soon for a reminder.'};
 async function remind(t){if(!LN||t.state==='off')return true;
  let p=await LN.checkPermissions();if(p.display!=='granted')p=await LN.requestPermissions();if(p.display!=='granted')return false;
  await unremind(t);const at=m=>new Date(Date.now()+(m-now())*6e4),c=company(t),n=[],to=clock(t.dep)+' to '+t.to;
- if(sale(t).on&&t.dep-c[2]-10>now())n.push({id:rid(t),title:'10 minutes left to buy a cheap ticket',body:`${to}. ${c[0]} stops selling Advance tickets soon.`,schedule:{at:at(t.dep-c[2]-10),allowWhileIdle:true}});
- if(t.exp-15>now())n.push({id:rid(t)+1,title:to+' leaves in 15 minutes',body:`From ${NAME[t.crs]}. Open the app to check the platform and delays.`,schedule:{at:at(t.exp-15),allowWhileIdle:true}});
- if(n.length)await LN.schedule({notifications:n});return true}
+ const d=due(t);if(d.cheap)n.push({id:rid(t),sound:'default',title:'10 minutes left to buy a cheap ticket',body:`${to}. ${c[0]} stops selling Advance tickets soon.`,schedule:{at:at(d.cheap),allowWhileIdle:true}});
+ if(d.leave)n.push({id:rid(t)+1,sound:'default',title:to+' leaves in '+d.mins+' minutes',body:`From ${NAME[t.crs]}. Open the app to check the platform and delays.`,schedule:{at:at(d.leave),allowWhileIdle:true}});
+ if(n.length)await LN.schedule({notifications:n});st.rem=Object.fromEntries(Object.entries(st.rem||{}).filter(([k])=>st.saved.some(x=>x.id===k)));st.rem[t.id]=d;keep();return true}
 const canShare=NATIVE?!!PL.Share:!!navigator.share;
 const share=t=>{const text=`${clock(t.dep)} ${NAME[t.crs]} to ${t.to}, ${company(t)[0]}. ${status(t)[1]}${t.pf&&t.state!=='off'?', platform '+t.pf:''}. Checked at ${clock(now())} with Platino Trains.`;(NATIVE?PL.Share.share({text}):navigator.share({text})).catch(()=>{})};
 if(NATIVE)PL.StatusBar?.setStyle({style:'DARK'}).catch(()=>{});
@@ -335,7 +338,7 @@ ${t.why?`<p class="box">${esc(t.why)}.</p>`:''}
 ${off?'<div class="box"><b>What you can do</b><br>If you have a ticket for this train, ask staff which other train you can use. If you decide not to travel, ask where you bought the ticket about a refund.</div>'
  :`<p class="${s.k}" style="font-weight:800;font-size:18px">${esc(s.x)}</p><p class="s">${esc(c[0])} stops selling Advance tickets: ${esc(c[3][0].toLowerCase()+c[3].slice(1))}. They can sell out sooner.</p>`}
 <h2 style="font-size:18px;margin-top:16px">Stops</h2><ol><li><span>${esc(NAME[t.crs])}</span><span>${clock(t.dep)}</span></li>${t.calls.map((p,i)=>`${i&&(p.g||0)!==(t.calls[i-1].g||0)?'<li><b>The other part of the train</b><span></span></li>':''}<li><span>${esc(p.n)}</span><span>${p.x&&!off?`<s class="s">${esc(p.t)}</s> <b class="hot">Not stopping</b>`:/^\d\d:/.test(p.e)&&p.e!==p.t?`<s class="s">${esc(p.t)}</s> <b class="warn">${esc(p.e)}</b>`:off?`<s class="s">${esc(p.t)}</s>`:esc(p.t)}</span></li>`).join('')}</ol>
-${off?'<a class="go" href="https://www.nationalrail.co.uk" target="_blank" rel="noopener">Find another train at National Rail</a>':`<a class="go" href="${c[1]}" target="_blank" rel="noopener">Check price at ${esc(c[0])}</a>`}<button id="keep">${sv?'Remove from saved':LN&&!off?'Save and remind me':'Save train'}</button>${canShare?'<button id="share">Share train</button>':''}<p class="s" id="rnote" style="margin-top:10px">${sv&&LN&&!off?'We will remind you 15 minutes before it leaves, and before cheap tickets end.':''}</p></div>`}
+${off?'<a class="go" href="https://www.nationalrail.co.uk" target="_blank" rel="noopener">Find another train at National Rail</a>':`<a class="go" href="${c[1]}" target="_blank" rel="noopener">Check price at ${esc(c[0])}</a>`}<button id="keep">${sv?'Remove from saved':LN&&!off?'Save and remind me':'Save train'}</button>${canShare?'<button id="share">Share train</button>':''}<p class="s" id="rnote" style="margin-top:10px">${sv&&LN&&!off?duetext(t):''}</p></div>`}
 function view(v){const w=v==='trains'&&when?'day':v;for(const x of['trains','day','saved','cos'])$('v-'+x).hidden=x!==w;document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 
 // ---- Station search ----
@@ -403,7 +406,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');
  else if(d.id){open=Object.values(boards).flatMap(x=>x.ts).concat(st.saved).find(t=>t.id===d.id);if(open){sheet();$('dlg').showModal();$('dlg').scrollTop=0}}
  else if(b.id==='shut')$('dlg').close();
  else if(b.id==='share')share(open);
- else if(b.id==='keep'){const t=open,had=st.saved.some(x=>x.id===t.id);if(LN)had?unremind(t):remind(t).then(k=>{if(!k&&$('rnote')&&open?.id===t.id)$('rnote').textContent='Saved. To get reminders, turn on notifications for Platino Trains in iPhone Settings.'}).catch(()=>{});st.saved=st.saved.some(t=>t.id===open.id)?st.saved.filter(t=>t.id!==open.id):[...st.saved,open];draw();sheet();$('keep').focus()}
+ else if(b.id==='keep'){const t=open,had=st.saved.some(x=>x.id===t.id);if(LN)had?unremind(t):remind(t).then(k=>{if($('rnote')&&open?.id===t.id)$('rnote').textContent=k?duetext(t):'Saved. To get reminders, turn on notifications for Platino Trains in iPhone Settings.'}).catch(()=>{});st.saved=st.saved.some(t=>t.id===open.id)?st.saved.filter(t=>t.id!==open.id):[...st.saved,open];draw();sheet();$('keep').focus()}
  else if(d.a==='plan'){$('pd').min=day(0);if(!$('pd').value||$('pd').value<day(0))$('pd').value=day(1);plan();$('plan').showModal()}
  else if(d.a==='pshow'){when={d:$('pd').value,h:$('ph').value};$('plan').close();view('trains');scrollTo(0,0);showDay()}
  else if(d.a==='live'){when=null;view('trains');refresh()}
