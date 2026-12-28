@@ -1,0 +1,1 @@
+Ticket prices for Platino Trains: standard class adult fares for direct trains, made by `trains/fares.py` from the Rail Delivery Group's "Fares - Full Refresh" on the Rail Data Marketplace. Not for commercial use. Prices can change and are not an offer to sell; check with National Rail before you buy.
