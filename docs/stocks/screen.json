@@ -253,8 +253,8 @@
      "entry": 48.5,
      "m3": 26.3,
      "from_high": -2.45,
-     "now": 48.36,
-     "since_pct": -0.29
+     "now": 48.04,
+     "since_pct": -0.95
     },
     {
      "ticker": "2319",
@@ -262,8 +262,8 @@
      "entry": 21.58,
      "m3": 23.1,
      "from_high": -6.9,
-     "now": 21.4,
-     "since_pct": -0.83
+     "now": 21.24,
+     "since_pct": -1.58
     },
     {
      "ticker": "322",
@@ -271,8 +271,8 @@
      "entry": 13.5,
      "m3": 18.73,
      "from_high": -3.85,
-     "now": 13.51,
-     "since_pct": 0.07
+     "now": 13.5,
+     "since_pct": 0.0
     },
     {
      "ticker": "6690",
@@ -280,8 +280,8 @@
      "entry": 22.52,
      "m3": 13.91,
      "from_high": -15.2,
-     "now": 22.4,
-     "since_pct": -0.53
+     "now": 22.24,
+     "since_pct": -1.24
     },
     {
      "ticker": "939",
@@ -289,13 +289,13 @@
      "entry": 10.45,
      "m3": 12.15,
      "from_high": 0.0,
-     "now": 10.4,
-     "since_pct": -0.48
+     "now": 10.39,
+     "since_pct": -0.57
     }
    ],
-   "market_avg_since_pct": -0.56,
-   "screen_avg_since_pct": -0.41,
-   "index_since_pct": -0.66
+   "market_avg_since_pct": -1.11,
+   "screen_avg_since_pct": -0.87,
+   "index_since_pct": -1.13
   },
   "NYC": {
    "index_entry": 50539.1484,
@@ -423,8 +423,8 @@
      "entry": 337.25,
      "m3": 17.51,
      "from_high": -3.16,
-     "now": 337.25,
-     "since_pct": 0.0
+     "now": 331.75,
+     "since_pct": -1.63
     },
     {
      "ticker": "GARAN",
@@ -432,8 +432,8 @@
      "entry": 139.7,
      "m3": 7.96,
      "from_high": -11.91,
-     "now": 139.7,
-     "since_pct": 0.0
+     "now": 138.7,
+     "since_pct": -0.72
     },
     {
      "ticker": "TAVHL",
@@ -441,13 +441,13 @@
      "entry": 281.5,
      "m3": 5.14,
      "from_high": -22.23,
-     "now": 281.5,
-     "since_pct": 0.0
+     "now": 275.75,
+     "since_pct": -2.04
     }
    ],
-   "market_avg_since_pct": 0.0,
-   "screen_avg_since_pct": 0.0,
-   "index_since_pct": 0.0
+   "market_avg_since_pct": -0.87,
+   "screen_avg_since_pct": -1.46,
+   "index_since_pct": -0.53
   },
   "GER": {
    "index_entry": 26305.6191,
@@ -545,5 +545,5 @@
    "index_since_pct": 0.0
   }
  },
- "updated_at": "2026-12-28T05:39+00:00"
+ "updated_at": "2026-12-28T08:00+00:00"
 }
