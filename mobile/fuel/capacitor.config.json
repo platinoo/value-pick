@@ -1,0 +1,17 @@
+{
+  "appId": "com.platinoo.fuel",
+  "appName": "Platino Fuel",
+  "webDir": "www",
+  "backgroundColor": "#0d3b2a",
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "backgroundColor": "#0d3b2a",
+      "showSpinner": false
+    }
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0d3b2a"
+  }
+}

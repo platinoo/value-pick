@@ -44,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [trains, pick, crypto, stocks]
+        app: [trains, pick, crypto, fuel, stocks]
     defaults:
       run:
         working-directory: mobile/${{ matrix.app }}
