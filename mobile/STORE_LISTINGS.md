@@ -17,7 +17,7 @@ Pictures: `docs/store/picks-iphone-medium-1.png` to `-4.png`. Icon: `mobile/pick
 
 **Subtitle (max 30):** Match and score predictions
 
-**Keywords (max 100):** soccer,prediction,score,premier league,fixtures,results,stats,la liga,serie a,super lig,goals,weekend
+**Keywords (max 100):** soccer,prediction,score,premier league,fixtures,results,stats,la liga,serie a,super lig,weekend
 
 **Promotional text (max 170):** See who is likely to win, the most likely scores and the goals to expect in 12 European leagues.
 
