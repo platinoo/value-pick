@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Platino Crypto</title>
+<meta name="description" content="Crypto prices for the 200 biggest coins, with your own coins, price targets and a converter.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d3b2a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:'Figtree';font-weight:400;font-display:swap;src:url(fonts/figtree-400.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:600;font-display:swap;src:url(fonts/figtree-600.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:800;font-display:swap;src:url(fonts/figtree-800.woff2) format('woff2')}
+@font-face{font-family:'Great Vibes';font-weight:400;font-display:swap;src:url(fonts/great-vibes.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-weight:700;font-display:swap;src:url(fonts/playfair.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1d17);--card:light-dark(#f4f1e6,#1b3027);--ink:light-dark(#10241b,#f8f4e8);--soft:light-dark(#4f5d55,#b9c7be);--line:light-dark(#ddd6c1,#3a5446);--y:#0d3b2a;--k:#f3d98b;--g:#d4a843;--up:light-dark(#0b6b3a,#7fdca6);--dn:light-dark(#b3131a,#ff9a93)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--y);z-index:5}
+main,.in{max-width:760px;margin:auto;padding-inline:16px}
+h1,h2,h3,p{margin:0}h2,.big{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.15}h2{font-size:24px}
+h3{font-size:17px;font-weight:800;margin:24px 0 8px}
+button,select,input{font:inherit;color:inherit;min-height:44px}button{cursor:pointer}
+:focus-visible{outline:3px solid #2467ff;outline-offset:2px}
+header{background:var(--y);color:var(--k);padding-top:calc(18px + env(safe-area-inset-top,0px))}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding-bottom:18px}
+h1{font:400 50px/.92 'Great Vibes','Snell Roundhand',cursive;padding:4px 0 0 2px}
+header img{width:140px;height:auto}
+.s{color:var(--soft);font-size:14px}.up{color:var(--up)}.dn{color:var(--dn)}
+.num{font-variant-numeric:tabular-nums}
+.mk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:16px}
+.mk div{background:var(--card);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.3;color:var(--soft)}
+.mk b{display:block;font-size:18px;color:var(--ink);line-height:1.25;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding-block:12px 6px}.bar input{grid-column:1/-1}
+.f{width:100%;border:2px solid var(--line);background:var(--bg);border-radius:22px;padding:0 14px;font-size:16px;font-weight:600}
+.sq{border-radius:10px;background:var(--card);min-height:48px;font-weight:700}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;border-bottom:1px solid var(--line)}
+.star{border:0;background:none;min-height:56px;padding:0;color:var(--soft);display:grid;place-items:center start}
+.star svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.star[aria-pressed=true]{color:var(--g)}.star[aria-pressed=true] svg{fill:currentColor}
+.c{grid-column:2/4;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:left;border:0;background:none;padding:12px 0;line-height:1.3}
+.c b{font-weight:800;font-size:17px;overflow-wrap:anywhere}.c span:nth-child(even),.c b:nth-child(2){text-align:right}
+.empty{background:var(--card);border-radius:14px;padding:22px 16px;margin-top:14px}.empty b{display:block;font-size:18px;margin-bottom:4px}
+.msg{border:2px solid var(--g);border-radius:14px;padding:12px 14px;margin-top:14px}.msg b{display:block}
+section{padding-top:22px}#v-prices{padding-top:0}
+.tot{background:var(--y);color:var(--k);border-radius:14px;padding:16px;margin-top:14px}.tot .big{font-size:34px;font-variant-numeric:lining-nums}.tot p{margin-top:4px;color:#f8f4e8}
+.btn{display:block;width:100%;min-height:52px;border-radius:12px;font-weight:800;margin-top:12px;border:2px solid var(--ink);background:none}
+.btn.go{background:var(--y);color:var(--k);border-color:var(--g)}
+label{display:block;font-size:14px;color:var(--soft)}label .f{margin-top:4px;color:var(--ink)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px;align-items:end}
+#v-about h3{margin:20px 0 4px}#v-about a{color:inherit;font-weight:600}
+dialog{border:0;padding:0;width:100%;max-width:560px;max-height:88%;margin:auto auto 0;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000a}
+.dh{background:var(--y);color:var(--k);padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;position:sticky;top:0;z-index:2}
+.dh h2{font-size:22px;overflow-wrap:anywhere}.dh p{font-size:14px;margin-top:4px}.dh button{border:2px solid var(--k);background:none;border-radius:10px;padding:0 14px;font-weight:600;align-self:start}
+.db{padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.px{font-size:34px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.seg{display:flex;gap:8px;margin-top:10px}.seg button{border:2px solid var(--line);background:var(--bg);border-radius:22px;padding:0 16px;font-weight:600;font-size:15px}.seg button[aria-pressed=true]{background:var(--y);color:var(--k);border-color:var(--g)}
+.ch{margin-top:12px}.ch svg{display:block;width:100%;height:150px}.ch p{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}th{font-weight:400;text-align:left}td{font-weight:800;text-align:right;overflow-wrap:anywhere}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+nav div{display:grid;grid-template-columns:repeat(4,1fr);max-width:760px;margin:auto}
+nav button{border:0;background:none;min-height:60px;font-size:15px;font-weight:600;border-top:4px solid transparent;color:var(--soft);padding:0 2px}
+nav button[aria-current=page]{color:var(--ink);border-color:var(--g);font-weight:800}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>Platino Crypto</h1><img src="logo.png" alt="" width="399" height="234"></div></header>
+<main>
+<section id="v-prices">
+<div id="hits"></div>
+<div class="mk" id="mk" hidden></div>
+<div class="bar"><input class="f" id="q" type="search" autocomplete="off"><select class="f" id="show"></select><select class="f" id="cur"></select></div>
+<p class="s" id="upd" aria-live="polite" style="padding:4px 0 6px"></p>
+<div id="list"></div>
+</section>
+<section id="v-mine" hidden></section>
+<section id="v-conv" hidden></section>
+<section id="v-about" hidden></section>
+</main>
+<dialog id="dlg"></dialog>
+<nav><div><button data-v="prices"></button><button data-v="mine"></button><button data-v="conv"></button><button data-v="about"></button></div></nav>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T={
+en:{loc:'en-GB',nav:['Prices','My coins','Convert','About'],find:'Find a coin',show:{all:'Biggest first',star:'My starred',up:'Risers today',dn:'Fallers today'},cur:'Currency',upd:a=>'Prices from '+a,load:'Loading prices',off:"Can't load the prices",offWhy:'Check your internet connection, then try again.',retry:'Try again',old:a=>'No new prices right now. Showing prices from '+a,
+none:'No coins found',noneWhy:'Try another name. The app has the 200 biggest coins.',noStar:'No starred coins yet',noStarWhy:'Tap the star next to a coin to see it here.',
+cap:'All crypto',btc:'Bitcoin share',mood:'Market mood',moods:['Extreme fear','Fear','Neutral','Greed','Extreme greed'],
+close:'Close',today:'today',star:n=>'Star '+n,hist:'Price history',d:n=>n+' days',hLoad:'Loading price history',hOff:"Price history isn't available right now.",low:'Low',high:'High',
+moves:'How it has moved',h1:'Last hour',d1:'Last 24 hours',w1:'Last 7 days',m1:'Last 30 days',m3:'Last 90 days',facts:'About this coin',rank:'Size rank',mcap:'Value of all coins',vol:'Traded in 24 hours',sup:'Coins in use',max:'Most there can be',noMax:'No limit',
+own:'Your coins',amt:'How many you have',paid:c=>'What you paid in total ('+c+')',saveOwn:'Save to My coins',rem:'Remove from My coins',saved:'Saved.',badAmt:'Type how many coins you have, for example 0.5.',
+tgt:'Price target',tgtIn:c=>'Price in '+c,tgtSet:'Set target',tgtRem:'Remove target',tgtWhy:'The app checks your targets each time you open it. It does not send notifications.',tgtNow:(p)=>'Your target is '+p+'.',tgtBad:'Type a price above 0.',tgtSame:'That is the price now. Type a higher or lower one.',hit:(n,p)=>n+' reached your target of '+p,ok:'OK',
+share:'Share',shareT:(c,p,m)=>`${c.n} is ${p}, ${m} in 24 hours. From Platino Crypto.`,
+mine:'My coins',total:'Total value',gain:(a,b)=>`${a} (${b}) against what you paid`,mineNone:'No coins added yet',mineWhy:'Open a coin on the Prices page and type how many you have. The app works out what they are worth.',notIn:'Not in the 200 biggest coins now, so it has no price here.',part:'Coins without a price or without what you paid are left out of the gain.',tgts:'Price targets',priv:'Your coins are saved only on this phone. This app cannot buy, sell or hold crypto.',
+conv:'Convert',from:'From',to:'To',am:'Amount',each:(a,b)=>`1 ${a} = ${b}`,rate:'Currency rates are from the European Central Bank, updated on working days.',
+about:`<h2>About Platino Crypto</h2><p style="margin-top:8px">Prices of the 200 biggest crypto coins, with your own coins, price targets and a converter.</p>
+<h3>Crypto is high risk</h3><p>Prices can fall fast and you could lose all the money you put in. This app gives information. It is not advice and does not tell you what to buy.</p>
+<h3>Where the prices come from</h3><p>Data provided by <a href="https://coinmarketcap.com" target="_blank" rel="noopener">CoinMarketCap</a>. Prices are averages across many exchanges and are up to about 10 minutes old, so an exchange may show a different price.</p>
+<h3>What this app does not do</h3><p>It has no accounts and no ads. It cannot buy, sell, send or hold crypto, and it never asks for wallet keys or passwords.</p>
+<h3>Market mood</h3><p>A score from 0 to 100 by CoinMarketCap. A low score means people are fearful, a high score means they are greedy.</p>`,lang:'Language',pp:'Privacy policy',help:'Help and contact'},
+tr:{loc:'tr-TR',nav:['Fiyatlar','Coinlerim','Çevir','Hakkında'],find:'Coin ara',show:{all:'En büyükler',star:'Yıldızlılar',up:'Bugün yükselen',dn:'Bugün düşen'},cur:'Para birimi',upd:a=>'Fiyat zamanı: '+a,load:'Fiyatlar yükleniyor',off:'Fiyatlar yüklenemedi',offWhy:'İnternet bağlantını kontrol edip tekrar dene.',retry:'Tekrar dene',old:a=>'Şu an yeni fiyat yok. Gösterilen fiyatların zamanı: '+a,
+none:'Coin bulunamadı',noneWhy:'Başka bir isim dene. Uygulamada en büyük 200 coin var.',noStar:'Yıldızlı coin yok',noStarWhy:'Burada görmek için coinin yanındaki yıldıza dokun.',
+cap:'Tüm kripto',btc:'Bitcoin payı',mood:'Piyasa havası',moods:['Aşırı korku','Korku','Nötr','Açgözlülük','Aşırı açgözlülük'],
+close:'Kapat',today:'bugün',star:n=>n+' yıldızla',hist:'Fiyat geçmişi',d:n=>n+' gün',hLoad:'Fiyat geçmişi yükleniyor',hOff:'Fiyat geçmişi şu an yok.',low:'En düşük',high:'En yüksek',
+moves:'Fiyat değişimi',h1:'Son 1 saat',d1:'Son 24 saat',w1:'Son 7 gün',m1:'Son 30 gün',m3:'Son 90 gün',facts:'Coin bilgileri',rank:'Büyüklük sırası',mcap:'Tüm coinlerin değeri',vol:'24 saatlik işlem',sup:'Dolaşımdaki coin',max:'En fazla olabilecek',noMax:'Sınır yok',
+own:'Senin coinlerin',amt:'Kaç tane var?',paid:c=>'Toplam ödediğin ('+c+')',saveOwn:'Coinlerime kaydet',rem:'Coinlerimden çıkar',saved:'Kaydedildi.',badAmt:'Kaç coin olduğunu yaz, örneğin 0,5.',
+tgt:'Hedef fiyat',tgtIn:c=>'Fiyat ('+c+')',tgtSet:'Hedef koy',tgtRem:'Hedefi sil',tgtWhy:'Uygulama hedeflerini her açtığında kontrol eder. Bildirim göndermez.',tgtNow:p=>'Hedefin '+p+'.',tgtBad:"0'dan büyük bir fiyat yaz.",tgtSame:'Şu anki fiyat bu. Daha yüksek veya düşük yaz.',hit:(n,p)=>n+' hedefine ulaştı: '+p,ok:'Tamam',
+share:'Paylaş',shareT:(c,p,m)=>`${c.n}: ${p}, 24 saatte ${m}. Platino Crypto'dan.`,
+mine:'Coinlerim',total:'Toplam değer',gain:(a,b)=>`Ödediğine göre ${a} (${b})`,mineNone:'Henüz coin eklenmedi',mineWhy:'Fiyatlar sayfasında bir coini aç ve kaç tane olduğunu yaz. Uygulama değerini hesaplar.',notIn:'Şu an en büyük 200 coin içinde değil, bu yüzden fiyatı yok.',part:'Fiyatı veya ödediğin tutar olmayan coinler kazanca katılmaz.',tgts:'Hedef fiyatlar',priv:'Coinlerin yalnızca bu telefonda saklanır. Bu uygulama kripto alıp satamaz veya saklayamaz.',
+conv:'Çevir',from:'Bundan',to:'Buna',am:'Miktar',each:(a,b)=>`1 ${a} = ${b}`,rate:'Döviz kurları Avrupa Merkez Bankası\'ndan, iş günlerinde güncellenir.',
+about:`<h2>Platino Crypto hakkında</h2><p style="margin-top:8px">En büyük 200 kripto coinin fiyatı, kendi coinlerin, hedef fiyatlar ve çevirici.</p>
+<h3>Kripto yüksek risklidir</h3><p>Fiyatlar hızla düşebilir ve yatırdığın paranın tamamını kaybedebilirsin. Bu uygulama bilgi verir. Tavsiye değildir ve ne alacağını söylemez.</p>
+<h3>Fiyatlar nereden geliyor?</h3><p>Veriler <a href="https://coinmarketcap.com" target="_blank" rel="noopener">CoinMarketCap</a> tarafından sağlanır. Fiyatlar birçok borsanın ortalamasıdır ve yaklaşık 10 dakika eski olabilir. Bir borsada farklı fiyat görebilirsin.</p>
+<h3>Bu uygulama ne yapmaz?</h3><p>Hesap ve reklam yok. Kripto alamaz, satamaz, gönderemez veya saklayamaz. Cüzdan anahtarı veya şifre asla istemez.</p>
+<h3>Piyasa havası</h3><p>CoinMarketCap\'in 0 ile 100 arasındaki puanıdır. Düşük puan korku, yüksek puan açgözlülük demektir.</p>`,lang:'Dil',pp:'Gizlilik politikası',help:'Yardım ve iletişim'}};
+const NATIVE=!!window.Capacitor?.isNativePlatform?.(),PL=NATIVE?window.Capacitor.Plugins||{}:{};
+const API='https://platino-fuel.vercel.app/api/crypto',SITE='https://platinoo.github.io/value-pick/coins/';
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('pc-'+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('pc-'+k,JSON.stringify(v))}catch{}};
+let lang=get('lang',/^tr/i.test(navigator.language)?'tr':'en'),cur=get('cur',lang==='tr'?'TRY':'GBP'),data=get('last',null),mk=get('mk',{}),stars=get('stars',[]),own=get('own',{}),tg=get('tg',{});
+let view='prices',show='all',open=null,range=30,hist={},stale=false,failed=false,at=0,mkAt=0,hits=[],cv=get('cv',{a:'1',f:'1',t:'cur'});
+const t=()=>T[lang],coin=id=>data?.coins.find(c=>c.id===+id);
+// Money: prices arrive in dollars and are shown in the chosen currency
+const CURS=['GBP','USD','EUR','TRY'],fx=c=>c==='USD'?1:mk.fx?.[c],cu=()=>fx(cur)?cur:'USD';
+const digits=v=>{const x=Math.abs(v);return x>=1000?0:x>=1||x===0?2:Math.min(10,3-Math.floor(Math.log10(x)))};
+const cash=(v,c=cu(),dp=digits(v))=>v.toLocaleString(t().loc,{style:'currency',currency:c,currencyDisplay:'narrowSymbol',minimumFractionDigits:dp,maximumFractionDigits:dp});
+const money=(usd,c=cu())=>usd==null?'–':cash(usd*fx(c),c),large=(usd,c=cu())=>usd==null?'–':(usd*fx(c)).toLocaleString(t().loc,{style:'currency',currency:c,currencyDisplay:'narrowSymbol',notation:'compact',maximumSignificantDigits:3});
+const pct=v=>v==null?'–':(v>0?'+':v<0?'\u2212':'')+(lang==='tr'?'%':'')+Math.abs(v).toLocaleString(t().loc,{minimumFractionDigits:1,maximumFractionDigits:1})+(lang==='tr'?'':'%');
+const cls=v=>v>0?'up':v<0?'dn':'',mv=v=>`<span class="${cls(v)}">${pct(v)}</span>`,num=v=>v.toLocaleString(t().loc,{maximumFractionDigits:v>=1000?0:8}),comp=v=>v.toLocaleString(t().loc,{notation:'compact',maximumSignificantDigits:4});
+// Reads 1,234.5 and 1.234,5 the way people type them
+const read=s=>{s=String(s).replace(/[^\d.,]/g,'');if(!s)return NaN;const d=Math.max(s.lastIndexOf('.'),s.lastIndexOf(',')),many=(s.match(/[.,]/g)||[]).length,both=s.includes('.')&&s.includes(',');if(d<0)return+s;if(many>1&&!both)return+s.replace(/[.,]/g,'');return+(s.slice(0,d).replace(/[.,]/g,'')+'.'+s.slice(d+1))};
+const plain=v=>String(v).replace('.',lang==='tr'?',':'.');
+const low=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').toLowerCase();
+const when=s=>{const d=new Date(s),same=d.toDateString()===new Date().toDateString();return d.toLocaleString(t().loc,same?{hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2 6.4 20.3l1.2-6.3L3 9.6l6.3-.8z"/></svg>';
+const empty=(a,b,x='')=>`<div class="empty"><b>${a}</b>${b}${x}</div>`;
+const row=(c,a,b)=>`<div class="row"><button class="star" data-s="${c.id}" aria-pressed="${stars.includes(c.id)}" aria-label="${esc(t().star(c.n))}">${STAR}</button><button class="c" data-c="${c.id}"><b>${esc(c.n)}</b><b class="num">${a??money(c.p)}</b><span class="s">${esc(c.s)}</span><span class="s num">${b??mv(c.d1)}</span></button></div>`;
+function holdings(){return Object.entries(own).map(([id,h])=>({id:+id,h,c:coin(id)}))}
+function drawPrices(){
+ $('hits').innerHTML=hits.map(h=>`<div class="msg"><b>${esc(t().hit(h.n,cash(h.p,h.c)))}</b><button class="btn" data-ok="${h.id}" style="margin-top:8px">${t().ok}</button></div>`).join('');
+ const m=mk.market,f=mk.mood;$('mk').hidden=!m;
+ if(m)$('mk').innerHTML=`<div><b>${large(m.cap)}</b>${t().cap} ${mv(m.d1)}</div><div><b>${m.btc==null?'–':pct(m.btc).replace('+','')}</b>${t().btc}</div>`+(f?`<div><b>${f.v}</b>${t().mood}: ${t().moods[f.v<20?0:f.v<40?1:f.v<60?2:f.v<80?3:4].toLocaleLowerCase(t().loc)}</div>`:'');
+ $('q').placeholder=t().find;$('q').setAttribute('aria-label',t().find);
+ $('show').innerHTML=Object.entries(t().show).map(([k,v])=>`<option value="${k}"${k===show?' selected':''}>${v}</option>`).join('');$('cur').setAttribute('aria-label',t().cur);
+ $('cur').innerHTML=CURS.filter(c=>fx(c)).map(c=>`<option${c===cu()?' selected':''}>${c}</option>`).join('');
+ if(!data){$('upd').textContent=failed?'':t().load;$('list').innerHTML=failed?empty(t().off,t().offWhy,`<button class="btn go" data-a="retry">${t().retry}</button>`):'';return}
+ $('upd').textContent=(stale?t().old:t().upd)(when(data.made));
+ const q=low($('q').value.trim());let cs=data.coins.filter(c=>!q||low(c.n).includes(q)||low(c.s).startsWith(q));
+ if(show==='star')cs=cs.filter(c=>stars.includes(c.id));if(show==='up')cs=cs.filter(c=>c.d1>0&&!c.st).sort((a,b)=>b.d1-a.d1);if(show==='dn')cs=cs.filter(c=>c.d1<0&&!c.st).sort((a,b)=>a.d1-b.d1);
+ $('list').innerHTML=cs.length?cs.map(c=>row(c)).join(''):show==='star'&&!q?empty(t().noStar,t().noStarWhy):empty(t().none,t().noneWhy)}
+function drawMine(){const hs=holdings(),priced=hs.filter(x=>x.c),sum=priced.reduce((a,x)=>a+x.c.p*x.h.n,0),g=priced.filter(x=>x.h.paid>0&&fx(x.h.cur)),cost=g.reduce((a,x)=>a+x.h.paid/fx(x.h.cur),0),worth=g.reduce((a,x)=>a+x.c.p*x.h.n,0);
+ const tl=Object.entries(tg);
+ $('v-mine').innerHTML=`<h2>${t().mine}</h2>`+(hs.length?`<div class="tot"><span>${t().total}</span><div class="big num">${money(sum)}</div>${cost?`<p>${t().gain((worth>=cost?'+':'\u2212')+money(Math.abs(worth-cost)),pct(100*(worth/cost-1)))}</p>`:''}</div>${cost&&g.length<hs.length?`<p class="s" style="margin-top:8px">${t().part}</p>`:''}<div style="margin-top:8px">`+
+ hs.sort((a,b)=>(b.c?b.c.p*b.h.n:0)-(a.c?a.c.p*a.h.n:0)).map(x=>x.c?row(x.c,money(x.c.p*x.h.n),num(x.h.n)+' '+esc(x.c.s)):`<div class="empty"><b>${esc(x.h.name)}</b>${num(x.h.n)}. ${t().notIn}<button class="btn" data-drop="${x.id}">${t().rem}</button></div>`).join('')+'</div>':empty(t().mineNone,t().mineWhy))+
+ (tl.length?`<h3>${t().tgts}</h3>`+tl.map(([id,g])=>{const c=coin(id);return c?row(c,cash(g.p,g.c),money(c.p)):''}).join(''):'')+`<p class="s" style="margin-top:16px">${t().priv}</p>`}
+function convText(){const val=k=>k==='cur'?null:/^\d+$/.test(k)?coin(k)?.p:fx(k)?1/fx(k):null,nm=k=>/^\d+$/.test(k)?coin(k)?.s:k,a=read(cv.a),f=val(cv.f),to=val(cv.t);if(!f||!to)return['–',''];
+ const out=v=>/^\d+$/.test(cv.t)?(+v.toPrecision(8)).toLocaleString(t().loc,{maximumFractionDigits:10})+' '+nm(cv.t):cash(v,cv.t);return[isNaN(a)?'–':out(a*f/to),t().each(esc(nm(cv.f)),esc(out(f/to)))]}
+function drawConv(){if(cv.t==='cur')cv.t=cu();const opt=k=>CURS.filter(c=>fx(c)).map(c=>`<option value="${c}"${c===k?' selected':''}>${c}</option>`).join('')+(data?.coins||[]).map(c=>`<option value="${c.id}"${String(c.id)===k?' selected':''}>${esc(c.n)} (${esc(c.s)})</option>`).join('');const[r,e]=convText();
+ $('v-conv').innerHTML=`<h2>${t().conv}</h2>`+(data?`<div class="g2" style="grid-template-columns:1fr"><label>${t().am}<input class="f sq" id="ca" inputmode="decimal" autocomplete="off" value="${esc(cv.a)}"></label><label>${t().from}<select class="f sq" id="cf">${opt(cv.f)}</select></label><label>${t().to}<select class="f sq" id="ct">${opt(cv.t)}</select></label></div><div class="tot" aria-live="polite"><div class="big num" id="cr" style="overflow-wrap:anywhere">${r}</div><p id="ce">${e}</p></div><p class="s" style="margin-top:12px">${t().rate}</p>`:empty(failed?t().off:t().load,failed?t().offWhy:''))}
+function drawAbout(){$('v-about').innerHTML=t().about+`<h3>${t().lang}</h3><div class="seg"><button data-l="en" lang="en" aria-pressed="${lang==='en'}">English</button><button data-l="tr" lang="tr" aria-pressed="${lang==='tr'}">Türkçe</button></div><p style="margin-top:20px"><a href="${SITE}privacy.html" target="_blank" rel="noopener">${t().pp}</a></p><p style="margin-top:12px"><a href="https://github.com/platinoo/value-pick/issues" target="_blank" rel="noopener">${t().help}</a></p>`}
+function draw(){document.documentElement.lang=t().loc;document.querySelectorAll('nav button').forEach((b,i)=>{b.textContent=t().nav[i];b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+ for(const v of['prices','mine','conv','about'])$('v-'+v).hidden=v!==view;({prices:drawPrices,mine:drawMine,conv:drawConv,about:drawAbout})[view]()}
+function chart(c){const h=hist[c.id];if(!h)return`<p class="s">${t().hLoad}</p>`;if(h==='off')return`<p class="s">${t().hOff}</p>`;
+ const today=new Date().toISOString().slice(0,10),ds=[...h.filter(d=>d[0]<today),[today,c.p]].slice(-range-1),v=ds.map(d=>d[1]),lo=Math.min(...v),hi=Math.max(...v),W=600,H=150,pt=v.map((p,i)=>(i/(v.length-1)*W).toFixed(1)+','+(8+(H-16)*(1-(p-lo)/(hi-lo||1))).toFixed(1)),up=v.at(-1)>=v[0],col=up?'var(--up)':'var(--dn)',dt=s=>new Date(s+'T12:00').toLocaleDateString(t().loc,{day:'numeric',month:'short'});
+ return`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(t().low+' '+money(lo)+', '+t().high+' '+money(hi))}"><polygon points="0,${H} ${pt.join(' ')} ${W},${H}" fill="${col}" opacity=".12"/><polyline points="${pt.join(' ')}" fill="none" stroke="${col}" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p><span>${dt(ds[0][0])}</span><span>${dt(today)}</span></p><p style="margin-top:4px;color:var(--ink)"><span>${t().low} ${money(lo)}</span><span>${t().high} ${money(hi)}</span></p>`}
+const seg=()=>[7,30,90].map(n=>`<button data-r="${n}" aria-pressed="${n===range}">${t().d(n)}</button>`).join('');
+function sheet(note=''){const c=open,h=own[c.id],g=tg[c.id],canShare=NATIVE?!!PL.Share:!!navigator.share,tr=(l,v)=>`<tr><th scope="row">${l}</th><td>${v}</td></tr>`;
+ $('dlg').setAttribute('aria-label',c.n);
+ $('dlg').innerHTML=`<div class="dh"><div><h2>${esc(c.n)}</h2><p>${esc(c.s)}</p></div><button data-a="close">${t().close}</button></div><div class="db"><div class="px">${money(c.p)}</div><p style="font-weight:600">${mv(c.d1)} ${t().d1.toLocaleLowerCase(t().loc)}</p>
+<h3>${t().hist}</h3><div class="seg" id="seg">${seg()}</div><div class="ch" id="ch">${chart(c)}</div>
+<h3>${t().own}</h3><div class="g2"><label>${t().amt}<input class="f sq" id="oa" inputmode="decimal" autocomplete="off" value="${h?esc(plain(h.n)):''}"></label><label>${t().paid(h?.cur||cu())}<input class="f sq" id="op" inputmode="decimal" autocomplete="off" value="${h?.paid?esc(plain(h.paid)):''}"></label></div><button class="btn go" data-a="own">${t().saveOwn}</button>${h?`<button class="btn" data-drop="${c.id}">${t().rem}</button>`:''}<p class="s" id="on" aria-live="polite" style="margin-top:8px">${esc(note)}</p>
+<h3>${t().tgt}</h3>${g?`<p>${t().tgtNow(cash(g.p,g.c))}</p><button class="btn" data-a="untg">${t().tgtRem}</button>`:`<label>${t().tgtIn(cu())}<input class="f sq" id="ti" inputmode="decimal" autocomplete="off"></label><button class="btn" data-a="tg">${t().tgtSet}</button>`}<p class="s" id="tn" aria-live="polite" style="margin-top:8px">${t().tgtWhy}</p>
+<h3>${t().moves}</h3><table><tbody>${['h1','d1','w1','m1','m3'].map(k=>tr(t()[k],mv(c[k]))).join('')}</tbody></table>
+<h3>${t().facts}</h3><table><tbody>${tr(t().rank,c.r)}${tr(t().mcap,large(c.cap))}${tr(t().vol,large(c.vol))}${tr(t().sup,c.sup?comp(c.sup)+' '+esc(c.s):'–')}${tr(t().max,c.max?comp(c.max)+' '+esc(c.s):t().noMax)}</tbody></table>
+${canShare?`<button class="btn" data-a="share">${t().share}</button>`:''}</div>`}
+async function loadHist(c){if(hist[c.id]&&hist[c.id]!=='off')return;try{const r=await fetch(API+'?id='+c.id);if(!r.ok)throw 0;const j=await r.json();hist[c.id]=j.days.length>1?j.days:'off'}catch{hist[c.id]='off'}if(open?.id===c.id)$('ch').innerHTML=chart(open)}
+// A target counts as reached when the price has crossed it since it was set
+function check(){for(const[id,g]of Object.entries(tg)){const c=coin(id);if(!c||!fx(g.c))continue;const p=c.p*fx(g.c);if(g.up?p>=g.p:p<=g.p){hits.push({id:+id,n:c.n,p:g.p,c:g.c});delete tg[id];put('tg',tg);put('hits',hits)}}}
+async function load(){at=Date.now();failed=false;draw();const now=Date.now(),ask=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()};
+ const[a,b]=await Promise.allSettled([ask(API),now-mkAt>36e5||!mk.fx?ask(API+'?part=market'):Promise.resolve(null)]);
+ if(b.status==='fulfilled'&&b.value){mk={...mk,...b.value};mkAt=now;put('mk',mk)}
+ if(a.status==='fulfilled'&&Array.isArray(a.value.coins)&&a.value.coins.length){data=a.value;stale=false;put('last',data);check()}else if(data)stale=true;else failed=true;
+ // don't redraw under someone who is typing
+ if(!(view==='conv'&&document.activeElement?.id==='ca'))draw();if(open&&$('dlg').open){const c=coin(open.id);if(c&&!['oa','op','ti'].includes(document.activeElement?.id)&&!$('oa').value&&!$('ti')?.value){open=c;const y=$('dlg').scrollTop;sheet();$('dlg').scrollTop=y}}}
+hits=get('hits',[]);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target===$('dlg'))$('dlg').close();return}const x=b.dataset;
+ if(x.v){view=x.v;scrollTo(0,0);draw()}
+ else if(x.s){const id=+x.s;stars=stars.includes(id)?stars.filter(i=>i!==id):[...stars,id];put('stars',stars);if(show==='star'&&view==='prices')draw();else b.setAttribute('aria-pressed',stars.includes(id))}
+ else if(x.c){open=coin(x.c);if(!open)return;sheet();$('dlg').showModal();$('dlg').scrollTop=0;if(hist[open.id]==='off')delete hist[open.id];loadHist(open)}
+ else if(x.r){range=+x.r;$('seg').innerHTML=seg();$('ch').innerHTML=chart(open);$('seg').querySelector(`[data-r="${range}"]`).focus()}
+ else if(x.l){lang=x.l;put('lang',lang);draw()}
+ else if(x.ok){hits=hits.filter(h=>h.id!==+x.ok);put('hits',hits);draw()}
+ else if(x.drop){delete own[x.drop];put('own',own);if($('dlg').open)sheet();draw()}
+ else if(x.a==='close')$('dlg').close();else if(x.a==='retry')load();
+ else if(x.a==='own'){const n=read($('oa').value),p=read($('op').value);if(!(n>0)){$('on').textContent=t().badAmt;$('oa').focus();return}own[open.id]={n,paid:p>0?p:0,cur:own[open.id]?.cur||cu(),name:open.n};put('own',own);sheet(t().saved);draw()}
+ else if(x.a==='tg'){const p=read($('ti').value),now=open.p*fx(cu());if(!(p>0)){$('tn').textContent=t().tgtBad;$('ti').focus();return}if(p===now){$('tn').textContent=t().tgtSame;return}tg[open.id]={p,c:cu(),up:p>now};put('tg',tg);sheet();draw()}
+ else if(x.a==='untg'){delete tg[open.id];put('tg',tg);sheet();draw()}
+ else if(x.a==='share'){const text=t().shareT(open,money(open.p),pct(open.d1));(NATIVE?PL.Share.share({text}):navigator.share({text})).catch(()=>{})}});
+$('dlg').addEventListener('close',()=>open=null);
+document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value;if(i==='show'){show=v;draw()}else if(i==='cur'){cur=v;put('cur',cur);draw()}else if(i==='cf'||i==='ct'){cv[i==='cf'?'f':'t']=v;put('cv',cv);conv()}});
+const conv=()=>{const[r,x]=convText();$('cr').textContent=r;$('ce').innerHTML=x};
+document.addEventListener('input',e=>{if(e.target.id==='q')drawPrices();if(e.target.id==='ca'){cv.a=e.target.value;put('cv',cv);conv()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-at>12e4)load()});setInterval(()=>{if(!document.hidden&&Date.now()-at>3e5)load()},3e4);
+load();
+}
+</script>
+</body>
+</html>
