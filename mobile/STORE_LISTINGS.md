@@ -188,7 +188,7 @@ Prices come from official public sources, including the GOV.UK Fuel Finder, and 
 
 ```
 1. Screen recording
-The attached recording was made on an iPhone. It shows opening the app, the location request, the best value station, the map, a station's prices, sorting the list and changing country. The app has no accounts, no user-generated content and no paid content.
+The attached recording was made on an iPhone. It shows opening the app, searching by postcode and by place name, the map, the station list, changing country, Near me, a station's prices and getting directions. The app has no accounts, no user-generated content and no paid content.
 
 2. Purpose and audience
 Platino Fuel is for drivers who want to spend less on petrol or diesel. It compares nearby stations and counts the fuel used driving there and back, so people can see whether a cheaper station is worth the trip.

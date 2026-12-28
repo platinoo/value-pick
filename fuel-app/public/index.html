@@ -231,6 +231,8 @@ function town(v){const S=data(st.c).S?.s||[],mid=a=>{const m=i=>a.map(r=>r[i]).s
   const a=Object.values(g).sort((x,y)=>y.length-x.length)[0];if(a)return{p:mid(a),n:a[0][8]}}
  return null}
 $('find').onsubmit=async e=>{e.preventDefault();const v=$('q').value.trim();if(!v||st.c==='tr')return $('q').focus();$('q').blur();
+ // Typing a country's name, in English or Turkish, changes country
+ const low=x=>x.toLocaleLowerCase('tr'),nk=Object.keys(C).find(k=>['en','tr'].some(l=>low(new Intl.DisplayNames(l,{type:'region'}).of(k==='uk'?'GB':k.toUpperCase()))===low(v)||low(cname(k))===low(v)));if(nk&&nk!==st.c)return country(nk);
  if(st.c!=='uk'){if(!data(st.c).S)return;const r=town(v);return r?at(r.p,r.n):bad('nf')}
  const j=async u=>{const r=await fetch('https://api.postcodes.io/'+u);if(r.status===404)return null;if(!r.ok)throw 0;return(await r.json()).result};
  try{const c=v.toUpperCase().replace(/\s/g,'');let x=null;
