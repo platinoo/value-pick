@@ -199,7 +199,7 @@ def main():
         json.dump(data, f, indent=1)
     if args.out == OUT_PATH and not args.fixtures:      # the store app's own feed, without any betting data
         try:
-            print(f"{football_feed.write(data)} matches -> docs/football/matches.json")
+            print(f"{football_feed.write()} matches -> docs/football/matches.json")
         except Exception as e:
             print(f"::warning::store feed not written: {e}")
     print(f"{len(picks)} picks from {checked} fixtures -> {args.out}")

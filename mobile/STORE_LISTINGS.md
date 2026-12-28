@@ -15,11 +15,11 @@ Pictures: `docs/store/picks-iphone-medium-1.png` to `-4.png`. Icon: `mobile/pick
 
 **Name (max 30):** Platino Picks: Football
 
-**Subtitle (max 30):** Match predictions and form
+**Subtitle (max 30):** Match and score predictions
 
-**Keywords (max 100):** soccer,prediction,score,premier league,fixtures,results,stats,la liga,serie a,super lig,goals
+**Keywords (max 100):** soccer,prediction,score,premier league,fixtures,results,stats,la liga,serie a,super lig,goals,weekend
 
-**Promotional text (max 170):** See who is likely to win, the likely score and recent form for matches in 12 European leagues.
+**Promotional text (max 170):** See who is likely to win, the most likely scores and the goals to expect in 12 European leagues.
 
 **Description:**
 
@@ -30,10 +30,9 @@ EVERY MATCH
 • The likely score and how many goals to expect
 • The chance of 3 or more goals, and of both teams scoring
 
-RECENT FORM
-• Each team's last 5 results
-• Goals scored and let in, and wins at home or away
-• The last meetings between the two teams
+SCORES AND GOALS
+• The 5 most likely scores, with the chance of each
+• How likely each team is to score, score twice or let in no goals
 
 STRONGEST PREDICTIONS
 • The matches in the next 7 days with the clearest favourite
@@ -43,7 +42,7 @@ SAVE AND REMIND
 • Share a prediction with friends
 
 12 LEAGUES
-Premier League, Championship, Scottish Premiership, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Primeira Liga, Süper Lig, Swiss Super League and Eliteserien (Norway). Form is not available for every league.
+Premier League, Championship, Scottish Premiership, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Primeira Liga, Süper Lig, Swiss Super League and Eliteserien (Norway). Leagues appear when they have matches coming up.
 
 In English and Turkish. No account, no ads and no tracking.
 
@@ -55,7 +54,7 @@ Predictions are estimates, not guarantees. Platino Picks takes no bets and has n
 **Support URL:** https://github.com/platinoo/value-pick/issues
 **App Privacy answer:** Data not collected. **Sign-in required:** No.
 
-**Notes for the reviewer:** No account is needed. The app shows football predictions and form. It has no betting, no odds, no bookmaker names and no links to betting sites. Result chances are worked out from average market prices supplied by The Odds API, whose terms allow use in mobile apps, and a goals model of our own. To test reminders, open a match and tap "Save and remind me 30 minutes before".
+**Notes for the reviewer:** No account is needed. The app shows football predictions. It has no betting, no odds, no bookmaker names and no links to betting sites. Result chances are worked out from average market prices supplied by The Odds API, whose terms allow use in mobile apps, and a goals model of our own. To test reminders, open a match and tap "Save and remind me 30 minutes before".
 
 ---
 

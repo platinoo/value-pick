@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Platino Picks</title>
-<meta name="description" content="Football match predictions for 12 leagues: who is likely to win, goals, likely score and recent form.">
+<meta name="description" content="Football match predictions for 12 leagues: who is likely to win, goals and the most likely scores.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d3b2a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -61,11 +61,6 @@ dialog::backdrop{background:#000a}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed}
 th,td{padding:9px 0;border-top:1px solid var(--line);text-align:right;font-weight:800;vertical-align:top}
 th{font-weight:400;text-align:left}thead th{border:0;color:var(--soft);font-size:14px;text-align:right;padding:2px 0 6px 6px;overflow-wrap:anywhere;line-height:1.25}thead th:first-child,tbody th{width:44%}
-.fr{margin:10px 0}.fr b{display:block;font-weight:600}.fr ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.fr li{background:var(--card);border-radius:10px;padding:8px 4px;text-align:center;font-size:12px;line-height:1.25;color:var(--soft);overflow:hidden}
-.fr li strong{display:block;font-size:15px;color:var(--ink)}.fr li.W strong{color:var(--h)}.fr li.L strong{color:var(--hot)}
-.fr li span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.met{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}.met span{color:var(--soft)}
 .btn{display:block;width:100%;min-height:52px;border-radius:12px;font-weight:800;margin-top:12px;border:2px solid var(--ink);background:none}
 .btn.go{background:var(--y);color:var(--k);border-color:var(--g);margin-top:22px}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
@@ -97,28 +92,26 @@ en:{loc:'en-GB',nav:['Matches','Strongest','Saved','About'],all:'All leagues',fi
 upd:a=>'Predictions updated '+a,today:'Today',tomorrow:'Tomorrow',toWin:t=>t+' to win',draw:'Draw',open:'Too close to call',score:'Likely score',load:'Loading matches',off:"Can't load the matches",offWhy:'Check your internet connection, then try again.',retry:'Try again',offOld:'No connection. Showing the last matches we loaded.',
 toph:'Strongest predictions',topn:'The matches in the next 7 days with the clearest favourite. Favourites still lose sometimes.',topNone:'No clear favourites this week',topWhy:'Look again when more matches are added.',
 savh:'Saved matches',savNone:'Nothing saved yet',savWhy:'Open a match and save it to find it here.',
-close:'Close',who:'Who is likely to win',goals:'Goals',over:'3 or more goals',under:'2 goals or fewer',both:'Both teams score',exp:'Goals we expect',form:'Recent form',last:'Last 5 matches, newest first',W:'W',D:'D',L:'L',h:'home',a:'away',
-r10:'In the last 10',rOver:'3 or more goals',rBoth:'Both teams scored',rWinsN:'Wins at home / away',rSc:'Goals scored per match',rCo:'Goals let in per match',met:'Last meetings',upto:d=>'Results up to '+d+'.',noForm:'No recent results for this match.',
+close:'Close',who:'Who is likely to win',goals:'Goals',over:'3 or more goals',under:'2 goals or fewer',both:'Both teams score',exp:'Goals we expect',scores:'Most likely scores',each:'Each team',s1:'Scores at least 1',s2:'Scores 2 or more',s0:'Lets in no goals',
 save:'Save match',saveR:'Save and remind me 30 minutes before',unsave:'Remove from saved',share:'Share',remOn:t=>'Reminder set: '+t+'.',remOff:'Saved. To get reminders, turn on notifications for Platino Picks in your phone settings.',remT:(h,a)=>h+' v '+a,remB:'Kicks off in 30 minutes',
 shareT:(m,c)=>`${m.home} v ${m.away}: ${c}. Likely score ${m.p.score}. From Platino Picks.`,started:'Started',
-about:`<h2>About Platino Picks</h2><p style="margin-top:8px">Football predictions for 12 leagues in Europe, updated through the day.</p>
+about:`<h2>About Platino Picks</h2><p style="margin-top:8px">Football predictions for up to 12 leagues in Europe, updated every two days or so.</p>
 <h3>How the predictions work</h3><p>For each match we take the chance the betting market gives to each result and to 3 or more goals, using an average of its prices. A goals model then works out how many goals each team is likely to score, and from that the likely score and the chance that both teams score.</p>
 <h3>What the numbers mean</h3><p>70% means a team would win about 7 times out of 10 matches like this one. It would still fail to win the other 3. Nobody can know a result before the match.</p>
 <h3>Not a betting app</h3><p>Platino Picks is for following football. It takes no bets and has no links to betting companies.</p>
-<h3>Where the results come from</h3><p>Recent results are from football-data.co.uk. Platino Picks is not run by or linked to any league or club.</p>`,lang:'Language',priv:'Privacy policy',help:'Help and contact'},
+<h3>Who makes it</h3><p>Match and market data come from The Odds API. Platino Picks is not run by or linked to any league or club.</p>`,lang:'Language',priv:'Privacy policy',help:'Help and contact'},
 tr:{loc:'tr-TR',nav:['Maçlar','En güçlü','Kayıtlı','Hakkında'],all:'Tüm ligler',find:'Takım ara',count:n=>'Sırada '+n+' maç var',none:'Maç bulunamadı',noneWhy:'Başka bir lig veya takım dene.',
 upd:a=>'Tahminler güncellendi: '+a,today:'Bugün',tomorrow:'Yarın',toWin:t=>t+' kazanır',draw:'Beraberlik',open:'Net favori yok',score:'Olası skor',load:'Maçlar yükleniyor',off:'Maçlar yüklenemedi',offWhy:'İnternet bağlantını kontrol edip tekrar dene.',retry:'Tekrar dene',offOld:'Bağlantı yok. Son yüklenen maçlar gösteriliyor.',
 toph:'En güçlü tahminler',topn:'Önümüzdeki 7 günde favorisi en net maçlar. Favoriler de bazen kaybeder.',topNone:'Bu hafta net favori yok',topWhy:'Yeni maçlar eklenince tekrar bak.',
 savh:'Kayıtlı maçlar',savNone:'Henüz kayıt yok',savWhy:'Bir maçı açıp kaydedersen burada görünür.',
-close:'Kapat',who:'Kim kazanır?',goals:'Goller',over:'3 veya daha fazla gol',under:'En fazla 2 gol',both:'İki takım da gol atar',exp:'Beklenen gol',form:'Son durum',last:'Son 5 maç, en yenisi önce',W:'G',D:'B',L:'M',h:'ev',a:'dep.',
-r10:'Son 10 maçta',rOver:'3 veya daha fazla gol',rBoth:'İki takım da gol attı',rWinsN:'Evde / deplasmanda galibiyet',rSc:'Maç başına attığı gol',rCo:'Maç başına yediği gol',met:'Aralarındaki son maçlar',upto:d=>d+' tarihine kadarki sonuçlar.',noForm:'Bu maç için son sonuçlar yok.',
+close:'Kapat',who:'Kim kazanır?',goals:'Goller',over:'3 veya daha fazla gol',under:'En fazla 2 gol',both:'İki takım da gol atar',exp:'Beklenen gol',scores:'En olası skorlar',each:'Takımlar',s1:'En az 1 gol atar',s2:'2 veya daha fazla atar',s0:'Gol yemez',
 save:'Maçı kaydet',saveR:'Kaydet ve 30 dakika önce hatırlat',unsave:'Kayıttan çıkar',share:'Paylaş',remOn:t=>'Hatırlatma saati: '+t+'.',remOff:'Kaydedildi. Hatırlatma için telefon ayarlarından Platino Picks bildirimlerini aç.',remT:(h,a)=>h+' - '+a,remB:'Maç 30 dakika sonra başlıyor',
 shareT:(m,c)=>`${m.home} - ${m.away}: ${c}. Olası skor ${m.p.score}. Platino Picks'ten.`,started:'Başladı',
-about:`<h2>Platino Picks hakkında</h2><p style="margin-top:8px">Avrupa'dan 12 lig için gün boyu güncellenen futbol tahminleri.</p>
+about:`<h2>Platino Picks hakkında</h2><p style="margin-top:8px">Avrupa'dan 12 lige kadar, yaklaşık iki günde bir güncellenen futbol tahminleri.</p>
 <h3>Tahminler nasıl hazırlanıyor?</h3><p>Her maç için bahis piyasasının ortalama olarak her sonuca ve 3 veya daha fazla gole verdiği ihtimali alıyoruz. Bir gol modeli her takımın kaç gol atabileceğini, buradan da olası skoru ve iki takımın da gol atma ihtimalini hesaplıyor.</p>
 <h3>Sayılar ne demek?</h3><p>%70, böyle 10 maçın yaklaşık 7'sini o takımın kazanacağı anlamına gelir. Diğer 3'ünde kazanamaz. Kimse sonucu önceden bilemez.</p>
 <h3>Bahis uygulaması değildir</h3><p>Platino Picks futbolu takip etmek içindir. Bahis almaz, bahis şirketlerine bağlantı vermez.</p>
-<h3>Sonuçlar nereden geliyor?</h3><p>Son maç sonuçları football-data.co.uk'den alınır. Platino Picks hiçbir lig veya kulüple bağlantılı değildir.</p>`,lang:'Dil',priv:'Gizlilik politikası',help:'Yardım ve iletişim'}};
+<h3>Kim hazırlıyor?</h3><p>Maç ve piyasa verileri The Odds API'den gelir. Platino Picks hiçbir lig veya kulüple bağlantılı değildir.</p>`,lang:'Dil',priv:'Gizlilik politikası',help:'Yardım ve iletişim'}};
 const LTR={'Turkish Super Lig':'Süper Lig','Swiss Super League':'İsviçre Süper Ligi','Scottish Premiership':'İskoçya Premiership','Primeira Liga':'Portekiz Primeira Liga','Premier League':'Premier Lig'};
 const NATIVE=!!window.Capacitor?.isNativePlatform?.(),PL=NATIVE?window.Capacitor.Plugins||{}:{},LN=PL.LocalNotifications;
 const SITE='https://platinoo.github.io/value-pick/football/',FEED=(NATIVE?SITE:'')+'matches.json',LEAD=30*6e4;
@@ -156,17 +149,17 @@ function draw(){document.documentElement.lang=t().loc;
  saved=saved.map(s=>data?.matches.find(m=>m.id===s.id)||s).filter(m=>Date.parse(m.ko)>Date.now()-864e5);
  $('savh').textContent=t().savh;$('saved').innerHTML=saved.length?[...saved].sort((a,b)=>Date.parse(a.ko)-Date.parse(b.ko)).map(m=>card(m,1)).join(''):empty(t().savNone,t().savWhy);
  $('v-about').innerHTML=t().about+`<h3>${t().lang}</h3><div class="langs"><button data-l="en" lang="en" aria-pressed="${lang==='en'}">English</button><button data-l="tr" lang="tr" aria-pressed="${lang==='tr'}">Türkçe</button></div><p style="margin-top:20px"><a href="${SITE}privacy.html" target="_blank" rel="noopener">${t().priv}</a></p><p style="margin-top:12px"><a href="https://github.com/platinoo/value-pick/issues" target="_blank" rel="noopener">${t().help}</a></p>`}
-function sheet(){const m=open;if(!m)return;const k=new Date(m.ko),f=m.form,sv=saved.some(s=>s.id===m.id),canShare=NATIVE?!!PL.Share:!!navigator.share,later=k-LEAD>Date.now();
- const row=(l,a,b)=>`<tr><th scope="row">${l}</th><td>${a}</td><td>${b}</td></tr>`,of=x=>x?(lang==='tr'?`${x[0]}/${x[1]}`:`${x[0]} of ${x[1]}`):'–';
- const last=(n,s)=>`<div class="fr"><b>${esc(n)}</b><ul>${s.last.map(g=>`<li class="${g[0]}"><strong>${t()[g[0]]} ${esc(g[1])}</strong><span>${esc(g[2])}</span><span>${g[3]==='H'?t().h:t().a}</span></li>`).join('')}</ul></div>`;
- const sd=(x,o)=>new Date(x+'T12:00:00').toLocaleDateString(t().loc,o);
+// Goals model: each team's goals follow a Poisson spread around what we expect it to score
+function goals(m){const po=l=>{let x=Math.exp(-l),o=[x];for(let i=1;i<11;i++)o.push(x*=l/i);const s=o.reduce((a,b)=>a+b);return o.map(v=>100*v/s)},h=po(m.p.hg),a=po(m.p.ag),all=[];h.forEach((x,i)=>a.forEach((y,j)=>all.push([i,j,x*y/100])));return{h,a,top:all.sort((x,y)=>y[2]-x[2]).slice(0,5)}}
+function sheet(){const m=open;if(!m)return;const k=new Date(m.ko),sv=saved.some(s=>s.id===m.id),canShare=NATIVE?!!PL.Share:!!navigator.share,later=k-LEAD>Date.now();
+ const row=(l,a,b)=>`<tr><th scope="row">${l}</th><td>${a}</td><td>${b}</td></tr>`,g=goals(m);
  $('dlg').setAttribute('aria-label',m.home+' v '+m.away);
  $('dlg').innerHTML=`<div class="dh"><div><h2>${esc(m.home)} v ${esc(m.away)}</h2><p>${esc(ln(m.league))} · ${esc(dayName(k))} ${time(k)}</p></div><button data-a="close">${t().close}</button></div><div class="db">
 <h3 style="margin-top:0">${t().who}</h3><p style="margin-bottom:12px">${esc(call(m))}</p>${bar(m)}
 <div class="two"><div><strong>${esc(m.p.score)}</strong>${t().score}</div><div><strong>${num(m.p.hg)} – ${num(m.p.ag)}</strong>${t().exp}</div></div>
 <h3>${t().goals}</h3><table><tbody><tr><th scope="row">${t().over}</th><td>${pc(m.p.over)}</td></tr><tr><th scope="row">${t().under}</th><td>${pc(100-m.p.over)}</td></tr><tr><th scope="row">${t().both}</th><td>${pc(m.p.both)}</td></tr></tbody></table>
-<h3>${t().form}</h3>${f?`<p class="s">${t().last}</p>${last(m.home,f.h)}${last(m.away,f.a)}<table style="margin-top:16px"><thead><tr><th scope="col" style="text-align:left;padding-left:0">${t().r10}</th><th scope="col">${esc(m.home)}</th><th scope="col">${esc(m.away)}</th></tr></thead><tbody>${row(t().rOver,of(f.h.over),of(f.a.over))}${row(t().rBoth,of(f.h.both),of(f.a.both))}${row(t().rWinsN,of(f.h.wins),of(f.a.wins))}${row(t().rSc,num(f.h.scored),num(f.a.scored))}${row(t().rCo,num(f.h.conceded),num(f.a.conceded))}</tbody></table>
-${f.met.length?`<h3>${t().met}</h3><div class="met">${f.met.map(x=>`<span>${esc(sd(x[0],{month:'short',year:'numeric'}))}</span><b>${esc(x[1])} ${esc(x[2])} ${esc(x[3])}</b>`).join('')}</div>`:''}<p class="s" style="margin-top:12px">${esc(t().upto(sd(f.upto,{day:'numeric',month:'long'})))}</p>`:`<p class="s">${t().noForm}</p>`}
+<h3>${t().scores}</h3><table><tbody>${g.top.map(s=>`<tr><th scope="row">${s[0]}-${s[1]}</th><td>${pc(s[2])}</td></tr>`).join('')}</tbody></table>
+<h3>${t().each}</h3><table><thead><tr><th scope="col"></th><th scope="col">${esc(m.home)}</th><th scope="col">${esc(m.away)}</th></tr></thead><tbody>${row(t().s1,pc(100-g.h[0]),pc(100-g.a[0]))}${row(t().s2,pc(100-g.h[0]-g.h[1]),pc(100-g.a[0]-g.a[1]))}${row(t().s0,pc(g.a[0]),pc(g.h[0]))}</tbody></table>
 <button class="btn go" data-a="save">${sv?t().unsave:LN&&later?t().saveR:t().save}</button><p class="s" id="rn" aria-live="polite" style="margin-top:8px">${sv?esc(note):''}</p>${canShare?`<button class="btn" data-a="share">${t().share}</button>`:''}</div>`}
 const rid=m=>{let h=7;for(const c of m.id)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)%2e9+1};
 // Reminders: returns the line to show under the button
