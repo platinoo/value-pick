@@ -9,67 +9,53 @@ Support URL: https://github.com/platinoo/value-pick/issues
 
 ## Platino Picks
 
-Pictures: `docs/store/` (`pick-en-*` and `pick-tr-*` for Google Play, `pick-iphone-*` for the App Store, `pick-feature-graphic.png`, `pick-icon.png`).
+Football predictions only: no odds, bookmakers, value bets or coupons (those stay on the website). Web version of the store app: https://platinoo.github.io/value-pick/football/
 
-| Field | Value |
-|---|---|
-| App ID / bundle ID | `com.platinoo.pick` |
-| Category | Sports |
-| Price | Free, no in-app purchases |
-| Age rating | 18+ (see answers below) |
+Pictures: `docs/store/picks-iphone-medium-1.png` to `-4.png`. Icon: `mobile/pick/assets/icon-only.png`. Bundle ID: `com.platinoo.pick`.
 
-**App name (30 max):** Platino Picks – Football Odds
-**Subtitle, App Store (30 max):** Value bets & match predictions
-**Short description, Google Play (80 max):** Football odds analysis: value bets, predictions and weekly coupons for 12 leagues.
+**Name (max 30):** Platino Picks: Football
 
-**Full description:**
+**Subtitle (max 30):** Match predictions and form
 
-Platino Picks compares bookmaker odds with the sharp market price to show where the odds are better than the true chance, and gives a prediction for every match.
+**Keywords (max 100):** soccer,prediction,score,premier league,fixtures,results,stats,la liga,serie a,super lig,goals
 
-• Value bets: prices that beat the fair price by 2% or more, with the bookmaker and the edge
-• A prediction for every match: result, over/under 2.5 goals, both teams to score and the likely score, with the chance of each
-• A clear verdict for each match: bet, borderline, or no bet
-• Three weekly coupons (safe 6, big 12 and an over 2.5 coupon), with results ticked off as matches finish
-• Trends: recent form next to what the odds say, with an honest warning when a trend is not worth a bet
-• Kick-off reminders
-• 12 leagues: Premier League, Championship, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Primeira Liga, Scottish Premiership, Süper Lig, Swiss Super League and Eliteserien (Norway)
-• English and Turkish
+**Promotional text (max 170):** See who is likely to win, the likely score and recent form for matches in 12 European leagues.
 
-Platino Picks does not take bets and no prediction is guaranteed. For adults 18+ only. Please gamble responsibly: BeGambleAware.org.
+**Description:**
 
-**Keywords, App Store (100 max):** football,odds,value bet,predictions,betting tips,soccer,coupon,over 2.5,btts,premier league
+Platino Picks gives you a clear prediction for upcoming football matches in 12 European leagues.
 
-**Turkish (Türkçe)**
-- Ad: Platino Picks – Futbol Oranları
-- Alt başlık: Değerli bahis ve maç tahmini
-- Kısa açıklama: 12 lig için oran analizi: değerli bahisler, maç tahminleri ve haftalık kuponlar.
-- Açıklama:
+EVERY MATCH
+• The chance of a home win, a draw and an away win
+• The likely score and how many goals to expect
+• The chance of 3 or more goals, and of both teams scoring
 
-Platino Picks, bahis şirketlerinin oranlarını keskin piyasa fiyatıyla karşılaştırarak oranın gerçek ihtimalden yüksek olduğu bahisleri gösterir ve her maç için bir tahmin verir.
+RECENT FORM
+• Each team's last 5 results
+• Goals scored and let in, and wins at home or away
+• The last meetings between the two teams
 
-• Değerli bahisler: adil oranı %2 veya daha fazla geçen oranlar, bahis şirketi ve avantajıyla
-• Her maç için tahmin: maç sonucu, 2.5 alt/üst, karşılıklı gol ve olası skor, her birinin ihtimaliyle
-• Her maç için net karar: oyna, sınırda veya oynama
-• Üç haftalık kupon (güvenli 6'lı, büyük 12'li ve üst kuponu); maçlar bitince sonuçlar işaretlenir
-• Trendler: son form ve oranların söylediği yan yana; trend bahse değmiyorsa açık uyarı
-• Maç başlangıç hatırlatmaları
-• 12 lig: Premier Lig, Championship, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Portekiz Ligi, İskoçya Premiership, Süper Lig, İsviçre Süper Ligi ve Norveç Eliteserien
-• Türkçe ve İngilizce
+STRONGEST PREDICTIONS
+• The matches in the next 7 days with the clearest favourite
 
-Platino Picks bahis almaz ve hiçbir tahmin garanti değildir. Sadece 18 yaş ve üzeri içindir. Lütfen sorumlu oyna.
+SAVE AND REMIND
+• Save a match and get a reminder 30 minutes before kick-off
+• Share a prediction with friends
 
-- Anahtar kelimeler: futbol,oran,tahmin,banko,kupon,bahis,maç analizi,2.5 üst,kg var,süper lig
+12 LEAGUES
+Premier League, Championship, Scottish Premiership, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Primeira Liga, Süper Lig, Swiss Super League and Eliteserien (Norway). Form is not available for every league.
 
-**Age rating answers**
-- App Store: answer **Yes** to "Gambling" (Apple treats betting tips and predictions as gambling-related, even without betting in the app). No simulated gambling, no contests. Result: 18+.
-- Google Play (IARC questionnaire): category "Reference, News or Educational" or "Other"; answer **Yes** to "Does the app reference or promote gambling?" (tips/odds information only), **No** to real-money gambling and simulated gambling. Target audience: 18+ only.
+In English and Turkish. No account, no ads and no tracking.
 
-**Data / privacy answers**
-- App Store "App Privacy": **Data Not Collected**.
-- Google Play "Data safety": the app does **not collect or share** any user data. Data is encrypted in transit: **Yes** (HTTPS). Users can request deletion: not applicable (nothing collected).
+Predictions are estimates, not guarantees. Platino Picks takes no bets and has no links to betting companies. It is not run by or linked to any league or club.
 
-**Review notes (App Store, paste into "Notes")**
-Platino Picks is an information app. It does not offer real-money gambling, take bets, or link to betting sites. It shows odds comparisons and statistical predictions for football matches. Native features: kick-off reminders (local notifications), sharing coupons, app screens built into the app (not a website), English/Turkish. The app is rated 18+ and shows an 18+ confirmation and responsible-gambling information on first launch.
+**Category:** Sports. **Price:** Free. **Copyright:** 2026, your legal name.
+**Age rating:** answer the questions as the app is: no gambling, no contests, no simulated gambling.
+**Privacy policy URL:** https://platinoo.github.io/value-pick/football/privacy.html
+**Support URL:** https://github.com/platinoo/value-pick/issues
+**App Privacy answer:** Data not collected. **Sign-in required:** No.
+
+**Notes for the reviewer:** No account is needed. The app shows football predictions and form. It has no betting, no odds, no bookmaker names and no links to betting sites. Result chances are worked out from average market prices supplied by The Odds API, whose terms allow use in mobile apps, and a goals model of our own. To test reminders, open a match and tap "Save and remind me 30 minutes before".
 
 ---
 

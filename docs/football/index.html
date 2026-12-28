@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Platino Picks</title>
+<meta name="description" content="Football match predictions for 12 leagues: who is likely to win, goals, likely score and recent form.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d3b2a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:'Figtree';font-weight:400;font-display:swap;src:url(fonts/figtree-400.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:600;font-display:swap;src:url(fonts/figtree-600.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:800;font-display:swap;src:url(fonts/figtree-800.woff2) format('woff2')}
+@font-face{font-family:'Great Vibes';font-weight:400;font-display:swap;src:url(fonts/great-vibes.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-weight:700;font-display:swap;src:url(fonts/playfair.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1d17);--card:light-dark(#f4f1e6,#1b3027);--ink:light-dark(#10241b,#f8f4e8);--soft:light-dark(#4f5d55,#b9c7be);--line:light-dark(#ddd6c1,#3a5446);--y:#0d3b2a;--k:#f3d98b;--g:#d4a843;
+--h:light-dark(#0b6b3a,#5cc98e);--d:light-dark(#b9b29b,#5f7469);--a:light-dark(#c08a16,#e6bd55);--hot:light-dark(#b3131a,#ff9a93)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--y);z-index:5}
+main,.in{max-width:760px;margin:auto;padding-inline:16px}
+h1,h2,h3,p{margin:0}h2,.sum{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.15}h2{font-size:24px}.sum{font-size:21px}
+button,select,input{font:inherit;color:inherit;min-height:44px}button{cursor:pointer}
+:focus-visible{outline:3px solid #2467ff;outline-offset:2px}
+header{background:var(--y);color:var(--k);padding-top:calc(18px + env(safe-area-inset-top,0px))}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding-bottom:18px}
+h1{font:400 50px/.92 'Great Vibes','Snell Roundhand',cursive;padding:4px 0 0 2px}
+header img{width:140px;height:auto}
+.s{color:var(--soft);font-size:14px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding-block:16px 14px}
+.bar select,.bar input{width:100%;border:2px solid var(--line);background:var(--bg);border-radius:22px;padding:0 14px;font-size:16px;font-weight:600}
+.day{font-size:17px;font-weight:800;margin:20px 0 10px}
+.list{display:grid;gap:12px}
+.m{display:block;width:100%;text-align:left;background:var(--card);border:0;border-radius:14px;padding:14px}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft)}
+.meta b{flex:none;color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tm{font-size:18px;font-weight:800;line-height:1.25;margin:4px 0 10px;overflow-wrap:anywhere}
+.tm i{font-style:normal;font-weight:400;color:var(--soft);font-size:15px}
+.pb{display:flex;gap:3px;height:12px}.pb i{display:block;border-radius:3px;min-width:4px}.pb i:first-child{border-radius:6px 3px 3px 6px}.pb i:last-child{border-radius:3px 6px 6px 3px}
+.h{background:var(--h)}.d{background:var(--d)}.a{background:var(--a)}
+.key{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-top:6px;font-variant-numeric:tabular-nums}
+.call{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-weight:600;font-size:15px}
+.call span:last-child{flex:none;white-space:nowrap;color:var(--soft);font-weight:400}
+.empty{background:var(--card);border-radius:14px;padding:24px 16px}.empty b{display:block;font-size:18px;margin-bottom:4px}
+section{padding-top:22px}#v-matches{padding-top:0}
+#v-about h3{font-size:17px;font-weight:800;margin:20px 0 4px}#v-about a{color:inherit;font-weight:600}
+.langs{display:flex;gap:8px;margin-top:8px}.langs button{border:2px solid var(--line);background:var(--bg);border-radius:22px;padding:0 18px;font-weight:600}.langs button[aria-pressed=true]{background:var(--y);color:var(--k);border-color:var(--g)}
+dialog{border:0;padding:0;width:100%;max-width:560px;max-height:88%;margin:auto auto 0;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000a}
+.dh{background:var(--y);color:var(--k);padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;position:sticky;top:0;z-index:2}
+.dh h2{font-size:22px;overflow-wrap:anywhere}.dh p{font-size:14px;margin-top:4px}
+.dh button{border:2px solid var(--k);background:none;border-radius:10px;padding:0 14px;font-weight:600;align-self:start}
+.db{padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.db h3{font-size:17px;font-weight:800;margin:22px 0 6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.two div{background:var(--card);border-radius:12px;padding:12px;font-size:14px;color:var(--soft)}
+.two strong{display:block;color:var(--ink);font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed}
+th,td{padding:9px 0;border-top:1px solid var(--line);text-align:right;font-weight:800;vertical-align:top}
+th{font-weight:400;text-align:left}thead th{border:0;color:var(--soft);font-size:14px;text-align:right;padding:2px 0 6px 6px;overflow-wrap:anywhere;line-height:1.25}thead th:first-child,tbody th{width:44%}
+.fr{margin:10px 0}.fr b{display:block;font-weight:600}.fr ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.fr li{background:var(--card);border-radius:10px;padding:8px 4px;text-align:center;font-size:12px;line-height:1.25;color:var(--soft);overflow:hidden}
+.fr li strong{display:block;font-size:15px;color:var(--ink)}.fr li.W strong{color:var(--h)}.fr li.L strong{color:var(--hot)}
+.fr li span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.met{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}.met span{color:var(--soft)}
+.btn{display:block;width:100%;min-height:52px;border-radius:12px;font-weight:800;margin-top:12px;border:2px solid var(--ink);background:none}
+.btn.go{background:var(--y);color:var(--k);border-color:var(--g);margin-top:22px}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+nav div{display:grid;grid-template-columns:repeat(4,1fr);max-width:760px;margin:auto}
+nav button{border:0;background:none;min-height:60px;font-size:15px;font-weight:600;border-top:4px solid transparent;color:var(--soft);padding:0 2px}
+nav button[aria-current=page]{color:var(--ink);border-color:var(--g);font-weight:800}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>Platino Picks</h1><img src="logo.png" alt="" width="399" height="234"></div></header>
+<main>
+<section id="v-matches">
+<div class="bar"><select id="lg"></select><input id="q" type="search" autocomplete="off"></div>
+<p class="sum" id="sum" aria-live="polite"></p><p class="s" id="upd"></p>
+<div id="list"></div>
+</section>
+<section id="v-top" hidden><h2 id="toph"></h2><p class="s" id="topn" style="margin:6px 0 16px"></p><div class="list" id="top"></div></section>
+<section id="v-saved" hidden><h2 id="savh" style="margin-bottom:16px"></h2><div class="list" id="saved"></div></section>
+<section id="v-about" hidden></section>
+</main>
+<dialog id="dlg"></dialog>
+<nav><div><button data-v="matches"></button><button data-v="top"></button><button data-v="saved"></button><button data-v="about"></button></div></nav>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T={
+en:{loc:'en-GB',nav:['Matches','Strongest','Saved','About'],all:'All leagues',find:'Find a team',count:n=>n===1?'1 match coming up':n+' matches coming up',none:'No matches found',noneWhy:'Try another league or team name.',
+upd:a=>'Predictions updated '+a,today:'Today',tomorrow:'Tomorrow',toWin:t=>t+' to win',draw:'Draw',open:'Too close to call',score:'Likely score',load:'Loading matches',off:"Can't load the matches",offWhy:'Check your internet connection, then try again.',retry:'Try again',offOld:'No connection. Showing the last matches we loaded.',
+toph:'Strongest predictions',topn:'The matches in the next 7 days with the clearest favourite. Favourites still lose sometimes.',topNone:'No clear favourites this week',topWhy:'Look again when more matches are added.',
+savh:'Saved matches',savNone:'Nothing saved yet',savWhy:'Open a match and save it to find it here.',
+close:'Close',who:'Who is likely to win',goals:'Goals',over:'3 or more goals',under:'2 goals or fewer',both:'Both teams score',exp:'Goals we expect',form:'Recent form',last:'Last 5 matches, newest first',W:'W',D:'D',L:'L',h:'home',a:'away',
+r10:'In the last 10',rOver:'3 or more goals',rBoth:'Both teams scored',rWinsN:'Wins at home / away',rSc:'Goals scored per match',rCo:'Goals let in per match',met:'Last meetings',upto:d=>'Results up to '+d+'.',noForm:'No recent results for this match.',
+save:'Save match',saveR:'Save and remind me 30 minutes before',unsave:'Remove from saved',share:'Share',remOn:t=>'Reminder set: '+t+'.',remOff:'Saved. To get reminders, turn on notifications for Platino Picks in your phone settings.',remT:(h,a)=>h+' v '+a,remB:'Kicks off in 30 minutes',
+shareT:(m,c)=>`${m.home} v ${m.away}: ${c}. Likely score ${m.p.score}. From Platino Picks.`,started:'Started',
+about:`<h2>About Platino Picks</h2><p style="margin-top:8px">Football predictions for 12 leagues in Europe, updated through the day.</p>
+<h3>How the predictions work</h3><p>For each match we take the chance the betting market gives to each result and to 3 or more goals, using an average of its prices. A goals model then works out how many goals each team is likely to score, and from that the likely score and the chance that both teams score.</p>
+<h3>What the numbers mean</h3><p>70% means a team would win about 7 times out of 10 matches like this one. It would still fail to win the other 3. Nobody can know a result before the match.</p>
+<h3>Not a betting app</h3><p>Platino Picks is for following football. It takes no bets and has no links to betting companies.</p>
+<h3>Where the results come from</h3><p>Recent results are from football-data.co.uk. Platino Picks is not run by or linked to any league or club.</p>`,lang:'Language',priv:'Privacy policy',help:'Help and contact'},
+tr:{loc:'tr-TR',nav:['Maçlar','En güçlü','Kayıtlı','Hakkında'],all:'Tüm ligler',find:'Takım ara',count:n=>'Sırada '+n+' maç var',none:'Maç bulunamadı',noneWhy:'Başka bir lig veya takım dene.',
+upd:a=>'Tahminler güncellendi: '+a,today:'Bugün',tomorrow:'Yarın',toWin:t=>t+' kazanır',draw:'Beraberlik',open:'Net favori yok',score:'Olası skor',load:'Maçlar yükleniyor',off:'Maçlar yüklenemedi',offWhy:'İnternet bağlantını kontrol edip tekrar dene.',retry:'Tekrar dene',offOld:'Bağlantı yok. Son yüklenen maçlar gösteriliyor.',
+toph:'En güçlü tahminler',topn:'Önümüzdeki 7 günde favorisi en net maçlar. Favoriler de bazen kaybeder.',topNone:'Bu hafta net favori yok',topWhy:'Yeni maçlar eklenince tekrar bak.',
+savh:'Kayıtlı maçlar',savNone:'Henüz kayıt yok',savWhy:'Bir maçı açıp kaydedersen burada görünür.',
+close:'Kapat',who:'Kim kazanır?',goals:'Goller',over:'3 veya daha fazla gol',under:'En fazla 2 gol',both:'İki takım da gol atar',exp:'Beklenen gol',form:'Son durum',last:'Son 5 maç, en yenisi önce',W:'G',D:'B',L:'M',h:'ev',a:'dep.',
+r10:'Son 10 maçta',rOver:'3 veya daha fazla gol',rBoth:'İki takım da gol attı',rWinsN:'Evde / deplasmanda galibiyet',rSc:'Maç başına attığı gol',rCo:'Maç başına yediği gol',met:'Aralarındaki son maçlar',upto:d=>d+' tarihine kadarki sonuçlar.',noForm:'Bu maç için son sonuçlar yok.',
+save:'Maçı kaydet',saveR:'Kaydet ve 30 dakika önce hatırlat',unsave:'Kayıttan çıkar',share:'Paylaş',remOn:t=>'Hatırlatma saati: '+t+'.',remOff:'Kaydedildi. Hatırlatma için telefon ayarlarından Platino Picks bildirimlerini aç.',remT:(h,a)=>h+' - '+a,remB:'Maç 30 dakika sonra başlıyor',
+shareT:(m,c)=>`${m.home} - ${m.away}: ${c}. Olası skor ${m.p.score}. Platino Picks'ten.`,started:'Başladı',
+about:`<h2>Platino Picks hakkında</h2><p style="margin-top:8px">Avrupa'dan 12 lig için gün boyu güncellenen futbol tahminleri.</p>
+<h3>Tahminler nasıl hazırlanıyor?</h3><p>Her maç için bahis piyasasının ortalama olarak her sonuca ve 3 veya daha fazla gole verdiği ihtimali alıyoruz. Bir gol modeli her takımın kaç gol atabileceğini, buradan da olası skoru ve iki takımın da gol atma ihtimalini hesaplıyor.</p>
+<h3>Sayılar ne demek?</h3><p>%70, böyle 10 maçın yaklaşık 7'sini o takımın kazanacağı anlamına gelir. Diğer 3'ünde kazanamaz. Kimse sonucu önceden bilemez.</p>
+<h3>Bahis uygulaması değildir</h3><p>Platino Picks futbolu takip etmek içindir. Bahis almaz, bahis şirketlerine bağlantı vermez.</p>
+<h3>Sonuçlar nereden geliyor?</h3><p>Son maç sonuçları football-data.co.uk'den alınır. Platino Picks hiçbir lig veya kulüple bağlantılı değildir.</p>`,lang:'Dil',priv:'Gizlilik politikası',help:'Yardım ve iletişim'}};
+const LTR={'Turkish Super Lig':'Süper Lig','Swiss Super League':'İsviçre Süper Ligi','Scottish Premiership':'İskoçya Premiership','Primeira Liga':'Portekiz Primeira Liga','Premier League':'Premier Lig'};
+const NATIVE=!!window.Capacitor?.isNativePlatform?.(),PL=NATIVE?window.Capacitor.Plugins||{}:{},LN=PL.LocalNotifications;
+const SITE='https://platinoo.github.io/value-pick/football/',FEED=(NATIVE?SITE:'')+'matches.json',LEAD=30*6e4;
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('pf-'+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('pf-'+k,JSON.stringify(v))}catch{}};
+let lang=get('lang',/^tr/i.test(navigator.language)?'tr':'en'),saved=get('saved',[]),data=null,stale=false,failed=false,view='matches',league='',open=null,note='',at=0;
+const t=()=>T[lang],pc=v=>lang==='tr'?'%'+Math.round(v):Math.round(v)+'%',ln=l=>lang==='tr'?LTR[l]||l:l==='Turkish Super Lig'?'Süper Lig':l;
+const num=v=>v==null?'–':v.toLocaleString(t().loc,{minimumFractionDigits:1,maximumFractionDigits:1});
+const time=d=>d.toLocaleTimeString(t().loc,{hour:'2-digit',minute:'2-digit'}),dkey=d=>d.toDateString();
+const dayName=d=>{const n=new Date(),m=new Date(n);m.setDate(n.getDate()+1);return dkey(d)===dkey(n)?t().today:dkey(d)===dkey(m)?t().tomorrow:d.toLocaleDateString(t().loc,{weekday:'long',day:'numeric',month:'long'})};
+const shortDay=d=>{const x=dayName(d);return x===t().today||x===t().tomorrow?x:d.toLocaleDateString(t().loc,{weekday:'short',day:'numeric',month:'short'})};
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').toLowerCase();
+// The favourite, or null when the match is too close to call
+function fav(m){const r=[['h',m.p.h],['d',m.p.d],['a',m.p.a]].sort((x,y)=>y[1]-x[1]);return r[0][1]>=60||r[0][1]>=45&&r[0][1]-r[1][1]>=15?r[0]:null}
+const name=(m,k)=>k==='d'?t().draw:t().toWin(k==='h'?m.home:m.away);
+const call=m=>{const f=fav(m);return f?name(m,f[0])+' '+pc(f[1]):t().open};
+// On till two hours after kick-off, then off the list
+const coming=()=>data?data.matches.filter(m=>Date.parse(m.ko)>Date.now()-72e5).sort((a,b)=>Date.parse(a.ko)-Date.parse(b.ko)):[];
+const bar=m=>`<div class="pb" aria-hidden="true"><i class="h" style="flex:${m.p.h}"></i><i class="d" style="flex:${m.p.d}"></i><i class="a" style="flex:${m.p.a}"></i></div><div class="key"><span>${esc(lang==='tr'?'Ev':'Home')} ${pc(m.p.h)}</span><span>${t().draw} ${pc(m.p.d)}</span><span>${esc(lang==='tr'?'Dep.':'Away')} ${pc(m.p.a)}</span></div>`;
+const card=(m,day)=>{const k=new Date(m.ko);return`<button class="m" data-m="${esc(m.id)}"><span class="meta"><span>${esc(ln(m.league))}${day?' · '+esc(shortDay(k)):''}</span><b>${k<Date.now()?t().started:time(k)}</b></span><div class="tm">${esc(m.home)} <i>v</i> ${esc(m.away)}</div>${bar(m)}<div class="call"><span>${esc(call(m))}</span><span>${t().score} ${esc(m.p.score)}</span></div></button>`};
+const empty=(a,b,x='')=>`<div class="empty"><b>${a}</b>${b}${x}</div>`;
+function draw(){document.documentElement.lang=t().loc;
+ document.querySelectorAll('nav button').forEach((b,i)=>{b.textContent=t().nav[i];b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+ for(const v of['matches','top','saved','about'])$('v-'+v).hidden=v!==view;
+ $('q').placeholder=t().find;$('q').setAttribute('aria-label',t().find);$('lg').setAttribute('aria-label',t().all);
+ const all=coming(),ls=[...new Set(all.map(m=>m.league))].sort((a,b)=>ln(a).localeCompare(ln(b)));if(data&&league&&!ls.includes(league))league='';
+ $('lg').innerHTML=`<option value="">${t().all}</option>`+ls.map(l=>`<option value="${esc(l)}"${l===league?' selected':''}>${esc(ln(l))}</option>`).join('');
+ const q=plain($('q').value.trim()),ms=all.filter(m=>(!league||m.league===league)&&(!q||plain(m.home+' '+m.away).includes(q)));
+ if(!data){$('sum').textContent=failed?'':t().load;$('upd').textContent='';$('list').innerHTML=failed?empty(t().off,t().offWhy,`<button class="btn go" data-a="retry">${t().retry}</button>`):''}
+ else{$('sum').textContent=t().count(ms.length);const g=new Date(data.made);$('upd').textContent=stale?t().offOld:t().upd(g.toLocaleString(t().loc,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}));
+  let h='',d='';for(const m of ms){const k=new Date(m.ko),x=dkey(k);if(x!==d){h+=(d?'</div>':'')+`<h3 class="day">${esc(dayName(k))}</h3><div class="list">`;d=x}h+=card(m)}$('list').innerHTML=ms.length?h+'</div>':empty(t().none,t().noneWhy).replace('class="empty"','class="empty" style="margin-top:14px"')}
+ $('toph').textContent=t().toph;$('topn').textContent=t().topn;
+ const top=all.filter(m=>{const k=Date.parse(m.ko),f=fav(m);return f&&f[0]!=='d'&&f[1]>=55&&k>Date.now()&&k<Date.now()+7*864e5}).sort((a,b)=>fav(b)[1]-fav(a)[1]).slice(0,20);
+ $('top').innerHTML=top.length?top.map(m=>card(m,1)).join(''):data?empty(t().topNone,t().topWhy):empty(failed?t().off:t().load,failed?t().offWhy:'');
+ // a saved match uses the newest prediction when there is one
+ saved=saved.map(s=>data?.matches.find(m=>m.id===s.id)||s).filter(m=>Date.parse(m.ko)>Date.now()-864e5);
+ $('savh').textContent=t().savh;$('saved').innerHTML=saved.length?[...saved].sort((a,b)=>Date.parse(a.ko)-Date.parse(b.ko)).map(m=>card(m,1)).join(''):empty(t().savNone,t().savWhy);
+ $('v-about').innerHTML=t().about+`<h3>${t().lang}</h3><div class="langs"><button data-l="en" lang="en" aria-pressed="${lang==='en'}">English</button><button data-l="tr" lang="tr" aria-pressed="${lang==='tr'}">Türkçe</button></div><p style="margin-top:20px"><a href="${SITE}privacy.html" target="_blank" rel="noopener">${t().priv}</a></p><p style="margin-top:12px"><a href="https://github.com/platinoo/value-pick/issues" target="_blank" rel="noopener">${t().help}</a></p>`}
+function sheet(){const m=open;if(!m)return;const k=new Date(m.ko),f=m.form,sv=saved.some(s=>s.id===m.id),canShare=NATIVE?!!PL.Share:!!navigator.share,later=k-LEAD>Date.now();
+ const row=(l,a,b)=>`<tr><th scope="row">${l}</th><td>${a}</td><td>${b}</td></tr>`,of=x=>x?(lang==='tr'?`${x[0]}/${x[1]}`:`${x[0]} of ${x[1]}`):'–';
+ const last=(n,s)=>`<div class="fr"><b>${esc(n)}</b><ul>${s.last.map(g=>`<li class="${g[0]}"><strong>${t()[g[0]]} ${esc(g[1])}</strong><span>${esc(g[2])}</span><span>${g[3]==='H'?t().h:t().a}</span></li>`).join('')}</ul></div>`;
+ const sd=(x,o)=>new Date(x+'T12:00:00').toLocaleDateString(t().loc,o);
+ $('dlg').setAttribute('aria-label',m.home+' v '+m.away);
+ $('dlg').innerHTML=`<div class="dh"><div><h2>${esc(m.home)} v ${esc(m.away)}</h2><p>${esc(ln(m.league))} · ${esc(dayName(k))} ${time(k)}</p></div><button data-a="close">${t().close}</button></div><div class="db">
+<h3 style="margin-top:0">${t().who}</h3><p style="margin-bottom:12px">${esc(call(m))}</p>${bar(m)}
+<div class="two"><div><strong>${esc(m.p.score)}</strong>${t().score}</div><div><strong>${num(m.p.hg)} – ${num(m.p.ag)}</strong>${t().exp}</div></div>
+<h3>${t().goals}</h3><table><tbody><tr><th scope="row">${t().over}</th><td>${pc(m.p.over)}</td></tr><tr><th scope="row">${t().under}</th><td>${pc(100-m.p.over)}</td></tr><tr><th scope="row">${t().both}</th><td>${pc(m.p.both)}</td></tr></tbody></table>
+<h3>${t().form}</h3>${f?`<p class="s">${t().last}</p>${last(m.home,f.h)}${last(m.away,f.a)}<table style="margin-top:16px"><thead><tr><th scope="col" style="text-align:left;padding-left:0">${t().r10}</th><th scope="col">${esc(m.home)}</th><th scope="col">${esc(m.away)}</th></tr></thead><tbody>${row(t().rOver,of(f.h.over),of(f.a.over))}${row(t().rBoth,of(f.h.both),of(f.a.both))}${row(t().rWinsN,of(f.h.wins),of(f.a.wins))}${row(t().rSc,num(f.h.scored),num(f.a.scored))}${row(t().rCo,num(f.h.conceded),num(f.a.conceded))}</tbody></table>
+${f.met.length?`<h3>${t().met}</h3><div class="met">${f.met.map(x=>`<span>${esc(sd(x[0],{month:'short',year:'numeric'}))}</span><b>${esc(x[1])} ${esc(x[2])} ${esc(x[3])}</b>`).join('')}</div>`:''}<p class="s" style="margin-top:12px">${esc(t().upto(sd(f.upto,{day:'numeric',month:'long'})))}</p>`:`<p class="s">${t().noForm}</p>`}
+<button class="btn go" data-a="save">${sv?t().unsave:LN&&later?t().saveR:t().save}</button><p class="s" id="rn" aria-live="polite" style="margin-top:8px">${sv?esc(note):''}</p>${canShare?`<button class="btn" data-a="share">${t().share}</button>`:''}</div>`}
+const rid=m=>{let h=7;for(const c of m.id)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)%2e9+1};
+// Reminders: returns the line to show under the button
+async function remind(m){const when=new Date(Date.parse(m.ko)-LEAD);if(!LN||when<=Date.now())return'';
+ try{let p=await LN.checkPermissions();if(p.display!=='granted')p=await LN.requestPermissions();if(p.display!=='granted')return t().remOff;
+ await LN.schedule({notifications:[{id:rid(m),title:t().remT(m.home,m.away),body:t().remB,sound:'default',schedule:{at:when,allowWhileIdle:true}}]});return t().remOn(dayName(when)+' '+time(when))}catch{return t().remOff}}
+async function unremind(m){try{await LN?.cancel({notifications:[{id:rid(m)}]})}catch{}}
+// If a saved match has moved to another time, move its reminder too
+async function syncRem(old){if(!LN)return;try{if((await LN.checkPermissions()).display!=='granted')return}catch{return}for(const s of saved){const o=old.find(x=>x.id===s.id);if(o&&o.ko!==s.ko){await unremind(s);await remind(s)}}}
+async function save(){const m=open,had=saved.some(s=>s.id===m.id);note='';saved=had?saved.filter(s=>s.id!==m.id):[...saved,m];put('saved',saved);
+ if(had)unremind(m);sheet();draw();if(!had){const n=await remind(m);if(open?.id===m.id&&saved.some(s=>s.id===m.id)){note=n;$('rn').textContent=n}}}
+async function load(){at=Date.now();failed=false;if(!data){const c=get('last',null);if(c?.matches){data=c;stale=false}}draw();
+ try{const r=await fetch(FEED+'?t='+Math.floor(Date.now()/3e5),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j.matches))throw 0;const old=saved;data=j;stale=false;put('last',j);draw();put('saved',saved);syncRem(old)}
+ catch{if(data)stale=true;else failed=true;draw()}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target===$('dlg'))$('dlg').close();return}
+ const x=b.dataset;if(x.v){view=x.v;scrollTo(0,0);draw()}
+ else if(x.m){open=data?.matches.find(m=>m.id===x.m)||saved.find(m=>m.id===x.m);note='';sheet();$('dlg').showModal();$('dlg').scrollTop=0}
+ else if(x.l){lang=x.l;put('lang',lang);draw()}
+ else if(x.a==='close')$('dlg').close();else if(x.a==='retry')load();else if(x.a==='save')save();
+ else if(x.a==='share'){const text=t().shareT(open,call(open));(NATIVE?PL.Share.share({text}):navigator.share({text})).catch(()=>{})}});
+$('dlg').addEventListener('close',()=>open=null);
+$('lg').addEventListener('change',e=>{league=e.target.value;draw()});$('q').addEventListener('input',draw);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-at>3e5)load()});setInterval(()=>{if(!document.hidden)Date.now()-at>9e5?load():draw()},6e4);
+load();
+}
+</script>
+</body>
+</html>

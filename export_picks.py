@@ -20,6 +20,7 @@ import odds_api
 import predict
 import trends
 import acca as acca_mod
+import football_feed
 
 BOOK_NAMES = {
     "B365": "Bet365", "BW": "bwin", "IW": "Interwetten", "WH": "William Hill",
@@ -196,6 +197,11 @@ def main():
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w") as f:
         json.dump(data, f, indent=1)
+    if args.out == OUT_PATH and not args.fixtures:      # the store app's own feed, without any betting data
+        try:
+            print(f"{football_feed.write(data)} matches -> docs/football/matches.json")
+        except Exception as e:
+            print(f"::warning::store feed not written: {e}")
     print(f"{len(picks)} picks from {checked} fixtures -> {args.out}")
 
 

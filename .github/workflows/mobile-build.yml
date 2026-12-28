@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["mobile/**", "!mobile/*.md", "docs/index.html", "docs/stocks/index.html", ".github/workflows/mobile-build.yml"]
+    paths: ["mobile/**", "!mobile/*.md", "docs/football/index.html", "docs/stocks/index.html", ".github/workflows/mobile-build.yml"]
 
 jobs:
   android:
