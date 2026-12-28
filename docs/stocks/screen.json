@@ -338,8 +338,8 @@
      "entry": 136.27,
      "m3": 29.37,
      "from_high": 0.0,
-     "now": 135.27,
-     "since_pct": -0.73
+     "now": 135.3,
+     "since_pct": -0.71
     },
     {
      "ticker": "IBM",
@@ -374,12 +374,12 @@
      "entry": 176.49,
      "m3": 21.49,
      "from_high": -0.33,
-     "now": 175.34,
+     "now": 175.35,
      "since_pct": -0.65
     }
    ],
    "market_avg_since_pct": -0.04,
-   "screen_avg_since_pct": -0.64,
+   "screen_avg_since_pct": -0.63,
    "index_since_pct": -0.11
   },
   "IST": {
@@ -545,5 +545,5 @@
    "index_since_pct": 0.57
   }
  },
- "updated_at": "2026-12-28T21:15+00:00"
+ "updated_at": "2026-12-28T23:20+00:00"
 }
