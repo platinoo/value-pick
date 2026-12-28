@@ -110,6 +110,9 @@ dialog::backdrop{background:#000a}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
 .two div{background:var(--card);border-radius:12px;padding:12px}
 .two strong{display:block;font-size:26px;line-height:1.15}
+.fare{display:block;margin-top:8px;font-size:15px;color:var(--ink)}.t .fare b{display:inline;font-size:15px;font-weight:800;white-space:nowrap}
+.pt{width:100%;border-collapse:collapse;margin:8px 0 6px;font-variant-numeric:tabular-nums}.pt th,.pt td{text-align:right;padding:9px 0;border-top:1px solid var(--line);font-weight:400;font-size:16px}.pt thead th{border:0;color:var(--soft);font-size:14px;padding:4px 0}.pt th:first-child{text-align:left}.pt td{font-weight:800}
+.ps{width:100%;min-height:48px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 12px;font-size:16px;font-weight:700}
 .box{background:var(--card);border-radius:12px;padding:12px;margin:12px 0}
 ol{list-style:none;margin:8px 0 18px;padding:0}
 li{position:relative;padding:5px 0 5px 28px;display:flex;justify-content:space-between;gap:12px}
@@ -290,8 +293,24 @@ function sale(t){const c=company(t);
 const status=t=>t.state==='off'?['hot','Cancelled']:t.state==='late'?['warn',t.exp-t.dep+' min late']:t.state==='unk'?['warn','Delayed']:['ok','On time'];
 const platform=t=>t.state==='off'?'':t.pf?(t.was?`<span class="pl new">Now platform ${esc(t.pf)}</span>`:`<span class="pl">Platform ${esc(t.pf)}</span>`):'<span class="pl">Platform soon</span>';
 const leaves=t=>t.state==='off'?'':t.state==='unk'?'No new time yet':t.exp-now()>0?'Leaves in '+span(t.exp-now()):t.exp===now()?'Leaving now':'Left';
+// ---- Ticket prices from National Rail's fares list (prepared by trains/fares.py) ----
+// Pence, standard class adult: anytime, off-peak, super off-peak singles; the same three returns; 70-minute flex; lowest Advance for today; lowest Advance for later days.
+const FD='https://raw.githubusercontent.com/platinoo/value-pick/fares-data/fr/',fares={};let fmade='';
+const loadFares=c=>fares[c]??=fetch(FD+c+'.json').then(r=>r.ok?r.json():r.status===404?{}:Promise.reject()).then(x=>{fares[c]=x;return x}).catch(()=>{delete fares[c]});
+const price=(from,to,co)=>{const e=fares[from]?.[to];return e&&(e['*']||e[co==='LN'?'LM':co])||null};
+const gbp=p=>'\u00a3'+(p/100).toFixed(2);
+const goal=t=>st.to&&t.calls.some(c=>c.c===st.to)?st.to:t.calls.filter(c=>!c.g).at(-1)?.c;
+function fareLine(v,to){if(!v)return'';const a=[];v[2]?a.push(['Super Off-Peak',v[2]]):v[1]&&v[1]<v[0]&&a.push(['Off-Peak',v[1]]);if(v[0])a.push(['Anytime',v[0]]);
+ return a.length?`<span class="fare">${to?esc(to)+': ':''}${a.map(([n,p])=>`${n} <b>${gbp(p)}</b>`).join(', ')}</span>`:''}
+function fareTable(v,adv){if(!v)return'<p class="s">We have no price for this trip. Use the button below to check.</p>';
+ const ret=v[3]||v[4]||v[5],no='<span class="s">None</span>',row=(n,s,r)=>s||r?`<tr><th scope="row">${n}</th><td>${s?gbp(s):no}</td>${ret?`<td>${r?gbp(r):no}</td>`:''}</tr>`:'';
+ const ad=adv&&v[adv];
+ return`<table class="pt"><thead><tr><th scope="col">Ticket</th><th scope="col">Single</th>${ret?'<th scope="col">Return</th>':''}</tr></thead><tbody>${row('Advance, from',ad)}${row('70min Flex, from',v[6])}${row('Super Off-Peak',v[2],v[5])}${row('Off-Peak',v[1],v[4])}${row('Anytime',v[0],v[3])}</tbody></table>
+<p class="s">Adult, standard class.${v[1]||v[2]||v[4]||v[5]?' Off-Peak tickets are not valid on every train, so check before you buy.':''}${ad||v[6]?' The lowest Advance prices sell out first.':''}${fmade?' From National Rail\u2019s price list, '+new Date(fmade).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})+'.':''}</p>`}
+let pto='';
+const stopPick=(stops,to)=>stops.length>1?`<label class="s" for="pstop">Going to</label><select class="ps" id="pstop">${stops.map(([c,n])=>`<option value="${esc(c)}"${c===to?' selected':''}>${esc(n)}</option>`).join('')}</select>`:'';
 function card(t){const s=sale(t),[k,x]=status(t);
- return`<button class="t" data-id="${esc(t.id)}"><span class="top"><span class="time">${t.state==='ok'?clock(t.dep):`<s>${clock(t.dep)}</s>${t.state==='late'?'<br>'+clock(t.exp):''}`}</span><span><b>${esc(t.to)}</b><span class="s">${esc(company(t)[0])}</span></span><span class="st ${k}">${x}${platform(t)}</span></span><span class="cut"><span class="${s.k}">${esc(s.x)}</span><span>${leaves(t)}</span></span></button>`}
+ return`<button class="t" data-id="${esc(t.id)}"><span class="top"><span class="time">${t.state==='ok'?clock(t.dep):`<s>${clock(t.dep)}</s>${t.state==='late'?'<br>'+clock(t.exp):''}`}</span><span><b>${esc(t.to)}</b><span class="s">${esc(company(t)[0])}</span></span><span class="st ${k}">${x}${platform(t)}</span></span><span class="cut"><span class="${s.k}">${esc(s.x)}</span><span>${leaves(t)}</span></span>${t.state==='off'?'':fareLine(price(t.crs,goal(t),t.co),st.to&&t.to!==NAME[st.to]&&goal(t)===st.to?'To '+NAME[st.to]:'')}</button>`}
 
 // ---- iPhone app extras: reminders for saved trains, and sharing ----
 const NATIVE=!!window.Capacitor?.isNativePlatform?.(),PL=NATIVE?window.Capacitor.Plugins||{}:{},LN=PL.LocalNotifications;
@@ -337,8 +356,9 @@ function sheet(){const t=open=fresh(open),s=sale(t),c=company(t),[k,x]=status(t)
 ${t.why?`<p class="box">${esc(t.why)}.</p>`:''}
 ${off?'<div class="box"><b>What you can do</b><br>If you have a ticket for this train, ask staff which other train you can use. If you decide not to travel, ask where you bought the ticket about a refund.</div>'
  :`<p class="${s.k}" style="font-weight:800;font-size:18px">${esc(s.x)}</p><p class="s">${esc(c[0])} stops selling Advance tickets: ${esc(c[3][0].toLowerCase()+c[3].slice(1))}. They can sell out sooner.</p>`}
+${off?'':(()=>{const ss=[...new Map(t.calls.filter(p=>!p.x&&p.c).map(p=>[p.c,p.n]))],to=ss.some(x=>x[0]===pto)?pto:goal(t);return`<h2 style="font-size:18px;margin-top:16px">Ticket prices</h2>${stopPick(ss,to)}${fareTable(price(t.crs,to,t.co),s.on||c[2]===undefined?7:0)}`})()}
 <h2 style="font-size:18px;margin-top:16px">Stops</h2><ol><li><span>${esc(NAME[t.crs])}</span><span>${clock(t.dep)}</span></li>${t.calls.map((p,i)=>`${i&&(p.g||0)!==(t.calls[i-1].g||0)?'<li><b>The other part of the train</b><span></span></li>':''}<li><span>${esc(p.n)}</span><span>${p.x&&!off?`<s class="s">${esc(p.t)}</s> <b class="hot">Not stopping</b>`:/^\d\d:/.test(p.e)&&p.e!==p.t?`<s class="s">${esc(p.t)}</s> <b class="warn">${esc(p.e)}</b>`:off?`<s class="s">${esc(p.t)}</s>`:esc(p.t)}</span></li>`).join('')}</ol>
-${off?'<a class="go" href="https://www.nationalrail.co.uk" target="_blank" rel="noopener">Find another train at National Rail</a>':`<a class="go" href="${c[1]}" target="_blank" rel="noopener">Check price at ${esc(c[0])}</a>`}<button id="keep">${sv?'Remove from saved':LN&&!off?'Save and remind me':'Save train'}</button>${canShare?'<button id="share">Share train</button>':''}<p class="s" id="rnote" style="margin-top:10px">${sv&&LN&&!off?duetext(t):''}</p></div>`}
+${off?'<a class="go" href="https://www.nationalrail.co.uk" target="_blank" rel="noopener">Find another train at National Rail</a>':`<a class="go" href="${c[1]}" target="_blank" rel="noopener">Check or buy at ${esc(c[0])}</a>`}<button id="keep">${sv?'Remove from saved':LN&&!off?'Save and remind me':'Save train'}</button>${canShare?'<button id="share">Share train</button>':''}<p class="s" id="rnote" style="margin-top:10px">${sv&&LN&&!off?duetext(t):''}</p></div>`}
 function view(v){const w=v==='trains'&&when?'day':v;for(const x of['trains','day','saved','cos'])$('v-'+x).hidden=x!==w;document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 
 // ---- Station search ----
@@ -361,7 +381,7 @@ function plan(){const d=$('pd').value,ok=/^\d{4}-\d\d-\d\d$/.test(d)&&d>=day(0);
 
 // ---- Trains on a chosen date, from Network Rail's timetable (prepared by trains/build.py) ----
 const TT='https://raw.githubusercontent.com/platinoo/value-pick/train-data/';
-const TOC={XR:'Elizabeth line',LM:'West Midlands / London Northwestern',TW:'Tyne and Wear Metro',LF:'Grand Union Trains',NY:'North Yorkshire Moors Railway',IL:'Island Line',LD:'Lumo'};
+const TOC={XR:'Elizabeth line',LM:'West Midlands / London Northwestern',TW:'Tyne and Wear Metro',LF:'Lumo',NY:'North Yorkshire Moors Railway',IL:'Island Line',LD:'Lumo'};
 const got={};
 const file=n=>got[n]??=fetch(TT+n+'.json').then(r=>r.ok?r.json():r.status===404?[]:Promise.reject()).catch(e=>{delete got[n];throw e});
 const hm=m=>String(Math.floor(m%1440/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
@@ -379,19 +399,21 @@ function drawDay(s){const to=st.to?' to '+NAME[st.to]:'';
  $('dsum').textContent=s||(far||!trips.length?'No trains to show':`${trips.length} direct ${trips.length===1?'train':'trains'}`);
  $('dupd').textContent=`${long(when.d)}, from ${when.h}:00. ${NAME[st.from]}${to}.`;
  $('dlist').innerHTML=s?'':far||!trips.length?`<div class="empty">${far?'Times that far ahead are not in the app yet. It covers about 12 weeks.':`No direct trains${esc(to)} after ${when.h}:00.${st.to?' You may need to change trains, or start from another station.':''}`}${st.to?`<br><a class="go" style="margin-top:14px" target="_blank" rel="noopener" href="${nr(when.d,when.h,'00')}">Look at National Rail</a>`:''}</div>`
-  :trips.slice(0,shown).map((t,i)=>`<button class="t" data-trip="${i}"><span class="top"><span class="time">${hm(t.dep)}</span><span><b>${esc(NAME[t.end]||t.end)}</b><span class="s">${esc(coName(t))}${t.bus?', bus':''}</span></span><span class="st">${t.arr===null?'':`<span class="pl">Arrives</span>${hm(t.arr)}`}</span></span>${t.arr===null?'':`<span class="cut"><span class="off">${t.bus?'Bus':'Direct'}</span><span>${span(t.arr-t.dep)}</span></span>`}</button>`).join('');
+  :trips.slice(0,shown).map((t,i)=>`<button class="t" data-trip="${i}"><span class="top"><span class="time">${hm(t.dep)}</span><span><b>${esc(NAME[t.end]||t.end)}</b><span class="s">${esc(coName(t))}${t.bus?', bus':''}</span></span><span class="st">${t.arr===null?'':`<span class="pl">Arrives</span>${hm(t.arr)}`}</span></span>${t.arr===null?'':`<span class="cut"><span class="off">${t.bus?'Bus':'Direct'}</span><span>${span(t.arr-t.dep)}</span></span>`}${fareLine(price(st.from,st.to||t.end,t.co),st.to&&st.to!==t.end?'To '+NAME[st.to]:'')}</button>`).join('');
  $('dmore').hidden=!!s||far||trips.length<=shown}
 async function showDay(){const me=++turn;shown=30;far=false;trips=[];drawDay('Loading trains');
- try{const r=await trainsOn(st.from,st.to,when.d,+when.h);if(me!==turn)return;far=!r;trips=r||[];drawDay()}
+ try{const[r]=await Promise.all([trainsOn(st.from,st.to,when.d,+when.h),loadFares(st.from)]);if(me!==turn)return;far=!r;trips=r||[];drawDay()}
  catch{if(me!==turn)return;drawDay('Train times did not load');$('dlist').innerHTML='<div class="empty">Check your signal and try again.<br><button data-a="dretry">Try again</button></div>'}}
 async function trip(t){const h=hm(t.dep),f=st.from,u=nr(when.d,h.slice(0,2),String(Math.floor(t.dep%60/5)*5).padStart(2,'0'));
- const put=x=>$('dlg').innerHTML=`<div class="dh"><div><h2>${h} to ${esc(NAME[t.end]||t.end)}</h2><p>${esc(long(when.d))}, ${esc(coName(t))}${t.bus?', bus':''}</p></div><button id="shut">Close</button></div><div class="db"><h2 style="font-size:18px">Stops</h2>${x}${u?`<a class="go" target="_blank" rel="noopener" href="${u}">See price at National Rail</a>`:'<p class="s">Choose where you are going to see prices.</p>'}</div>`;
+ const put=x=>$('dlg').innerHTML=`<div class="dh"><div><h2>${h} to ${esc(NAME[t.end]||t.end)}</h2><p>${esc(long(when.d))}, ${esc(coName(t))}${t.bus?', bus':''}</p></div><button id="shut">Close</button></div><div class="db"><h2 style="font-size:18px">Ticket prices to ${esc(NAME[st.to||t.end]||t.end)}</h2>${fareTable(price(f,st.to||t.end,t.co),when.d>day(0)?8:7)}<h2 style="font-size:18px;margin-top:16px">Stops</h2>${x}${u?`<a class="go" target="_blank" rel="noopener" href="${u}">Check or buy at National Rail</a>`:''}</div>`;
  open=null;put('<p style="padding:12px 0">Loading stops</p>');$('dlg').showModal();$('dlg').scrollTop=0;
  try{const c=(await file('tr/'+Math.floor(t.n/t.shard)))[t.n%t.shard],k=c.findIndex(x=>x[0]===f&&x[2]===t.dep);if(open||!$('dlg').open)return;
   put(`<ol>${c.slice(k).map((x,i)=>`<li><span>${x[0]===st.to?'<b>'+esc(NAME[x[0]])+'</b>':esc(NAME[x[0]]||x[0])}</span><span>${hm(i?x[1]??x[2]:x[2])}</span></li>`).join('')}</ol>`)}catch{put('<p style="padding:12px 0">The stops did not load.</p>')}}
 $('pd').oninput=$('ph').onchange=plan;
+$('dlg').addEventListener('change',e=>{if(e.target.id==='pstop'&&open){pto=e.target.value;sheet();$('pstop').focus()}});
+fetch(FD+'meta.json').then(r=>r.json()).then(x=>fmade=x.made).catch(()=>{});
 async function refresh(){const saved=[...new Set(st.saved.map(t=>t.crs))].filter(c=>c!==st.from);draw();
- await Promise.all([load(st.from,st.to),...saved.map(c=>load(c,''))]);draw();if($('dlg').open&&open)sheet()}
+ await Promise.all([load(st.from,st.to),...saved.map(c=>load(c,'')),...[st.from,...saved].map(loadFares)]);draw();if($('dlg').open&&open)sheet()}
 $('cos').innerHTML=Object.values(C).map(c=>`<div class="co"><a href="${c[1]}" target="_blank" rel="noopener">${c[0]}</a><span>${c[3]}</span></div>`).join('');
 $('q').oninput=hits;
 $('win').onchange=e=>{st.win=e.target.value;draw()};
@@ -403,7 +425,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');
  else if(b.id==='fshut')$('find').close();
  else if(d.s!==undefined){st[side]=d.s;if(side==='from'&&st.to===d.s)st.to='';$('find').close();view('trains');if(when)showDay();refresh()}
  else if(d.v){view(d.v);scrollTo(0,0)}
- else if(d.id){open=Object.values(boards).flatMap(x=>x.ts).concat(st.saved).find(t=>t.id===d.id);if(open){sheet();$('dlg').showModal();$('dlg').scrollTop=0}}
+ else if(d.id){open=Object.values(boards).flatMap(x=>x.ts).concat(st.saved).find(t=>t.id===d.id);if(open){pto='';sheet();$('dlg').showModal();$('dlg').scrollTop=0}}
  else if(b.id==='shut')$('dlg').close();
  else if(b.id==='share')share(open);
  else if(b.id==='keep'){const t=open,had=st.saved.some(x=>x.id===t.id);if(LN)had?unremind(t):remind(t).then(k=>{if($('rnote')&&open?.id===t.id)$('rnote').textContent=k?duetext(t):'Saved. To get reminders, turn on notifications for Platino Trains in iPhone Settings.'}).catch(()=>{});st.saved=st.saved.some(t=>t.id===open.id)?st.saved.filter(t=>t.id!==open.id):[...st.saved,open];draw();sheet();$('keep').focus()}

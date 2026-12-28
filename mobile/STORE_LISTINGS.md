@@ -147,6 +147,10 @@ LIVE DEPARTURES
 • Every stop, including where a train splits
 • Station notices and disruption messages
 
+TICKET PRICES
+• Anytime, Off-Peak and Advance prices for direct trains
+• Choose any stop to see what it costs to get there
+
 CHEAP TICKET COUNTDOWN
 • See how long is left before a train company stops selling Advance tickets for each train, where the company publishes a cut-off
 • Filter to trains you can still buy cheaply
@@ -161,7 +165,7 @@ SAVE AND REMIND
 
 No account, no ads and no tracking.
 
-Platino Trains does not sell tickets or show ticket prices. Advance tickets are limited and can sell out early. Times can change, so check station screens before you travel. Powered by National Rail Enquiries. Contains Network Rail data, Open Government Licence v3.0. Not run by or linked to National Rail, Network Rail or any train company.
+Platino Trains does not sell tickets. Prices are standard class adult fares from National Rail's price list and can change, so check before you buy. Advance tickets are limited and can sell out early. Times can change, so check station screens before you travel. Powered by National Rail Enquiries. Contains Network Rail data, Open Government Licence v3.0. Not run by or linked to National Rail, Network Rail or any train company.
 
 **Category:** Travel (second: Navigation). **Age rating:** 4+. **Price:** Free. **Copyright:** 2026, your legal name.
 
