@@ -1,0 +1,48 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "v4": {
+      "queue": {
+        ".read": true,
+        "$q": {
+          ".write": true,
+          ".validate": "$q.length < 40 && newData.hasChildren(['t', 'r'])",
+          "t": { ".validate": "newData.isNumber() && newData.val() <= now" },
+          "r": { ".validate": "newData.isString() && newData.val().length < 40" },
+          "$x": { ".validate": false }
+        }
+      },
+      "codes": {
+        "$c": {
+          ".read": true,
+          ".write": "!newData.exists() || !data.exists() || data.child('t').val() < now - 3600000",
+          ".validate": "$c.matches(/^[A-Z][A-Z][A-Z][A-Z]$/) && newData.hasChildren(['t', 'r'])",
+          "t": { ".validate": "newData.isNumber() && newData.val() <= now" },
+          "r": { ".validate": "newData.isString() && newData.val().length < 40" },
+          "$x": { ".validate": false }
+        }
+      },
+      "rooms": {
+        "$r": {
+          ".read": "$r.length >= 20 && $r.length < 40",
+          ".write": "$r.length >= 20 && $r.length < 40",
+          ".validate": "newData.hasChildren(['t'])",
+          "t": { ".validate": "newData.isNumber() && newData.val() <= now" },
+          "$p": {
+            ".validate": "($p == 'h' || $p == 'g') ? (newData.hasChildren(['a', 'k', 's']) || newData.hasChildren(['x'])) : ($p == 's' && newData.hasChildren(['n', 'm', 'p', 'w', 'r', 'ph', 'win', 'gm']))",
+            "on": { ".validate": "newData.isBoolean()" },
+            "ph": { ".validate": "newData.isString() && newData.val().length < 6" },
+            "e": {
+              ".validate": "newData.hasChildren(['i', 'n'])",
+              "$n": { ".validate": "newData.isNumber() && ($n == 'i' || $n == 'n')" }
+            },
+            "p": { "$i": { ".validate": "newData.isNumber() && ($i == '0' || $i == '1')" } },
+            "r": { "$i": { ".validate": "newData.isNumber() && ($i == '0' || $i == '1')" } },
+            "$o": { ".validate": "newData.isNumber() && $o.length < 4" }
+          }
+        }
+      }
+    }
+  }
+}
