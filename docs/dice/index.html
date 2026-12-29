@@ -95,11 +95,17 @@ try{Object.assign(me,JSON.parse(localStorage.getItem('pdice1')||'{}'))}catch{}
 const save=()=>{try{localStorage.setItem('pdice1',JSON.stringify(me))}catch{}},L=()=>T[me.l],nick=p=>`${N1[me.l][p.k]} ${N2[me.l][p.a]}`,mine=()=>({a:me.av,k:me.nk,s:me.skin});
 const ok=(v,n)=>Number.isInteger(v)&&v>=0&&v<n?v:0,clean=p=>({a:ok(p?.a,12),k:ok(p?.k,10),s:ok(p?.s,6)});
 /* ---- sound ---- */
-let ac,nb;function au(){if(!me.snd)return null;try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();nb=ac.createBuffer(1,ac.sampleRate/2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(ac.state!=='running')ac.resume();return ac}catch{return null}}
-// Real recordings: 6 dice-on-table hits, then 8 dice-on-dice clicks, 0.2 s each
-let smp=null,sl=false;async function loadS(){if(sl||!au())return;sl=true;try{const b=await(await fetch('dice.wav')).arrayBuffer();smp=await new Promise((y,n)=>ac.decodeAudioData(b,y,n))}catch{sl=false}}
-function hit(t,v,click){if(!au()||!smp)return;const s=ac.createBufferSource(),g=ac.createGain(),i=click?6+rnd(8):rnd(6),n=ac.currentTime+t;s.buffer=smp;s.playbackRate.value=.9+rnd(25)/100;g.gain.value=v;s.connect(g).connect(ac.destination);s.start(n,i*.2,.195)}
-function tone(fs,v=.13,st=.11){if(!au())return;fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+i*st;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+.02);g.gain.exponentialRampToValueAtTime(.001,n+.35);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+.36)})}
+let ac,out,smp=null,raw=null;
+// Real recordings: 6 dice-on-table hits, then 8 dice-on-dice clicks, 0.2 s each. Downloaded at once, decoded on the first tap
+const getRaw=()=>raw=raw||fetch('dice.wav').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{raw=null});getRaw();
+function au(){if(!me.snd)return null;try{
+ if(!ac){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{} // iPhone: play even with the silent switch on
+  ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createDynamicsCompressor();out.threshold.value=-14;out.ratio.value=6;out.attack.value=.002;out.release.value=.08;const g=ac.createGain();g.gain.value=1.7;out.connect(g).connect(ac.destination)}
+ if(ac.state!=='running')ac.resume().catch(()=>{});if(!smp&&!au.b){au.b=1;(async()=>{try{const b=await getRaw();smp=await new Promise((y,n)=>ac.decodeAudioData(b.slice(0),y,n))}catch{}au.b=0})()}return ac}catch{return null}}
+// iPhones only let sound start from a tap, and pause it after a call or when the app was in the background
+for(const e of['touchend','pointerup','click'])addEventListener(e,au,{capture:true,passive:true});
+function hit(t,v,click){if(!au()||!smp)return;const s=ac.createBufferSource(),g=ac.createGain(),i=click?6+rnd(8):rnd(6),n=ac.currentTime+t;s.buffer=smp;s.playbackRate.value=.9+rnd(25)/100;g.gain.value=v;s.connect(g).connect(out);s.start(n,i*.2,.195)}
+function tone(fs,v=.13,st=.11){if(!au())return;fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+i*st;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+.02);g.gain.exponentialRampToValueAtTime(.001,n+.35);o.connect(g).connect(out);o.start(n);o.stop(n+.36)})}
 const buzz=ms=>{try{PL.Haptics?PL.Haptics.impact({style:'MEDIUM'}):navigator.vibrate?.(ms)}catch{}};
 /* ---- dice ---- */
 const PIP={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]},FC=[[1,'rotateY(0deg)'],[6,'rotateY(180deg)'],[2,'rotateY(90deg)'],[5,'rotateY(-90deg)'],[3,'rotateX(90deg)'],[4,'rotateX(-90deg)']],UP={1:[0,0],6:[0,180],2:[0,-90],5:[0,90],3:[-90,0],4:[90,0]};
@@ -118,7 +124,7 @@ function throwDice(els,v,from){const H=from*$('th').clientHeight*.5,q=k=>(SHAKE+
   const f=from>0?1:-1;c.animate([{transform:`rotateX(${x+1500*f}deg) rotateY(${y-1000}deg)`},{transform:`rotateX(${x+960*f}deg) rotateY(${y-700}deg)`,offset:q(0)},{transform:`rotateX(${x+430*f}deg) rotateY(${y-320}deg)`,offset:q(.32)},{transform:`rotateX(${x+140*f}deg) rotateY(${y-110}deg)`,offset:q(.64)},{transform:`rotateX(${x+18*f}deg) rotateY(${y-12}deg)`,offset:q(.86)},{transform:`rotateX(${x}deg) rotateY(${y}deg)`}],o);
   sh.animate([{opacity:0},{opacity:0,transform:'scale(.4)',offset:q(0)},{opacity:.42,transform:'scale(1)',offset:q(.32)},{opacity:.2,transform:'scale(.75)',offset:q(.48)},{opacity:.42,transform:'scale(1)',offset:q(.64)},{opacity:.42,transform:'scale(1)'}],o);
   const at=k=>(q(k)*ALL+i*40+rnd(18))/1000;hit(at(.32),.8);hit(at(.64),.5);hit(at(.75)+.05,.2);hit(at(.86),.24)});
- if(still.matches)return;for(let t=.02;t<SHAKE/1000-.03;t+=.045+rnd(40)/1000)hit(t,.12+rnd(22)/100,true);hit((q(.36)*ALL)/1000,.4,true);hit((q(.5)*ALL)/1000,.22,true);
+ if(still.matches)return;for(let t=.02;t<SHAKE/1000-.03;t+=.045+rnd(40)/1000)hit(t,.25+rnd(30)/100,true);hit((q(.36)*ALL)/1000,.4,true);hit((q(.5)*ALL)/1000,.22,true);
  for(const k of[.32,.64])setTimeout(()=>buzz(18),q(k)*ALL)}
 const mini=n=>`<svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="4.5" fill="#fbf6e2"/>${PIP[n].map(i=>`<circle cx="${4.8+(i-1)%3*5.2}" cy="${4.8+(Math.ceil(i/3)-1)*5.2}" r="2" fill="#16332a"/>`).join('')}</svg>`;
 const WIN=['3-3','5-5','6-6','6-5'],LOSE=['1-1','2-2','4-4','1-2'],hi=r=>{const a=Math.max(...r),b=Math.min(...r);return a===2&&b===1?[b,a]:[a,b]};
@@ -155,7 +161,7 @@ const noNet=()=>card(`<div class="big">📡</div><h2>${L().noNet}</h2><p>${L().n
 let G=null;
 function begin(o){shut();const g=G={...o,me:o.host?0:1,s:null,seen:'',shown:[START,START],tm:[],n:0,off:[],over:false,on:true,o:o.mode==='cpu'?{a:(me.av+1+rnd(11))%12,k:0,s:1+rnd(5)}:o.o};
  $('home').hidden=true;$('game').hidden=false;scrollTo(0,0);tone([392,523]);
- [['c1',mine()],['c2',g.o]].forEach(([c,p],i)=>{$(c).className='pl';$(c).querySelector('.av').textContent=AV[p.a];$(c).querySelector('b').textContent=i?(g.mode==='cpu'?L().cpuN:nick(p)):L().you;$(c).querySelector('small').textContent=i?'':nick(p);$(c).querySelector('.pt span').textContent=START;});loadS();guide();g.dice=[...$('th').children];g.dice.forEach(d=>{d.innerHTML=cube();face(d,1+rnd(6))});
+ [['c1',mine()],['c2',g.o]].forEach(([c,p],i)=>{$(c).className='pl';$(c).querySelector('.av').textContent=AV[p.a];$(c).querySelector('b').textContent=i?(g.mode==='cpu'?L().cpuN:nick(p)):L().you;$(c).querySelector('small').textContent=i?'':nick(p);$(c).querySelector('.pt span').textContent=START;});guide();g.dice=[...$('th').children];g.dice.forEach(d=>{d.innerHTML=cube();face(d,1+rnd(6))});
  $('br').style.width='50%';$('rs').hidden=g.mode==='cpu';paintSnd();
  if(g.mode==='net'){const r=g.r=room(g.k),me_=r.child(g.host?'h':'g'),ot=r.child(g.host?'g':'h'),On=(q,fn)=>{const h=q.on('value',fn);g.off.push(()=>q.off('value',h))};
   On(db.ref('.info/connected'),s=>{if(G!==g)return;g.on=!!s.val();if(g.on){me_.child('on').onDisconnect().set(false);me_.child('on').set(true)}else say(L().meOff)});
@@ -203,7 +209,7 @@ $('rs').innerHTML=EMO.map((e,i)=>`<button data-e="${i}" aria-label="${e}">${e}</
 const day=(d=new Date)=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),giftN=()=>{const y=new Date;y.setDate(y.getDate()-1);return 10+5*Math.min(4,me.gd===day(y)?me.gs:0)};
 function paintSnd(){for(const i of['snd','snd2']){$(i).textContent=me.snd?'🔊':'🔇';$(i).setAttribute('aria-label',me.snd?L().sOn:L().sOff)}}
 function home(){document.documentElement.lang=me.l;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=L()[e.dataset.t]);$('hav').textContent=AV[me.av];$('hnm').textContent=nick({a:me.av,k:me.nk});$('sw').textContent=me.w;$('ss').textContent=me.cur;$('st').textContent=me.stars;$('gift').hidden=me.gd===day();$('gt').textContent=L().gift(giftN());$('set').setAttribute('aria-label',L().setH);$('quit').setAttribute('aria-label',L().leave);paintSnd();for(const[i,n]of[['h1',6],['h2',5]]){$(i).innerHTML=cube();$(i).className='d3 idle s'+me.skin}}
-$('snd').onclick=$('snd2').onclick=()=>{me.snd=!me.snd;save();paintSnd();if(me.snd)tone([523])};
+$('snd').onclick=$('snd2').onclick=()=>{me.snd=!me.snd;save();paintSnd();if(me.snd){au();setTimeout(()=>{hit(0,.9);hit(.06,.7);hit(.2,.4);hit(.3,.25)},150)}};
 $('gift').onclick=()=>{if(me.gd===day())return;const n=giftN(),y=new Date;y.setDate(y.getDate()-1);me.gs=me.gd===day(y)?me.gs+1:1;me.gd=day();me.stars+=n;save();tone([523,659,784,1047]);home();card(`<div class="big">🎁</div><h2>${L().got(n)}</h2>${B('x',L().ok,'gold')}`,shut)};
 $('quick').onclick=()=>{au();quick()};$('cpu').onclick=()=>{au();begin({mode:'cpu',host:true})};
 $('fr').onclick=()=>{au();card(`<div class="big">🤝</div><h2>${L().fr}</h2><p>${L().frT}</p>${B('m',L().make,'gold')}${B('j',L().join)}${B('x',L().cancel)}`,b=>b==='m'?makeCode():b==='j'?typeCode():shut())};
