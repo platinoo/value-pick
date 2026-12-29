@@ -338,8 +338,8 @@
      "entry": 136.27,
      "m3": 29.37,
      "from_high": 0.0,
-     "now": 135.18,
-     "since_pct": -0.8
+     "now": 135.425,
+     "since_pct": -0.62
     },
     {
      "ticker": "IBM",
@@ -347,8 +347,8 @@
      "entry": 284.53,
      "m3": 27.04,
      "from_high": -12.36,
-     "now": 283.4051,
-     "since_pct": -0.4
+     "now": 283.77,
+     "since_pct": -0.27
     },
     {
      "ticker": "CSCO",
@@ -356,8 +356,8 @@
      "entry": 133.23,
      "m3": 25.35,
      "from_high": 0.0,
-     "now": 134.71,
-     "since_pct": 1.11
+     "now": 134.35,
+     "since_pct": 0.84
     },
     {
      "ticker": "V",
@@ -365,8 +365,8 @@
      "entry": 447.41,
      "m3": 22.01,
      "from_high": 0.0,
-     "now": 446.18,
-     "since_pct": -0.27
+     "now": 446.1201,
+     "since_pct": -0.29
     },
     {
      "ticker": "PG",
@@ -374,13 +374,13 @@
      "entry": 176.49,
      "m3": 21.49,
      "from_high": -0.33,
-     "now": 174.945,
-     "since_pct": -0.88
+     "now": 174.985,
+     "since_pct": -0.85
     }
    ],
-   "market_avg_since_pct": -0.09,
-   "screen_avg_since_pct": -0.25,
-   "index_since_pct": -0.21
+   "market_avg_since_pct": -0.15,
+   "screen_avg_since_pct": -0.24,
+   "index_since_pct": -0.28
   },
   "IST": {
    "index_entry": 14020.5303,
@@ -545,5 +545,5 @@
    "index_since_pct": 0.71
   }
  },
- "updated_at": "2026-12-29T17:25+00:00"
+ "updated_at": "2026-12-29T19:29+00:00"
 }
