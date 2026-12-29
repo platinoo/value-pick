@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T05:11:55+00:00",
+ "generated_at": "2026-12-29T07:41:13+00:00",
  "status": "ok",
  "min_edge_pct": 2.0,
  "fixtures_checked": 163,
@@ -34484,7 +34484,7 @@
     ],
     "bookmaker": "LeoVegas",
     "id": "over",
-    "created_at": "2026-12-29T05:11+00:00",
+    "created_at": "2026-12-29T07:40+00:00",
     "attempt": 1,
     "total_odds": 9.98,
     "chance_pct": 8.06,
@@ -34494,7 +34494,7 @@
   ],
   "lost": [],
   "week_end": "2027-01-03",
-  "updated_at": "2026-12-29T05:11+00:00"
+  "updated_at": "2026-12-29T07:40+00:00"
  },
  "odds_api": {
   "fetched_at": "2026-12-29T05:11:33+00:00",
