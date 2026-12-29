@@ -63,7 +63,7 @@ h2{font:700 24px/1.2 'Playfair Display',Georgia,serif;color:var(--k)}
 .links{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;margin-top:14px;font-size:14px}.links a,.links button{color:var(--soft);min-height:44px;display:flex;align-items:center;text-decoration:underline}
 ol{text-align:left;padding-left:22px;margin-top:10px}ol li{margin-top:7px}
 .s1{--d1:#ffe9a8;--d2:#d4a843;--pip:#3b2a08}.s2{--d1:#4fd39a;--d2:#0f7a50;--pip:#fdf6dd}.s3{--d1:#ff8c80;--d2:#a81f2b;--pip:#fff3e6}.s4{--d1:#4a5568;--d2:#141a26;--pip:#f3d98b}.s5{--d1:#9cc9ff;--d2:#2458a8;--pip:#fff}
-@media(max-height:760px){.tes,.lamp{display:none}.hero{padding-top:0}.tea{width:62px;top:auto;bottom:86px}}@media(max-height:700px){.tea{display:none}.d3,.throw .d3{--s:64px}.mid{padding-top:12px}.gd{padding-bottom:10px;row-gap:2px}.pl .av{width:38px;height:38px;font-size:22px}.pt{font-size:28px}h1{font-size:48px}.hero{min-height:150px}.hero .two{padding:18px 0 30px}.mid{min-height:62px}.tb{min-height:200px}}@media(max-height:600px){.hero .two,.kil,.tea{display:none}.hero{min-height:120px}.btn{min-height:48px}.throw .d3{--s:52px}.gd svg{width:16px;height:16px}.gd span{padding:2px 3px}.gd{column-gap:2px}.gd div{font-size:12px}}
+@media(max-height:760px){.tes,.lamp{display:none}.hero{padding-top:0}.tea{width:62px;top:auto;bottom:86px}}@media(max-height:700px){.tea,.kil{display:none}.d3,.throw .d3{--s:64px}.mid{padding-top:12px}.gd{padding-bottom:10px;row-gap:2px}.pl .av{width:38px;height:38px;font-size:22px}.pt{font-size:28px}h1{font-size:48px}.hero{min-height:150px}.hero .two{padding:18px 0 30px}.mid{min-height:62px}.tb{min-height:200px}}@media(max-height:600px){.hero .two,.kil,.tea{display:none}.hero{min-height:120px}.btn{min-height:48px}.throw .d3{--s:52px}.gd svg{width:16px;height:16px}.gd span{padding:2px 3px}.gd{column-gap:2px}.gd div{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.idle .cube,.smk i{animation:none}.spin{animation-duration:3s}}
 </style></head><body>
 <main class="scr" id="home">
@@ -101,7 +101,7 @@ const ok=(v,n)=>Number.isInteger(v)&&v>=0&&v<n?v:0,clean=p=>({a:ok(p?.a,12),k:ok
 /* ---- sound ---- */
 let ac,out,smp=null,raw=null;
 // dice.wav: 3 shakes in the hand (0.65 s each), 4 deep rolls on a wooden table (1.4 s each), 1 plucked string. Downloaded at once, decoded on the first tap
-const getRaw=()=>raw=raw||fetch('dice.wav').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{raw=null});getRaw();
+const getRaw=()=>raw=raw||fetch('dice.wav?v=2').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{raw=null});getRaw();
 function au(){if(!me.snd)return null;try{
  if(!ac){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{} // iPhone: play even with the silent switch on
   ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createDynamicsCompressor();out.threshold.value=-14;out.ratio.value=6;out.attack.value=.002;out.release.value=.08;const g=ac.createGain();g.gain.value=1.7;out.connect(g).connect(ac.destination)}
