@@ -684,6 +684,50 @@
    "legs": [
     {
      "date": "2027-01-01",
+     "time": "12:30",
+     "kickoff": "2027-01-01T12:30:00+00:00",
+     "div": "E1",
+     "league": "Championship",
+     "home": "Millwall",
+     "away": "Wolverhampton Wanderers",
+     "market": "O2.5",
+     "bet": "Over 2.5 goals",
+     "chance": 53.1,
+     "fair_odds": 1.88,
+     "prices": {
+      "Grosvenor": 1.71,
+      "Casumo": 1.75,
+      "LeoVegas": 1.77
+     },
+     "based_on": "bookmaker average",
+     "best_odds": 1.77,
+     "best_book": "LeoVegas",
+     "edge_pct": -6.0
+    },
+    {
+     "date": "2027-01-01",
+     "time": "15:00",
+     "kickoff": "2027-01-01T15:00:00+00:00",
+     "div": "E1",
+     "league": "Championship",
+     "home": "Bristol City",
+     "away": "West Ham United",
+     "market": "O2.5",
+     "bet": "Over 2.5 goals",
+     "chance": 53.8,
+     "fair_odds": 1.86,
+     "prices": {
+      "Grosvenor": 1.65,
+      "Casumo": 1.75,
+      "LeoVegas": 1.77
+     },
+     "based_on": "bookmaker average",
+     "best_odds": 1.77,
+     "best_book": "LeoVegas",
+     "edge_pct": -4.7
+    },
+    {
+     "date": "2027-01-01",
      "time": "15:00",
      "kickoff": "2027-01-01T15:00:00+00:00",
      "div": "E1",
@@ -692,17 +736,17 @@
      "away": "Queens Park Rangers",
      "market": "O2.5",
      "bet": "Over 2.5 goals",
-     "chance": 53.4,
-     "fair_odds": 1.87,
+     "chance": 53.1,
+     "fair_odds": 1.88,
      "prices": {
-      "Grosvenor": 1.7,
+      "Grosvenor": 1.71,
       "Casumo": 1.75,
-      "LeoVegas": 1.75
+      "LeoVegas": 1.77
      },
      "based_on": "bookmaker average",
-     "best_odds": 1.75,
-     "best_book": "Casumo",
-     "edge_pct": -6.6
+     "best_odds": 1.77,
+     "best_book": "LeoVegas",
+     "edge_pct": -6.0
     },
     {
      "date": "2027-01-02",
@@ -714,30 +758,30 @@
      "away": "Hibernian",
      "market": "O2.5",
      "bet": "Over 2.5 goals",
-     "chance": 53.6,
-     "fair_odds": 1.87,
+     "chance": 53.1,
+     "fair_odds": 1.88,
      "prices": {
-      "Grosvenor": 1.68,
-      "LeoVegas": 1.77,
-      "Casumo": 1.7
+      "Grosvenor": 1.7,
+      "LeoVegas": 1.8,
+      "Casumo": 1.73
      },
      "based_on": "bookmaker average",
-     "best_odds": 1.77,
+     "best_odds": 1.8,
      "best_book": "LeoVegas",
-     "edge_pct": -5.2
+     "edge_pct": -4.4
     }
    ],
    "bookmaker": "LeoVegas",
    "id": "over",
-   "created_at": "2026-12-29T02:07+00:00",
+   "created_at": "2026-12-29T05:11+00:00",
    "attempt": 1,
-   "total_odds": 3.1,
-   "chance_pct": 28.62,
-   "edge_pct": -11.3,
+   "total_odds": 9.98,
+   "chance_pct": 8.06,
+   "edge_pct": -19.6,
    "status": "building"
   }
  ],
  "lost": [],
  "week_end": "2027-01-03",
- "updated_at": "2026-12-29T02:07+00:00"
+ "updated_at": "2026-12-29T05:11+00:00"
 }
