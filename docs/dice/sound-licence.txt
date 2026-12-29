@@ -1,4 +1,4 @@
-Dice sounds (dice.wav) are made from recordings in @3d-dice/dice-box-threejs, used under this licence:
+Dice sounds (dice1-3.wav) are made from recordings in @3d-dice/dice-box-threejs, used under this licence:
 
 MIT License
 
