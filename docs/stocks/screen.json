@@ -253,8 +253,8 @@
      "entry": 48.5,
      "m3": 26.3,
      "from_high": -2.45,
-     "now": 48.54,
-     "since_pct": 0.08
+     "now": 48.46,
+     "since_pct": -0.08
     },
     {
      "ticker": "2319",
@@ -262,8 +262,8 @@
      "entry": 21.58,
      "m3": 23.1,
      "from_high": -6.9,
-     "now": 21.8,
-     "since_pct": 1.02
+     "now": 21.78,
+     "since_pct": 0.93
     },
     {
      "ticker": "322",
@@ -271,8 +271,8 @@
      "entry": 13.5,
      "m3": 18.73,
      "from_high": -3.85,
-     "now": 13.8,
-     "since_pct": 2.22
+     "now": 13.79,
+     "since_pct": 2.15
     },
     {
      "ticker": "6690",
@@ -280,8 +280,8 @@
      "entry": 22.52,
      "m3": 13.91,
      "from_high": -15.2,
-     "now": 22.56,
-     "since_pct": 0.18
+     "now": 22.52,
+     "since_pct": 0.0
     },
     {
      "ticker": "939",
@@ -293,9 +293,9 @@
      "since_pct": 0.57
     }
    ],
-   "market_avg_since_pct": 0.06,
-   "screen_avg_since_pct": 0.81,
-   "index_since_pct": -0.01
+   "market_avg_since_pct": -0.17,
+   "screen_avg_since_pct": 0.71,
+   "index_since_pct": -0.25
   },
   "NYC": {
    "index_entry": 50539.1484,
@@ -423,8 +423,8 @@
      "entry": 337.25,
      "m3": 17.51,
      "from_high": -3.16,
-     "now": 333.5,
-     "since_pct": -1.11
+     "now": 335.75,
+     "since_pct": -0.44
     },
     {
      "ticker": "GARAN",
@@ -432,8 +432,8 @@
      "entry": 139.7,
      "m3": 7.96,
      "from_high": -11.91,
-     "now": 138.3,
-     "since_pct": -1.0
+     "now": 141.6,
+     "since_pct": 1.36
     },
     {
      "ticker": "TAVHL",
@@ -441,13 +441,13 @@
      "entry": 281.5,
      "m3": 5.14,
      "from_high": -22.23,
-     "now": 273.75,
-     "since_pct": -2.75
+     "now": 274.0,
+     "since_pct": -2.66
     }
    ],
-   "market_avg_since_pct": -0.43,
-   "screen_avg_since_pct": -1.62,
-   "index_since_pct": -0.27
+   "market_avg_since_pct": 0.99,
+   "screen_avg_since_pct": -0.58,
+   "index_since_pct": 1.09
   },
   "GER": {
    "index_entry": 26305.6191,
@@ -545,5 +545,5 @@
    "index_since_pct": 0.57
   }
  },
- "updated_at": "2026-12-29T06:08+00:00"
+ "updated_at": "2026-12-29T07:53+00:00"
 }
