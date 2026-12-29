@@ -683,105 +683,117 @@
   {
    "legs": [
     {
-     "date": "2027-01-01",
-     "time": "12:30",
-     "kickoff": "2027-01-01T12:30:00+00:00",
+     "date": "2026-12-29",
+     "time": "19:45",
+     "kickoff": "2026-12-29T19:45:00+00:00",
      "div": "E1",
      "league": "Championship",
-     "home": "Millwall",
-     "away": "Wolverhampton Wanderers",
+     "home": "Middlesbrough",
+     "away": "Bolton",
      "market": "O2.5",
      "bet": "Over 2.5 goals",
-     "chance": 53.1,
-     "fair_odds": 1.88,
+     "chance": 65.1,
+     "fair_odds": 1.54,
      "prices": {
-      "Grosvenor": 1.71,
-      "Casumo": 1.75,
-      "LeoVegas": 1.77
+      "Bet365": 1.5
      },
-     "based_on": "bookmaker average",
-     "best_odds": 1.77,
-     "best_book": "LeoVegas",
-     "edge_pct": -6.0
+     "based_on": "Betfair Exchange",
+     "best_odds": 1.5,
+     "best_book": "Bet365",
+     "edge_pct": -2.3
     },
     {
-     "date": "2027-01-01",
-     "time": "15:00",
-     "kickoff": "2027-01-01T15:00:00+00:00",
+     "date": "2026-12-29",
+     "time": "19:45",
+     "kickoff": "2026-12-29T19:45:00+00:00",
      "div": "E1",
      "league": "Championship",
-     "home": "Bristol City",
-     "away": "West Ham United",
+     "home": "Norwich",
+     "away": "Charlton",
      "market": "O2.5",
      "bet": "Over 2.5 goals",
-     "chance": 53.8,
-     "fair_odds": 1.86,
+     "chance": 58.5,
+     "fair_odds": 1.71,
      "prices": {
-      "Grosvenor": 1.65,
-      "Casumo": 1.75,
-      "LeoVegas": 1.77
+      "Bet365": 1.67
      },
-     "based_on": "bookmaker average",
-     "best_odds": 1.77,
-     "best_book": "LeoVegas",
-     "edge_pct": -4.7
+     "based_on": "Betfair Exchange",
+     "best_odds": 1.67,
+     "best_book": "Bet365",
+     "edge_pct": -2.3
     },
     {
-     "date": "2027-01-01",
-     "time": "15:00",
-     "kickoff": "2027-01-01T15:00:00+00:00",
-     "div": "E1",
-     "league": "Championship",
-     "home": "Watford",
-     "away": "Queens Park Rangers",
+     "date": "2026-12-30",
+     "time": "19:30",
+     "kickoff": "2026-12-30T19:30:00+00:00",
+     "div": "E0",
+     "league": "Premier League",
+     "home": "Coventry",
+     "away": "Brentford",
      "market": "O2.5",
      "bet": "Over 2.5 goals",
-     "chance": 53.1,
-     "fair_odds": 1.88,
+     "chance": 60.0,
+     "fair_odds": 1.67,
      "prices": {
-      "Grosvenor": 1.71,
-      "Casumo": 1.75,
-      "LeoVegas": 1.77
+      "Bet365": 1.62
      },
-     "based_on": "bookmaker average",
-     "best_odds": 1.77,
-     "best_book": "LeoVegas",
-     "edge_pct": -6.0
+     "based_on": "Betfair Exchange",
+     "best_odds": 1.62,
+     "best_book": "Bet365",
+     "edge_pct": -2.7
     },
     {
-     "date": "2027-01-02",
-     "time": "15:00",
-     "kickoff": "2027-01-02T15:00:00+00:00",
+     "date": "2026-12-30",
+     "time": "19:45",
+     "kickoff": "2026-12-30T19:45:00+00:00",
      "div": "SC0",
      "league": "Scottish Premiership",
-     "home": "Falkirk F.C.",
-     "away": "Hibernian",
+     "home": "St Johnstone",
+     "away": "Hearts",
      "market": "O2.5",
      "bet": "Over 2.5 goals",
-     "chance": 53.1,
-     "fair_odds": 1.88,
+     "chance": 64.3,
+     "fair_odds": 1.55,
      "prices": {
-      "Grosvenor": 1.7,
-      "LeoVegas": 1.8,
-      "Casumo": 1.73
+      "Bet365": 1.5
      },
-     "based_on": "bookmaker average",
-     "best_odds": 1.8,
-     "best_book": "LeoVegas",
+     "based_on": "Betfair Exchange",
+     "best_odds": 1.5,
+     "best_book": "Bet365",
+     "edge_pct": -3.5
+    },
+    {
+     "date": "2026-12-30",
+     "time": "20:15",
+     "kickoff": "2026-12-30T20:15:00+00:00",
+     "div": "E0",
+     "league": "Premier League",
+     "home": "Aston Villa",
+     "away": "Liverpool",
+     "market": "O2.5",
+     "bet": "Over 2.5 goals",
+     "chance": 66.4,
+     "fair_odds": 1.51,
+     "prices": {
+      "Bet365": 1.44
+     },
+     "based_on": "Betfair Exchange",
+     "best_odds": 1.44,
+     "best_book": "Bet365",
      "edge_pct": -4.4
     }
    ],
-   "bookmaker": "LeoVegas",
+   "bookmaker": "Bet365",
    "id": "over",
-   "created_at": "2026-12-29T10:08+00:00",
+   "created_at": "2026-12-29T13:21+00:00",
    "attempt": 1,
-   "total_odds": 9.98,
-   "chance_pct": 8.06,
-   "edge_pct": -19.6,
-   "status": "building"
+   "total_odds": 8.77,
+   "chance_pct": 9.76,
+   "edge_pct": -14.5,
+   "status": "open"
   }
  ],
  "lost": [],
  "week_end": "2027-01-03",
- "updated_at": "2026-12-29T10:08+00:00"
+ "updated_at": "2026-12-29T13:21+00:00"
 }
