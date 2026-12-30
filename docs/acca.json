@@ -26,7 +26,9 @@
      "based_on": "Betfair Exchange",
      "best_odds": 1.62,
      "best_book": "Betfred",
-     "edge_pct": 0.1
+     "edge_pct": 0.1,
+     "score": "2-0",
+     "result": "won"
     },
     {
      "date": "2026-12-30",
@@ -51,7 +53,9 @@
      "based_on": "Betfair Exchange",
      "best_odds": 1.5,
      "best_book": "Bet365",
-     "edge_pct": -2.6
+     "edge_pct": -2.6,
+     "score": "1-2",
+     "result": "won"
     },
     {
      "date": "2026-12-30",
@@ -647,114 +651,58 @@
   {
    "legs": [
     {
-     "date": "2026-12-30",
-     "time": "19:30",
-     "kickoff": "2026-12-30T19:30:00+00:00",
-     "div": "E0",
-     "league": "Premier League",
-     "home": "Coventry",
-     "away": "Brentford",
+     "date": "2027-01-01",
+     "time": "15:00",
+     "kickoff": "2027-01-01T15:00:00+00:00",
+     "div": "E1",
+     "league": "Championship",
+     "home": "Watford",
+     "away": "Queens Park Rangers",
      "market": "O2.5",
      "bet": "Over 2.5 goals",
-     "chance": 60.0,
-     "fair_odds": 1.67,
+     "chance": 52.9,
+     "fair_odds": 1.89,
      "prices": {
-      "Bet365": 1.62
+      "Grosvenor": 1.73,
+      "Casumo": 1.75,
+      "LeoVegas": 1.8
      },
-     "based_on": "Betfair Exchange",
-     "best_odds": 1.62,
-     "best_book": "Bet365",
-     "edge_pct": -2.7
+     "based_on": "bookmaker average",
+     "best_odds": 1.8,
+     "best_book": "LeoVegas",
+     "edge_pct": -4.8
     },
     {
-     "date": "2026-12-30",
-     "time": "19:45",
-     "kickoff": "2026-12-30T19:45:00+00:00",
-     "div": "SC0",
-     "league": "Scottish Premiership",
-     "home": "St Johnstone",
-     "away": "Hearts",
+     "date": "2027-01-01",
+     "time": "12:30",
+     "kickoff": "2027-01-01T12:30:00+00:00",
+     "div": "E1",
+     "league": "Championship",
+     "home": "Millwall",
+     "away": "Wolverhampton Wanderers",
      "market": "O2.5",
      "bet": "Over 2.5 goals",
-     "chance": 64.3,
-     "fair_odds": 1.55,
+     "chance": 52.6,
+     "fair_odds": 1.9,
      "prices": {
-      "Bet365": 1.5
+      "Grosvenor": 1.75,
+      "Casumo": 1.75,
+      "LeoVegas": 1.8
      },
-     "based_on": "Betfair Exchange",
-     "best_odds": 1.5,
-     "best_book": "Bet365",
-     "edge_pct": -3.5
-    },
-    {
-     "date": "2026-12-30",
-     "time": "19:45",
-     "kickoff": "2026-12-30T19:45:00+00:00",
-     "div": "SC0",
-     "league": "Scottish Premiership",
-     "home": "Aberdeen",
-     "away": "Motherwell",
-     "market": "O2.5",
-     "bet": "Over 2.5 goals",
-     "chance": 55.9,
-     "fair_odds": 1.79,
-     "prices": {
-      "Bet365": 1.73
-     },
-     "based_on": "Betfair Exchange",
-     "best_odds": 1.73,
-     "best_book": "Bet365",
-     "edge_pct": -3.4
-    },
-    {
-     "date": "2026-12-30",
-     "time": "20:15",
-     "kickoff": "2026-12-30T20:15:00+00:00",
-     "div": "E0",
-     "league": "Premier League",
-     "home": "Aston Villa",
-     "away": "Liverpool",
-     "market": "O2.5",
-     "bet": "Over 2.5 goals",
-     "chance": 66.4,
-     "fair_odds": 1.51,
-     "prices": {
-      "Bet365": 1.44
-     },
-     "based_on": "Betfair Exchange",
-     "best_odds": 1.44,
-     "best_book": "Bet365",
-     "edge_pct": -4.4
-    },
-    {
-     "date": "2026-12-30",
-     "time": "20:15",
-     "kickoff": "2026-12-30T20:15:00+00:00",
-     "div": "E0",
-     "league": "Premier League",
-     "home": "Ipswich",
-     "away": "Chelsea",
-     "market": "O2.5",
-     "bet": "Over 2.5 goals",
-     "chance": 59.4,
-     "fair_odds": 1.68,
-     "prices": {
-      "Bet365": 1.62
-     },
-     "based_on": "Betfair Exchange",
-     "best_odds": 1.62,
-     "best_book": "Bet365",
-     "edge_pct": -3.8
+     "based_on": "bookmaker average",
+     "best_odds": 1.8,
+     "best_book": "LeoVegas",
+     "edge_pct": -5.3
     }
    ],
-   "bookmaker": "Bet365",
+   "bookmaker": "LeoVegas",
    "id": "over",
-   "created_at": "2026-12-29T21:56+00:00",
-   "attempt": 2,
-   "total_odds": 9.81,
-   "chance_pct": 8.51,
-   "edge_pct": -16.6,
-   "status": "open"
+   "created_at": "2026-12-30T21:57+00:00",
+   "attempt": 3,
+   "total_odds": 3.24,
+   "chance_pct": 27.83,
+   "edge_pct": -9.8,
+   "status": "building"
   }
  ],
  "lost": [
@@ -1565,8 +1513,125 @@
    "status": "lost",
    "lost_at": "2026-12-30T01:25+00:00",
    "attempt": 1
+  },
+  {
+   "legs": [
+    {
+     "date": "2026-12-30",
+     "time": "19:30",
+     "kickoff": "2026-12-30T19:30:00+00:00",
+     "div": "E0",
+     "league": "Premier League",
+     "home": "Coventry",
+     "away": "Brentford",
+     "market": "O2.5",
+     "bet": "Over 2.5 goals",
+     "chance": 60.0,
+     "fair_odds": 1.67,
+     "prices": {
+      "Bet365": 1.62
+     },
+     "based_on": "Betfair Exchange",
+     "best_odds": 1.62,
+     "best_book": "Bet365",
+     "edge_pct": -2.7,
+     "score": "1-3",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-30",
+     "time": "19:45",
+     "kickoff": "2026-12-30T19:45:00+00:00",
+     "div": "SC0",
+     "league": "Scottish Premiership",
+     "home": "St Johnstone",
+     "away": "Hearts",
+     "market": "O2.5",
+     "bet": "Over 2.5 goals",
+     "chance": 64.3,
+     "fair_odds": 1.55,
+     "prices": {
+      "Bet365": 1.5
+     },
+     "based_on": "Betfair Exchange",
+     "best_odds": 1.5,
+     "best_book": "Bet365",
+     "edge_pct": -3.5
+    },
+    {
+     "date": "2026-12-30",
+     "time": "19:45",
+     "kickoff": "2026-12-30T19:45:00+00:00",
+     "div": "SC0",
+     "league": "Scottish Premiership",
+     "home": "Aberdeen",
+     "away": "Motherwell",
+     "market": "O2.5",
+     "bet": "Over 2.5 goals",
+     "chance": 55.9,
+     "fair_odds": 1.79,
+     "prices": {
+      "Bet365": 1.73
+     },
+     "based_on": "Betfair Exchange",
+     "best_odds": 1.73,
+     "best_book": "Bet365",
+     "edge_pct": -3.4,
+     "score": "1-1",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-30",
+     "time": "20:15",
+     "kickoff": "2026-12-30T20:15:00+00:00",
+     "div": "E0",
+     "league": "Premier League",
+     "home": "Aston Villa",
+     "away": "Liverpool",
+     "market": "O2.5",
+     "bet": "Over 2.5 goals",
+     "chance": 66.4,
+     "fair_odds": 1.51,
+     "prices": {
+      "Bet365": 1.44
+     },
+     "based_on": "Betfair Exchange",
+     "best_odds": 1.44,
+     "best_book": "Bet365",
+     "edge_pct": -4.4
+    },
+    {
+     "date": "2026-12-30",
+     "time": "20:15",
+     "kickoff": "2026-12-30T20:15:00+00:00",
+     "div": "E0",
+     "league": "Premier League",
+     "home": "Ipswich",
+     "away": "Chelsea",
+     "market": "O2.5",
+     "bet": "Over 2.5 goals",
+     "chance": 59.4,
+     "fair_odds": 1.68,
+     "prices": {
+      "Bet365": 1.62
+     },
+     "based_on": "Betfair Exchange",
+     "best_odds": 1.62,
+     "best_book": "Bet365",
+     "edge_pct": -3.8
+    }
+   ],
+   "bookmaker": "Bet365",
+   "id": "over",
+   "created_at": "2026-12-29T21:56+00:00",
+   "attempt": 2,
+   "total_odds": 9.81,
+   "chance_pct": 8.51,
+   "edge_pct": -16.6,
+   "status": "lost",
+   "lost_at": "2026-12-30T21:57+00:00"
   }
  ],
  "week_end": "2027-01-03",
- "updated_at": "2026-12-30T19:13+00:00"
+ "updated_at": "2026-12-30T21:57+00:00"
 }
