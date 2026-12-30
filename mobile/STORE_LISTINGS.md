@@ -55,7 +55,7 @@ Points and stars are only for fun. They cannot be bought, have no money value an
 
 ```
 1. Screen recording
-The attached recording was made on an iPhone. It shows opening the app, a full game against the computer, making a code to play a friend, choosing dice, the daily gift and the settings. The app has no accounts, no user-generated content and no paid content.
+The attached recording was made on an iPhone. It shows opening the app, playing several rounds against the computer, leaving that game, and making a code to play a friend. The rules, language, dice sound and privacy policy are behind the gear at the top. The app has no accounts, no user-generated content and no paid content.
 
 2. Purpose and audience
 Dice Barboot is a casual two-player dice game for adults, based on the traditional Turkish game barbut. It gives people a short, simple game to play with a friend.
