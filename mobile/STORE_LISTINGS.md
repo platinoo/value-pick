@@ -49,7 +49,7 @@ Points and stars are only for fun. They cannot be bought, have no money value an
 **Age rating:** Simulated Gambling: Frequent. Alcohol, Tobacco, or Drug Use or References: Infrequent (an ashtray and smoke in the room picture). Gambling (real money): No. Loot boxes: No. Contests: None. Messaging and chat: No (only five fixed reactions). User-generated content: No.
 **Privacy policy URL:** https://platinoo.github.io/value-pick/dice/privacy.html
 **Support URL:** https://github.com/platinoo/value-pick/issues
-**App Privacy answer:** Data not collected. **Sign-in required:** No.
+**App Privacy answer:** Yes: Diagnostics > Other Diagnostic Data (Firebase keeps IP address and user agent for a few days). App Functionality, not linked to the user, not used for tracking. **Sign-in required:** No.
 
 **Notes for the reviewer:**
 
