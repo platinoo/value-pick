@@ -4,43 +4,6 @@
   {
    "legs": [
     {
-     "date": "2027-01-03",
-     "time": "14:00",
-     "kickoff": "2027-01-03T14:00:00+00:00",
-     "div": "I1",
-     "league": "Serie A",
-     "home": "Como",
-     "away": "Lecce",
-     "market": "H",
-     "bet": "Home win",
-     "chance": 76.0,
-     "fair_odds": 1.32,
-     "prices": {
-      "William Hill": 1.29,
-      "LeoVegas": 1.27,
-      "Unibet": 1.27,
-      "Casumo": 1.25,
-      "888sport": 1.29,
-      "Betfred": 1.29,
-      "Virgin Bet": 1.23,
-      "Grosvenor": 1.25,
-      "LiveScore Bet": 1.23,
-      "BoyleSports": 1.29,
-      "Ladbrokes": 1.28,
-      "Coral": 1.28,
-      "Paddy Power": 1.22,
-      "Sky Bet": 1.25,
-      "Betway": 1.25,
-      "Betfair Sportsbook": 1.25,
-      "Bet Victor": 1.22,
-      "Betano": 1.22
-     },
-     "based_on": "Betfair Exchange",
-     "best_odds": 1.29,
-     "best_book": "William Hill",
-     "edge_pct": -2.0
-    },
-    {
      "date": "2026-12-30",
      "time": "19:30",
      "kickoff": "2026-12-30T19:30:00+00:00",
@@ -64,6 +27,56 @@
      "best_odds": 1.62,
      "best_book": "Betfred",
      "edge_pct": 0.1
+    },
+    {
+     "date": "2026-12-30",
+     "time": "19:30",
+     "kickoff": "2026-12-30T19:30:00+00:00",
+     "div": "E0",
+     "league": "Premier League",
+     "home": "Fulham",
+     "away": "Arsenal",
+     "market": "A",
+     "bet": "Away win",
+     "chance": 65.0,
+     "fair_odds": 1.54,
+     "prices": {
+      "Bet365": 1.5,
+      "bwin": 1.5,
+      "BetVictor": 1.45,
+      "Betfred": 1.5,
+      "Paddy Power": 1.44,
+      "Sky Bet": 1.44
+     },
+     "based_on": "Betfair Exchange",
+     "best_odds": 1.5,
+     "best_book": "Bet365",
+     "edge_pct": -2.6
+    },
+    {
+     "date": "2026-12-30",
+     "time": "20:15",
+     "kickoff": "2026-12-30T20:15:00+00:00",
+     "div": "E0",
+     "league": "Premier League",
+     "home": "Ipswich",
+     "away": "Chelsea",
+     "market": "A",
+     "bet": "Away win",
+     "chance": 59.9,
+     "fair_odds": 1.67,
+     "prices": {
+      "Bet365": 1.6,
+      "bwin": 1.63,
+      "BetVictor": 1.57,
+      "Betfred": 1.67,
+      "Paddy Power": 1.62,
+      "Sky Bet": 1.6
+     },
+     "based_on": "Betfair Exchange",
+     "best_odds": 1.67,
+     "best_book": "Betfred",
+     "edge_pct": -0.0
     },
     {
      "date": "2027-01-02",
@@ -102,29 +115,41 @@
      "edge_pct": -3.2
     },
     {
-     "date": "2026-12-30",
-     "time": "20:15",
-     "kickoff": "2026-12-30T20:15:00+00:00",
-     "div": "E0",
-     "league": "Premier League",
-     "home": "Ipswich",
-     "away": "Chelsea",
-     "market": "A",
-     "bet": "Away win",
-     "chance": 59.9,
-     "fair_odds": 1.67,
+     "date": "2027-01-03",
+     "time": "14:00",
+     "kickoff": "2027-01-03T14:00:00+00:00",
+     "div": "I1",
+     "league": "Serie A",
+     "home": "Como",
+     "away": "Lecce",
+     "market": "H",
+     "bet": "Home win",
+     "chance": 76.0,
+     "fair_odds": 1.32,
      "prices": {
-      "Bet365": 1.6,
-      "bwin": 1.63,
-      "BetVictor": 1.57,
-      "Betfred": 1.67,
-      "Paddy Power": 1.62,
-      "Sky Bet": 1.6
+      "William Hill": 1.29,
+      "LeoVegas": 1.27,
+      "Unibet": 1.27,
+      "Casumo": 1.25,
+      "888sport": 1.29,
+      "Betfred": 1.29,
+      "Virgin Bet": 1.23,
+      "Grosvenor": 1.25,
+      "LiveScore Bet": 1.23,
+      "BoyleSports": 1.29,
+      "Ladbrokes": 1.28,
+      "Coral": 1.28,
+      "Paddy Power": 1.22,
+      "Sky Bet": 1.25,
+      "Betway": 1.25,
+      "Betfair Sportsbook": 1.25,
+      "Bet Victor": 1.22,
+      "Betano": 1.22
      },
      "based_on": "Betfair Exchange",
-     "best_odds": 1.67,
-     "best_book": "Betfred",
-     "edge_pct": -0.0
+     "best_odds": 1.29,
+     "best_book": "William Hill",
+     "edge_pct": -2.0
     },
     {
      "date": "2027-01-03",
@@ -161,31 +186,6 @@
      "best_odds": 1.8,
      "best_book": "Betfred",
      "edge_pct": 0.2
-    },
-    {
-     "date": "2026-12-30",
-     "time": "19:30",
-     "kickoff": "2026-12-30T19:30:00+00:00",
-     "div": "E0",
-     "league": "Premier League",
-     "home": "Fulham",
-     "away": "Arsenal",
-     "market": "A",
-     "bet": "Away win",
-     "chance": 65.0,
-     "fair_odds": 1.54,
-     "prices": {
-      "Bet365": 1.5,
-      "bwin": 1.5,
-      "BetVictor": 1.45,
-      "Betfred": 1.5,
-      "Paddy Power": 1.44,
-      "Sky Bet": 1.44
-     },
-     "based_on": "Betfair Exchange",
-     "best_odds": 1.5,
-     "best_book": "Bet365",
-     "edge_pct": -2.6
     }
    ],
    "bookmaker": "Betfred",
@@ -1568,5 +1568,5 @@
   }
  ],
  "week_end": "2027-01-03",
- "updated_at": "2026-12-30T01:25+00:00"
+ "updated_at": "2026-12-30T04:13+00:00"
 }
