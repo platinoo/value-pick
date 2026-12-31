@@ -2,7 +2,7 @@
   "name": "dice-barboot",
   "version": "1.0.0",
   "private": true,
-  "description": "Dice Barboot: native app built from the web app in ../../docs/dice",
+  "description": "Dice Barboot: native app built from the web app in ../../docs/barboot",
   "scripts": {
     "copy-web": "node scripts/copy-web.mjs",
     "sync": "npm run copy-web && npx cap sync",

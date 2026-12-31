@@ -2,16 +2,16 @@
   "appId": "com.platinoo.dicebarboot",
   "appName": "Dice Barboot",
   "webDir": "www",
-  "backgroundColor": "#1f0a0b",
+  "backgroundColor": "#1b120b",
   "plugins": {
     "SplashScreen": {
       "launchShowDuration": 600,
-      "backgroundColor": "#1f0a0b",
+      "backgroundColor": "#1b120b",
       "showSpinner": false
     }
   },
   "ios": {
     "contentInset": "never",
-    "backgroundColor": "#1f0a0b"
+    "backgroundColor": "#1b120b"
   }
 }

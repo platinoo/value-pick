@@ -9,77 +9,80 @@ Support URL: https://github.com/platinoo/value-pick/issues
 
 ## Dice Barboot
 
-Web version: https://platinoo.github.io/value-pick/dice/
+The App Store version is the tea house game in `docs/barboot/` (no points or stakes, first to win 5 rounds). The older points game stays on the web only, in `docs/dice/`.
 
-Pictures: `docs/store/dice-iphone-medium-1.png` to `-4.png`. Icon: `mobile/dice/assets/icon-only.png`. Bundle ID: `com.platinoo.dicebarboot`. iPhone only.
+Web version of the app: https://platinoo.github.io/value-pick/barboot/
+
+Pictures: `docs/store/barboot-iphone-medium-1.png` to `-4.png`. Icon: `mobile/dice/assets/icon-only.png`. Bundle ID: `com.platinoo.dicebarboot`. iPhone only.
 
 **Name (max 30):** Dice Barboot: Dice Duel
 
 **Subtitle (max 30):** Throw both dice with friends
 
-**Keywords (max 100):** barbut,zar,oyunu,turkish,two,player,online,multiplayer,classic,table,board,roll,duel,tavla,casual
+**Keywords (max 100):** zar,oyunu,turkish,two,player,online,multiplayer,classic,table,board,roll,duel,tavla,casual,family
 
-**Promotional text (max 170):** Shake, throw and watch the dice roll across the table. Play the computer, a friend or someone new, in English or Turkish.
+**Promotional text (max 170):** Shake, throw and watch the dice roll across the tea table. Play the computer, a friend or someone new, in English or Turkish.
 
 **Description:**
 
-Dice Barboot is a quick game for two, based on the old Turkish dice game barbut.
+Dice Barboot is a quick dice game for two, played around a table in an old Turkish tea house.
 
 HOW TO PLAY
 • One player throws both dice together
 • 3-3, 5-5, 6-6 or 6-5 wins the round
-• 1-1, 2-2, 4-4 or 1-2 loses it
-• Anything else passes the dice to the other player
-• Take all the points to win the game
+• 1-1, 2-2, 4-4 or 1-2 gives the round to the other player
+• Anything else passes the dice
+• Every round you win fills a glass of tea. Fill 5 first to win the game
 
 THREE WAYS TO PLAY
 • Play the computer, even without internet
 • Play a friend with a 4-letter code
 • Play someone new online
 
-AN OLD ROOM, A GREEN TABLE
+IN THE TEA HOUSE
 • Dice that shake, roll and settle, with three dice sounds to choose from
-• A daily gift, win streaks and six sets of dice to unlock
+• A daily gift, win streaks and six sets of dice to unlock by playing
 
-In English and Turkish. No account, no ads and no tracking.
-
-Points and stars are only for fun. They cannot be bought, have no money value and cannot be exchanged for anything. There is no real money gambling in this game. Winning here does not mean you would win at real gambling.
+In English and Turkish. No account, no ads, no purchases and no tracking.
 
 **Category:** Games (Board, Casual). **Price:** Free. **Copyright:** 2026, your legal name.
-**Age rating:** Simulated Gambling: Frequent. Alcohol, Tobacco, or Drug Use or References: Infrequent (an ashtray and smoke in the room picture). Gambling (real money): No. Loot boxes: No. Contests: None. Messaging and chat: No (only five fixed reactions). User-generated content: No.
-**Privacy policy URL:** https://platinoo.github.io/value-pick/dice/privacy.html
+**Age rating:** Simulated Gambling: None (there is nothing to bet, stake or lose). Alcohol, Tobacco, or Drug Use or References: None. Gambling (real money): No. Loot boxes: No. Contests: None. Messaging and chat: No (only five fixed reactions). User-generated content: No.
+**Privacy policy URL:** https://platinoo.github.io/value-pick/barboot/privacy.html
 **Support URL:** https://github.com/platinoo/value-pick/issues
 **App Privacy answer:** Yes: Diagnostics > Other Diagnostic Data (Firebase keeps IP address and user agent for a few days). App Functionality, not linked to the user, not used for tracking. **Sign-in required:** No.
 
 **Notes for the reviewer:**
 
 ```
-1. Screen recording
-The attached recording was made on an iPhone. It shows opening the app, playing several rounds against the computer, leaving that game, and making a code to play a friend. The rules, language, dice sound and privacy policy are behind the gear at the top. The app has no accounts, no user-generated content and no paid content.
+1. What changed since the last submission
+Build 1 was stopped automatically because it was rated as simulated gambling and this is an individual account. We changed the game itself, not only the rating. Build 2 has no points to stake, bet, win from or lose to another player. Players simply win rounds, and the first to win 5 rounds wins the game. The table, room, icon, text and pictures are new. The age rating answers now describe build 2.
 
-2. Purpose and audience
-Dice Barboot is a casual two-player dice game for adults, based on the traditional Turkish game barbut. It gives people a short, simple game to play with a friend.
+2. Screen recording
+The attached recording was made on an iPhone. It shows opening the app, playing against the computer, leaving that game, and making a code to play a friend. The app has no accounts, no user-generated content and no paid content.
 
-3. How to use it
+3. Purpose and background
+Dice Barboot is a casual two-player dice game. Which throws win and lose comes from barbut, a traditional Turkish dice game that people have also played for money. This app has no betting of any kind, real or pretend.
+
+4. How to use it
 No login or set-up is needed.
 - Tap "Play the computer", then "Throw the dice". This works without internet.
-- "Play a friend" makes a 4-letter code. A second phone taps "Play a friend" and types the code. The second player can also use the web version: https://platinoo.github.io/value-pick/dice/
+- "Play a friend" makes a 4-letter code. A second phone taps "Play a friend" and types the code. The second player can also use the web version: https://platinoo.github.io/value-pick/barboot/
 - "Play online" pairs two people who are waiting. If nobody is waiting, please use "Play the computer".
 - The gear at the top has the rules, language, dice sound and privacy policy.
 
-4. No real money
-Barbut is known as a gambling game, so we have answered the age rating questions as simulated gambling. The app has no real money, no in-app purchase, no prizes, and no way to buy, sell, send or cash out points or stars. Each game starts with 50 points for each player and the points are gone when the game ends. Stars only unlock dice colours.
+5. Stars
+Players collect stars by playing and from a daily gift. Stars only unlock dice colours. They cannot be bought, bet, sent or exchanged, and are never lost in a game.
 
-5. Players cannot write to each other
+6. Players cannot write to each other
 Names come from a fixed list and there is no chat. Players can only send one of five fixed reactions.
 
-6. External services
+7. External services
 Google Firebase Realtime Database passes each throw between the two phones while a game is on. The game is removed when the players leave. No login service, payment processor, AI service, advertising or analytics is used.
 
-7. Regions, regulated industry and third-party material
-The app works the same way everywhere and is offered in the United Kingdom. It is not a gambling service. The room picture is public domain (CC0) and the dice sounds are used under the MIT licence.
+8. Regions and third-party material
+The app works the same way everywhere and is offered in the United Kingdom. The room picture is based on a public domain (CC0) image and the dice sounds are used under the MIT licence.
 
-8. In-App Purchase
+9. In-App Purchase
 There are none. The app is free.
 ```
 
