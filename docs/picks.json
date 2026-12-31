@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T10:05:03+00:00",
+ "generated_at": "2026-12-31T13:17:32+00:00",
  "status": "ok",
  "min_edge_pct": 2.0,
  "fixtures_checked": 132,
@@ -196,6 +196,12 @@
      "last5": [
       [
        "W",
+       "4-2",
+       "Portsmouth",
+       "H"
+      ],
+      [
+       "W",
        "1-0",
        "Cardiff",
        "A"
@@ -217,12 +223,6 @@
        "2-2",
        "Sheffield United",
        "H"
-      ],
-      [
-       "W",
-       "2-1",
-       "Watford",
-       "A"
       ]
      ],
      "over25": [
@@ -230,24 +230,30 @@
       10
      ],
      "btts": [
-      5,
+      6,
       10
      ],
      "venue_wins": [
-      2,
+      3,
       10
      ],
      "venue_losses": [
-      4,
+      3,
       10
      ],
-     "scored": 0.8,
-     "conceded": 1.5,
-     "corners": 5.4,
+     "scored": 1.2,
+     "conceded": 1.4,
+     "corners": 5.6,
      "cards": 2.5
     },
     "away": {
      "last5": [
+      [
+       "D",
+       "0-0",
+       "Watford",
+       "A"
+      ],
       [
        "D",
        "2-2",
@@ -271,20 +277,14 @@
        "1-0",
        "QPR",
        "A"
-      ],
-      [
-       "W",
-       "4-1",
-       "Southampton",
-       "H"
       ]
      ],
      "over25": [
-      6,
+      5,
       10
      ],
      "btts": [
-      7,
+      6,
       10
      ],
      "venue_wins": [
@@ -292,16 +292,16 @@
       10
      ],
      "venue_losses": [
-      3,
+      2,
       10
      ],
-     "scored": 1.7,
-     "conceded": 1.0,
-     "corners": 6.9,
-     "cards": 1.9
+     "scored": 1.5,
+     "conceded": 0.9,
+     "corners": 7.2,
+     "cards": 2.4
     },
     "list": [],
-    "upto": "2026-12-26",
+    "upto": "2026-12-29",
     "meetings": [
      [
       "2026-12-12",
@@ -439,6 +439,12 @@
     "home": {
      "last5": [
       [
+       "L",
+       "3-4",
+       "Cardiff",
+       "H"
+      ],
+      [
        "W",
        "2-0",
        "Blackburn",
@@ -461,12 +467,6 @@
        "3-3",
        "Watford",
        "H"
-      ],
-      [
-       "L",
-       "1-2",
-       "Charlton",
-       "A"
       ]
      ],
      "over25": [
@@ -474,7 +474,7 @@
       10
      ],
      "btts": [
-      4,
+      5,
       10
      ],
      "venue_wins": [
@@ -482,16 +482,22 @@
       10
      ],
      "venue_losses": [
-      2,
+      3,
       10
      ],
      "scored": 1.6,
-     "conceded": 1.3,
+     "conceded": 1.7,
      "corners": 4.9,
-     "cards": 1.8
+     "cards": 1.9
     },
     "away": {
      "last5": [
+      [
+       "L",
+       "2-4",
+       "Millwall",
+       "A"
+      ],
       [
        "D",
        "4-4",
@@ -515,12 +521,6 @@
        "1-0",
        "Preston",
        "A"
-      ],
-      [
-       "L",
-       "0-2",
-       "West Brom",
-       "H"
       ]
      ],
      "over25": [
@@ -539,13 +539,13 @@
       4,
       10
      ],
-     "scored": 1.1,
-     "conceded": 1.3,
-     "corners": 4.9,
+     "scored": 1.0,
+     "conceded": 1.6,
+     "corners": 5.3,
      "cards": 2.2
     },
     "list": [],
-    "upto": "2026-12-26",
+    "upto": "2026-12-29",
     "meetings": [
      [
       "2026-12-12",
@@ -696,6 +696,12 @@
      "last5": [
       [
        "D",
+       "2-2",
+       "Sheffield United",
+       "H"
+      ],
+      [
+       "D",
        "1-1",
        "Preston",
        "A"
@@ -717,12 +723,6 @@
        "3-0",
        "Bristol City",
        "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Middlesbrough",
-       "A"
       ]
      ],
      "over25": [
@@ -730,7 +730,7 @@
       10
      ],
      "btts": [
-      4,
+      5,
       10
      ],
      "venue_wins": [
@@ -738,16 +738,22 @@
       10
      ],
      "venue_losses": [
-      5,
+      4,
       10
      ],
-     "scored": 1.0,
-     "conceded": 1.3,
-     "corners": 3.8,
-     "cards": 1.3
+     "scored": 1.2,
+     "conceded": 1.1,
+     "corners": 3.7,
+     "cards": 1.2
     },
     "away": {
      "last5": [
+      [
+       "W",
+       "1-0",
+       "Wrexham",
+       "A"
+      ],
       [
        "L",
        "0-2",
@@ -771,24 +777,18 @@
        "2-2",
        "Norwich",
        "H"
-      ],
-      [
-       "L",
-       "1-3",
-       "Bolton",
-       "A"
       ]
      ],
      "over25": [
-      6,
+      5,
       10
      ],
      "btts": [
-      6,
+      5,
       10
      ],
      "venue_wins": [
-      2,
+      3,
       10
      ],
      "venue_losses": [
@@ -796,12 +796,12 @@
       10
      ],
      "scored": 1.2,
-     "conceded": 1.6,
-     "corners": 5.1,
-     "cards": 2.6
+     "conceded": 1.4,
+     "corners": 4.7,
+     "cards": 2.5
     },
     "list": [],
-    "upto": "2026-12-26",
+    "upto": "2026-12-29",
     "meetings": [
      [
       "2026-12-12",
@@ -951,6 +951,12 @@
     "home": {
      "last5": [
       [
+       "L",
+       "0-1",
+       "Blackburn",
+       "H"
+      ],
+      [
        "W",
        "2-1",
        "Stoke",
@@ -973,12 +979,6 @@
        "2-0",
        "Charlton",
        "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Norwich",
-       "A"
       ]
      ],
      "over25": [
@@ -997,13 +997,19 @@
       2,
       10
      ],
-     "scored": 1.3,
-     "conceded": 0.6,
-     "corners": 3.9,
-     "cards": 1.2
+     "scored": 1.1,
+     "conceded": 0.7,
+     "corners": 4.3,
+     "cards": 1.4
     },
     "away": {
      "last5": [
+      [
+       "L",
+       "2-3",
+       "Middlesbrough",
+       "A"
+      ],
       [
        "W",
        "2-1",
@@ -1027,20 +1033,14 @@
        "2-1",
        "Swansea",
        "A"
-      ],
-      [
-       "W",
-       "3-1",
-       "Blackburn",
-       "H"
       ]
      ],
      "over25": [
-      7,
+      8,
       10
      ],
      "btts": [
-      8,
+      9,
       10
      ],
      "venue_wins": [
@@ -1051,13 +1051,13 @@
       4,
       10
      ],
-     "scored": 1.8,
-     "conceded": 1.5,
-     "corners": 4.9,
+     "scored": 1.9,
+     "conceded": 1.8,
+     "corners": 5.2,
      "cards": 1.7
     },
     "list": [],
-    "upto": "2026-12-26",
+    "upto": "2026-12-29",
     "meetings": [
      [
       "2026-12-11",
@@ -1195,6 +1195,12 @@
     "home": {
      "last5": [
       [
+       "L",
+       "0-3",
+       "Stoke",
+       "H"
+      ],
+      [
        "D",
        "1-1",
        "QPR",
@@ -1217,12 +1223,6 @@
        "0-3",
        "Derby",
        "A"
-      ],
-      [
-       "L",
-       "2-4",
-       "Swansea",
-       "H"
       ]
      ],
      "over25": [
@@ -1230,24 +1230,30 @@
       10
      ],
      "btts": [
-      5,
+      4,
       10
      ],
      "venue_wins": [
-      2,
+      1,
       10
      ],
      "venue_losses": [
-      7,
+      8,
       10
      ],
-     "scored": 0.6,
-     "conceded": 2.5,
-     "corners": 4.6,
-     "cards": 2.1
+     "scored": 0.5,
+     "conceded": 2.6,
+     "corners": 5.0,
+     "cards": 2.0
     },
     "away": {
      "last5": [
+      [
+       "W",
+       "3-0",
+       "Southampton",
+       "A"
+      ],
       [
        "D",
        "1-1",
@@ -1271,12 +1277,6 @@
        "0-2",
        "Middlesbrough",
        "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Sheffield United",
-       "A"
       ]
      ],
      "over25": [
@@ -1284,11 +1284,11 @@
       10
      ],
      "btts": [
-      5,
+      4,
       10
      ],
      "venue_wins": [
-      4,
+      5,
       10
      ],
      "venue_losses": [
@@ -1296,12 +1296,12 @@
       10
      ],
      "scored": 1.2,
-     "conceded": 1.1,
-     "corners": 7.2,
-     "cards": 1.6
+     "conceded": 0.8,
+     "corners": 6.7,
+     "cards": 1.7
     },
     "list": [],
-    "upto": "2026-12-26",
+    "upto": "2026-12-29",
     "meetings": [
      [
       "2026-12-12",
@@ -1440,6 +1440,12 @@
      "last5": [
       [
        "L",
+       "0-3",
+       "West Ham",
+       "H"
+      ],
+      [
+       "L",
        "1-2",
        "Charlton",
        "A"
@@ -1461,37 +1467,37 @@
        "1-1",
        "Burnley",
        "H"
-      ],
-      [
-       "L",
-       "1-4",
-       "Wolves",
-       "A"
       ]
      ],
      "over25": [
-      4,
+      5,
       10
      ],
      "btts": [
-      7,
+      6,
       10
      ],
      "venue_wins": [
-      8,
+      7,
       10
      ],
      "venue_losses": [
-      0,
+      1,
       10
      ],
-     "scored": 1.3,
-     "conceded": 1.6,
-     "corners": 6.8,
+     "scored": 1.2,
+     "conceded": 1.8,
+     "corners": 6.6,
      "cards": 2.4
     },
     "away": {
      "last5": [
+      [
+       "W",
+       "4-3",
+       "Birmingham",
+       "A"
+      ],
       [
        "L",
        "0-1",
@@ -1515,12 +1521,6 @@
        "1-1",
        "West Brom",
        "A"
-      ],
-      [
-       "W",
-       "3-2",
-       "Lincoln",
-       "H"
       ]
      ],
      "over25": [
@@ -1532,45 +1532,20 @@
       10
      ],
      "venue_wins": [
-      1,
+      2,
       10
      ],
      "venue_losses": [
-      7,
+      6,
       10
      ],
-     "scored": 2.1,
+     "scored": 2.2,
      "conceded": 2.2,
-     "corners": 7.0,
-     "cards": 1.6
+     "corners": 6.8,
+     "cards": 1.8
     },
-    "list": [
-     {
-      "bet": "Home win",
-      "home": [
-       8,
-       10
-      ],
-      "away": [
-       7,
-       10
-      ],
-      "rate": 75
-     },
-     {
-      "bet": "BTTS yes",
-      "home": [
-       7,
-       10
-      ],
-      "away": [
-       7,
-       10
-      ],
-      "rate": 70
-     }
-    ],
-    "upto": "2026-12-26",
+    "list": [],
+    "upto": "2026-12-29",
     "meetings": [
      [
       "2026-12-12",
@@ -1710,6 +1685,12 @@
       [
        "D",
        "2-2",
+       "QPR",
+       "H"
+      ],
+      [
+       "D",
+       "2-2",
        "Wolves",
        "A"
       ],
@@ -1730,12 +1711,6 @@
        "1-2",
        "Bolton",
        "H"
-      ],
-      [
-       "W",
-       "4-2",
-       "Bristol City",
-       "A"
       ]
      ],
      "over25": [
@@ -1747,20 +1722,26 @@
       10
      ],
      "venue_wins": [
-      5,
+      4,
       10
      ],
      "venue_losses": [
       2,
       10
      ],
-     "scored": 1.7,
-     "conceded": 1.7,
-     "corners": 6.1,
-     "cards": 1.8
+     "scored": 1.8,
+     "conceded": 1.6,
+     "corners": 6.4,
+     "cards": 1.9
     },
     "away": {
      "last5": [
+      [
+       "L",
+       "0-1",
+       "Norwich",
+       "A"
+      ],
       [
        "W",
        "2-1",
@@ -1784,12 +1765,6 @@
        "0-2",
        "Wrexham",
        "A"
-      ],
-      [
-       "W",
-       "2-1",
-       "Birmingham",
-       "H"
       ]
      ],
      "over25": [
@@ -1805,13 +1780,13 @@
       10
      ],
      "venue_losses": [
-      7,
+      8,
       10
      ],
      "scored": 1.3,
      "conceded": 1.1,
-     "corners": 4.6,
-     "cards": 2.8
+     "corners": 4.8,
+     "cards": 3.1
     },
     "list": [
      {
@@ -1827,7 +1802,7 @@
       "rate": 75
      }
     ],
-    "upto": "2026-12-26",
+    "upto": "2026-12-29",
     "meetings": [
      [
       "2026-12-12",
@@ -1977,6 +1952,12 @@
     "home": {
      "last5": [
       [
+       "W",
+       "1-0",
+       "Charlton",
+       "H"
+      ],
+      [
        "D",
        "1-1",
        "West Ham",
@@ -1999,16 +1980,10 @@
        "2-2",
        "Blackburn",
        "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Wrexham",
-       "H"
       ]
      ],
      "over25": [
-      6,
+      5,
       10
      ],
      "btts": [
@@ -2023,13 +1998,19 @@
       3,
       10
      ],
-     "scored": 2.2,
+     "scored": 1.9,
      "conceded": 1.0,
-     "corners": 4.5,
-     "cards": 2.2
+     "corners": 4.8,
+     "cards": 2.5
     },
     "away": {
      "last5": [
+      [
+       "L",
+       "0-1",
+       "Burnley",
+       "A"
+      ],
       [
        "D",
        "0-0",
@@ -2053,12 +2034,6 @@
        "2-0",
        "Stoke",
        "H"
-      ],
-      [
-       "L",
-       "2-3",
-       "Cardiff",
-       "A"
       ]
      ],
      "over25": [
@@ -2070,20 +2045,20 @@
       10
      ],
      "venue_wins": [
-      3,
+      2,
       10
      ],
      "venue_losses": [
-      5,
+      6,
       10
      ],
      "scored": 0.8,
      "conceded": 1.4,
-     "corners": 4.3,
-     "cards": 1.5
+     "corners": 4.0,
+     "cards": 1.3
     },
     "list": [],
-    "upto": "2026-12-26",
+    "upto": "2026-12-29",
     "meetings": [
      [
       "2026-12-13",
@@ -2221,6 +2196,12 @@
     "home": {
      "last5": [
       [
+       "W",
+       "3-2",
+       "Bolton",
+       "H"
+      ],
+      [
        "L",
        "0-1",
        "Sheffield United",
@@ -2243,20 +2224,14 @@
        "2-0",
        "West Ham",
        "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Derby",
-       "H"
       ]
      ],
      "over25": [
-      2,
+      3,
       10
      ],
      "btts": [
-      3,
+      4,
       10
      ],
      "venue_wins": [
@@ -2267,13 +2242,19 @@
       0,
       10
      ],
-     "scored": 1.1,
+     "scored": 1.4,
      "conceded": 0.8,
-     "corners": 4.3,
-     "cards": 1.7
+     "corners": 4.6,
+     "cards": 1.9
     },
     "away": {
      "last5": [
+      [
+       "W",
+       "6-0",
+       "West Brom",
+       "A"
+      ],
       [
        "D",
        "1-1",
@@ -2297,12 +2278,6 @@
        "0-1",
        "Portsmouth",
        "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Burnley",
-       "A"
       ]
      ],
      "over25": [
@@ -2310,37 +2285,37 @@
       10
      ],
      "btts": [
-      7,
+      6,
       10
      ],
      "venue_wins": [
-      1,
+      2,
       10
      ],
      "venue_losses": [
-      5,
+      4,
       10
      ],
-     "scored": 1.3,
-     "conceded": 1.2,
-     "corners": 5.2,
-     "cards": 2.6
+     "scored": 1.7,
+     "conceded": 0.9,
+     "corners": 5.6,
+     "cards": 2.8
     },
     "list": [
      {
       "bet": "Under 2.5 goals",
       "home": [
-       8,
+       7,
        10
       ],
       "away": [
        7,
        10
       ],
-      "rate": 75
+      "rate": 70
      }
     ],
-    "upto": "2026-12-26",
+    "upto": "2026-12-29",
     "meetings": [
      [
       "2026-12-12",
@@ -2491,6 +2466,12 @@
      "last5": [
       [
        "D",
+       "0-0",
+       "Wolves",
+       "H"
+      ],
+      [
+       "D",
        "4-4",
        "Portsmouth",
        "A"
@@ -2512,12 +2493,6 @@
        "3-3",
        "Birmingham",
        "A"
-      ],
-      [
-       "L",
-       "1-2",
-       "Millwall",
-       "H"
       ]
      ],
      "over25": [
@@ -2536,13 +2511,19 @@
       4,
       10
      ],
-     "scored": 1.4,
+     "scored": 1.3,
      "conceded": 1.9,
-     "corners": 4.9,
-     "cards": 3.7
+     "corners": 4.6,
+     "cards": 3.5
     },
     "away": {
      "last5": [
+      [
+       "D",
+       "2-2",
+       "Swansea",
+       "A"
+      ],
       [
        "D",
        "1-1",
@@ -2566,16 +2547,10 @@
        "0-1",
        "Wolves",
        "H"
-      ],
-      [
-       "L",
-       "0-1",
-       "Stoke",
-       "A"
       ]
      ],
      "over25": [
-      3,
+      4,
       10
      ],
      "btts": [
@@ -2583,20 +2558,20 @@
       10
      ],
      "venue_wins": [
-      2,
+      1,
       10
      ],
      "venue_losses": [
       4,
       10
      ],
-     "scored": 1.1,
-     "conceded": 1.1,
-     "corners": 7.1,
-     "cards": 1.4
+     "scored": 1.2,
+     "conceded": 1.2,
+     "corners": 6.6,
+     "cards": 1.5
     },
     "list": [],
-    "upto": "2026-12-26",
+    "upto": "2026-12-29",
     "meetings": [
      [
       "2026-12-12",
@@ -2746,6 +2721,12 @@
     "home": {
      "last5": [
       [
+       "L",
+       "0-6",
+       "Preston",
+       "H"
+      ],
+      [
        "D",
        "0-0",
        "Lincoln",
@@ -2768,20 +2749,14 @@
        "1-1",
        "Cardiff",
        "H"
-      ],
-      [
-       "W",
-       "2-0",
-       "Portsmouth",
-       "A"
       ]
      ],
      "over25": [
-      3,
+      4,
       10
      ],
      "btts": [
-      4,
+      3,
       10
      ],
      "venue_wins": [
@@ -2789,16 +2764,22 @@
       10
      ],
      "venue_losses": [
-      1,
+      2,
       10
      ],
-     "scored": 1.5,
-     "conceded": 0.6,
-     "corners": 6.6,
-     "cards": 2.1
+     "scored": 1.4,
+     "conceded": 1.1,
+     "corners": 7.1,
+     "cards": 2.0
     },
     "away": {
      "last5": [
+      [
+       "W",
+       "3-0",
+       "Bristol City",
+       "A"
+      ],
       [
        "L",
        "1-2",
@@ -2822,12 +2803,6 @@
        "0-2",
        "Lincoln",
        "A"
-      ],
-      [
-       "W",
-       "1-0",
-       "QPR",
-       "H"
       ]
      ],
      "over25": [
@@ -2835,24 +2810,24 @@
       10
      ],
      "btts": [
-      5,
+      4,
       10
      ],
      "venue_wins": [
-      5,
+      6,
       10
      ],
      "venue_losses": [
-      3,
+      2,
       10
      ],
-     "scored": 1.3,
-     "conceded": 1.1,
-     "corners": 4.1,
-     "cards": 2.0
+     "scored": 1.4,
+     "conceded": 1.0,
+     "corners": 4.0,
+     "cards": 2.1
     },
     "list": [],
-    "upto": "2026-12-26",
+    "upto": "2026-12-29",
     "meetings": [
      [
       "2026-12-12",
@@ -3002,6 +2977,12 @@
     "home": {
      "last5": [
       [
+       "W",
+       "1-0",
+       "Lincoln",
+       "H"
+      ],
+      [
        "L",
        "1-2",
        "Bolton",
@@ -3024,12 +3005,6 @@
        "1-1",
        "Southampton",
        "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Preston",
-       "H"
       ]
      ],
      "over25": [
@@ -3037,11 +3012,11 @@
       10
      ],
      "btts": [
-      7,
+      6,
       10
      ],
      "venue_wins": [
-      0,
+      1,
       10
      ],
      "venue_losses": [
@@ -3049,12 +3024,18 @@
       10
      ],
      "scored": 1.4,
-     "conceded": 2.0,
-     "corners": 4.6,
-     "cards": 2.5
+     "conceded": 1.9,
+     "corners": 4.9,
+     "cards": 2.8
     },
     "away": {
      "last5": [
+      [
+       "D",
+       "2-2",
+       "Derby",
+       "A"
+      ],
       [
        "W",
        "1-0",
@@ -3078,12 +3059,6 @@
        "2-2",
        "Millwall",
        "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "West Ham",
-       "H"
       ]
      ],
      "over25": [
@@ -3102,13 +3077,13 @@
       4,
       10
      ],
-     "scored": 1.7,
+     "scored": 1.6,
      "conceded": 1.1,
-     "corners": 4.2,
-     "cards": 2.9
+     "corners": 4.4,
+     "cards": 3.1
     },
     "list": [],
-    "upto": "2026-12-26",
+    "upto": "2026-12-29",
     "meetings": [
      [
       "2026-12-12",
@@ -3246,6 +3221,12 @@
     "home": {
      "last5": [
       [
+       "W",
+       "5-0",
+       "Hull",
+       "A"
+      ],
+      [
        "L",
        "0-2",
        "Aston Villa",
@@ -3268,16 +3249,10 @@
        "2-1",
        "Ipswich",
        "H"
-      ],
-      [
-       "L",
-       "0-2",
-       "Man City",
-       "A"
       ]
      ],
      "over25": [
-      4,
+      5,
       10
      ],
      "btts": [
@@ -3292,13 +3267,19 @@
       0,
       10
      ],
-     "scored": 1.3,
+     "scored": 1.8,
      "conceded": 0.8,
-     "corners": 4.7,
-     "cards": 1.7
+     "corners": 4.9,
+     "cards": 1.5
     },
     "away": {
      "last5": [
+      [
+       "D",
+       "0-0",
+       "Man City",
+       "H"
+      ],
       [
        "L",
        "0-2",
@@ -3322,12 +3303,6 @@
        "2-2",
        "Fulham",
        "H"
-      ],
-      [
-       "L",
-       "1-2",
-       "Aston Villa",
-       "A"
       ]
      ],
      "over25": [
@@ -3347,12 +3322,12 @@
       10
      ],
      "scored": 1.0,
-     "conceded": 1.8,
-     "corners": 5.5,
-     "cards": 2.3
+     "conceded": 1.6,
+     "corners": 5.6,
+     "cards": 2.0
     },
     "list": [],
-    "upto": "2026-12-27",
+    "upto": "2026-12-30",
     "meetings": [
      [
       "2026-01-26",
@@ -3759,6 +3734,12 @@
     "home": {
      "last5": [
       [
+       "D",
+       "1-1",
+       "Tottenham",
+       "A"
+      ],
+      [
        "W",
        "4-0",
        "Fulham",
@@ -3781,12 +3762,6 @@
        "0-0",
        "Nott'm Forest",
        "A"
-      ],
-      [
-       "D",
-       "0-0",
-       "Bournemouth",
-       "A"
       ]
      ],
      "over25": [
@@ -3794,7 +3769,7 @@
       10
      ],
      "btts": [
-      1,
+      2,
       10
      ],
      "venue_wins": [
@@ -3805,13 +3780,19 @@
       2,
       10
      ],
-     "scored": 1.3,
-     "conceded": 0.6,
-     "corners": 5.3,
-     "cards": 2.7
+     "scored": 1.4,
+     "conceded": 0.5,
+     "corners": 5.5,
+     "cards": 2.9
     },
     "away": {
      "last5": [
+      [
+       "W",
+       "2-0",
+       "Sunderland",
+       "H"
+      ],
       [
        "W",
        "2-0",
@@ -3835,16 +3816,10 @@
        "3-1",
        "Coventry",
        "H"
-      ],
-      [
-       "L",
-       "1-2",
-       "Newcastle",
-       "A"
       ]
      ],
      "over25": [
-      8,
+      7,
       10
      ],
      "btts": [
@@ -3859,13 +3834,13 @@
       6,
       10
      ],
-     "scored": 1.3,
-     "conceded": 2.5,
-     "corners": 6.0,
-     "cards": 2.7
+     "scored": 1.5,
+     "conceded": 2.2,
+     "corners": 5.6,
+     "cards": 2.8
     },
     "list": [],
-    "upto": "2026-12-27",
+    "upto": "2026-12-30",
     "meetings": [
      [
       "2026-05-24",
@@ -4009,6 +3984,12 @@
     "home": {
      "last5": [
       [
+       "L",
+       "0-3",
+       "Rangers",
+       "A"
+      ],
+      [
        "W",
        "3-2",
        "St Mirren",
@@ -4031,12 +4012,6 @@
        "1-0",
        "Falkirk",
        "H"
-      ],
-      [
-       "L",
-       "1-3",
-       "Celtic",
-       "H"
       ]
      ],
      "over25": [
@@ -4044,7 +4019,7 @@
       10
      ],
      "btts": [
-      6,
+      5,
       10
      ],
      "venue_wins": [
@@ -4055,13 +4030,19 @@
       3,
       10
      ],
-     "scored": 1.1,
-     "conceded": 2.5,
-     "corners": 3.7,
-     "cards": 1.1
+     "scored": 0.8,
+     "conceded": 2.7,
+     "corners": 3.1,
+     "cards": 1.4
     },
     "away": {
      "last5": [
+      [
+       "L",
+       "1-2",
+       "Celtic",
+       "H"
+      ],
       [
        "W",
        "1-0",
@@ -4085,12 +4066,6 @@
        "2-1",
        "Aberdeen",
        "A"
-      ],
-      [
-       "L",
-       "0-3",
-       "Rangers",
-       "A"
       ]
      ],
      "over25": [
@@ -4109,13 +4084,13 @@
       3,
       10
      ],
-     "scored": 1.6,
+     "scored": 1.4,
      "conceded": 1.8,
-     "corners": 7.4,
-     "cards": 1.3
+     "corners": 7.6,
+     "cards": 1.4
     },
     "list": [],
-    "upto": "2026-12-27",
+    "upto": "2026-12-30",
     "meetings": [
      [
       "2026-08-22",
@@ -5027,6 +5002,12 @@
     "home": {
      "last5": [
       [
+       "W",
+       "2-1",
+       "Fulham",
+       "A"
+      ],
+      [
        "D",
        "1-1",
        "Crystal Palace",
@@ -5049,20 +5030,14 @@
        "1-1",
        "Tottenham",
        "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Brentford",
-       "A"
       ]
      ],
      "over25": [
-      4,
+      5,
       10
      ],
      "btts": [
-      7,
+      8,
       10
      ],
      "venue_wins": [
@@ -5074,12 +5049,18 @@
       10
      ],
      "scored": 1.8,
-     "conceded": 1.0,
-     "corners": 5.6,
+     "conceded": 1.1,
+     "corners": 4.9,
      "cards": 2.2
     },
     "away": {
      "last5": [
+      [
+       "L",
+       "0-4",
+       "Chelsea",
+       "H"
+      ],
       [
        "D",
        "0-0",
@@ -5103,20 +5084,14 @@
        "1-2",
        "Leeds",
        "A"
-      ],
-      [
-       "L",
-       "0-2",
-       "Coventry",
-       "A"
       ]
      ],
      "over25": [
-      6,
+      7,
       10
      ],
      "btts": [
-      5,
+      4,
       10
      ],
      "venue_wins": [
@@ -5127,10 +5102,10 @@
       7,
       9
      ],
-     "scored": 0.7,
-     "conceded": 2.0,
-     "corners": 3.2,
-     "cards": 2.1
+     "scored": 0.6,
+     "conceded": 2.3,
+     "corners": 3.3,
+     "cards": 2.2
     },
     "list": [
      {
@@ -5146,7 +5121,7 @@
       "rate": 84
      }
     ],
-    "upto": "2026-12-27",
+    "upto": "2026-12-30",
     "meetings": []
    }
   },
@@ -5277,6 +5252,12 @@
     "home": {
      "last5": [
       [
+       "W",
+       "3-1",
+       "Coventry",
+       "A"
+      ],
+      [
        "D",
        "0-0",
        "Ipswich",
@@ -5299,16 +5280,10 @@
        "1-1",
        "Man City",
        "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Arsenal",
-       "H"
       ]
      ],
      "over25": [
-      3,
+      4,
       10
      ],
      "btts": [
@@ -5323,13 +5298,19 @@
       2,
       10
      ],
-     "scored": 1.6,
+     "scored": 1.8,
      "conceded": 0.9,
-     "corners": 4.1,
+     "corners": 4.4,
      "cards": 1.0
     },
     "away": {
      "last5": [
+      [
+       "L",
+       "0-2",
+       "Bournemouth",
+       "H"
+      ],
       [
        "D",
        "1-1",
@@ -5353,12 +5334,6 @@
        "3-3",
        "Aston Villa",
        "A"
-      ],
-      [
-       "L",
-       "1-2",
-       "Chelsea",
-       "A"
       ]
      ],
      "over25": [
@@ -5379,11 +5354,11 @@
      ],
      "scored": 1.4,
      "conceded": 2.2,
-     "corners": 2.6,
-     "cards": 2.5
+     "corners": 2.2,
+     "cards": 2.6
     },
     "list": [],
-    "upto": "2026-12-27",
+    "upto": "2026-12-30",
     "meetings": [
      [
       "2026-05-17",
@@ -5527,6 +5502,12 @@
     "home": {
      "last5": [
       [
+       "W",
+       "5-2",
+       "Aston Villa",
+       "A"
+      ],
+      [
        "D",
        "1-1",
        "Hull",
@@ -5549,20 +5530,14 @@
        "0-3",
        "Chelsea",
        "A"
-      ],
-      [
-       "W",
-       "2-1",
-       "Sunderland",
-       "H"
       ]
      ],
      "over25": [
-      5,
+      6,
       10
      ],
      "btts": [
-      5,
+      6,
       10
      ],
      "venue_wins": [
@@ -5573,13 +5548,19 @@
       2,
       10
      ],
-     "scored": 1.5,
-     "conceded": 0.9,
-     "corners": 7.9,
-     "cards": 2.4
+     "scored": 1.8,
+     "conceded": 1.1,
+     "corners": 8.0,
+     "cards": 2.6
     },
     "away": {
      "last5": [
+      [
+       "L",
+       "1-3",
+       "Brentford",
+       "H"
+      ],
       [
        "L",
        "1-3",
@@ -5603,20 +5584,14 @@
        "1-3",
        "Man United",
        "A"
-      ],
-      [
-       "W",
-       "2-0",
-       "Ipswich",
-       "H"
       ]
      ],
      "over25": [
-      7,
+      8,
       10
      ],
      "btts": [
-      6,
+      7,
       10
      ],
      "venue_wins": [
@@ -5627,13 +5602,26 @@
       6,
       8
      ],
-     "scored": 1.2,
-     "conceded": 2.3,
-     "corners": 3.8,
-     "cards": 1.2
+     "scored": 1.3,
+     "conceded": 2.5,
+     "corners": 3.6,
+     "cards": 1.6
     },
-    "list": [],
-    "upto": "2026-12-27",
+    "list": [
+     {
+      "bet": "Over 2.5 goals",
+      "home": [
+       6,
+       10
+      ],
+      "away": [
+       8,
+       10
+      ],
+      "rate": 70
+     }
+    ],
+    "upto": "2026-12-30",
     "meetings": []
    }
   },
@@ -5764,6 +5752,12 @@
     "home": {
      "last5": [
       [
+       "D",
+       "2-2",
+       "Newcastle",
+       "A"
+      ],
+      [
        "L",
        "0-2",
        "Man United",
@@ -5786,16 +5780,10 @@
        "0-0",
        "Brighton",
        "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Hull",
-       "A"
       ]
      ],
      "over25": [
-      4,
+      5,
       10
      ],
      "btts": [
@@ -5810,13 +5798,19 @@
       3,
       10
      ],
-     "scored": 1.2,
-     "conceded": 1.4,
-     "corners": 3.2,
-     "cards": 1.8
+     "scored": 1.3,
+     "conceded": 1.5,
+     "corners": 3.6,
+     "cards": 1.9
     },
     "away": {
      "last5": [
+      [
+       "L",
+       "1-2",
+       "Arsenal",
+       "H"
+      ],
       [
        "L",
        "0-4",
@@ -5840,20 +5834,14 @@
        "2-2",
        "Everton",
        "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Tottenham",
-       "A"
       ]
      ],
      "over25": [
-      4,
+      5,
       10
      ],
      "btts": [
-      6,
+      7,
       10
      ],
      "venue_wins": [
@@ -5865,12 +5853,12 @@
       10
      ],
      "scored": 0.8,
-     "conceded": 1.7,
-     "corners": 4.4,
-     "cards": 2.4
+     "conceded": 1.9,
+     "corners": 3.9,
+     "cards": 2.3
     },
     "list": [],
-    "upto": "2026-12-27",
+    "upto": "2026-12-30",
     "meetings": [
      [
       "2026-03-15",
@@ -6014,6 +6002,12 @@
     "home": {
      "last5": [
       [
+       "L",
+       "0-2",
+       "Man United",
+       "A"
+      ],
+      [
        "W",
        "2-0",
        "Everton",
@@ -6036,12 +6030,6 @@
        "1-0",
        "Newcastle",
        "A"
-      ],
-      [
-       "L",
-       "1-2",
-       "Liverpool",
-       "A"
       ]
      ],
      "over25": [
@@ -6061,12 +6049,18 @@
       10
      ],
      "scored": 1.0,
-     "conceded": 1.1,
-     "corners": 2.9,
-     "cards": 2.4
+     "conceded": 1.3,
+     "corners": 3.0,
+     "cards": 2.5
     },
     "away": {
      "last5": [
+      [
+       "L",
+       "0-5",
+       "Leeds",
+       "H"
+      ],
       [
        "D",
        "1-1",
@@ -6090,20 +6084,14 @@
        "2-0",
        "Bournemouth",
        "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Nott'm Forest",
-       "H"
       ]
      ],
      "over25": [
-      3,
+      4,
       10
      ],
      "btts": [
-      6,
+      5,
       10
      ],
      "venue_wins": [
@@ -6114,13 +6102,13 @@
       4,
       8
      ],
-     "scored": 1.5,
-     "conceded": 1.0,
-     "corners": 4.4,
-     "cards": 2.8
+     "scored": 1.4,
+     "conceded": 1.4,
+     "corners": 4.1,
+     "cards": 3.1
     },
     "list": [],
-    "upto": "2026-12-27",
+    "upto": "2026-12-30",
     "meetings": []
    }
   },
@@ -6149,6 +6137,12 @@
      "last5": [
       [
        "L",
+       "1-2",
+       "Kilmarnock",
+       "A"
+      ],
+      [
+       "L",
        "0-1",
        "Dundee United",
        "H"
@@ -6170,20 +6164,14 @@
        "0-1",
        "Dundee",
        "A"
-      ],
-      [
-       "D",
-       "1-1",
-       "Motherwell",
-       "H"
       ]
      ],
      "over25": [
-      4,
+      5,
       10
      ],
      "btts": [
-      5,
+      6,
       10
      ],
      "venue_wins": [
@@ -6195,12 +6183,18 @@
       10
      ],
      "scored": 1.4,
-     "conceded": 1.0,
+     "conceded": 1.2,
      "corners": 3.6,
-     "cards": 2.7
+     "cards": 2.4
     },
     "away": {
      "last5": [
+      [
+       "W",
+       "1-0",
+       "St Mirren",
+       "H"
+      ],
       [
        "L",
        "0-1",
@@ -6224,20 +6218,14 @@
        "2-1",
        "Kilmarnock",
        "A"
-      ],
-      [
-       "L",
-       "0-3",
-       "Motherwell",
-       "A"
       ]
      ],
      "over25": [
-      8,
+      7,
       10
      ],
      "btts": [
-      6,
+      5,
       10
      ],
      "venue_wins": [
@@ -6249,12 +6237,12 @@
       10
      ],
      "scored": 1.3,
-     "conceded": 1.7,
-     "corners": 4.8,
-     "cards": 2.4
+     "conceded": 1.5,
+     "corners": 4.9,
+     "cards": 2.2
     },
     "list": [],
-    "upto": "2026-12-27",
+    "upto": "2026-12-30",
     "meetings": [
      [
       "2026-10-17",
@@ -6404,6 +6392,12 @@
     "home": {
      "last5": [
       [
+       "D",
+       "0-0",
+       "St Johnstone",
+       "A"
+      ],
+      [
        "W",
        "1-0",
        "Hibernian",
@@ -6426,12 +6420,6 @@
        "5-0",
        "St Mirren",
        "A"
-      ],
-      [
-       "W",
-       "4-1",
-       "Aberdeen",
-       "H"
       ]
      ],
      "over25": [
@@ -6450,13 +6438,19 @@
       1,
       10
      ],
-     "scored": 3.1,
+     "scored": 2.9,
      "conceded": 1.3,
-     "corners": 5.4,
-     "cards": 2.5
+     "corners": 5.6,
+     "cards": 2.1
     },
     "away": {
      "last5": [
+      [
+       "W",
+       "2-1",
+       "Falkirk",
+       "H"
+      ],
       [
        "L",
        "1-4",
@@ -6480,12 +6474,6 @@
        "1-0",
        "Motherwell",
        "A"
-      ],
-      [
-       "L",
-       "1-2",
-       "Hibernian",
-       "H"
       ]
      ],
      "over25": [
@@ -6504,10 +6492,10 @@
       6,
       10
      ],
-     "scored": 1.5,
-     "conceded": 1.9,
-     "corners": 5.5,
-     "cards": 2.3
+     "scored": 1.6,
+     "conceded": 1.7,
+     "corners": 5.4,
+     "cards": 2.4
     },
     "list": [
      {
@@ -6535,7 +6523,7 @@
       "rate": 70
      }
     ],
-    "upto": "2026-12-27",
+    "upto": "2026-12-30",
     "meetings": [
      [
       "2026-09-19",
@@ -6584,6 +6572,12 @@
       [
        "D",
        "1-1",
+       "Aberdeen",
+       "A"
+      ],
+      [
+       "D",
+       "1-1",
        "Celtic",
        "A"
       ],
@@ -6604,16 +6598,10 @@
        "0-1",
        "Kilmarnock",
        "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Falkirk",
-       "A"
       ]
      ],
      "over25": [
-      4,
+      3,
       10
      ],
      "btts": [
@@ -6628,13 +6616,19 @@
       5,
       10
      ],
-     "scored": 1.2,
-     "conceded": 1.1,
-     "corners": 5.7,
+     "scored": 1.1,
+     "conceded": 1.0,
+     "corners": 5.3,
      "cards": 2.1
     },
     "away": {
      "last5": [
+      [
+       "D",
+       "0-0",
+       "Hearts",
+       "H"
+      ],
       [
        "L",
        "2-3",
@@ -6658,16 +6652,10 @@
        "1-4",
        "St Mirren",
        "H"
-      ],
-      [
-       "W",
-       "7-2",
-       "Dundee United",
-       "A"
       ]
      ],
      "over25": [
-      10,
+      9,
       10
      ],
      "btts": [
@@ -6683,12 +6671,12 @@
       10
      ],
      "scored": 2.0,
-     "conceded": 2.7,
+     "conceded": 2.3,
      "corners": 4.2,
      "cards": 1.9
     },
     "list": [],
-    "upto": "2026-12-27",
+    "upto": "2026-12-30",
     "meetings": [
      [
       "2026-10-28",
@@ -7576,6 +7564,12 @@
     "home": {
      "last5": [
       [
+       "W",
+       "2-0",
+       "Crystal Palace",
+       "A"
+      ],
+      [
        "L",
        "0-1",
        "Tottenham",
@@ -7598,16 +7592,10 @@
        "0-2",
        "Hull",
        "H"
-      ],
-      [
-       "D",
-       "0-0",
-       "Brighton",
-       "H"
       ]
      ],
      "over25": [
-      4,
+      3,
       10
      ],
      "btts": [
@@ -7622,13 +7610,19 @@
       2,
       10
      ],
-     "scored": 1.3,
+     "scored": 1.2,
      "conceded": 1.0,
-     "corners": 6.1,
-     "cards": 1.9
+     "corners": 6.4,
+     "cards": 2.0
     },
     "away": {
      "last5": [
+      [
+       "L",
+       "2-5",
+       "Liverpool",
+       "H"
+      ],
       [
        "W",
        "2-0",
@@ -7652,12 +7646,6 @@
        "3-3",
        "Crystal Palace",
        "H"
-      ],
-      [
-       "W",
-       "2-1",
-       "Everton",
-       "H"
       ]
      ],
      "over25": [
@@ -7677,12 +7665,12 @@
       10
      ],
      "scored": 2.4,
-     "conceded": 1.2,
-     "corners": 5.8,
-     "cards": 2.8
+     "conceded": 1.6,
+     "corners": 6.3,
+     "cards": 2.7
     },
     "list": [],
-    "upto": "2026-12-27",
+    "upto": "2026-12-30",
     "meetings": [
      [
       "2026-02-07",
@@ -9588,6 +9576,12 @@
     "home": {
      "last5": [
       [
+       "L",
+       "1-3",
+       "Benfica",
+       "A"
+      ],
+      [
        "W",
        "3-1",
        "Estoril",
@@ -9610,16 +9604,10 @@
        "0-2",
        "Porto",
        "A"
-      ],
-      [
-       "W",
-       "1-0",
-       "Moreirense",
-       "H"
       ]
      ],
      "over25": [
-      6,
+      7,
       10
      ],
      "btts": [
@@ -9635,9 +9623,9 @@
       10
      ],
      "scored": 2.0,
-     "conceded": 1.1,
+     "conceded": 1.3,
      "corners": 5.4,
-     "cards": 2.5
+     "cards": 2.6
     },
     "away": {
      "last5": [
@@ -9694,7 +9682,7 @@
      "cards": 3.4
     },
     "list": [],
-    "upto": "2026-12-28",
+    "upto": "2026-12-30",
     "meetings": [
      [
       "2026-04-03",
@@ -10114,6 +10102,12 @@
      "last5": [
       [
        "W",
+       "3-0",
+       "Dundee",
+       "H"
+      ],
+      [
+       "W",
        "4-1",
        "Kilmarnock",
        "A"
@@ -10135,12 +10129,6 @@
        "3-0",
        "Dundee United",
        "H"
-      ],
-      [
-       "W",
-       "2-1",
-       "Falkirk",
-       "H"
       ]
      ],
      "over25": [
@@ -10152,20 +10140,26 @@
       10
      ],
      "venue_wins": [
-      8,
+      9,
       10
      ],
      "venue_losses": [
-      2,
+      1,
       10
      ],
-     "scored": 2.8,
+     "scored": 2.7,
      "conceded": 0.9,
-     "corners": 7.6,
-     "cards": 1.7
+     "corners": 7.7,
+     "cards": 1.8
     },
     "away": {
      "last5": [
+      [
+       "W",
+       "2-1",
+       "Dundee United",
+       "A"
+      ],
       [
        "D",
        "1-1",
@@ -10189,12 +10183,6 @@
        "3-1",
        "Dundee",
        "A"
-      ],
-      [
-       "L",
-       "1-3",
-       "Hearts",
-       "A"
       ]
      ],
      "over25": [
@@ -10215,8 +10203,8 @@
      ],
      "scored": 2.2,
      "conceded": 1.2,
-     "corners": 8.6,
-     "cards": 1.7
+     "corners": 8.7,
+     "cards": 1.6
     },
     "list": [
      {
@@ -10244,7 +10232,7 @@
       "rate": 70
      }
     ],
-    "upto": "2026-12-27",
+    "upto": "2026-12-30",
     "meetings": [
      [
       "2026-09-20",
@@ -10645,6 +10633,12 @@
      "last5": [
       [
        "W",
+       "4-0",
+       "Ipswich",
+       "A"
+      ],
+      [
+       "W",
        "3-1",
        "Coventry",
        "A"
@@ -10666,16 +10660,10 @@
        "3-0",
        "Liverpool",
        "H"
-      ],
-      [
-       "W",
-       "2-1",
-       "Crystal Palace",
-       "H"
       ]
      ],
      "over25": [
-      6,
+      7,
       10
      ],
      "btts": [
@@ -10690,13 +10678,19 @@
       3,
       10
      ],
-     "scored": 1.6,
-     "conceded": 1.7,
-     "corners": 5.2,
-     "cards": 2.8
+     "scored": 2.0,
+     "conceded": 1.5,
+     "corners": 5.6,
+     "cards": 2.5
     },
     "away": {
      "last5": [
+      [
+       "D",
+       "2-2",
+       "Nott'm Forest",
+       "H"
+      ],
       [
        "L",
        "1-2",
@@ -10720,20 +10714,14 @@
        "0-1",
        "Sunderland",
        "H"
-      ],
-      [
-       "W",
-       "2-1",
-       "Man United",
-       "H"
       ]
      ],
      "over25": [
-      5,
+      6,
       10
      ],
      "btts": [
-      5,
+      6,
       10
      ],
      "venue_wins": [
@@ -10745,12 +10733,12 @@
       10
      ],
      "scored": 1.6,
-     "conceded": 0.9,
-     "corners": 6.0,
+     "conceded": 1.1,
+     "corners": 6.6,
      "cards": 3.3
     },
     "list": [],
-    "upto": "2026-12-27",
+    "upto": "2026-12-30",
     "meetings": [
      [
       "2026-03-14",
@@ -11529,6 +11517,12 @@
      "last5": [
       [
        "L",
+       "0-1",
+       "Hibernian",
+       "A"
+      ],
+      [
+       "L",
        "2-3",
        "Dundee",
        "A"
@@ -11550,12 +11544,6 @@
        "0-5",
        "Hearts",
        "H"
-      ],
-      [
-       "W",
-       "4-1",
-       "St Johnstone",
-       "A"
       ]
      ],
      "over25": [
@@ -11563,7 +11551,7 @@
       10
      ],
      "btts": [
-      6,
+      5,
       10
      ],
      "venue_wins": [
@@ -11574,13 +11562,19 @@
       5,
       10
      ],
-     "scored": 1.3,
+     "scored": 1.2,
      "conceded": 2.3,
-     "corners": 4.5,
-     "cards": 2.9
+     "corners": 5.1,
+     "cards": 2.6
     },
     "away": {
      "last5": [
+      [
+       "D",
+       "1-1",
+       "Motherwell",
+       "H"
+      ],
       [
        "W",
        "3-2",
@@ -11604,12 +11598,6 @@
        "1-2",
        "Dundee United",
        "H"
-      ],
-      [
-       "L",
-       "1-4",
-       "Hearts",
-       "A"
       ]
      ],
      "over25": [
@@ -11617,7 +11605,7 @@
       10
      ],
      "btts": [
-      5,
+      6,
       10
      ],
      "venue_wins": [
@@ -11628,13 +11616,13 @@
       5,
       10
      ],
-     "scored": 1.3,
+     "scored": 1.4,
      "conceded": 2.1,
-     "corners": 5.1,
-     "cards": 1.5
+     "corners": 5.3,
+     "cards": 1.4
     },
     "list": [],
-    "upto": "2026-12-27",
+    "upto": "2026-12-30",
     "meetings": [
      [
       "2026-10-17",
@@ -12166,7 +12154,7 @@
       "rate": 75
      }
     ],
-    "upto": "2026-12-28",
+    "upto": "2026-12-30",
     "meetings": []
    }
   },
@@ -12797,6 +12785,12 @@
     "home": {
      "last5": [
       [
+       "D",
+       "0-0",
+       "Everton",
+       "A"
+      ],
+      [
        "W",
        "2-1",
        "Newcastle",
@@ -12819,20 +12813,14 @@
        "1-1",
        "Brentford",
        "A"
-      ],
-      [
-       "W",
-       "2-0",
-       "Leeds",
-       "H"
       ]
      ],
      "over25": [
-      6,
+      5,
       10
      ],
      "btts": [
-      8,
+      7,
       10
      ],
      "venue_wins": [
@@ -12843,13 +12831,19 @@
       2,
       10
      ],
-     "scored": 1.5,
-     "conceded": 1.5,
-     "corners": 6.4,
-     "cards": 1.6
+     "scored": 1.4,
+     "conceded": 1.3,
+     "corners": 6.1,
+     "cards": 1.4
     },
     "away": {
      "last5": [
+      [
+       "D",
+       "1-1",
+       "Brighton",
+       "H"
+      ],
       [
        "W",
        "1-0",
@@ -12873,12 +12867,6 @@
        "1-1",
        "Arsenal",
        "H"
-      ],
-      [
-       "D",
-       "1-1",
-       "Fulham",
-       "H"
       ]
      ],
      "over25": [
@@ -12886,7 +12874,7 @@
       10
      ],
      "btts": [
-      3,
+      4,
       10
      ],
      "venue_wins": [
@@ -12897,13 +12885,13 @@
       5,
       10
      ],
-     "scored": 1.2,
-     "conceded": 0.7,
-     "corners": 7.2,
-     "cards": 2.3
+     "scored": 1.1,
+     "conceded": 0.8,
+     "corners": 6.9,
+     "cards": 2.4
     },
     "list": [],
-    "upto": "2026-12-27",
+    "upto": "2026-12-30",
     "meetings": [
      [
       "2026-02-01",
@@ -14805,6 +14793,12 @@
     "home": {
      "last5": [
       [
+       "D",
+       "1-1",
+       "Alverca",
+       "H"
+      ],
+      [
        "L",
        "1-3",
        "Sp Lisbon",
@@ -14827,12 +14821,6 @@
        "1-4",
        "Gil Vicente",
        "A"
-      ],
-      [
-       "L",
-       "0-4",
-       "Porto",
-       "A"
       ]
      ],
      "over25": [
@@ -14840,7 +14828,7 @@
       10
      ],
      "btts": [
-      5,
+      6,
       10
      ],
      "venue_wins": [
@@ -14848,13 +14836,13 @@
       10
      ],
      "venue_losses": [
-      6,
+      5,
       10
      ],
-     "scored": 0.7,
-     "conceded": 1.9,
-     "corners": 5.1,
-     "cards": 2.6
+     "scored": 0.8,
+     "conceded": 2.0,
+     "corners": 4.8,
+     "cards": 2.3
     },
     "away": {
      "last5": [
@@ -14911,7 +14899,7 @@
      "cards": 3.4
     },
     "list": [],
-    "upto": "2026-12-28",
+    "upto": "2026-12-30",
     "meetings": []
    }
   },
@@ -28691,7 +28679,7 @@
     ],
     "bookmaker": "LeoVegas",
     "id": "over",
-    "created_at": "2026-12-31T10:04+00:00",
+    "created_at": "2026-12-31T13:17+00:00",
     "attempt": 3,
     "total_odds": 3.24,
     "chance_pct": 27.83,
@@ -29627,7 +29615,7 @@
    }
   ],
   "week_end": "2027-01-03",
-  "updated_at": "2026-12-31T10:04+00:00"
+  "updated_at": "2026-12-31T13:17+00:00"
  },
  "odds_api": {
   "fetched_at": "2026-12-30T21:57:27+00:00",
