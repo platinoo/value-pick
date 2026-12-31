@@ -113,8 +113,8 @@
      "entry": 3835.0,
      "m3": 56.55,
      "from_high": 0.0,
-     "now": 3800.0,
-     "since_pct": -0.91
+     "now": 3805.0,
+     "since_pct": -0.78
     },
     {
      "ticker": "MRO",
@@ -122,8 +122,8 @@
      "entry": 691.0,
      "m3": 45.9,
      "from_high": -1.29,
-     "now": 690.0,
-     "since_pct": -0.14
+     "now": 689.4,
+     "since_pct": -0.23
     },
     {
      "ticker": "CTEC",
@@ -131,8 +131,8 @@
      "entry": 296.4,
      "m3": 39.81,
      "from_high": 0.0,
-     "now": 295.0,
-     "since_pct": -0.47
+     "now": 294.693,
+     "since_pct": -0.58
     },
     {
      "ticker": "LSEG",
@@ -140,8 +140,8 @@
      "entry": 10955.0,
      "m3": 34.62,
      "from_high": -0.09,
-     "now": 11060.0,
-     "since_pct": 0.96
+     "now": 11080.0,
+     "since_pct": 1.14
     },
     {
      "ticker": "REL",
@@ -149,13 +149,13 @@
      "entry": 3332.0,
      "m3": 34.35,
      "from_high": -0.3,
-     "now": 3383.0,
-     "since_pct": 1.53
+     "now": 3360.0,
+     "since_pct": 0.84
     }
    ],
-   "market_avg_since_pct": -0.1,
-   "screen_avg_since_pct": 0.19,
-   "index_since_pct": 0.1
+   "market_avg_since_pct": -0.22,
+   "screen_avg_since_pct": 0.08,
+   "index_since_pct": 0.15
   },
   "HKG": {
    "index_entry": 22600.0195,
@@ -432,8 +432,8 @@
      "entry": 139.7,
      "m3": 7.96,
      "from_high": -11.91,
-     "now": 142.5,
-     "since_pct": 2.0
+     "now": 140.5,
+     "since_pct": 0.57
     },
     {
      "ticker": "TAVHL",
@@ -441,13 +441,13 @@
      "entry": 281.5,
      "m3": 5.14,
      "from_high": -22.23,
-     "now": 282.25,
-     "since_pct": 0.27
+     "now": 284.75,
+     "since_pct": 1.15
     }
    ],
-   "market_avg_since_pct": 4.53,
-   "screen_avg_since_pct": 1.23,
-   "index_since_pct": 5.45
+   "market_avg_since_pct": 4.19,
+   "screen_avg_since_pct": 1.04,
+   "index_since_pct": 4.77
   },
   "GER": {
    "index_entry": 26305.6191,
@@ -545,5 +545,5 @@
    "index_since_pct": 1.06
   }
  },
- "updated_at": "2026-12-31T07:49+00:00"
+ "updated_at": "2026-12-31T09:26+00:00"
 }
