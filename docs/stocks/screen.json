@@ -338,8 +338,8 @@
      "entry": 136.27,
      "m3": 29.37,
      "from_high": 0.0,
-     "now": 134.86,
-     "since_pct": -1.03
+     "now": 133.15,
+     "since_pct": -2.29
     },
     {
      "ticker": "IBM",
@@ -347,8 +347,8 @@
      "entry": 284.53,
      "m3": 27.04,
      "from_high": -12.36,
-     "now": 285.59,
-     "since_pct": 0.37
+     "now": 280.665,
+     "since_pct": -1.36
     },
     {
      "ticker": "CSCO",
@@ -356,8 +356,8 @@
      "entry": 133.23,
      "m3": 25.35,
      "from_high": 0.0,
-     "now": 137.38,
-     "since_pct": 3.11
+     "now": 135.27,
+     "since_pct": 1.53
     },
     {
      "ticker": "V",
@@ -365,8 +365,8 @@
      "entry": 447.41,
      "m3": 22.01,
      "from_high": 0.0,
-     "now": 443.11,
-     "since_pct": -0.96
+     "now": 437.785,
+     "since_pct": -2.15
     },
     {
      "ticker": "PG",
@@ -374,13 +374,13 @@
      "entry": 176.49,
      "m3": 21.49,
      "from_high": -0.33,
-     "now": 173.85,
-     "since_pct": -1.5
+     "now": 172.5501,
+     "since_pct": -2.23
     }
    ],
-   "market_avg_since_pct": -1.0,
-   "screen_avg_since_pct": -0.0,
-   "index_since_pct": -1.14
+   "market_avg_since_pct": -1.74,
+   "screen_avg_since_pct": -1.3,
+   "index_since_pct": -1.88
   },
   "IST": {
    "index_entry": 14020.5303,
@@ -423,8 +423,8 @@
      "entry": 337.25,
      "m3": 17.51,
      "from_high": -3.16,
-     "now": 342.25,
-     "since_pct": 1.48
+     "now": 344.0,
+     "since_pct": 2.0
     },
     {
      "ticker": "GARAN",
@@ -432,8 +432,8 @@
      "entry": 139.7,
      "m3": 7.96,
      "from_high": -11.91,
-     "now": 141.1,
-     "since_pct": 1.0
+     "now": 142.0,
+     "since_pct": 1.65
     },
     {
      "ticker": "TAVHL",
@@ -441,13 +441,13 @@
      "entry": 281.5,
      "m3": 5.14,
      "from_high": -22.23,
-     "now": 284.5,
-     "since_pct": 1.07
+     "now": 288.5,
+     "since_pct": 2.49
     }
    ],
-   "market_avg_since_pct": 4.16,
-   "screen_avg_since_pct": 1.18,
-   "index_since_pct": 5.03
+   "market_avg_since_pct": 5.71,
+   "screen_avg_since_pct": 2.05,
+   "index_since_pct": 6.38
   },
   "GER": {
    "index_entry": 26305.6191,
@@ -545,5 +545,5 @@
    "index_since_pct": 1.06
   }
  },
- "updated_at": "2026-12-31T13:38+00:00"
+ "updated_at": "2026-12-31T15:24+00:00"
 }
