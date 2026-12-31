@@ -423,8 +423,8 @@
      "entry": 337.25,
      "m3": 17.51,
      "from_high": -3.16,
-     "now": 343.0,
-     "since_pct": 1.7
+     "now": 342.0,
+     "since_pct": 1.41
     },
     {
      "ticker": "GARAN",
@@ -432,8 +432,8 @@
      "entry": 139.7,
      "m3": 7.96,
      "from_high": -11.91,
-     "now": 142.2,
-     "since_pct": 1.79
+     "now": 142.5,
+     "since_pct": 2.0
     },
     {
      "ticker": "TAVHL",
@@ -441,13 +441,13 @@
      "entry": 281.5,
      "m3": 5.14,
      "from_high": -22.23,
-     "now": 281.5,
-     "since_pct": 0.0
+     "now": 282.25,
+     "since_pct": 0.27
     }
    ],
-   "market_avg_since_pct": 3.62,
-   "screen_avg_since_pct": 1.16,
-   "index_since_pct": 4.04
+   "market_avg_since_pct": 4.53,
+   "screen_avg_since_pct": 1.23,
+   "index_since_pct": 5.45
   },
   "GER": {
    "index_entry": 26305.6191,
@@ -545,5 +545,5 @@
    "index_since_pct": 1.06
   }
  },
- "updated_at": "2026-12-31T05:30+00:00"
+ "updated_at": "2026-12-31T07:49+00:00"
 }
