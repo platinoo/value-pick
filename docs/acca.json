@@ -80,7 +80,9 @@
      "based_on": "Betfair Exchange",
      "best_odds": 1.67,
      "best_book": "Betfred",
-     "edge_pct": -0.0
+     "edge_pct": -0.0,
+     "score": "0-4",
+     "result": "won"
     },
     {
      "date": "2027-01-02",
@@ -652,28 +654,6 @@
    "legs": [
     {
      "date": "2027-01-01",
-     "time": "15:00",
-     "kickoff": "2027-01-01T15:00:00+00:00",
-     "div": "E1",
-     "league": "Championship",
-     "home": "Watford",
-     "away": "Queens Park Rangers",
-     "market": "O2.5",
-     "bet": "Over 2.5 goals",
-     "chance": 52.9,
-     "fair_odds": 1.89,
-     "prices": {
-      "Grosvenor": 1.73,
-      "Casumo": 1.75,
-      "LeoVegas": 1.8
-     },
-     "based_on": "bookmaker average",
-     "best_odds": 1.8,
-     "best_book": "LeoVegas",
-     "edge_pct": -4.8
-    },
-    {
-     "date": "2027-01-01",
      "time": "12:30",
      "kickoff": "2027-01-01T12:30:00+00:00",
      "div": "E1",
@@ -693,11 +673,33 @@
      "best_odds": 1.8,
      "best_book": "LeoVegas",
      "edge_pct": -5.3
+    },
+    {
+     "date": "2027-01-01",
+     "time": "15:00",
+     "kickoff": "2027-01-01T15:00:00+00:00",
+     "div": "E1",
+     "league": "Championship",
+     "home": "Watford",
+     "away": "Queens Park Rangers",
+     "market": "O2.5",
+     "bet": "Over 2.5 goals",
+     "chance": 52.9,
+     "fair_odds": 1.89,
+     "prices": {
+      "Grosvenor": 1.73,
+      "Casumo": 1.75,
+      "LeoVegas": 1.8
+     },
+     "based_on": "bookmaker average",
+     "best_odds": 1.8,
+     "best_book": "LeoVegas",
+     "edge_pct": -4.8
     }
    ],
    "bookmaker": "LeoVegas",
    "id": "over",
-   "created_at": "2026-12-30T21:57+00:00",
+   "created_at": "2026-12-31T01:21+00:00",
    "attempt": 3,
    "total_odds": 3.24,
    "chance_pct": 27.83,
@@ -1633,5 +1635,5 @@
   }
  ],
  "week_end": "2027-01-03",
- "updated_at": "2026-12-30T21:57+00:00"
+ "updated_at": "2026-12-31T01:21+00:00"
 }
