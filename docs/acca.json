@@ -653,58 +653,114 @@
   {
    "legs": [
     {
-     "date": "2027-01-01",
+     "date": "2027-01-02",
      "time": "12:30",
-     "kickoff": "2027-01-01T12:30:00+00:00",
-     "div": "E1",
-     "league": "Championship",
-     "home": "Millwall",
-     "away": "Wolverhampton Wanderers",
+     "kickoff": "2027-01-02T12:30:00+00:00",
+     "div": "E0",
+     "league": "Premier League",
+     "home": "Brighton",
+     "away": "Man United",
      "market": "O2.5",
      "bet": "Over 2.5 goals",
-     "chance": 52.6,
-     "fair_odds": 1.9,
+     "chance": 63.9,
+     "fair_odds": 1.57,
      "prices": {
-      "Grosvenor": 1.75,
-      "Casumo": 1.75,
-      "LeoVegas": 1.8
+      "Bet365": 1.53
      },
-     "based_on": "bookmaker average",
-     "best_odds": 1.8,
-     "best_book": "LeoVegas",
-     "edge_pct": -5.3
+     "based_on": "Betfair Exchange",
+     "best_odds": 1.53,
+     "best_book": "Bet365",
+     "edge_pct": -2.3
     },
     {
-     "date": "2027-01-01",
-     "time": "15:00",
-     "kickoff": "2027-01-01T15:00:00+00:00",
-     "div": "E1",
-     "league": "Championship",
-     "home": "Watford",
-     "away": "Queens Park Rangers",
+     "date": "2027-01-02",
+     "time": "14:00",
+     "kickoff": "2027-01-02T14:00:00+00:00",
+     "div": "I1",
+     "league": "Serie A",
+     "home": "Fiorentina",
+     "away": "Lazio",
      "market": "O2.5",
      "bet": "Over 2.5 goals",
-     "chance": 52.9,
-     "fair_odds": 1.89,
+     "chance": 60.8,
+     "fair_odds": 1.65,
      "prices": {
-      "Grosvenor": 1.73,
-      "Casumo": 1.75,
-      "LeoVegas": 1.8
+      "Bet365": 1.62
      },
-     "based_on": "bookmaker average",
-     "best_odds": 1.8,
-     "best_book": "LeoVegas",
-     "edge_pct": -4.8
+     "based_on": "Betfair Exchange",
+     "best_odds": 1.62,
+     "best_book": "Bet365",
+     "edge_pct": -1.6
+    },
+    {
+     "date": "2027-01-02",
+     "time": "15:00",
+     "kickoff": "2027-01-02T15:00:00+00:00",
+     "div": "SC0",
+     "league": "Scottish Premiership",
+     "home": "Hearts",
+     "away": "Kilmarnock",
+     "market": "O2.5",
+     "bet": "Over 2.5 goals",
+     "chance": 69.6,
+     "fair_odds": 1.44,
+     "prices": {
+      "Bet365": 1.4
+     },
+     "based_on": "Betfair Exchange",
+     "best_odds": 1.4,
+     "best_book": "Bet365",
+     "edge_pct": -2.6
+    },
+    {
+     "date": "2027-01-02",
+     "time": "15:00",
+     "kickoff": "2027-01-02T15:00:00+00:00",
+     "div": "E0",
+     "league": "Premier League",
+     "home": "Arsenal",
+     "away": "Ipswich",
+     "market": "O2.5",
+     "bet": "Over 2.5 goals",
+     "chance": 67.6,
+     "fair_odds": 1.48,
+     "prices": {
+      "Bet365": 1.44
+     },
+     "based_on": "Betfair Exchange",
+     "best_odds": 1.44,
+     "best_book": "Bet365",
+     "edge_pct": -2.6
+    },
+    {
+     "date": "2027-01-03",
+     "time": "14:00",
+     "kickoff": "2027-01-03T14:00:00+00:00",
+     "div": "I1",
+     "league": "Serie A",
+     "home": "Como",
+     "away": "Lecce",
+     "market": "O2.5",
+     "bet": "Over 2.5 goals",
+     "chance": 64.8,
+     "fair_odds": 1.54,
+     "prices": {
+      "Bet365": 1.5
+     },
+     "based_on": "Betfair Exchange",
+     "best_odds": 1.5,
+     "best_book": "Bet365",
+     "edge_pct": -2.8
     }
    ],
-   "bookmaker": "LeoVegas",
+   "bookmaker": "Bet365",
    "id": "over",
-   "created_at": "2026-12-31T19:04+00:00",
+   "created_at": "2026-12-31T21:54+00:00",
    "attempt": 3,
-   "total_odds": 3.24,
-   "chance_pct": 27.83,
-   "edge_pct": -9.8,
-   "status": "building"
+   "total_odds": 7.5,
+   "chance_pct": 11.85,
+   "edge_pct": -11.2,
+   "status": "open"
   }
  ],
  "lost": [
@@ -1635,5 +1691,5 @@
   }
  ],
  "week_end": "2027-01-03",
- "updated_at": "2026-12-31T19:04+00:00"
+ "updated_at": "2026-12-31T21:54+00:00"
 }
