@@ -50,10 +50,10 @@
     "PUMP": 0.0032830001
    },
    "picks": [],
-   "market_avg_since_pct": 0.11,
+   "market_avg_since_pct": -0.2,
    "screen_avg_since_pct": null,
-   "index_since_pct": 0.71
+   "index_since_pct": 0.47
   }
  },
- "updated_at": "2027-01-01T03:11+00:00"
+ "updated_at": "2027-01-01T04:20+00:00"
 }
