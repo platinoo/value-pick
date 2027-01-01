@@ -1,17 +1,17 @@
 {
- "generated_at": "2027-01-01T13:16:28+00:00",
+ "generated_at": "2027-01-01T16:01:48+00:00",
  "status": "ok",
  "min_edge_pct": 2.0,
- "fixtures_checked": 135,
+ "fixtures_checked": 144,
  "matches_by_league": {
-  "Premier League": 10,
+  "Premier League": 20,
   "La Liga": 20,
   "Serie A": 20,
   "Bundesliga": 18,
   "Ligue 1": 18,
   "Scottish Premiership": 6,
   "Turkish Super Lig": 9,
-  "Championship": 14,
+  "Championship": 13,
   "Eredivisie": 9,
   "Primeira Liga": 5,
   "Swiss Super League": 6,
@@ -23,31 +23,46 @@
  "picks": [
   {
    "date": "2027-01-06",
-   "time": "19:45",
-   "league": "Serie A",
-   "league_code": "I1",
-   "home": "Lazio",
-   "away": "Inter Milan",
-   "bet": "Draw",
-   "bookmaker": "Betfred",
-   "odds": 4.0,
-   "fair_odds": 3.92,
-   "edge_pct": 2.2,
+   "time": "20:15",
+   "league": "Premier League",
+   "league_code": "E0",
+   "home": "Leeds United",
+   "away": "Manchester City",
+   "bet": "Home win",
+   "bookmaker": "Grosvenor",
+   "odds": 3.5,
+   "fair_odds": 3.37,
+   "edge_pct": 3.9,
    "vs": "Betfair Exchange",
    "source": "The Odds API"
   },
   {
-   "date": "2027-01-08",
+   "date": "2027-01-10",
+   "time": "14:30",
+   "league": "Bundesliga",
+   "league_code": "D1",
+   "home": "Werder Bremen",
+   "away": "Union Berlin",
+   "bet": "Away win",
+   "bookmaker": "Betfred",
+   "odds": 5.5,
+   "fair_odds": 5.21,
+   "edge_pct": 5.6,
+   "vs": "Betfair Exchange",
+   "source": "The Odds API"
+  },
+  {
+   "date": "2027-01-12",
    "time": "19:30",
    "league": "Bundesliga",
    "league_code": "D1",
-   "home": "Borussia Dortmund",
-   "away": "FSV Mainz 05",
-   "bet": "Away win",
-   "bookmaker": "888sport",
-   "odds": 5.0,
-   "fair_odds": 4.64,
-   "edge_pct": 7.7,
+   "home": "1. FC K\u00f6ln",
+   "away": "Borussia Dortmund",
+   "bet": "Home win",
+   "bookmaker": "Virgin Bet",
+   "odds": 3.4,
+   "fair_odds": 3.3,
+   "edge_pct": 3.0,
    "vs": "Betfair Exchange",
    "source": "The Odds API"
   }
@@ -323,130 +338,6 @@
       "Millwall"
      ]
     ]
-   }
-  },
-  {
-   "date": "2027-01-01",
-   "time": "12:30",
-   "league": "Championship",
-   "home": "Millwall",
-   "away": "Wolverhampton Wanderers",
-   "vs": "Betfair Exchange",
-   "markets": [
-    {
-     "prices": [
-      [
-       "Virgin Bet",
-       3.5
-      ],
-      [
-       "Grosvenor",
-       3.5
-      ],
-      [
-       "Coral",
-       3.5
-      ],
-      [
-       "Betfair Sportsbook",
-       3.5
-      ],
-      [
-       "LiveScore Bet",
-       3.4
-      ],
-      [
-       "LeoVegas",
-       3.4
-      ]
-     ],
-     "bet": "Home win",
-     "fair_odds": 3.66,
-     "odds": 3.5,
-     "bookmaker": "Virgin Bet",
-     "edge_pct": -4.5,
-     "value": false
-    },
-    {
-     "prices": [
-      [
-       "Unibet",
-       3.6
-      ],
-      [
-       "Coral",
-       3.6
-      ],
-      [
-       "Ladbrokes",
-       3.6
-      ],
-      [
-       "Betway",
-       3.6
-      ],
-      [
-       "Betfair Sportsbook",
-       3.6
-      ],
-      [
-       "LeoVegas",
-       3.55
-      ]
-     ],
-     "bet": "Draw",
-     "fair_odds": 3.76,
-     "odds": 3.6,
-     "bookmaker": "Unibet",
-     "edge_pct": -4.3,
-     "value": false
-    },
-    {
-     "prices": [
-      [
-       "Betfair Sportsbook",
-       2.1
-      ],
-      [
-       "LeoVegas",
-       2.08
-      ],
-      [
-       "Unibet",
-       2.05
-      ],
-      [
-       "Coral",
-       2.05
-      ],
-      [
-       "Ladbrokes",
-       2.05
-      ],
-      [
-       "Paddy Power",
-       2.05
-      ]
-     ],
-     "bet": "Away win",
-     "fair_odds": 2.17,
-     "odds": 2.1,
-     "bookmaker": "Betfair Sportsbook",
-     "edge_pct": -3.1,
-     "value": false
-    }
-   ],
-   "source": "The Odds API",
-   "prediction": {
-    "home_xg": 1.17,
-    "away_xg": 1.58,
-    "home": 27.3,
-    "draw": 26.6,
-    "away": 46.1,
-    "over25": 52.6,
-    "btts": 54.9,
-    "likely_score": "1-1",
-    "based_on": "Betfair Exchange, average of 3 bookmakers"
    }
   },
   {
@@ -3278,117 +3169,117 @@
     {
      "prices": [
       [
+       "Unibet",
+       10.0
+      ],
+      [
        "Betfair Sportsbook",
-       2.88
+       10.0
       ],
       [
-       "Coral",
-       2.87
-      ],
-      [
-       "LeoVegas",
-       2.85
-      ],
-      [
-       "Grosvenor",
-       2.8
+       "Paddy Power",
+       9.5
       ],
       [
        "Casumo",
-       2.8
+       9.0
       ],
       [
-       "Unibet",
-       2.8
+       "Betway",
+       9.0
+      ],
+      [
+       "Sky Bet",
+       9.0
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 2.98,
-     "odds": 2.88,
-     "bookmaker": "Betfair Sportsbook",
-     "edge_pct": -3.2,
+     "fair_odds": 11.14,
+     "odds": 10.0,
+     "bookmaker": "Unibet",
+     "edge_pct": -10.3,
      "value": false
     },
     {
      "prices": [
       [
-       "Coral",
-       3.6
+       "Betano",
+       4.33
+      ],
+      [
+       "Bet Victor",
+       4.33
       ],
       [
        "Betfair Sportsbook",
-       3.6
-      ],
-      [
-       "LeoVegas",
-       3.5
+       4.2
       ],
       [
        "Unibet",
-       3.5
+       4.0
       ],
       [
-       "Ladbrokes",
-       3.5
+       "Paddy Power",
+       4.0
       ],
       [
-       "Betfred",
-       3.5
+       "Betway",
+       4.0
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 3.67,
-     "odds": 3.6,
-     "bookmaker": "Coral",
-     "edge_pct": -1.9,
+     "fair_odds": 4.36,
+     "odds": 4.33,
+     "bookmaker": "Betano",
+     "edge_pct": -0.6,
      "value": false
     },
     {
      "prices": [
       [
-       "Unibet",
-       2.38
-      ],
-      [
-       "Betfair Sportsbook",
-       2.38
+       "Coral",
+       1.48
       ],
       [
        "Ladbrokes",
-       2.37
+       1.44
       ],
       [
-       "Coral",
-       2.37
-      ],
-      [
-       "LeoVegas",
-       2.35
+       "LiveScore Bet",
+       1.41
       ],
       [
        "Virgin Bet",
-       2.33
+       1.41
+      ],
+      [
+       "Grosvenor",
+       1.41
+      ],
+      [
+       "Unibet",
+       1.4
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 2.55,
-     "odds": 2.38,
-     "bookmaker": "Unibet",
-     "edge_pct": -6.8,
+     "fair_odds": 1.47,
+     "odds": 1.48,
+     "bookmaker": "Coral",
+     "edge_pct": 0.7,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.32,
-    "away_xg": 1.44,
-    "home": 33.6,
-    "draw": 27.2,
-    "away": 39.2,
-    "over25": 52.9,
-    "btts": 56.1,
-    "likely_score": "1-1",
-    "based_on": "Betfair Exchange, average of 3 bookmakers"
+    "home_xg": 0.6,
+    "away_xg": 1.89,
+    "home": 9.0,
+    "draw": 23.0,
+    "away": 68.1,
+    "over25": 46.0,
+    "btts": 38.1,
+    "likely_score": "0-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
    }
   },
   {
@@ -16765,6 +16656,10 @@
        1.57
       ],
       [
+       "Betway",
+       1.55
+      ],
+      [
        "William Hill",
        1.55
       ],
@@ -16773,19 +16668,15 @@
        1.54
       ],
       [
-       "Betway",
-       1.53
-      ],
-      [
        "888sport",
        1.53
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 1.63,
+     "fair_odds": 1.61,
      "odds": 1.57,
      "bookmaker": "Coral",
-     "edge_pct": -3.5,
+     "edge_pct": -2.3,
      "value": false
     },
     {
@@ -16816,10 +16707,10 @@
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 4.49,
+     "fair_odds": 4.63,
      "odds": 4.35,
      "bookmaker": "Grosvenor",
-     "edge_pct": -3.0,
+     "edge_pct": -6.1,
      "value": false
     },
     {
@@ -16850,22 +16741,22 @@
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 6.15,
+     "fair_odds": 6.18,
      "odds": 6.25,
      "bookmaker": "Grosvenor",
-     "edge_pct": 1.6,
+     "edge_pct": 1.1,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.97,
-    "away_xg": 0.93,
-    "home": 61.5,
-    "draw": 22.3,
+    "home_xg": 1.99,
+    "away_xg": 0.92,
+    "home": 62.2,
+    "draw": 21.6,
     "away": 16.2,
     "over25": 55.7,
-    "btts": 52.0,
+    "btts": 51.8,
     "likely_score": "1-0",
     "based_on": "Betfair Exchange, 1 bookmaker"
    }
@@ -17441,6 +17332,14 @@
        6.0
       ],
       [
+       "Grosvenor",
+       5.8
+      ],
+      [
+       "Unibet",
+       5.75
+      ],
+      [
        "Sky Bet",
        5.75
       ],
@@ -17449,23 +17348,15 @@
        5.75
       ],
       [
-       "BoyleSports",
-       5.5
-      ],
-      [
-       "Unibet",
-       5.5
-      ],
-      [
-       "Paddy Power",
-       5.5
+       "Virgin Bet",
+       5.6
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 6.57,
+     "fair_odds": 6.78,
      "odds": 6.0,
      "bookmaker": "Betfred",
-     "edge_pct": -8.7,
+     "edge_pct": -11.4,
      "value": false
     },
     {
@@ -17496,7 +17387,7 @@
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 4.83,
+     "fair_odds": 4.82,
      "odds": 4.6,
      "bookmaker": "Betfred",
      "edge_pct": -4.7,
@@ -17504,10 +17395,6 @@
     },
     {
      "prices": [
-      [
-       "Grosvenor",
-       1.51
-      ],
       [
        "Betfred",
        1.5
@@ -17525,29 +17412,33 @@
        1.5
       ],
       [
-       "Virgin Bet",
+       "Sky Bet",
        1.5
+      ],
+      [
+       "LeoVegas",
+       1.48
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 1.56,
-     "odds": 1.51,
-     "bookmaker": "Grosvenor",
-     "edge_pct": -3.3,
+     "fair_odds": 1.55,
+     "odds": 1.5,
+     "bookmaker": "Betfred",
+     "edge_pct": -3.2,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 0.96,
-    "away_xg": 2.14,
-    "home": 15.2,
+    "home_xg": 0.83,
+    "away_xg": 1.99,
+    "home": 14.8,
     "draw": 20.7,
-    "away": 64.1,
-    "over25": 60.3,
-    "btts": 54.6,
-    "likely_score": "0-2",
-    "based_on": "Betfair Exchange, 1 bookmaker"
+    "away": 64.5,
+    "over25": 53.3,
+    "btts": 48.5,
+    "likely_score": "0-1",
+    "based_on": "Betfair Exchange"
    }
   },
   {
@@ -17561,6 +17452,10 @@
     {
      "prices": [
       [
+       "Unibet",
+       2.35
+      ],
+      [
        "Betfred",
        2.3
       ],
@@ -17573,38 +17468,34 @@
        2.3
       ],
       [
-       "Unibet",
-       2.3
-      ],
-      [
        "William Hill",
        2.3
       ],
       [
-       "Sky Bet",
+       "Paddy Power",
        2.3
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 2.49,
-     "odds": 2.3,
-     "bookmaker": "Betfred",
-     "edge_pct": -7.7,
+     "fair_odds": 2.48,
+     "odds": 2.35,
+     "bookmaker": "Unibet",
+     "edge_pct": -5.2,
      "value": false
     },
     {
      "prices": [
       [
        "Betfred",
-       3.3
-      ],
-      [
-       "LeoVegas",
-       3.25
+       3.4
       ],
       [
        "Unibet",
-       3.25
+       3.4
+      ],
+      [
+       "LeoVegas",
+       3.3
       ],
       [
        "Grosvenor",
@@ -17620,56 +17511,56 @@
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 3.45,
-     "odds": 3.3,
+     "fair_odds": 3.43,
+     "odds": 3.4,
      "bookmaker": "Betfred",
-     "edge_pct": -4.3,
+     "edge_pct": -0.9,
      "value": false
     },
     {
      "prices": [
       [
        "Grosvenor",
-       3.2
+       3.25
       ],
       [
        "Virgin Bet",
-       3.15
+       3.2
       ],
       [
        "LiveScore Bet",
-       3.15
+       3.2
       ],
       [
        "Betfred",
        3.1
       ],
       [
-       "Sky Bet",
+       "Paddy Power",
        3.1
       ],
       [
-       "BoyleSports",
-       3.0
+       "Sky Bet",
+       3.1
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 3.24,
-     "odds": 3.2,
+     "fair_odds": 3.28,
+     "odds": 3.25,
      "bookmaker": "Grosvenor",
-     "edge_pct": -1.3,
+     "edge_pct": -0.8,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.33,
+    "home_xg": 1.34,
     "away_xg": 1.14,
-    "home": 40.2,
-    "draw": 29.0,
-    "away": 30.8,
+    "home": 40.3,
+    "draw": 29.1,
+    "away": 30.5,
     "over25": 45.8,
-    "btts": 50.2,
+    "btts": 50.1,
     "likely_score": "1-1",
     "based_on": "Betfair Exchange, average of 2 bookmakers"
    },
@@ -17789,6 +17680,766 @@
   },
   {
    "date": "2027-01-05",
+   "time": "19:30",
+   "league": "Premier League",
+   "home": "Arsenal",
+   "away": "Brentford",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "prices": [
+      [
+       "William Hill",
+       1.55
+      ],
+      [
+       "Coral",
+       1.55
+      ],
+      [
+       "Ladbrokes",
+       1.55
+      ],
+      [
+       "Unibet",
+       1.54
+      ],
+      [
+       "Betfred",
+       1.53
+      ],
+      [
+       "888sport",
+       1.53
+      ]
+     ],
+     "bet": "Home win",
+     "fair_odds": 1.61,
+     "odds": 1.55,
+     "bookmaker": "William Hill",
+     "edge_pct": -3.8,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Paddy Power",
+       4.5
+      ],
+      [
+       "Betfred",
+       4.5
+      ],
+      [
+       "Grosvenor",
+       4.5
+      ],
+      [
+       "Unibet",
+       4.35
+      ],
+      [
+       "Sky Bet",
+       4.33
+      ],
+      [
+       "Bet Victor",
+       4.33
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 4.69,
+     "odds": 4.5,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -4.1,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Grosvenor",
+       5.75
+      ],
+      [
+       "Paddy Power",
+       5.5
+      ],
+      [
+       "Betfred",
+       5.5
+      ],
+      [
+       "Unibet",
+       5.5
+      ],
+      [
+       "BoyleSports",
+       5.5
+      ],
+      [
+       "Virgin Bet",
+       5.5
+      ]
+     ],
+     "bet": "Away win",
+     "fair_odds": 6.02,
+     "odds": 5.75,
+     "bookmaker": "Grosvenor",
+     "edge_pct": -4.4,
+     "value": false
+    }
+   ],
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 2.09,
+    "away_xg": 1.01,
+    "home": 62.1,
+    "draw": 21.3,
+    "away": 16.6,
+    "over25": 60.0,
+    "btts": 55.6,
+    "likely_score": "2-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   },
+   "trends": {
+    "home": {
+     "last5": [
+      [
+       "W",
+       "2-1",
+       "Fulham",
+       "A"
+      ],
+      [
+       "D",
+       "1-1",
+       "Crystal Palace",
+       "A"
+      ],
+      [
+       "W",
+       "3-2",
+       "Man United",
+       "H"
+      ],
+      [
+       "W",
+       "4-1",
+       "Bournemouth",
+       "H"
+      ],
+      [
+       "D",
+       "1-1",
+       "Tottenham",
+       "A"
+      ]
+     ],
+     "over25": [
+      5,
+      10
+     ],
+     "btts": [
+      8,
+      10
+     ],
+     "venue_wins": [
+      9,
+      10
+     ],
+     "venue_losses": [
+      0,
+      10
+     ],
+     "scored": 1.8,
+     "conceded": 1.1,
+     "corners": 4.9,
+     "cards": 2.2
+    },
+    "away": {
+     "last5": [
+      [
+       "W",
+       "3-1",
+       "Coventry",
+       "A"
+      ],
+      [
+       "D",
+       "0-0",
+       "Ipswich",
+       "A"
+      ],
+      [
+       "L",
+       "1-4",
+       "Newcastle",
+       "H"
+      ],
+      [
+       "W",
+       "2-0",
+       "Fulham",
+       "A"
+      ],
+      [
+       "D",
+       "1-1",
+       "Man City",
+       "H"
+      ]
+     ],
+     "over25": [
+      4,
+      10
+     ],
+     "btts": [
+      4,
+      10
+     ],
+     "venue_wins": [
+      3,
+      10
+     ],
+     "venue_losses": [
+      1,
+      10
+     ],
+     "scored": 1.8,
+     "conceded": 0.9,
+     "corners": 4.4,
+     "cards": 1.0
+    },
+    "list": [],
+    "upto": "2026-12-30",
+    "meetings": [
+     [
+      "2026-12-02",
+      "Brentford",
+      "1-1",
+      "Arsenal"
+     ],
+     [
+      "2026-02-12",
+      "Brentford",
+      "1-1",
+      "Arsenal"
+     ],
+     [
+      "2025-12-03",
+      "Arsenal",
+      "2-0",
+      "Brentford"
+     ]
+    ]
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "time": "19:30",
+   "league": "Premier League",
+   "home": "Everton",
+   "away": "Aston Villa",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "prices": [
+      [
+       "Unibet",
+       2.8
+      ],
+      [
+       "Betfred",
+       2.8
+      ],
+      [
+       "BoyleSports",
+       2.8
+      ],
+      [
+       "Grosvenor",
+       2.8
+      ],
+      [
+       "Coral",
+       2.8
+      ],
+      [
+       "Paddy Power",
+       2.75
+      ]
+     ],
+     "bet": "Home win",
+     "fair_odds": 3.01,
+     "odds": 2.8,
+     "bookmaker": "Unibet",
+     "edge_pct": -7.0,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Paddy Power",
+       3.5
+      ],
+      [
+       "Unibet",
+       3.5
+      ],
+      [
+       "Betfred",
+       3.5
+      ],
+      [
+       "Bet Victor",
+       3.5
+      ],
+      [
+       "Betway",
+       3.5
+      ],
+      [
+       "Betano",
+       3.5
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 3.74,
+     "odds": 3.5,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -6.4,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Unibet",
+       2.45
+      ],
+      [
+       "Paddy Power",
+       2.4
+      ],
+      [
+       "Betfred",
+       2.4
+      ],
+      [
+       "888sport",
+       2.4
+      ],
+      [
+       "William Hill",
+       2.4
+      ],
+      [
+       "Grosvenor",
+       2.4
+      ]
+     ],
+     "bet": "Away win",
+     "fair_odds": 2.5,
+     "odds": 2.45,
+     "bookmaker": "Unibet",
+     "edge_pct": -1.9,
+     "value": false
+    }
+   ],
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.34,
+    "away_xg": 1.48,
+    "home": 33.2,
+    "draw": 26.8,
+    "away": 40.0,
+    "over25": 54.1,
+    "btts": 57.0,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   },
+   "trends": {
+    "home": {
+     "last5": [
+      [
+       "D",
+       "0-0",
+       "Man City",
+       "H"
+      ],
+      [
+       "L",
+       "0-2",
+       "Sunderland",
+       "H"
+      ],
+      [
+       "L",
+       "1-2",
+       "Nott'm Forest",
+       "A"
+      ],
+      [
+       "L",
+       "1-2",
+       "Brighton",
+       "A"
+      ],
+      [
+       "D",
+       "2-2",
+       "Fulham",
+       "H"
+      ]
+     ],
+     "over25": [
+      6,
+      10
+     ],
+     "btts": [
+      6,
+      10
+     ],
+     "venue_wins": [
+      3,
+      10
+     ],
+     "venue_losses": [
+      3,
+      10
+     ],
+     "scored": 1.0,
+     "conceded": 1.6,
+     "corners": 5.6,
+     "cards": 2.0
+    },
+    "away": {
+     "last5": [
+      [
+       "L",
+       "2-5",
+       "Liverpool",
+       "H"
+      ],
+      [
+       "W",
+       "2-0",
+       "Leeds",
+       "H"
+      ],
+      [
+       "W",
+       "2-0",
+       "Chelsea",
+       "A"
+      ],
+      [
+       "W",
+       "6-0",
+       "Coventry",
+       "A"
+      ],
+      [
+       "D",
+       "3-3",
+       "Crystal Palace",
+       "H"
+      ]
+     ],
+     "over25": [
+      6,
+      10
+     ],
+     "btts": [
+      6,
+      10
+     ],
+     "venue_wins": [
+      5,
+      10
+     ],
+     "venue_losses": [
+      1,
+      10
+     ],
+     "scored": 2.4,
+     "conceded": 1.6,
+     "corners": 6.3,
+     "cards": 2.7
+    },
+    "list": [],
+    "upto": "2026-12-30",
+    "meetings": [
+     [
+      "2026-12-02",
+      "Aston Villa",
+      "2-1",
+      "Everton"
+     ],
+     [
+      "2026-01-18",
+      "Aston Villa",
+      "0-1",
+      "Everton"
+     ],
+     [
+      "2025-09-13",
+      "Everton",
+      "0-0",
+      "Aston Villa"
+     ]
+    ]
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "time": "19:30",
+   "league": "Premier League",
+   "home": "Brighton and Hove Albion",
+   "away": "Bournemouth",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "prices": [
+      [
+       "Unibet",
+       1.73
+      ],
+      [
+       "Coral",
+       1.73
+      ],
+      [
+       "Ladbrokes",
+       1.73
+      ],
+      [
+       "Grosvenor",
+       1.71
+      ],
+      [
+       "Betfred",
+       1.7
+      ],
+      [
+       "888sport",
+       1.7
+      ]
+     ],
+     "bet": "Home win",
+     "fair_odds": 1.77,
+     "odds": 1.73,
+     "bookmaker": "Unibet",
+     "edge_pct": -2.4,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Paddy Power",
+       4.2
+      ],
+      [
+       "Sky Bet",
+       4.2
+      ],
+      [
+       "Betfred",
+       4.0
+      ],
+      [
+       "Unibet",
+       4.0
+      ],
+      [
+       "Betway",
+       4.0
+      ],
+      [
+       "William Hill",
+       4.0
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 4.18,
+     "odds": 4.2,
+     "bookmaker": "Paddy Power",
+     "edge_pct": 0.6,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Betfred",
+       4.5
+      ],
+      [
+       "Unibet",
+       4.5
+      ],
+      [
+       "Grosvenor",
+       4.5
+      ],
+      [
+       "Virgin Bet",
+       4.35
+      ],
+      [
+       "LiveScore Bet",
+       4.35
+      ],
+      [
+       "Paddy Power",
+       4.33
+      ]
+     ],
+     "bet": "Away win",
+     "fair_odds": 5.09,
+     "odds": 4.5,
+     "bookmaker": "Betfred",
+     "edge_pct": -11.6,
+     "value": false
+    }
+   ],
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.92,
+    "away_xg": 1.08,
+    "home": 56.4,
+    "draw": 23.9,
+    "away": 19.6,
+    "over25": 58.1,
+    "btts": 56.2,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "time": "19:30",
+   "league": "Premier League",
+   "home": "Nottingham Forest",
+   "away": "Hull City",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "prices": [
+      [
+       "William Hill",
+       1.62
+      ],
+      [
+       "888sport",
+       1.61
+      ],
+      [
+       "Coral",
+       1.61
+      ],
+      [
+       "Ladbrokes",
+       1.6
+      ],
+      [
+       "Unibet",
+       1.58
+      ],
+      [
+       "Paddy Power",
+       1.57
+      ]
+     ],
+     "bet": "Home win",
+     "fair_odds": 1.63,
+     "odds": 1.62,
+     "bookmaker": "William Hill",
+     "edge_pct": -0.4,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Paddy Power",
+       4.0
+      ],
+      [
+       "Unibet",
+       4.0
+      ],
+      [
+       "Betfred",
+       4.0
+      ],
+      [
+       "Sky Bet",
+       4.0
+      ],
+      [
+       "Betway",
+       4.0
+      ],
+      [
+       "BoyleSports",
+       4.0
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 4.4,
+     "odds": 4.0,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -9.0,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Grosvenor",
+       6.25
+      ],
+      [
+       "Betfred",
+       6.0
+      ],
+      [
+       "Virgin Bet",
+       6.0
+      ],
+      [
+       "LiveScore Bet",
+       6.0
+      ],
+      [
+       "Unibet",
+       5.75
+      ],
+      [
+       "Paddy Power",
+       5.5
+      ]
+     ],
+     "bet": "Away win",
+     "fair_odds": 6.34,
+     "odds": 6.25,
+     "bookmaker": "Grosvenor",
+     "edge_pct": -1.4,
+     "value": false
+    }
+   ],
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.88,
+    "away_xg": 0.85,
+    "home": 61.5,
+    "draw": 22.7,
+    "away": 15.8,
+    "over25": 51.6,
+    "btts": 48.5,
+    "likely_score": "1-0",
+    "based_on": "Betfair Exchange, average of 3 bookmakers"
+   }
+  },
+  {
+   "date": "2027-01-05",
    "time": "19:45",
    "league": "Serie A",
    "home": "AC Milan",
@@ -17798,15 +18449,15 @@
     {
      "prices": [
       [
-       "Betfred",
-       1.8
-      ],
-      [
        "Grosvenor",
-       1.77
+       1.76
       ],
       [
        "888sport",
+       1.75
+      ],
+      [
+       "Unibet",
        1.75
       ],
       [
@@ -17814,23 +18465,31 @@
        1.75
       ],
       [
-       "Virgin Bet",
+       "Paddy Power",
        1.75
       ],
       [
-       "LiveScore Bet",
+       "Sky Bet",
        1.75
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 1.85,
-     "odds": 1.8,
-     "bookmaker": "Betfred",
-     "edge_pct": -2.7,
+     "fair_odds": 1.82,
+     "odds": 1.76,
+     "bookmaker": "Grosvenor",
+     "edge_pct": -3.4,
      "value": false
     },
     {
      "prices": [
+      [
+       "Betfred",
+       4.0
+      ],
+      [
+       "Unibet",
+       3.9
+      ],
       [
        "Sky Bet",
        3.9
@@ -17846,21 +18505,13 @@
       [
        "Paddy Power",
        3.8
-      ],
-      [
-       "Betway",
-       3.8
-      ],
-      [
-       "Betfred",
-       3.75
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 4.16,
-     "odds": 3.9,
-     "bookmaker": "Sky Bet",
-     "edge_pct": -6.2,
+     "fair_odds": 4.14,
+     "odds": 4.0,
+     "bookmaker": "Betfred",
+     "edge_pct": -3.4,
      "value": false
     },
     {
@@ -17878,12 +18529,12 @@
        4.2
       ],
       [
-       "Grosvenor",
+       "Casumo",
        4.2
       ],
       [
-       "Casumo",
-       4.0
+       "Grosvenor",
+       4.1
       ],
       [
        "888sport",
@@ -17891,24 +18542,280 @@
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 4.57,
+     "fair_odds": 4.76,
      "odds": 4.35,
      "bookmaker": "Unibet",
-     "edge_pct": -4.9,
+     "edge_pct": -8.7,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.79,
-    "away_xg": 1.06,
-    "home": 54.1,
+    "home_xg": 1.8,
+    "away_xg": 1.04,
+    "home": 54.9,
     "draw": 24.1,
-    "away": 21.9,
+    "away": 21.0,
     "over25": 54.4,
-    "btts": 54.4,
+    "btts": 54.0,
     "likely_score": "1-1",
     "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "time": "20:15",
+   "league": "Premier League",
+   "home": "Sunderland",
+   "away": "Liverpool",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "prices": [
+      [
+       "Betfred",
+       5.0
+      ],
+      [
+       "Grosvenor",
+       4.8
+      ],
+      [
+       "Paddy Power",
+       4.75
+      ],
+      [
+       "Unibet",
+       4.75
+      ],
+      [
+       "Sky Bet",
+       4.75
+      ],
+      [
+       "BoyleSports",
+       4.75
+      ]
+     ],
+     "bet": "Home win",
+     "fair_odds": 5.36,
+     "odds": 5.0,
+     "bookmaker": "Betfred",
+     "edge_pct": -6.8,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Paddy Power",
+       4.0
+      ],
+      [
+       "Unibet",
+       4.0
+      ],
+      [
+       "Sky Bet",
+       4.0
+      ],
+      [
+       "Betfred",
+       4.0
+      ],
+      [
+       "Betway",
+       4.0
+      ],
+      [
+       "BoyleSports",
+       4.0
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 4.23,
+     "odds": 4.0,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -5.4,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Grosvenor",
+       1.7
+      ],
+      [
+       "Coral",
+       1.7
+      ],
+      [
+       "Ladbrokes",
+       1.7
+      ],
+      [
+       "Unibet",
+       1.67
+      ],
+      [
+       "Betfred",
+       1.67
+      ],
+      [
+       "888sport",
+       1.67
+      ]
+     ],
+     "bet": "Away win",
+     "fair_odds": 1.73,
+     "odds": 1.7,
+     "bookmaker": "Grosvenor",
+     "edge_pct": -1.9,
+     "value": false
+    }
+   ],
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.0,
+    "away_xg": 1.88,
+    "home": 18.6,
+    "draw": 23.6,
+    "away": 57.7,
+    "over25": 55.3,
+    "btts": 53.5,
+    "likely_score": "0-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   },
+   "trends": {
+    "home": {
+     "last5": [
+      [
+       "L",
+       "0-2",
+       "Man United",
+       "A"
+      ],
+      [
+       "W",
+       "2-0",
+       "Everton",
+       "A"
+      ],
+      [
+       "D",
+       "2-2",
+       "Crystal Palace",
+       "H"
+      ],
+      [
+       "D",
+       "2-2",
+       "Nott'm Forest",
+       "H"
+      ],
+      [
+       "W",
+       "1-0",
+       "Newcastle",
+       "A"
+      ]
+     ],
+     "over25": [
+      4,
+      10
+     ],
+     "btts": [
+      4,
+      10
+     ],
+     "venue_wins": [
+      3,
+      10
+     ],
+     "venue_losses": [
+      3,
+      10
+     ],
+     "scored": 1.0,
+     "conceded": 1.3,
+     "corners": 3.0,
+     "cards": 2.5
+    },
+    "away": {
+     "last5": [
+      [
+       "W",
+       "5-2",
+       "Aston Villa",
+       "A"
+      ],
+      [
+       "D",
+       "1-1",
+       "Hull",
+       "A"
+      ],
+      [
+       "W",
+       "2-1",
+       "Tottenham",
+       "H"
+      ],
+      [
+       "D",
+       "0-0",
+       "Leeds",
+       "H"
+      ],
+      [
+       "L",
+       "0-3",
+       "Chelsea",
+       "A"
+      ]
+     ],
+     "over25": [
+      6,
+      10
+     ],
+     "btts": [
+      6,
+      10
+     ],
+     "venue_wins": [
+      5,
+      10
+     ],
+     "venue_losses": [
+      2,
+      10
+     ],
+     "scored": 1.8,
+     "conceded": 1.1,
+     "corners": 8.0,
+     "cards": 2.6
+    },
+    "list": [],
+    "upto": "2026-12-30",
+    "meetings": [
+     [
+      "2026-12-02",
+      "Liverpool",
+      "2-1",
+      "Sunderland"
+     ],
+     [
+      "2026-02-11",
+      "Sunderland",
+      "0-1",
+      "Liverpool"
+     ],
+     [
+      "2025-12-03",
+      "Liverpool",
+      "1-1",
+      "Sunderland"
+     ]
+    ]
    }
   },
   {
@@ -17943,24 +18850,28 @@
       ],
       [
        "LeoVegas",
-       1.48
+       1.47
       ]
      ],
      "bet": "Home win",
      "fair_odds": 1.56,
      "odds": 1.5,
      "bookmaker": "Betfred",
-     "edge_pct": -3.8,
+     "edge_pct": -3.7,
      "value": false
     },
     {
      "prices": [
       [
-       "Betfred",
-       4.33
+       "Unibet",
+       4.35
       ],
       [
        "Sky Bet",
+       4.33
+      ],
+      [
+       "Paddy Power",
        4.33
       ],
       [
@@ -17968,23 +18879,19 @@
        4.33
       ],
       [
-       "Unibet",
-       4.25
+       "Betfred",
+       4.2
       ],
       [
        "LeoVegas",
        4.2
-      ],
-      [
-       "BoyleSports",
-       4.2
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 4.54,
-     "odds": 4.33,
-     "bookmaker": "Betfred",
-     "edge_pct": -4.7,
+     "fair_odds": 4.46,
+     "odds": 4.35,
+     "bookmaker": "Unibet",
+     "edge_pct": -2.6,
      "value": false
     },
     {
@@ -17994,8 +18901,12 @@
        6.5
       ],
       [
+       "Unibet",
+       6.5
+      ],
+      [
        "Grosvenor",
-       6.25
+       6.4
       ],
       [
        "Sky Bet",
@@ -18008,29 +18919,25 @@
       [
        "LiveScore Bet",
        6.1
-      ],
-      [
-       "LeoVegas",
-       6.0
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 7.23,
+     "fair_odds": 7.47,
      "odds": 6.5,
      "bookmaker": "Betfred",
-     "edge_pct": -10.1,
+     "edge_pct": -13.0,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.92,
+    "home_xg": 1.93,
     "away_xg": 0.78,
-    "home": 64.1,
-    "draw": 22.0,
-    "away": 13.8,
-    "over25": 50.8,
-    "btts": 46.1,
+    "home": 64.2,
+    "draw": 22.4,
+    "away": 13.4,
+    "over25": 51.1,
+    "btts": 46.2,
     "likely_score": "1-0",
     "based_on": "Betfair Exchange, average of 3 bookmakers"
    },
@@ -18192,21 +19099,29 @@
        2.3
       ],
       [
-       "Grosvenor",
+       "Paddy Power",
        2.3
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 2.49,
+     "fair_odds": 2.43,
      "odds": 2.38,
      "bookmaker": "Betfred",
-     "edge_pct": -4.5,
+     "edge_pct": -2.2,
      "value": false
     },
     {
      "prices": [
       [
        "Betfred",
+       3.75
+      ],
+      [
+       "Unibet",
+       3.75
+      ],
+      [
+       "Paddy Power",
        3.75
       ],
       [
@@ -18220,21 +19135,13 @@
       [
        "Bet Victor",
        3.75
-      ],
-      [
-       "Betano",
-       3.75
-      ],
-      [
-       "Paddy Power",
-       3.7
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 4.01,
+     "fair_odds": 4.09,
      "odds": 3.75,
      "bookmaker": "Betfred",
-     "edge_pct": -6.6,
+     "edge_pct": -8.3,
      "value": false
     },
     {
@@ -18245,42 +19152,42 @@
       ],
       [
        "Unibet",
-       2.7
+       2.75
       ],
       [
        "Grosvenor",
+       2.75
+      ],
+      [
+       "Virgin Bet",
+       2.7
+      ],
+      [
+       "LiveScore Bet",
        2.7
       ],
       [
        "Paddy Power",
        2.7
-      ],
-      [
-       "Sky Bet",
-       2.7
-      ],
-      [
-       "LeoVegas",
-       2.65
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 2.86,
+     "fair_odds": 2.9,
      "odds": 2.75,
      "bookmaker": "Betfred",
-     "edge_pct": -3.9,
+     "edge_pct": -5.3,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.49,
-    "away_xg": 1.37,
-    "home": 40.1,
-    "draw": 24.9,
-    "away": 34.9,
-    "over25": 54.6,
-    "btts": 57.8,
+    "home_xg": 1.55,
+    "away_xg": 1.4,
+    "home": 41.1,
+    "draw": 24.5,
+    "away": 34.4,
+    "over25": 56.6,
+    "btts": 59.4,
     "likely_score": "1-1",
     "based_on": "Betfair Exchange"
    },
@@ -18434,15 +19341,15 @@
     {
      "prices": [
       [
-       "Betfred",
-       2.0
+       "Unibet",
+       2.05
       ],
       [
        "LeoVegas",
-       2.0
+       2.02
       ],
       [
-       "Unibet",
+       "Betfred",
        2.0
       ],
       [
@@ -18459,10 +19366,10 @@
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 2.12,
-     "odds": 2.0,
-     "bookmaker": "Betfred",
-     "edge_pct": -5.7,
+     "fair_odds": 2.13,
+     "odds": 2.05,
+     "bookmaker": "Unibet",
+     "edge_pct": -3.9,
      "value": false
     },
     {
@@ -18493,10 +19400,10 @@
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 3.5,
+     "fair_odds": 3.52,
      "odds": 3.4,
      "bookmaker": "Betfred",
-     "edge_pct": -2.9,
+     "edge_pct": -3.5,
      "value": false
     },
     {
@@ -18527,22 +19434,22 @@
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 4.12,
+     "fair_odds": 4.04,
      "odds": 3.75,
      "bookmaker": "Betfred",
-     "edge_pct": -8.9,
+     "edge_pct": -7.2,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
     "home_xg": 1.49,
-    "away_xg": 1.02,
-    "home": 47.2,
-    "draw": 28.6,
-    "away": 24.3,
+    "away_xg": 1.03,
+    "home": 46.9,
+    "draw": 28.4,
+    "away": 24.8,
     "over25": 46.8,
-    "btts": 49.6,
+    "btts": 49.7,
     "likely_score": "1-1",
     "based_on": "Betfair Exchange, average of 3 bookmakers"
    },
@@ -18709,10 +19616,10 @@
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 3.3,
+     "fair_odds": 3.18,
      "odds": 3.2,
      "bookmaker": "Betfred",
-     "edge_pct": -3.1,
+     "edge_pct": 0.5,
      "value": false
     },
     {
@@ -18743,10 +19650,10 @@
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 4.02,
+     "fair_odds": 4.11,
      "odds": 3.8,
      "bookmaker": "Bet Victor",
-     "edge_pct": -5.6,
+     "edge_pct": -7.5,
      "value": false
     },
     {
@@ -18777,24 +19684,541 @@
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 2.23,
+     "fair_odds": 2.26,
      "odds": 2.1,
      "bookmaker": "Betfred",
-     "edge_pct": -5.8,
+     "edge_pct": -7.1,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.24,
-    "away_xg": 1.57,
-    "home": 30.3,
-    "draw": 24.8,
-    "away": 44.9,
-    "over25": 53.3,
-    "btts": 56.3,
+    "home_xg": 1.32,
+    "away_xg": 1.61,
+    "home": 31.4,
+    "draw": 24.3,
+    "away": 44.3,
+    "over25": 56.1,
+    "btts": 58.7,
     "likely_score": "1-1",
     "based_on": "Betfair Exchange"
+   }
+  },
+  {
+   "date": "2027-01-06",
+   "time": "19:30",
+   "league": "Premier League",
+   "home": "Crystal Palace",
+   "away": "Chelsea",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "prices": [
+      [
+       "BoyleSports",
+       4.33
+      ],
+      [
+       "Paddy Power",
+       4.2
+      ],
+      [
+       "Betfred",
+       4.2
+      ],
+      [
+       "Sky Bet",
+       4.2
+      ],
+      [
+       "Grosvenor",
+       4.2
+      ],
+      [
+       "Casumo",
+       4.0
+      ]
+     ],
+     "bet": "Home win",
+     "fair_odds": 4.5,
+     "odds": 4.33,
+     "bookmaker": "BoyleSports",
+     "edge_pct": -3.9,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Unibet",
+       3.9
+      ],
+      [
+       "Coral",
+       3.9
+      ],
+      [
+       "LeoVegas",
+       3.85
+      ],
+      [
+       "Paddy Power",
+       3.8
+      ],
+      [
+       "Sky Bet",
+       3.8
+      ],
+      [
+       "Bet Victor",
+       3.8
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 4.2,
+     "odds": 3.9,
+     "bookmaker": "Unibet",
+     "edge_pct": -7.1,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Grosvenor",
+       1.82
+      ],
+      [
+       "Unibet",
+       1.8
+      ],
+      [
+       "Betfred",
+       1.8
+      ],
+      [
+       "William Hill",
+       1.8
+      ],
+      [
+       "Ladbrokes",
+       1.8
+      ],
+      [
+       "Coral",
+       1.8
+      ]
+     ],
+     "bet": "Away win",
+     "fair_odds": 1.85,
+     "odds": 1.82,
+     "bookmaker": "Grosvenor",
+     "edge_pct": -1.8,
+     "value": false
+    }
+   ],
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.11,
+    "away_xg": 1.84,
+    "home": 22.2,
+    "draw": 23.8,
+    "away": 54.0,
+    "over25": 56.9,
+    "btts": 56.5,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   },
+   "trends": {
+    "home": {
+     "last5": [
+      [
+       "L",
+       "0-2",
+       "Bournemouth",
+       "H"
+      ],
+      [
+       "D",
+       "1-1",
+       "Arsenal",
+       "H"
+      ],
+      [
+       "D",
+       "2-2",
+       "Sunderland",
+       "A"
+      ],
+      [
+       "W",
+       "2-1",
+       "Man United",
+       "H"
+      ],
+      [
+       "D",
+       "3-3",
+       "Aston Villa",
+       "A"
+      ]
+     ],
+     "over25": [
+      7,
+      10
+     ],
+     "btts": [
+      8,
+      10
+     ],
+     "venue_wins": [
+      2,
+      10
+     ],
+     "venue_losses": [
+      7,
+      10
+     ],
+     "scored": 1.4,
+     "conceded": 2.2,
+     "corners": 2.2,
+     "cards": 2.6
+    },
+    "away": {
+     "last5": [
+      [
+       "W",
+       "4-0",
+       "Ipswich",
+       "A"
+      ],
+      [
+       "W",
+       "3-1",
+       "Coventry",
+       "A"
+      ],
+      [
+       "L",
+       "0-2",
+       "Aston Villa",
+       "H"
+      ],
+      [
+       "D",
+       "3-3",
+       "Man City",
+       "A"
+      ],
+      [
+       "W",
+       "3-0",
+       "Liverpool",
+       "H"
+      ]
+     ],
+     "over25": [
+      7,
+      10
+     ],
+     "btts": [
+      5,
+      10
+     ],
+     "venue_wins": [
+      4,
+      10
+     ],
+     "venue_losses": [
+      5,
+      10
+     ],
+     "scored": 2.0,
+     "conceded": 1.5,
+     "corners": 5.6,
+     "cards": 2.5
+    },
+    "list": [
+     {
+      "bet": "Over 2.5 goals",
+      "home": [
+       7,
+       10
+      ],
+      "away": [
+       7,
+       10
+      ],
+      "rate": 70
+     }
+    ],
+    "upto": "2026-12-30",
+    "meetings": [
+     [
+      "2026-12-02",
+      "Chelsea",
+      "2-1",
+      "Crystal Palace"
+     ],
+     [
+      "2026-01-25",
+      "Crystal Palace",
+      "1-3",
+      "Chelsea"
+     ],
+     [
+      "2025-08-17",
+      "Chelsea",
+      "0-0",
+      "Crystal Palace"
+     ]
+    ]
+   }
+  },
+  {
+   "date": "2027-01-06",
+   "time": "19:30",
+   "league": "Premier League",
+   "home": "Ipswich Town",
+   "away": "Coventry City",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "prices": [
+      [
+       "Unibet",
+       2.15
+      ],
+      [
+       "Coral",
+       2.15
+      ],
+      [
+       "Grosvenor",
+       2.12
+      ],
+      [
+       "LeoVegas",
+       2.1
+      ],
+      [
+       "Casumo",
+       2.1
+      ],
+      [
+       "Paddy Power",
+       2.1
+      ]
+     ],
+     "bet": "Home win",
+     "fair_odds": 2.26,
+     "odds": 2.15,
+     "bookmaker": "Unibet",
+     "edge_pct": -4.8,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Betfred",
+       3.6
+      ],
+      [
+       "Unibet",
+       3.6
+      ],
+      [
+       "Ladbrokes",
+       3.6
+      ],
+      [
+       "Coral",
+       3.6
+      ],
+      [
+       "LeoVegas",
+       3.5
+      ],
+      [
+       "Paddy Power",
+       3.5
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 3.75,
+     "odds": 3.6,
+     "bookmaker": "Betfred",
+     "edge_pct": -4.0,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Betfred",
+       3.3
+      ],
+      [
+       "BoyleSports",
+       3.3
+      ],
+      [
+       "Grosvenor",
+       3.3
+      ],
+      [
+       "Paddy Power",
+       3.25
+      ],
+      [
+       "Unibet",
+       3.25
+      ],
+      [
+       "Virgin Bet",
+       3.25
+      ]
+     ],
+     "bet": "Away win",
+     "fair_odds": 3.44,
+     "odds": 3.3,
+     "bookmaker": "Betfred",
+     "edge_pct": -4.1,
+     "value": false
+    }
+   ],
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.57,
+    "away_xg": 1.24,
+    "home": 44.3,
+    "draw": 26.7,
+    "away": 29.1,
+    "over25": 53.7,
+    "btts": 56.1,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
+   }
+  },
+  {
+   "date": "2027-01-06",
+   "time": "19:30",
+   "league": "Premier League",
+   "home": "Fulham",
+   "away": "Tottenham Hotspur",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "prices": [
+      [
+       "Paddy Power",
+       3.4
+      ],
+      [
+       "Unibet",
+       3.4
+      ],
+      [
+       "Betfred",
+       3.4
+      ],
+      [
+       "BoyleSports",
+       3.4
+      ],
+      [
+       "Grosvenor",
+       3.4
+      ],
+      [
+       "Coral",
+       3.4
+      ]
+     ],
+     "bet": "Home win",
+     "fair_odds": 3.63,
+     "odds": 3.4,
+     "bookmaker": "Paddy Power",
+     "edge_pct": -6.4,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Betfred",
+       3.6
+      ],
+      [
+       "Coral",
+       3.6
+      ],
+      [
+       "Grosvenor",
+       3.55
+      ],
+      [
+       "LeoVegas",
+       3.5
+      ],
+      [
+       "Paddy Power",
+       3.5
+      ],
+      [
+       "Unibet",
+       3.5
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 3.73,
+     "odds": 3.6,
+     "bookmaker": "Betfred",
+     "edge_pct": -3.6,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Coral",
+       2.1
+      ],
+      [
+       "Grosvenor",
+       2.08
+      ],
+      [
+       "Paddy Power",
+       2.05
+      ],
+      [
+       "Unibet",
+       2.05
+      ],
+      [
+       "Betfred",
+       2.05
+      ],
+      [
+       "Sky Bet",
+       2.05
+      ]
+     ],
+     "bet": "Away win",
+     "fair_odds": 2.19,
+     "odds": 2.1,
+     "bookmaker": "Coral",
+     "edge_pct": -4.1,
+     "value": false
+    }
+   ],
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.19,
+    "away_xg": 1.58,
+    "home": 27.5,
+    "draw": 26.8,
+    "away": 45.7,
+    "over25": 52.8,
+    "btts": 55.1,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 3 bookmakers"
    }
   },
   {
@@ -18808,19 +20232,7 @@
     {
      "prices": [
       [
-       "888sport",
-       2.7
-      ],
-      [
-       "William Hill",
-       2.7
-      ],
-      [
        "Grosvenor",
-       2.7
-      ],
-      [
-       "Sky Bet",
        2.7
       ],
       [
@@ -18830,95 +20242,231 @@
       [
        "LiveScore Bet",
        2.65
+      ],
+      [
+       "Betfred",
+       2.62
+      ],
+      [
+       "888sport",
+       2.6
+      ],
+      [
+       "William Hill",
+       2.6
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 2.85,
+     "fair_odds": 2.72,
      "odds": 2.7,
-     "bookmaker": "888sport",
-     "edge_pct": -5.2,
+     "bookmaker": "Grosvenor",
+     "edge_pct": -0.8,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "LeoVegas",
+       3.65
+      ],
+      [
+       "Betfred",
+       3.6
+      ],
+      [
+       "BoyleSports",
+       3.6
+      ],
+      [
+       "Unibet",
+       3.6
+      ],
+      [
+       "Bet Victor",
+       3.6
+      ],
+      [
+       "Betano",
+       3.6
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 3.86,
+     "odds": 3.65,
+     "bookmaker": "LeoVegas",
+     "edge_pct": -5.4,
      "value": false
     },
     {
      "prices": [
       [
        "Betfred",
-       4.0
+       2.5
       ],
       [
-       "BoyleSports",
-       3.75
-      ],
-      [
-       "Unibet",
-       3.75
-      ],
-      [
-       "Betway",
-       3.75
+       "Paddy Power",
+       2.5
       ],
       [
        "Sky Bet",
-       3.75
+       2.5
       ],
       [
        "LeoVegas",
-       3.7
-      ]
-     ],
-     "bet": "Draw",
-     "fair_odds": 3.92,
-     "odds": 4.0,
-     "bookmaker": "Betfred",
-     "edge_pct": 2.2,
-     "value": true
-    },
-    {
-     "prices": [
-      [
-       "Betfred",
-       2.4
-      ],
-      [
-       "Unibet",
-       2.4
-      ],
-      [
-       "LeoVegas",
-       2.38
-      ],
-      [
-       "Grosvenor",
-       2.33
-      ],
-      [
-       "Casumo",
-       2.3
+       2.45
       ],
       [
        "888sport",
-       2.3
+       2.45
+      ],
+      [
+       "Unibet",
+       2.45
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 2.54,
-     "odds": 2.4,
+     "fair_odds": 2.68,
+     "odds": 2.5,
      "bookmaker": "Betfred",
-     "edge_pct": -5.6,
+     "edge_pct": -6.7,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.47,
-    "away_xg": 1.56,
-    "home": 35.1,
-    "draw": 25.5,
-    "away": 39.3,
+    "home_xg": 1.51,
+    "away_xg": 1.52,
+    "home": 36.8,
+    "draw": 25.9,
+    "away": 37.3,
     "over25": 58.8,
     "btts": 60.8,
     "likely_score": "1-1",
     "based_on": "Betfair Exchange, 1 bookmaker"
+   }
+  },
+  {
+   "date": "2027-01-06",
+   "time": "20:15",
+   "league": "Premier League",
+   "home": "Leeds United",
+   "away": "Manchester City",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "prices": [
+      [
+       "Grosvenor",
+       3.5
+      ],
+      [
+       "Virgin Bet",
+       3.4
+      ],
+      [
+       "LiveScore Bet",
+       3.4
+      ],
+      [
+       "Betfred",
+       3.3
+      ],
+      [
+       "William Hill",
+       3.3
+      ],
+      [
+       "888sport",
+       3.25
+      ]
+     ],
+     "bet": "Home win",
+     "fair_odds": 3.37,
+     "odds": 3.5,
+     "bookmaker": "Grosvenor",
+     "edge_pct": 3.9,
+     "value": true
+    },
+    {
+     "prices": [
+      [
+       "Grosvenor",
+       3.7
+      ],
+      [
+       "Paddy Power",
+       3.6
+      ],
+      [
+       "Unibet",
+       3.6
+      ],
+      [
+       "Betfred",
+       3.6
+      ],
+      [
+       "Betway",
+       3.6
+      ],
+      [
+       "William Hill",
+       3.6
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 3.78,
+     "odds": 3.7,
+     "bookmaker": "Grosvenor",
+     "edge_pct": -2.2,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Unibet",
+       2.15
+      ],
+      [
+       "Ladbrokes",
+       2.15
+      ],
+      [
+       "Coral",
+       2.15
+      ],
+      [
+       "LeoVegas",
+       2.12
+      ],
+      [
+       "Paddy Power",
+       2.1
+      ],
+      [
+       "Betfred",
+       2.1
+      ]
+     ],
+     "bet": "Away win",
+     "fair_odds": 2.28,
+     "odds": 2.15,
+     "bookmaker": "Unibet",
+     "edge_pct": -5.7,
+     "value": false
+    }
+   ],
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.27,
+    "away_xg": 1.58,
+    "home": 29.7,
+    "draw": 26.4,
+    "away": 43.9,
+    "over25": 54.8,
+    "btts": 57.1,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange, average of 2 bookmakers"
    }
   },
   {
@@ -18970,6 +20518,10 @@
        3.4
       ],
       [
+       "LeoVegas",
+       3.4
+      ],
+      [
        "Unibet",
        3.4
       ],
@@ -18984,17 +20536,13 @@
       [
        "Bet Victor",
        3.4
-      ],
-      [
-       "Betano",
-       3.4
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 3.61,
+     "fair_odds": 3.58,
      "odds": 3.4,
      "bookmaker": "Betfred",
-     "edge_pct": -5.7,
+     "edge_pct": -4.9,
      "value": false
     },
     {
@@ -19025,10 +20573,10 @@
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 3.25,
+     "fair_odds": 3.27,
      "odds": 3.1,
      "bookmaker": "Betfred",
-     "edge_pct": -4.5,
+     "edge_pct": -5.2,
      "value": false
     }
    ],
@@ -19037,10 +20585,10 @@
     "home_xg": 1.44,
     "away_xg": 1.21,
     "home": 41.5,
-    "draw": 27.7,
-    "away": 30.8,
-    "over25": 50.2,
-    "btts": 53.7,
+    "draw": 28.0,
+    "away": 30.6,
+    "over25": 50.0,
+    "btts": 53.5,
     "likely_score": "1-1",
     "based_on": "Betfair Exchange, average of 3 bookmakers"
    },
@@ -19182,8 +20730,8 @@
     {
      "prices": [
       [
-       "Grosvenor",
-       1.41
+       "Betfred",
+       1.4
       ],
       [
        "888sport",
@@ -19198,19 +20746,19 @@
        1.4
       ],
       [
-       "Virgin Bet",
+       "Grosvenor",
        1.4
       ],
       [
-       "LiveScore Bet",
-       1.4
+       "LeoVegas",
+       1.38
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 1.46,
-     "odds": 1.41,
-     "bookmaker": "Grosvenor",
-     "edge_pct": -3.2,
+     "fair_odds": 1.45,
+     "odds": 1.4,
+     "bookmaker": "Betfred",
+     "edge_pct": -3.7,
      "value": false
     },
     {
@@ -19237,21 +20785,25 @@
       ],
       [
        "LeoVegas",
-       4.6
+       4.7
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 5.13,
+     "fair_odds": 5.12,
      "odds": 5.0,
      "bookmaker": "Betfred",
-     "edge_pct": -2.6,
+     "edge_pct": -2.3,
      "value": false
     },
     {
      "prices": [
       [
        "Betfred",
-       8.0
+       7.5
+      ],
+      [
+       "Grosvenor",
+       7.5
       ],
       [
        "888sport",
@@ -19268,29 +20820,25 @@
       [
        "William Hill",
        7.0
-      ],
-      [
-       "Grosvenor",
-       7.0
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 8.41,
-     "odds": 8.0,
+     "fair_odds": 8.6,
+     "odds": 7.5,
      "bookmaker": "Betfred",
-     "edge_pct": -4.9,
+     "edge_pct": -12.7,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 2.12,
-    "away_xg": 0.77,
-    "home": 68.6,
+    "home_xg": 2.13,
+    "away_xg": 0.76,
+    "home": 68.8,
     "draw": 19.5,
-    "away": 11.9,
-    "over25": 55.3,
-    "btts": 47.2,
+    "away": 11.6,
+    "over25": 55.5,
+    "btts": 47.1,
     "likely_score": "2-0",
     "based_on": "Betfair Exchange, average of 2 bookmakers"
    },
@@ -19422,6 +20970,130 @@
    }
   },
   {
+   "date": "2027-01-07",
+   "time": "20:00",
+   "league": "Premier League",
+   "home": "Manchester United",
+   "away": "Newcastle United",
+   "vs": "Betfair Exchange",
+   "markets": [
+    {
+     "prices": [
+      [
+       "Grosvenor",
+       2.1
+      ],
+      [
+       "Virgin Bet",
+       2.06
+      ],
+      [
+       "LiveScore Bet",
+       2.06
+      ],
+      [
+       "Betfred",
+       2.05
+      ],
+      [
+       "Sky Bet",
+       2.05
+      ],
+      [
+       "William Hill",
+       2.05
+      ]
+     ],
+     "bet": "Home win",
+     "fair_odds": 2.09,
+     "odds": 2.1,
+     "bookmaker": "Grosvenor",
+     "edge_pct": 0.5,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Grosvenor",
+       3.85
+      ],
+      [
+       "Bet Victor",
+       3.8
+      ],
+      [
+       "Betano",
+       3.8
+      ],
+      [
+       "Coral",
+       3.8
+      ],
+      [
+       "Paddy Power",
+       3.75
+      ],
+      [
+       "Betfred",
+       3.75
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 4.14,
+     "odds": 3.85,
+     "bookmaker": "Grosvenor",
+     "edge_pct": -7.0,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "BoyleSports",
+       3.4
+      ],
+      [
+       "Paddy Power",
+       3.3
+      ],
+      [
+       "Betfred",
+       3.3
+      ],
+      [
+       "William Hill",
+       3.3
+      ],
+      [
+       "Sky Bet",
+       3.25
+      ],
+      [
+       "Unibet",
+       3.25
+      ]
+     ],
+     "bet": "Away win",
+     "fair_odds": 3.57,
+     "odds": 3.4,
+     "bookmaker": "BoyleSports",
+     "edge_pct": -4.8,
+     "value": false
+    }
+   ],
+   "source": "The Odds API",
+   "prediction": {
+    "home_xg": 1.67,
+    "away_xg": 1.22,
+    "home": 47.8,
+    "draw": 24.2,
+    "away": 28.0,
+    "over25": 55.1,
+    "btts": 57.2,
+    "likely_score": "1-1",
+    "based_on": "Betfair Exchange"
+   }
+  },
+  {
    "date": "2027-01-08",
    "time": "19:00",
    "league": "Eredivisie",
@@ -19431,15 +21103,15 @@
    "markets": [],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 2.79,
-    "away_xg": 0.77,
-    "home": 79.1,
-    "draw": 13.2,
-    "away": 7.7,
-    "over25": 69.1,
-    "btts": 50.6,
+    "home_xg": 2.77,
+    "away_xg": 0.75,
+    "home": 79.4,
+    "draw": 13.1,
+    "away": 7.4,
+    "over25": 68.2,
+    "btts": 49.3,
     "likely_score": "2-0",
-    "based_on": "average of 11 bookmakers"
+    "based_on": "average of 12 bookmakers"
    },
    "trends": {
     "home": {
@@ -19597,23 +21269,23 @@
        1.67
       ],
       [
+       "888sport",
+       1.67
+      ],
+      [
+       "William Hill",
+       1.67
+      ],
+      [
        "Unibet",
        1.65
-      ],
-      [
-       "Casumo",
-       1.62
-      ],
-      [
-       "LeoVegas",
-       1.62
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 1.74,
+     "fair_odds": 1.73,
      "odds": 1.67,
      "bookmaker": "Betfred",
-     "edge_pct": -4.2,
+     "edge_pct": -3.5,
      "value": false
     },
     {
@@ -19635,31 +21307,23 @@
        4.33
       ],
       [
-       "888sport",
+       "Betway",
        4.33
       ],
       [
-       "William Hill",
-       4.33
+       "Unibet",
+       4.25
       ]
      ],
      "bet": "Draw",
      "fair_odds": 4.74,
      "odds": 4.4,
      "bookmaker": "Betfair Sportsbook",
-     "edge_pct": -7.3,
+     "edge_pct": -7.1,
      "value": false
     },
     {
      "prices": [
-      [
-       "888sport",
-       5.0
-      ],
-      [
-       "William Hill",
-       5.0
-      ],
       [
        "Grosvenor",
        4.8
@@ -19675,25 +21339,33 @@
       [
        "Betfred",
        4.6
+      ],
+      [
+       "Unibet",
+       4.5
+      ],
+      [
+       "Coral",
+       4.5
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 4.64,
-     "odds": 5.0,
-     "bookmaker": "888sport",
-     "edge_pct": 7.7,
-     "value": true
+     "fair_odds": 4.74,
+     "odds": 4.8,
+     "bookmaker": "Grosvenor",
+     "edge_pct": 1.3,
+     "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 2.06,
-    "away_xg": 1.19,
-    "home": 57.4,
+    "home_xg": 2.05,
+    "away_xg": 1.16,
+    "home": 57.8,
     "draw": 21.1,
-    "away": 21.5,
-    "over25": 63.0,
-    "btts": 60.7,
+    "away": 21.1,
+    "over25": 62.3,
+    "btts": 59.9,
     "likely_score": "2-1",
     "based_on": "Betfair Exchange"
    },
@@ -19835,39 +21507,43 @@
     {
      "prices": [
       [
-       "Betfred",
-       2.4
-      ],
-      [
-       "Paddy Power",
-       2.4
-      ],
-      [
        "Sky Bet",
-       2.4
+       2.38
       ],
       [
        "BoyleSports",
        2.38
       ],
       [
-       "Betway",
-       2.38
+       "LeoVegas",
+       2.3
       ],
       [
        "Unibet",
-       2.35
+       2.3
+      ],
+      [
+       "Betfred",
+       2.3
+      ],
+      [
+       "Paddy Power",
+       2.3
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 2.56,
-     "odds": 2.4,
-     "bookmaker": "Betfred",
-     "edge_pct": -6.3,
+     "fair_odds": 2.55,
+     "odds": 2.38,
+     "bookmaker": "Sky Bet",
+     "edge_pct": -6.7,
      "value": false
     },
     {
      "prices": [
+      [
+       "Betfred",
+       3.2
+      ],
       [
        "Grosvenor",
        3.15
@@ -19887,17 +21563,13 @@
       [
        "Unibet",
        3.1
-      ],
-      [
-       "Betfred",
-       3.1
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 3.28,
-     "odds": 3.15,
-     "bookmaker": "Grosvenor",
-     "edge_pct": -4.0,
+     "fair_odds": 3.24,
+     "odds": 3.2,
+     "bookmaker": "Betfred",
+     "edge_pct": -1.2,
      "value": false
     },
     {
@@ -19911,6 +21583,10 @@
        3.15
       ],
       [
+       "Casumo",
+       3.1
+      ],
+      [
        "LiveScore Bet",
        3.1
       ],
@@ -19921,29 +21597,25 @@
       [
        "Unibet",
        3.1
-      ],
-      [
-       "Virgin Bet",
-       3.05
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 3.28,
+     "fair_odds": 3.34,
      "odds": 3.2,
      "bookmaker": "Betfred",
-     "edge_pct": -2.4,
+     "edge_pct": -4.2,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.25,
-    "away_xg": 1.08,
-    "home": 39.0,
-    "draw": 30.5,
-    "away": 30.5,
-    "over25": 42.3,
-    "btts": 47.2,
+    "home_xg": 1.26,
+    "away_xg": 1.07,
+    "home": 39.2,
+    "draw": 30.9,
+    "away": 29.9,
+    "over25": 42.4,
+    "btts": 47.1,
     "likely_score": "1-1",
     "based_on": "Betfair Exchange, average of 2 bookmakers"
    }
@@ -19958,13 +21630,13 @@
    "markets": [],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 2.85,
-    "away_xg": 0.9,
+    "home_xg": 2.84,
+    "away_xg": 0.89,
     "home": 77.5,
-    "draw": 13.5,
-    "away": 8.9,
-    "over25": 72.3,
-    "btts": 55.8,
+    "draw": 13.6,
+    "away": 9.0,
+    "over25": 72.0,
+    "btts": 55.6,
     "likely_score": "2-0",
     "based_on": "average of 12 bookmakers"
    }
@@ -20005,10 +21677,10 @@
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 3.27,
+     "fair_odds": 3.29,
      "odds": 3.05,
      "bookmaker": "Grosvenor",
-     "edge_pct": -6.7,
+     "edge_pct": -7.4,
      "value": false
     },
     {
@@ -20039,10 +21711,10 @@
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 3.73,
+     "fair_odds": 3.76,
      "odds": 3.6,
      "bookmaker": "Betfred",
-     "edge_pct": -3.4,
+     "edge_pct": -4.1,
      "value": false
     },
     {
@@ -20073,22 +21745,22 @@
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 2.35,
+     "fair_odds": 2.33,
      "odds": 2.25,
      "bookmaker": "Betfred",
-     "edge_pct": -4.2,
+     "edge_pct": -3.2,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.3,
-    "away_xg": 1.56,
-    "home": 30.6,
-    "draw": 26.8,
-    "away": 42.6,
-    "over25": 55.3,
-    "btts": 57.6,
+    "home_xg": 1.29,
+    "away_xg": 1.57,
+    "home": 30.4,
+    "draw": 26.6,
+    "away": 43.0,
+    "over25": 55.1,
+    "btts": 57.4,
     "likely_score": "1-1",
     "based_on": "Betfair Exchange, average of 2 bookmakers"
    },
@@ -20247,10 +21919,6 @@
        1.84
       ],
       [
-       "Betfred",
-       1.83
-      ],
-      [
        "Ladbrokes",
        1.83
       ],
@@ -20265,20 +21933,24 @@
       [
        "Betfair Sportsbook",
        1.83
+      ],
+      [
+       "888sport",
+       1.83
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 1.92,
+     "fair_odds": 1.94,
      "odds": 1.84,
      "bookmaker": "Unibet",
-     "edge_pct": -4.2,
+     "edge_pct": -5.3,
      "value": false
     },
     {
      "prices": [
       [
        "Betfred",
-       4.5
+       4.6
       ],
       [
        "Sky Bet",
@@ -20302,10 +21974,10 @@
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 4.99,
-     "odds": 4.5,
+     "fair_odds": 4.88,
+     "odds": 4.6,
      "bookmaker": "Betfred",
-     "edge_pct": -9.7,
+     "edge_pct": -5.8,
      "value": false
     },
     {
@@ -20336,22 +22008,22 @@
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 3.58,
+     "fair_odds": 3.56,
      "odds": 3.6,
      "bookmaker": "Coral",
-     "edge_pct": 0.5,
+     "edge_pct": 1.1,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 2.27,
-    "away_xg": 1.64,
-    "home": 52.0,
-    "draw": 20.1,
-    "away": 27.9,
-    "over25": 74.9,
-    "btts": 72.3,
+    "home_xg": 2.19,
+    "away_xg": 1.6,
+    "home": 51.5,
+    "draw": 20.5,
+    "away": 28.1,
+    "over25": 73.0,
+    "btts": 70.8,
     "likely_score": "2-1",
     "based_on": "Betfair Exchange"
    },
@@ -20783,7 +22455,7 @@
      "fair_odds": 1.72,
      "odds": 1.7,
      "bookmaker": "888sport",
-     "edge_pct": -1.2,
+     "edge_pct": -1.4,
      "value": false
     },
     {
@@ -20814,10 +22486,10 @@
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 4.99,
+     "fair_odds": 4.97,
      "odds": 4.6,
      "bookmaker": "Betfred",
-     "edge_pct": -7.8,
+     "edge_pct": -7.5,
      "value": false
     },
     {
@@ -20848,22 +22520,22 @@
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 4.58,
+     "fair_odds": 4.57,
      "odds": 4.4,
      "bookmaker": "Grosvenor",
-     "edge_pct": -4.0,
+     "edge_pct": -3.6,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 2.22,
-    "away_xg": 1.31,
-    "home": 58.1,
-    "draw": 20.0,
-    "away": 21.8,
-    "over25": 68.4,
-    "btts": 65.0,
+    "home_xg": 2.21,
+    "away_xg": 1.3,
+    "home": 58.0,
+    "draw": 20.1,
+    "away": 21.9,
+    "over25": 68.2,
+    "btts": 64.9,
     "likely_score": "2-1",
     "based_on": "Betfair Exchange"
    },
@@ -21030,14 +22702,18 @@
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 6.08,
+     "fair_odds": 6.27,
      "odds": 5.75,
      "bookmaker": "Sky Bet",
-     "edge_pct": -5.4,
+     "edge_pct": -8.3,
      "value": false
     },
     {
      "prices": [
+      [
+       "Unibet",
+       5.25
+      ],
       [
        "Sky Bet",
        5.25
@@ -21055,19 +22731,15 @@
        5.0
       ],
       [
-       "Unibet",
-       5.0
-      ],
-      [
        "Paddy Power",
        5.0
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 5.78,
+     "fair_odds": 5.66,
      "odds": 5.25,
-     "bookmaker": "Sky Bet",
-     "edge_pct": -9.1,
+     "bookmaker": "Unibet",
+     "edge_pct": -7.3,
      "value": false
     },
     {
@@ -21101,19 +22773,19 @@
      "fair_odds": 1.51,
      "odds": 1.5,
      "bookmaker": "Betfred",
-     "edge_pct": -0.6,
+     "edge_pct": -0.4,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.23,
-    "away_xg": 2.57,
-    "home": 16.4,
-    "draw": 17.3,
-    "away": 66.2,
-    "over25": 73.2,
-    "btts": 65.4,
+    "home_xg": 1.15,
+    "away_xg": 2.48,
+    "home": 16.0,
+    "draw": 17.7,
+    "away": 66.4,
+    "over25": 70.3,
+    "btts": 62.7,
     "likely_score": "1-2",
     "based_on": "Betfair Exchange"
    },
@@ -21271,11 +22943,11 @@
        2.32
       ],
       [
-       "LeoVegas",
+       "Casumo",
        2.3
       ],
       [
-       "Casumo",
+       "William Hill",
        2.3
       ]
      ],
@@ -21331,6 +23003,10 @@
        2.95
       ],
       [
+       "LeoVegas",
+       2.9
+      ],
+      [
        "Casumo",
        2.9
       ],
@@ -21341,10 +23017,6 @@
       [
        "Sky Bet",
        2.88
-      ],
-      [
-       "LeoVegas",
-       2.85
       ]
      ],
      "bet": "Away win",
@@ -21378,11 +23050,11 @@
    "markets": [],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.69,
+    "home_xg": 1.68,
     "away_xg": 1.4,
-    "home": 43.6,
+    "home": 43.5,
     "draw": 25.4,
-    "away": 31.0,
+    "away": 31.1,
     "over25": 60.1,
     "btts": 61.4,
     "likely_score": "1-1",
@@ -21570,10 +23242,10 @@
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 7.99,
+     "fair_odds": 7.81,
      "odds": 7.5,
      "bookmaker": "Betfred",
-     "edge_pct": -6.2,
+     "edge_pct": -4.0,
      "value": false
     },
     {
@@ -21604,10 +23276,10 @@
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 6.35,
+     "fair_odds": 6.37,
      "odds": 6.0,
      "bookmaker": "Betfred",
-     "edge_pct": -5.6,
+     "edge_pct": -5.9,
      "value": false
     },
     {
@@ -21638,22 +23310,22 @@
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 1.39,
+     "fair_odds": 1.4,
      "odds": 1.33,
      "bookmaker": "Betfred",
-     "edge_pct": -4.6,
+     "edge_pct": -4.9,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.05,
-    "away_xg": 2.67,
-    "home": 12.5,
+    "home_xg": 1.09,
+    "away_xg": 2.7,
+    "home": 12.8,
     "draw": 15.7,
-    "away": 71.8,
-    "over25": 71.9,
-    "btts": 60.6,
+    "away": 71.5,
+    "over25": 73.0,
+    "btts": 61.8,
     "likely_score": "1-2",
     "based_on": "Betfair Exchange"
    },
@@ -21819,13 +23491,13 @@
    "markets": [],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.43,
-    "away_xg": 1.62,
-    "home": 32.8,
-    "draw": 26.1,
-    "away": 41.1,
-    "over25": 59.4,
-    "btts": 61.0,
+    "home_xg": 1.38,
+    "away_xg": 1.57,
+    "home": 32.6,
+    "draw": 26.5,
+    "away": 40.9,
+    "over25": 57.3,
+    "btts": 59.3,
     "likely_score": "1-1",
     "based_on": "average of 11 bookmakers, 1 bookmaker"
    },
@@ -21972,13 +23644,13 @@
    "markets": [],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 0.89,
-    "away_xg": 2.58,
+    "home_xg": 0.91,
+    "away_xg": 2.61,
     "home": 10.8,
-    "draw": 15.6,
-    "away": 73.6,
-    "over25": 67.4,
-    "btts": 54.6,
+    "draw": 15.5,
+    "away": 73.8,
+    "over25": 68.1,
+    "btts": 55.2,
     "likely_score": "0-2",
     "based_on": "average of 11 bookmakers"
    },
@@ -22113,13 +23785,13 @@
    "markets": [],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 3.69,
-    "away_xg": 0.83,
-    "home": 87.6,
-    "draw": 8.0,
+    "home_xg": 3.76,
+    "away_xg": 0.85,
+    "home": 87.8,
+    "draw": 7.9,
     "away": 4.4,
-    "over25": 82.8,
-    "btts": 54.8,
+    "over25": 83.8,
+    "btts": 55.9,
     "likely_score": "3-0",
     "based_on": "average of 11 bookmakers"
    },
@@ -22274,12 +23946,12 @@
    "source": "The Odds API",
    "prediction": {
     "home_xg": 1.74,
-    "away_xg": 1.15,
-    "home": 51.1,
+    "away_xg": 1.14,
+    "home": 51.3,
     "draw": 23.6,
-    "away": 25.2,
-    "over25": 55.3,
-    "btts": 56.5,
+    "away": 25.0,
+    "over25": 55.1,
+    "btts": 56.2,
     "likely_score": "1-1",
     "based_on": "average of 11 bookmakers"
    },
@@ -22426,15 +24098,15 @@
    "markets": [],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 2.11,
-    "away_xg": 1.19,
-    "home": 58.5,
+    "home_xg": 2.1,
+    "away_xg": 1.2,
+    "home": 58.0,
     "draw": 20.7,
-    "away": 20.9,
-    "over25": 64.0,
-    "btts": 61.1,
+    "away": 21.2,
+    "over25": 64.2,
+    "btts": 61.4,
     "likely_score": "2-1",
-    "based_on": "average of 10 bookmakers"
+    "based_on": "average of 11 bookmakers"
    },
    "trends": {
     "home": {
@@ -22585,10 +24257,6 @@
        2.32
       ],
       [
-       "LeoVegas",
-       2.3
-      ],
-      [
        "William Hill",
        2.3
       ],
@@ -22603,19 +24271,23 @@
       [
        "LiveScore Bet",
        2.28
+      ],
+      [
+       "LeoVegas",
+       2.25
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 2.43,
+     "fair_odds": 2.37,
      "odds": 2.32,
      "bookmaker": "Grosvenor",
-     "edge_pct": -4.5,
+     "edge_pct": -2.1,
      "value": false
     },
     {
      "prices": [
       [
-       "Casumo",
+       "Unibet",
        3.5
       ],
       [
@@ -22640,10 +24312,10 @@
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 3.81,
+     "fair_odds": 3.88,
      "odds": 3.5,
-     "bookmaker": "Casumo",
-     "edge_pct": -8.1,
+     "bookmaker": "Unibet",
+     "edge_pct": -9.8,
      "value": false
     },
     {
@@ -22665,31 +24337,31 @@
        2.88
       ],
       [
-       "LiveScore Bet",
-       2.85
+       "Betway",
+       2.88
       ],
       [
-       "Virgin Bet",
-       2.8
+       "LiveScore Bet",
+       2.85
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 3.07,
+     "fair_odds": 3.12,
      "odds": 3.0,
      "bookmaker": "Betfred",
-     "edge_pct": -2.2,
+     "edge_pct": -4.0,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.52,
-    "away_xg": 1.33,
-    "home": 41.2,
-    "draw": 26.3,
-    "away": 32.6,
-    "over25": 54.7,
-    "btts": 57.5,
+    "home_xg": 1.55,
+    "away_xg": 1.32,
+    "home": 42.2,
+    "draw": 25.8,
+    "away": 32.0,
+    "over25": 55.1,
+    "btts": 57.8,
     "likely_score": "1-1",
     "based_on": "Betfair Exchange, average of 2 bookmakers"
    }
@@ -22706,13 +24378,13 @@
    "prediction": {
     "home_xg": 1.76,
     "away_xg": 1.34,
-    "home": 46.5,
+    "home": 46.6,
     "draw": 25.4,
-    "away": 28.1,
+    "away": 28.0,
     "over25": 60.4,
-    "btts": 61.1,
+    "btts": 61.0,
     "likely_score": "1-1",
-    "based_on": "average of 10 bookmakers, 1 bookmaker"
+    "based_on": "average of 11 bookmakers, 1 bookmaker"
    },
    "trends": {
     "home": {
@@ -22870,15 +24542,15 @@
    "markets": [],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.53,
-    "away_xg": 1.66,
-    "home": 35.5,
-    "draw": 23.4,
-    "away": 41.0,
-    "over25": 61.7,
-    "btts": 63.4,
+    "home_xg": 1.49,
+    "away_xg": 1.64,
+    "home": 35.1,
+    "draw": 23.6,
+    "away": 41.3,
+    "over25": 60.6,
+    "btts": 62.5,
     "likely_score": "1-1",
-    "based_on": "average of 10 bookmakers"
+    "based_on": "average of 11 bookmakers"
    },
    "trends": {
     "home": {
@@ -23037,10 +24709,6 @@
     {
      "prices": [
       [
-       "Ladbrokes",
-       1.6
-      ],
-      [
        "Coral",
        1.6
       ],
@@ -23049,41 +24717,45 @@
        1.58
       ],
       [
-       "Betfred",
+       "Ladbrokes",
        1.57
       ],
       [
-       "888sport",
-       1.57
+       "LeoVegas",
+       1.55
+      ],
+      [
+       "Sky Bet",
+       1.55
       ],
       [
        "William Hill",
-       1.57
+       1.55
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 1.65,
+     "fair_odds": 1.66,
      "odds": 1.6,
-     "bookmaker": "Ladbrokes",
-     "edge_pct": -3.3,
+     "bookmaker": "Coral",
+     "edge_pct": -3.4,
      "value": false
     },
     {
      "prices": [
       [
-       "Sky Bet",
-       4.6
-      ],
-      [
-       "Betfair Sportsbook",
-       4.6
-      ],
-      [
        "Betfred",
-       4.5
+       4.6
       ],
       [
        "Paddy Power",
+       4.5
+      ],
+      [
+       "Sky Bet",
+       4.5
+      ],
+      [
+       "Betfair Sportsbook",
        4.5
       ],
       [
@@ -23091,19 +24763,23 @@
        4.5
       ],
       [
-       "Ladbrokes",
-       4.33
+       "Unibet",
+       4.35
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 4.86,
+     "fair_odds": 4.9,
      "odds": 4.6,
-     "bookmaker": "Sky Bet",
-     "edge_pct": -5.3,
+     "bookmaker": "Betfred",
+     "edge_pct": -6.0,
      "value": false
     },
     {
      "prices": [
+      [
+       "Betfred",
+       5.5
+      ],
       [
        "Virgin Bet",
        5.1
@@ -23111,10 +24787,6 @@
       [
        "Grosvenor",
        5.1
-      ],
-      [
-       "Betfred",
-       5.0
       ],
       [
        "Unibet",
@@ -23130,22 +24802,22 @@
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 5.27,
-     "odds": 5.1,
-     "bookmaker": "Virgin Bet",
-     "edge_pct": -3.3,
-     "value": false
+     "fair_odds": 5.21,
+     "odds": 5.5,
+     "bookmaker": "Betfred",
+     "edge_pct": 5.6,
+     "value": true
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 2.09,
-    "away_xg": 1.09,
-    "home": 60.5,
-    "draw": 20.6,
-    "away": 19.0,
-    "over25": 61.6,
-    "btts": 58.1,
+    "home_xg": 2.12,
+    "away_xg": 1.11,
+    "home": 60.4,
+    "draw": 20.4,
+    "away": 19.2,
+    "over25": 62.7,
+    "btts": 59.1,
     "likely_score": "2-1",
     "based_on": "Betfair Exchange"
    },
@@ -23303,19 +24975,19 @@
        3.0
       ],
       [
-       "Sky Bet",
-       3.0
+       "William Hill",
+       2.9
       ],
       [
-       "William Hill",
+       "Sky Bet",
        2.9
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 3.14,
+     "fair_odds": 3.08,
      "odds": 3.1,
      "bookmaker": "Grosvenor",
-     "edge_pct": -1.3,
+     "edge_pct": 0.7,
      "value": false
     },
     {
@@ -23329,6 +25001,10 @@
        3.5
       ],
       [
+       "Unibet",
+       3.5
+      ],
+      [
        "Betfred",
        3.5
       ],
@@ -23339,61 +25015,57 @@
       [
        "Virgin Bet",
        3.45
-      ],
-      [
-       "William Hill",
-       3.4
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 3.71,
+     "fair_odds": 3.69,
      "odds": 3.6,
      "bookmaker": "Grosvenor",
-     "edge_pct": -2.9,
+     "edge_pct": -2.5,
      "value": false
     },
     {
      "prices": [
       [
+       "Unibet",
+       2.35
+      ],
+      [
+       "LeoVegas",
+       2.3
+      ],
+      [
        "Betfred",
        2.3
       ],
       [
-       "LeoVegas",
-       2.25
+       "Sky Bet",
+       2.3
       ],
       [
        "William Hill",
        2.25
       ],
       [
-       "Unibet",
-       2.25
-      ],
-      [
        "Paddy Power",
-       2.25
-      ],
-      [
-       "Sky Bet",
        2.25
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 2.43,
-     "odds": 2.3,
-     "bookmaker": "Betfred",
-     "edge_pct": -5.3,
+     "fair_odds": 2.47,
+     "odds": 2.35,
+     "bookmaker": "Unibet",
+     "edge_pct": -5.0,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.35,
-    "away_xg": 1.56,
-    "home": 31.9,
-    "draw": 27.0,
-    "away": 41.2,
+    "home_xg": 1.37,
+    "away_xg": 1.54,
+    "home": 32.5,
+    "draw": 27.1,
+    "away": 40.4,
     "over25": 56.4,
     "btts": 58.6,
     "likely_score": "1-1",
@@ -23411,15 +25083,11 @@
     {
      "prices": [
       [
-       "Grosvenor",
-       1.63
+       "Unibet",
+       1.65
       ],
       [
-       "Casumo",
-       1.62
-      ],
-      [
-       "LiveScore Bet",
+       "LeoVegas",
        1.62
       ],
       [
@@ -23427,19 +25095,23 @@
        1.62
       ],
       [
-       "Unibet",
+       "Grosvenor",
        1.62
       ],
       [
        "Betfred",
        1.62
+      ],
+      [
+       "Paddy Power",
+       1.62
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 1.73,
-     "odds": 1.63,
-     "bookmaker": "Grosvenor",
-     "edge_pct": -5.9,
+     "fair_odds": 1.72,
+     "odds": 1.65,
+     "bookmaker": "Unibet",
+     "edge_pct": -4.1,
      "value": false
     },
     {
@@ -23449,31 +25121,31 @@
        4.0
       ],
       [
+       "Unibet",
+       3.9
+      ],
+      [
+       "Grosvenor",
+       3.85
+      ],
+      [
        "LeoVegas",
+       3.8
+      ],
+      [
+       "Casumo",
        3.8
       ],
       [
        "William Hill",
        3.8
-      ],
-      [
-       "Grosvenor",
-       3.8
-      ],
-      [
-       "Sky Bet",
-       3.8
-      ],
-      [
-       "Betway",
-       3.8
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 4.07,
+     "fair_odds": 4.12,
      "odds": 4.0,
      "bookmaker": "Betfred",
-     "edge_pct": -1.8,
+     "edge_pct": -3.0,
      "value": false
     },
     {
@@ -23504,22 +25176,22 @@
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 5.64,
+     "fair_odds": 5.67,
      "odds": 5.5,
      "bookmaker": "Betfred",
-     "edge_pct": -2.4,
+     "edge_pct": -3.0,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.76,
-    "away_xg": 0.89,
-    "home": 57.7,
-    "draw": 24.6,
-    "away": 17.7,
+    "home_xg": 1.77,
+    "away_xg": 0.88,
+    "home": 58.1,
+    "draw": 24.3,
+    "away": 17.6,
     "over25": 49.9,
-    "btts": 48.8,
+    "btts": 48.7,
     "likely_score": "1-0",
     "based_on": "Betfair Exchange, average of 3 bookmakers"
    }
@@ -23534,15 +25206,15 @@
    "markets": [],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.85,
+    "home_xg": 1.86,
     "away_xg": 1.2,
-    "home": 52.7,
-    "draw": 22.7,
-    "away": 24.5,
-    "over25": 58.8,
-    "btts": 58.9,
+    "home": 52.8,
+    "draw": 22.6,
+    "away": 24.6,
+    "over25": 59.2,
+    "btts": 59.2,
     "likely_score": "1-1",
-    "based_on": "average of 10 bookmakers"
+    "based_on": "average of 11 bookmakers"
    },
    "trends": {
     "home": {
@@ -23701,6 +25373,14 @@
     {
      "prices": [
       [
+       "Virgin Bet",
+       6.1
+      ],
+      [
+       "Grosvenor",
+       6.1
+      ],
+      [
        "Betfred",
        6.0
       ],
@@ -23715,20 +25395,12 @@
       [
        "Betfair Sportsbook",
        6.0
-      ],
-      [
-       "Virgin Bet",
-       6.0
-      ],
-      [
-       "Grosvenor",
-       6.0
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 6.56,
-     "odds": 6.0,
-     "bookmaker": "Betfred",
+     "fair_odds": 6.67,
+     "odds": 6.1,
+     "bookmaker": "Virgin Bet",
      "edge_pct": -8.5,
      "value": false
     },
@@ -23760,10 +25432,10 @@
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 5.74,
+     "fair_odds": 5.66,
      "odds": 5.25,
      "bookmaker": "Sky Bet",
-     "edge_pct": -8.5,
+     "edge_pct": -7.2,
      "value": false
     },
     {
@@ -23789,27 +25461,27 @@
        1.44
       ],
       [
-       "Virgin Bet",
-       1.43
+       "Unibet",
+       1.42
       ]
      ],
      "bet": "Away win",
      "fair_odds": 1.49,
      "odds": 1.44,
      "bookmaker": "Betfred",
-     "edge_pct": -3.1,
+     "edge_pct": -3.0,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.12,
-    "away_xg": 2.49,
-    "home": 15.3,
-    "draw": 17.4,
+    "home_xg": 1.07,
+    "away_xg": 2.44,
+    "home": 15.0,
+    "draw": 17.7,
     "away": 67.3,
-    "over25": 70.0,
-    "btts": 61.8,
+    "over25": 68.2,
+    "btts": 60.1,
     "likely_score": "1-2",
     "based_on": "Betfair Exchange"
    },
@@ -23964,12 +25636,12 @@
     {
      "prices": [
       [
-       "Unibet",
-       1.93
+       "LeoVegas",
+       1.95
       ],
       [
-       "LeoVegas",
-       1.92
+       "Unibet",
+       1.95
       ],
       [
        "William Hill",
@@ -23989,10 +25661,10 @@
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 2.03,
-     "odds": 1.93,
-     "bookmaker": "Unibet",
-     "edge_pct": -5.0,
+     "fair_odds": 2.04,
+     "odds": 1.95,
+     "bookmaker": "LeoVegas",
+     "edge_pct": -4.4,
      "value": false
     },
     {
@@ -24023,10 +25695,10 @@
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 4.13,
+     "fair_odds": 4.14,
      "odds": 4.0,
      "bookmaker": "Betfred",
-     "edge_pct": -3.1,
+     "edge_pct": -3.4,
      "value": false
     },
     {
@@ -24057,22 +25729,22 @@
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 3.77,
+     "fair_odds": 3.73,
      "odds": 3.6,
      "bookmaker": "Grosvenor",
-     "edge_pct": -4.4,
+     "edge_pct": -3.4,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.81,
+    "home_xg": 1.8,
     "away_xg": 1.29,
-    "home": 49.2,
-    "draw": 24.2,
-    "away": 26.6,
+    "home": 49.0,
+    "draw": 24.1,
+    "away": 26.8,
     "over25": 60.1,
-    "btts": 60.5,
+    "btts": 60.6,
     "likely_score": "1-1",
     "based_on": "Betfair Exchange, 1 bookmaker"
    }
@@ -24092,6 +25764,10 @@
        10.5
       ],
       [
+       "Sky Bet",
+       10.5
+      ],
+      [
        "LiveScore Bet",
        10.0
       ],
@@ -24102,55 +25778,51 @@
       [
        "Betfred",
        10.0
-      ],
-      [
-       "Virgin Bet",
-       9.5
       ],
       [
        "Paddy Power",
-       9.5
+       10.0
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 12.69,
+     "fair_odds": 12.18,
      "odds": 10.5,
      "bookmaker": "Grosvenor",
-     "edge_pct": -17.3,
+     "edge_pct": -13.8,
      "value": false
     },
     {
      "prices": [
       [
-       "Grosvenor",
-       6.5
-      ],
-      [
        "Betfred",
-       6.5
+       7.0
       ],
       [
-       "LiveScore Bet",
-       6.4
-      ],
-      [
-       "LeoVegas",
-       6.25
+       "Paddy Power",
+       7.0
       ],
       [
        "Sky Bet",
-       6.25
+       7.0
       ],
       [
-       "Virgin Bet",
-       6.1
+       "LeoVegas",
+       6.5
+      ],
+      [
+       "Unibet",
+       6.5
+      ],
+      [
+       "Grosvenor",
+       6.5
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 7.51,
-     "odds": 6.5,
-     "bookmaker": "Grosvenor",
-     "edge_pct": -13.5,
+     "fair_odds": 7.71,
+     "odds": 7.0,
+     "bookmaker": "Betfred",
+     "edge_pct": -9.2,
      "value": false
     },
     {
@@ -24158,25 +25830,25 @@
       [
        "William Hill",
        1.25
-      ],
-      [
-       "Betfred",
-       1.25
-      ],
-      [
-       "Betway",
-       1.25
-      ],
-      [
-       "LeoVegas",
-       1.23
       ],
       [
        "Unibet",
        1.23
       ],
       [
-       "Casumo",
+       "Grosvenor",
+       1.22
+      ],
+      [
+       "Betfred",
+       1.22
+      ],
+      [
+       "BoyleSports",
+       1.22
+      ],
+      [
+       "Betway",
        1.22
       ]
      ],
@@ -24190,13 +25862,13 @@
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 0.79,
-    "away_xg": 2.78,
-    "home": 7.9,
-    "draw": 13.3,
+    "home_xg": 0.86,
+    "away_xg": 2.9,
+    "home": 8.2,
+    "draw": 13.0,
     "away": 78.8,
-    "over25": 69.1,
-    "btts": 51.0,
+    "over25": 72.4,
+    "btts": 54.6,
     "likely_score": "0-2",
     "based_on": "Betfair Exchange"
    }
@@ -24224,41 +25896,41 @@
        1.91
       ],
       [
-       "LeoVegas",
-       1.9
-      ],
-      [
-       "Unibet",
-       1.9
-      ],
-      [
        "Grosvenor",
        1.89
+      ],
+      [
+       "LeoVegas",
+       1.88
+      ],
+      [
+       "LiveScore Bet",
+       1.88
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 2.01,
+     "fair_odds": 1.98,
      "odds": 1.91,
      "bookmaker": "Betfred",
-     "edge_pct": -4.9,
+     "edge_pct": -3.4,
      "value": false
     },
     {
      "prices": [
       [
+       "Betfred",
+       3.5
+      ],
+      [
+       "Betway",
+       3.5
+      ],
+      [
        "LeoVegas",
        3.4
       ],
       [
-       "Casumo",
-       3.4
-      ],
-      [
        "Unibet",
-       3.4
-      ],
-      [
-       "Betfred",
        3.4
       ],
       [
@@ -24271,53 +25943,53 @@
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 3.64,
-     "odds": 3.4,
-     "bookmaker": "LeoVegas",
-     "edge_pct": -6.5,
+     "fair_odds": 3.74,
+     "odds": 3.5,
+     "bookmaker": "Betfred",
+     "edge_pct": -6.4,
      "value": false
     },
     {
      "prices": [
       [
-       "Betfred",
-       4.2
-      ],
-      [
        "Grosvenor",
        4.1
+      ],
+      [
+       "Betfred",
+       4.0
       ],
       [
        "Sky Bet",
        4.0
       ],
       [
+       "BoyleSports",
+       4.0
+      ],
+      [
+       "Betway",
+       4.0
+      ],
+      [
        "LiveScore Bet",
        3.95
-      ],
-      [
-       "Virgin Bet",
-       3.9
-      ],
-      [
-       "Unibet",
-       3.9
       ]
      ],
      "bet": "Away win",
      "fair_odds": 4.41,
-     "odds": 4.2,
-     "bookmaker": "Betfred",
-     "edge_pct": -4.7,
+     "odds": 4.1,
+     "bookmaker": "Grosvenor",
+     "edge_pct": -6.9,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.54,
-    "away_xg": 0.97,
-    "home": 49.8,
-    "draw": 27.5,
+    "home_xg": 1.55,
+    "away_xg": 0.96,
+    "home": 50.6,
+    "draw": 26.7,
     "away": 22.7,
     "over25": 46.5,
     "btts": 48.8,
@@ -24336,115 +26008,115 @@
     {
      "prices": [
       [
-       "Betfred",
-       1.7
-      ],
-      [
        "Coral",
-       1.7
+       1.67
       ],
       [
        "Ladbrokes",
-       1.7
-      ],
-      [
-       "Virgin Bet",
-       1.7
-      ],
-      [
-       "Grosvenor",
-       1.7
-      ],
-      [
-       "LiveScore Bet",
-       1.68
-      ]
-     ],
-     "bet": "Home win",
-     "fair_odds": 1.74,
-     "odds": 1.7,
-     "bookmaker": "Betfred",
-     "edge_pct": -2.4,
-     "value": false
-    },
-    {
-     "prices": [
-      [
-       "BoyleSports",
-       4.75
-      ],
-      [
-       "Betway",
-       4.75
+       1.67
       ],
       [
        "Sky Bet",
-       4.75
+       1.67
       ],
       [
-       "Paddy Power",
-       4.75
+       "Virgin Bet",
+       1.64
       ],
       [
-       "LeoVegas",
-       4.6
+       "Grosvenor",
+       1.64
       ],
       [
-       "Betfred",
-       4.6
+       "Unibet",
+       1.62
       ]
      ],
-     "bet": "Draw",
-     "fair_odds": 5.33,
-     "odds": 4.75,
-     "bookmaker": "BoyleSports",
-     "edge_pct": -10.8,
+     "bet": "Home win",
+     "fair_odds": 1.72,
+     "odds": 1.67,
+     "bookmaker": "Coral",
+     "edge_pct": -2.7,
      "value": false
     },
     {
      "prices": [
       [
        "Betfred",
+       5.0
+      ],
+      [
+       "Betway",
+       5.0
+      ],
+      [
+       "Coral",
+       4.8
+      ],
+      [
+       "Ladbrokes",
+       4.8
+      ],
+      [
+       "Unibet",
+       4.75
+      ],
+      [
+       "BoyleSports",
+       4.75
+      ]
+     ],
+     "bet": "Draw",
+     "fair_odds": 5.24,
+     "odds": 5.0,
+     "bookmaker": "Betfred",
+     "edge_pct": -4.6,
+     "value": false
+    },
+    {
+     "prices": [
+      [
+       "Betfred",
+       4.2
+      ],
+      [
+       "Unibet",
+       4.0
+      ],
+      [
+       "Casumo",
        4.0
       ],
       [
        "Coral",
-       3.9
+       4.0
       ],
       [
        "Ladbrokes",
-       3.9
+       4.0
       ],
       [
-       "Sky Bet",
-       3.9
-      ],
-      [
-       "Casumo",
-       3.8
-      ],
-      [
-       "Paddy Power",
-       3.8
+       "Virgin Bet",
+       4.0
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 4.2,
-     "odds": 4.0,
+     "fair_odds": 4.42,
+     "odds": 4.2,
      "bookmaker": "Betfred",
-     "edge_pct": -4.8,
+     "edge_pct": -4.9,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 2.49,
-    "away_xg": 1.59,
-    "home": 57.4,
-    "draw": 18.8,
-    "away": 23.8,
-    "over25": 77.3,
-    "btts": 73.0,
+    "home_xg": 2.41,
+    "away_xg": 1.47,
+    "home": 58.3,
+    "draw": 19.1,
+    "away": 22.6,
+    "over25": 74.3,
+    "btts": 70.1,
     "likely_score": "2-1",
     "based_on": "Betfair Exchange"
    },
@@ -24599,10 +26271,6 @@
     {
      "prices": [
       [
-       "Coral",
-       3.4
-      ],
-      [
        "Virgin Bet",
        3.4
       ],
@@ -24611,24 +26279,28 @@
        3.4
       ],
       [
+       "LiveScore Bet",
+       3.35
+      ],
+      [
        "Betfred",
        3.3
       ],
       [
-       "Ladbrokes",
-       3.3
+       "Coral",
+       3.25
       ],
       [
-       "LiveScore Bet",
-       3.3
+       "Ladbrokes",
+       3.25
       ]
      ],
      "bet": "Home win",
-     "fair_odds": 3.37,
+     "fair_odds": 3.3,
      "odds": 3.4,
-     "bookmaker": "Coral",
-     "edge_pct": 0.7,
-     "value": false
+     "bookmaker": "Virgin Bet",
+     "edge_pct": 3.0,
+     "value": true
     },
     {
      "prices": [
@@ -24658,14 +26330,22 @@
       ]
      ],
      "bet": "Draw",
-     "fair_odds": 4.15,
+     "fair_odds": 4.19,
      "odds": 4.0,
      "bookmaker": "Betfred",
-     "edge_pct": -3.7,
+     "edge_pct": -4.6,
      "value": false
     },
     {
      "prices": [
+      [
+       "Coral",
+       2.05
+      ],
+      [
+       "Ladbrokes",
+       2.05
+      ],
       [
        "Betfred",
        2.0
@@ -24681,33 +26361,25 @@
       [
        "Casumo",
        2.0
-      ],
-      [
-       "Paddy Power",
-       2.0
-      ],
-      [
-       "Sky Bet",
-       2.0
       ]
      ],
      "bet": "Away win",
-     "fair_odds": 2.16,
-     "odds": 2.0,
-     "bookmaker": "Betfred",
-     "edge_pct": -7.4,
+     "fair_odds": 2.18,
+     "odds": 2.05,
+     "bookmaker": "Coral",
+     "edge_pct": -6.0,
      "value": false
     }
    ],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.28,
-    "away_xg": 1.66,
-    "home": 29.6,
-    "draw": 24.1,
-    "away": 46.3,
-    "over25": 56.5,
-    "btts": 58.6,
+    "home_xg": 1.33,
+    "away_xg": 1.68,
+    "home": 30.3,
+    "draw": 23.8,
+    "away": 45.9,
+    "over25": 57.9,
+    "btts": 59.8,
     "likely_score": "1-1",
     "based_on": "Betfair Exchange"
    },
@@ -24849,14 +26521,14 @@
    "source": "The Odds API",
    "prediction": {
     "home_xg": 1.97,
-    "away_xg": 1.22,
-    "home": 54.9,
+    "away_xg": 1.23,
+    "home": 54.4,
     "draw": 21.8,
-    "away": 23.3,
-    "over25": 61.9,
-    "btts": 60.7,
+    "away": 23.7,
+    "over25": 62.0,
+    "btts": 60.9,
     "likely_score": "1-1",
-    "based_on": "average of 13 bookmakers"
+    "based_on": "average of 15 bookmakers"
    },
    "trends": {
     "home": {
@@ -25020,15 +26692,15 @@
    "markets": [],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.39,
-    "away_xg": 1.42,
+    "home_xg": 1.41,
+    "away_xg": 1.44,
     "home": 36.6,
-    "draw": 25.2,
-    "away": 38.1,
-    "over25": 53.2,
-    "btts": 56.9,
+    "draw": 25.0,
+    "away": 38.3,
+    "over25": 54.2,
+    "btts": 57.7,
     "likely_score": "1-1",
-    "based_on": "average of 13 bookmakers"
+    "based_on": "average of 15 bookmakers"
    },
    "trends": {
     "home": {
@@ -25513,7 +27185,7 @@
    "prediction": {
     "home_xg": 2.14,
     "away_xg": 0.92,
-    "home": 65.2,
+    "home": 65.1,
     "draw": 20.3,
     "away": 14.5,
     "over25": 59.2,
@@ -25671,11 +27343,11 @@
    "markets": [],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.57,
-    "away_xg": 1.45,
-    "home": 39.6,
-    "draw": 25.9,
-    "away": 34.5,
+    "home_xg": 1.55,
+    "away_xg": 1.46,
+    "home": 38.9,
+    "draw": 26.2,
+    "away": 34.9,
     "over25": 58.6,
     "btts": 60.5,
     "likely_score": "1-1",
@@ -25807,14 +27479,10 @@
      "prices": [
       [
        "Virgin Bet",
-       2.6
+       2.55
       ],
       [
        "Grosvenor",
-       2.6
-      ],
-      [
-       "LiveScore Bet",
        2.55
       ],
       [
@@ -25828,13 +27496,17 @@
       [
        "Sky Bet",
        2.5
+      ],
+      [
+       "Coral",
+       2.5
       ]
      ],
      "bet": "Home win",
      "fair_odds": 2.65,
-     "odds": 2.6,
+     "odds": 2.55,
      "bookmaker": "Virgin Bet",
-     "edge_pct": -1.7,
+     "edge_pct": -3.6,
      "value": false
     },
     {
@@ -26042,14 +27714,14 @@
    "markets": [],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.02,
-    "away_xg": 2.11,
-    "home": 17.4,
+    "home_xg": 0.97,
+    "away_xg": 2.09,
+    "home": 16.6,
     "draw": 20.2,
-    "away": 62.4,
-    "over25": 60.5,
-    "btts": 56.2,
-    "likely_score": "1-2",
+    "away": 63.2,
+    "over25": 59.0,
+    "btts": 54.4,
+    "likely_score": "0-2",
     "based_on": "average of 2 bookmakers"
    },
    "trends": {
@@ -26205,7 +27877,7 @@
     "home_xg": 1.47,
     "away_xg": 1.25,
     "home": 41.4,
-    "draw": 27.6,
+    "draw": 27.5,
     "away": 31.0,
     "over25": 51.8,
     "btts": 54.9,
@@ -26630,13 +28302,13 @@
    "markets": [],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 0.78,
-    "away_xg": 2.77,
+    "home_xg": 0.77,
+    "away_xg": 2.75,
     "home": 7.9,
-    "draw": 13.4,
-    "away": 78.7,
-    "over25": 68.8,
-    "btts": 50.8,
+    "draw": 13.5,
+    "away": 78.6,
+    "over25": 68.3,
+    "btts": 50.4,
     "likely_score": "0-2",
     "based_on": "average of 7 bookmakers"
    }
@@ -26717,8 +28389,8 @@
     "home_xg": 1.35,
     "away_xg": 1.37,
     "home": 36.1,
-    "draw": 27.0,
-    "away": 36.9,
+    "draw": 26.9,
+    "away": 37.0,
     "over25": 51.6,
     "btts": 55.3,
     "likely_score": "1-1",
@@ -26850,11 +28522,11 @@
    "prediction": {
     "home_xg": 2.07,
     "away_xg": 1.01,
-    "home": 61.5,
-    "draw": 21.3,
-    "away": 17.2,
-    "over25": 59.6,
-    "btts": 55.5,
+    "home": 61.6,
+    "draw": 21.1,
+    "away": 17.3,
+    "over25": 59.7,
+    "btts": 55.7,
     "likely_score": "2-1",
     "based_on": "average of 7 bookmakers, average of 2 bookmakers"
    },
@@ -27020,13 +28692,13 @@
    "markets": [],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.76,
-    "away_xg": 1.02,
+    "home_xg": 1.77,
+    "away_xg": 1.03,
     "home": 54.3,
-    "draw": 24.7,
-    "away": 21.0,
-    "over25": 52.8,
-    "btts": 52.8,
+    "draw": 24.6,
+    "away": 21.2,
+    "over25": 53.4,
+    "btts": 53.4,
     "likely_score": "1-1",
     "based_on": "average of 7 bookmakers, average of 2 bookmakers"
    }
@@ -27041,15 +28713,15 @@
    "markets": [],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.75,
-    "away_xg": 1.45,
-    "home": 44.3,
+    "home_xg": 1.6,
+    "away_xg": 1.31,
+    "home": 44.1,
     "draw": 24.5,
-    "away": 31.2,
-    "over25": 62.5,
-    "btts": 63.3,
+    "away": 31.5,
+    "over25": 55.6,
+    "btts": 58.3,
     "likely_score": "1-1",
-    "based_on": "average of 7 bookmakers, 1 bookmaker"
+    "based_on": "average of 7 bookmakers"
    }
   },
   {
@@ -27774,11 +29446,11 @@
    "markets": [],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.66,
-    "away_xg": 1.41,
-    "home": 42.8,
-    "draw": 25.2,
-    "away": 32.0,
+    "home_xg": 1.67,
+    "away_xg": 1.4,
+    "home": 43.2,
+    "draw": 25.1,
+    "away": 31.6,
     "over25": 59.7,
     "btts": 61.2,
     "likely_score": "1-1",
@@ -27798,10 +29470,10 @@
     "home_xg": 1.93,
     "away_xg": 1.12,
     "home": 55.9,
-    "draw": 23.0,
-    "away": 21.1,
-    "over25": 58.9,
-    "btts": 57.5,
+    "draw": 22.9,
+    "away": 21.2,
+    "over25": 59.0,
+    "btts": 57.6,
     "likely_score": "1-1",
     "based_on": "average of 7 bookmakers, average of 2 bookmakers"
    },
@@ -27984,13 +29656,13 @@
    "markets": [],
    "source": "The Odds API",
    "prediction": {
-    "home_xg": 1.01,
-    "away_xg": 1.64,
-    "home": 23.4,
-    "draw": 24.6,
-    "away": 52.0,
-    "over25": 49.4,
-    "btts": 51.3,
+    "home_xg": 1.0,
+    "away_xg": 1.56,
+    "home": 24.4,
+    "draw": 25.4,
+    "away": 50.2,
+    "over25": 47.1,
+    "btts": 49.9,
     "likely_score": "1-1",
     "based_on": "average of 2 bookmakers"
    },
@@ -28293,8 +29965,22 @@
  "trends_unmatched": {
   "Championship": {
    "teams": [
-    "Queens Park Rangers",
-    "Wolverhampton Wanderers"
+    "Queens Park Rangers"
+   ],
+   "results_names_left": []
+  },
+  "Premier League": {
+   "teams": [
+    "Brighton and Hove Albion",
+    "Coventry City",
+    "Hull City",
+    "Ipswich Town",
+    "Leeds United",
+    "Manchester City",
+    "Manchester United",
+    "Newcastle United",
+    "Nottingham Forest",
+    "Tottenham Hotspur"
    ],
    "results_names_left": []
   },
@@ -30046,13 +31732,13 @@
    }
   ],
   "week_end": "2027-01-03",
-  "updated_at": "2027-01-01T13:16+00:00"
+  "updated_at": "2027-01-01T16:01+00:00"
  },
  "odds_api": {
-  "fetched_at": "2026-12-30T21:57:27+00:00",
-  "credits_left": "352",
-  "events": 135,
-  "added": 74,
+  "fetched_at": "2027-01-01T16:01:25+00:00",
+  "credits_left": "478",
+  "events": 141,
+  "added": 83,
   "errors": []
  }
 }
