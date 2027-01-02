@@ -670,7 +670,9 @@
      "based_on": "Betfair Exchange",
      "best_odds": 1.53,
      "best_book": "Bet365",
-     "edge_pct": -2.3
+     "edge_pct": -2.3,
+     "score": "4-2",
+     "result": "won"
     },
     {
      "date": "2027-01-02",
@@ -1691,5 +1693,5 @@
   }
  ],
  "week_end": "2027-01-03",
- "updated_at": "2027-01-02T13:58+00:00"
+ "updated_at": "2027-01-02T15:50+00:00"
 }
