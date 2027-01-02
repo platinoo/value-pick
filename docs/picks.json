@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T01:22:50+00:00",
+ "generated_at": "2027-01-02T04:04:13+00:00",
  "status": "ok",
  "min_edge_pct": 2.0,
  "fixtures_checked": 130,
@@ -27961,7 +27961,7 @@
    }
   ],
   "week_end": "2027-01-03",
-  "updated_at": "2027-01-02T01:22+00:00"
+  "updated_at": "2027-01-02T04:03+00:00"
  },
  "odds_api": {
   "fetched_at": "2027-01-01T16:01:25+00:00",
