@@ -45,6 +45,9 @@ main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px)}
 .conf{font-size:13px;font-weight:700;border-radius:6px;padding:2px 4px;text-align:center}.c1{background:#1b3b2a;color:var(--accent)}.c2{background:#2b2a14;color:var(--warn)}.c3{background:#262c35;color:#a9b4c0}
 details summary{color:var(--muted);font-size:15px;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:7px;list-style:none}details summary::-webkit-details-marker{display:none}details[open]>summary .ar{transform:rotate(90deg)}.ar{display:inline-block;transition:transform .15s}
 .card details+details{border-top:1px solid var(--line)}
+.lv{border-color:#6b3030}.lvt{color:#ff7b72;font-weight:700}.score{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:6px 0 8px;font-weight:600;font-size:17px;overflow-wrap:anywhere}.score b{font-size:25px;background:#0f1520;border-radius:9px;padding:2px 13px;white-space:nowrap}.score span:last-child{text-align:right}
+.how{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:9px 0 2px;font-size:15px}.how b{flex:none;font-size:14px;color:var(--muted)}.how b.y{color:var(--accent)}
+#fin{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:12px 0}#fin summary{color:var(--text);font-weight:600}#fin .card{border:0;border-top:1px solid var(--line);border-radius:0;padding-inline:0;margin:0}
 .probs{display:flex;height:26px;border-radius:7px;overflow:hidden;margin:4px 0;font-size:13px;font-weight:700}.probs div{display:flex;align-items:center;justify-content:center;color:#0d1117;overflow:hidden}
 .pl{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px;margin-bottom:10px}
 h3{font-size:14px;color:var(--muted);font-weight:600;margin:14px 0 2px}
@@ -76,7 +79,7 @@ pred:'Prediction',noCall:'No strong call',tight:'tight game',res:'Result',goals:
 ch:'Chances and likely scores',scores:'5 most likely scores',s1:'Scores at least 1',s2:'Scores 2 or more',s0:'Lets in no goals',
 past:'Past seasons',last:s=>'Last season, '+s,wdl:'Won, drawn, lost',hw:'Home wins',aw:'Away wins',gf:'Goals scored per game',ga:'Goals let in per game',ov:'Games with 3+ goals',bt:'Games where both scored',meet:'Last meetings, since August 2023',from:(t,l)=>`${t} played in the ${l}.`,notin:t=>`No record for ${t}, who were in another division.`,finished:'Finished seasons only. This season’s results are not included.',
 fil:['All','Goals','Both score','Result'],tnone:'Nothing strong here right now',tnoneWhy:'Look again when more matches are added.',ours:'Prediction',ls:'Last season',of:(a,b)=>`${a} of ${b} games`,lw:'won at home',ll:'lost at home',awon:'won away',alost:'lost away',tnote:'The clearest predictions in the next 7 days, next to what both teams did last season. A strong prediction can still be wrong.',
-save:'🔔 Remind me',saveN:'☆ Save',saved:'🔔 Saved',savNone:'Nothing saved yet',savWhy:'Tap “Remind me” or “Save” on a match to find it here.',share:'Share this prediction',remOn:t=>'Reminder set: '+t+'.',remOff:'Saved. To get reminders, turn on notifications for Platino Picks in your phone settings.',remT:(h,a)=>h+' v '+a,remB:'Kicks off in 30 minutes',shareT:(m,c)=>`${m.home} v ${m.away}: ${c}. Likely score ${m.p.score}. From Platino Picks.`,started:'Started',abt:'About and how it works',
+save:'🔔 Remind me',saveN:'☆ Save',saved:'🔔 Saved',savNone:'Nothing saved yet',savWhy:'Tap “Remind me” or “Save” on a match to find it here.',share:'Share this prediction',remOn:t=>'Reminder set: '+t+'.',remOff:'Saved. To get reminders, turn on notifications for Platino Picks in your phone settings.',remT:(h,a)=>h+' v '+a,remB:'Kicks off in 30 minutes',shareT:(m,c)=>`${m.home} v ${m.away}: ${c}. Likely score ${m.p.score}. From Platino Picks.`,started:'Started',live:'Live now',every:'Scores update every 2 minutes or so',fin:n=>`Finished today · ${n}`,sofar:y=>y?'✓ On track':'Not right now',ended:y=>y?'✓ Right':'✗ Wrong',abt:'About and how it works',
 about:`Football predictions for up to 12 leagues in Europe, updated every two days or so.</p>
 <h3>How the predictions work</h3><p>For each match we take the chance the betting market gives to each result and to 3 or more goals, using an average of its prices. A goals model then works out how many goals each team is likely to score, and from that the likely score and the chance that both teams score.</p>
 <h3>What the numbers mean</h3><p>70% means a team would win about 7 times out of 10 matches like this one. It would still fail to win the other 3. Nobody can know a result before the match.</p>
@@ -87,7 +90,7 @@ pred:'Tahmin',noCall:'Net tahmin yok',tight:'dengeli maç',res:'Sonuç',goals:'G
 ch:'İhtimaller ve olası skorlar',scores:'En olası 5 skor',s1:'En az 1 gol atar',s2:'2 veya daha fazla atar',s0:'Gol yemez',
 past:'Geçmiş sezonlar',last:s=>'Geçen sezon, '+s,wdl:'Galibiyet, beraberlik, mağlubiyet',hw:'Evde galibiyet',aw:'Deplasmanda galibiyet',gf:'Maç başı attığı gol',ga:'Maç başı yediği gol',ov:'3+ gollü maçlar',bt:'Karşılıklı gollü maçlar',meet:'Son karşılaşmalar, Ağustos 2023’ten beri',from:(t,l)=>`${t} geçen sezon ${l} liginde oynadı.`,notin:t=>`${t} başka bir ligdeydi, kaydı yok.`,finished:'Yalnızca biten sezonlar. Bu sezonun sonuçları dahil değildir.',
 fil:['Tümü','Gol','KG','Sonuç'],tnone:'Şu an güçlü tahmin yok',tnoneWhy:'Yeni maçlar eklenince tekrar bak.',ours:'Tahmin',ls:'Geçen sezon',of:(a,b)=>`${a}/${b} maç`,lw:'evde kazandı',ll:'evde kaybetti',awon:'deplasmanda kazandı',alost:'deplasmanda kaybetti',tnote:'Önümüzdeki 7 günün en net tahminleri ve iki takımın geçen sezonu. Güçlü bir tahmin de yanlış çıkabilir.',
-save:'🔔 Hatırlat',saveN:'☆ Kaydet',saved:'🔔 Kayıtlı',savNone:'Henüz kayıt yok',savWhy:'Bir maçta “Hatırlat” veya “Kaydet” düğmesine dokun, burada görünür.',share:'Bu tahmini paylaş',remOn:t=>'Hatırlatma saati: '+t+'.',remOff:'Kaydedildi. Hatırlatma için telefon ayarlarından Platino Picks bildirimlerini aç.',remT:(h,a)=>h+' - '+a,remB:'Maç 30 dakika sonra başlıyor',shareT:(m,c)=>`${m.home} - ${m.away}: ${c}. Olası skor ${m.p.score}. Platino Picks'ten.`,started:'Başladı',abt:'Hakkında ve nasıl çalışır',
+save:'🔔 Hatırlat',saveN:'☆ Kaydet',saved:'🔔 Kayıtlı',savNone:'Henüz kayıt yok',savWhy:'Bir maçta “Hatırlat” veya “Kaydet” düğmesine dokun, burada görünür.',share:'Bu tahmini paylaş',remOn:t=>'Hatırlatma saati: '+t+'.',remOff:'Kaydedildi. Hatırlatma için telefon ayarlarından Platino Picks bildirimlerini aç.',remT:(h,a)=>h+' - '+a,remB:'Maç 30 dakika sonra başlıyor',shareT:(m,c)=>`${m.home} - ${m.away}: ${c}. Olası skor ${m.p.score}. Platino Picks'ten.`,started:'Başladı',live:'Şu an canlı',every:'Skorlar yaklaşık 2 dakikada bir yenilenir',fin:n=>`Bugün bitenler · ${n}`,sofar:y=>y?'✓ Tutuyor':'Şu an tutmuyor',ended:y=>y?'✓ Tuttu':'✗ Tutmadı',abt:'Hakkında ve nasıl çalışır',
 about:`Avrupa'dan 12 lige kadar, yaklaşık iki günde bir güncellenen futbol tahminleri.</p>
 <h3>Tahminler nasıl hazırlanıyor?</h3><p>Her maç için bahis piyasasının ortalama olarak her sonuca ve 3 veya daha fazla gole verdiği ihtimali alıyoruz. Bir gol modeli her takımın kaç gol atabileceğini, buradan da olası skoru ve iki takımın da gol atma ihtimalini hesaplıyor.</p>
 <h3>Sayılar ne demek?</h3><p>%70, böyle 10 maçın yaklaşık 7'sini o takımın kazanacağı anlamına gelir. Diğer 3'ünde kazanamaz. Kimse sonucu önceden bilemez.</p>
@@ -95,19 +98,27 @@ about:`Avrupa'dan 12 lige kadar, yaklaşık iki günde bir güncellenen futbol t
 <h3>Kim hazırlıyor?</h3><p>Maç ve piyasa verileri The Odds API'den, geçmiş sezonlar openfootball'dan gelir. Platino Picks hiçbir lig veya kulüple bağlantılı değildir.</p>`,priv:'Gizlilik politikası',help:'Yardım ve iletişim'}};
 const LTR={'Swiss Super League':'İsviçre Süper Ligi','Scottish Premiership':'İskoçya Premiership','Primeira Liga':'Portekiz Primeira Liga','Premier League':'Premier Lig'},LO=['Premier League','Championship','Scottish Premiership','La Liga','Serie A','Bundesliga','Ligue 1','Turkish Super Lig','Eredivisie','Primeira Liga','Swiss Super League','Eliteserien'];
 const NATIVE=!!window.Capacitor?.isNativePlatform?.(),PL=NATIVE?window.Capacitor.Plugins||{}:{},LN=PL.LocalNotifications;
-const SITE='https://platinoo.github.io/value-pick/football/',FEED=(NATIVE?SITE:'')+'matches.json',LEAD=30*6e4;
+const SITE='https://platinoo.github.io/value-pick/football/',FEED=(NATIVE?SITE:'')+'matches.json',LEAD=30*6e4,LIVE='https://platino-fuel.vercel.app/api/scores';
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('pf-'+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('pf-'+k,JSON.stringify(v))}catch{}};
 let lang=get('lang',/^tr/i.test(navigator.language)?'tr':'en'),saved=get('saved',[]),data=null,stale=false,failed=false,view='matches',league='',fil=0,at=0,note={id:'',t:''},sig='';
 // Short names, as people say them
 const SN={'Brighton and Hove Albion':'Brighton','Manchester United':'Man United','Manchester City':'Man City','Nottingham Forest':"Nott'm Forest",'Tottenham Hotspur':'Tottenham','Newcastle United':'Newcastle','Wolverhampton Wanderers':'Wolves','West Bromwich Albion':'West Brom','Queens Park Rangers':'QPR','Paris Saint Germain':'PSG','Real Racing Club de Santander':'Racing Santander','Deportivo La Coruña':'Deportivo','Borussia Monchengladbach':'Mönchengladbach','FC Twente Enschede':'FC Twente','Gazişehir Gaziantep':'Gaziantep','Torku Konyaspor':'Konyaspor','Falkirk F.C.':'Falkirk','Académico de Viseu':'Viseu'};
 const short=j=>{for(const m of j.matches)for(const k of['home','away'])if(SN[m[k]]){m.full=(m.full||'')+' '+m[k];m[k]=SN[m[k]]}return j};
-const opened=new Set(),t=()=>T[lang],pc=v=>lang==='tr'?'%'+Math.round(v):Math.round(v)+'%',ln=l=>l==='Turkish Super Lig'?'Süper Lig':lang==='tr'&&LTR[l]||l;
+let finOpen=false;const opened=new Set(),t=()=>T[lang],pc=v=>lang==='tr'?'%'+Math.round(v):Math.round(v)+'%',ln=l=>l==='Turkish Super Lig'?'Süper Lig':lang==='tr'&&LTR[l]||l;
 const num=v=>v.toLocaleString(t().loc,{minimumFractionDigits:1,maximumFractionDigits:1});
 const time=d=>d.toLocaleTimeString(t().loc,{hour:'2-digit',minute:'2-digit'}),dkey=d=>d.toDateString();
 const dayName=(d,w='long')=>{const n=new Date(),m=new Date(n);m.setDate(n.getDate()+1);return dkey(d)===dkey(n)?t().today:dkey(d)===dkey(m)?t().tomorrow:d.toLocaleDateString(t().loc,{weekday:w,day:'numeric',month:w})};
 const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').toLowerCase();
 // On till two hours after kick-off, then off the list
 const coming=()=>data?data.matches.filter(m=>Date.parse(m.ko)>Date.now()-72e5).sort((a,b)=>Date.parse(a.ko)-Date.parse(b.ko)):[];
+// Live scores: only asked for while a match is on. A score we could not refresh for 6 minutes is not shown as live
+let live={at:0,next:0,s:{}};
+const playing=()=>data?data.matches.filter(m=>{const a=Date.now()-Date.parse(m.ko);return a>=0&&a<108e5}):[];
+const score=m=>{const x=live.s[m.id];return x&&(x.end||Date.now()-live.at<36e4)?x:null};
+async function loadLive(){if(!playing().length||Date.now()<live.next||document.hidden)return;live.next=Date.now()+55e3;
+ try{const r=await fetch(LIVE,{signal:AbortSignal.timeout?.(12e3)});if(!r.ok)throw 0;const j=await r.json();if(!j.on){live.next=Date.now()+9e5;return}const s={};for(const x of j.scores)s[x.id]=x;const was=JSON.stringify(live.s),old=Date.now()-live.at>36e4;live.s=s;live.at=Date.now();if(old||was!==JSON.stringify(s))draw()}catch{}}
+const holds=(c,x)=>({h:x.h>x.a,a:x.a>x.h,d:x.h===x.a,over:x.h+x.a>2,under:x.h+x.a<3,yes:x.h>0&&x.a>0,no:!(x.h>0&&x.a>0)})[c.s];
+function liveCard(m){const x=score(m),b=best(m),ok=b&&b.v>=55&&holds(b,x);return`<article class="card ${x.end?'':'lv'}"><div class="meta"><span>${esc(ln(m.league))}</span>${x.end?'':`<span class="lvt">● ${time(new Date(m.ko))}</span>`}</div><div class="score"><span>${esc(m.home)}</span><b>${x.h} – ${x.a}</b><span>${esc(m.away)}</span></div>${b&&b.v>=55?`<div class="how"><span>🎯 ${t().pred}: <strong>${esc(words(b))}</strong></span><b class="${ok?'y':''}">${x.end?t().ended(ok):t().sofar(ok)}</b></div>`:''}</article>`}
 // The three calls for a match: k kind, a words, v chance, c how sure, o nothing stands out
 function calls(m){const p=m.p,cf=v=>v>=62?1:v>=55?2:3,r=[['h',p.h],['d',p.d],['a',p.a]].sort((x,y)=>y[1]-x[1]),o=!(r[0][1]>=60||r[0][1]>=45&&r[0][1]-r[1][1]>=15),w={h:t().win(m.home),d:t().draw,a:t().win(m.away)};
  return[{k:'res',s:r[0][0],q:t().res,a:o?t().noFav:w[r[0][0]],v:r[0][1],c:r[0][1]>=60?1:o?3:2,o},
@@ -154,7 +165,10 @@ function draw(){document.documentElement.lang=t().loc;const all=coming();
  if(view==='saved')h=saved.length?byDay([...saved].sort((a,b)=>Date.parse(a.ko)-Date.parse(b.ko)),m=>m.ko,m=>card(m)):empty(t().savNone,t().savWhy);
  else if(!data)h=failed?empty(t().off,t().offWhy,`<button class="btn g" data-a="load" style="margin-top:18px">${t().retry}</button>`):empty(t().load,'');
  else if(view==='trends'){const r=trendRows();r.sort((a,b)=>new Date(a.m.ko).setHours(0,0,0,0)-new Date(b.m.ko).setHours(0,0,0,0)||b.c.v-a.c.v);h=`<div class="fil">${t().fil.map((x,i)=>`<button data-f="${i}" aria-pressed="${i===fil}">${x}</button>`).join('')}</div><p class="note">${t().tnote}</p>`+(r.length?byDay(r,x=>x.m.ko,trend):empty(t().tnone,t().tnoneWhy))}
- else{const ms=all.filter(m=>(!league||m.league===league)&&(!q||plain(m.home+' '+m.away+(m.full||'')).includes(q)));h=ms.length?byDay(ms,m=>m.ko,m=>card(m)):empty(t().none,t().noneWhy)}
+ else{const want=m=>(!league||m.league===league)&&(!q||plain(m.home+' '+m.away+(m.full||'')).includes(q)),on=playing().filter(m=>want(m)&&score(m)),now=on.filter(m=>!score(m).end),fin=on.filter(m=>score(m).end),ms=all.filter(m=>want(m)&&!on.includes(m));
+  if(now.length)h+=`<h2 class="day">🔴 ${t().live} · ${now.length}</h2>${now.map(liveCard).join('')}<p class="fn">${t().every}</p>`;
+  if(fin.length)h+=`<details id="fin"${finOpen?' open':''}><summary><span class="ar" aria-hidden="true">›</span>${t().fin(fin.length)}</summary>${fin.map(liveCard).join('')}</details>`;
+  h+=ms.length?byDay(ms,m=>m.ko,m=>card(m)):on.length?'':empty(t().none,t().noneWhy)}
  $('list').innerHTML=h;sig=state();
  const ao=$('about').open;$('about').innerHTML=`<summary><span class="ar" aria-hidden="true">›</span>${t().abt}</summary><p>${t().about}<p style="margin-top:8px"><a href="${SITE}privacy.html" target="_blank" rel="noopener">${t().priv}</a><a href="https://github.com/platinoo/value-pick/issues" target="_blank" rel="noopener">${t().help}</a></p>`;$('about').open=ao}
 // Redraw only when a match has started or the day has changed
@@ -172,16 +186,16 @@ const find=id=>data?.matches.find(m=>m.id===id)||saved.find(m=>m.id===id);
 async function save(m){const had=saved.some(s=>s.id===m.id);note={id:'',t:''};saved=had?saved.filter(s=>s.id!==m.id):[...saved,m];put('saved',saved);draw();
  if(had)return unremind(m);const n=await remind(m);if(!saved.some(s=>s.id===m.id))return unremind(m);if(n){note={id:m.id,t:n};draw()}}
 async function load(){at=Date.now();failed=false;$('refresh').classList.add('go');if(!data){const c=get('last',null);if(c?.matches){data=c;stale=false}draw()}
- try{const r=await fetch(FEED+'?t='+Math.floor(Date.now()/3e5),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j.matches))throw 0;const old=saved;data=short(j);stale=false;put('last',j);draw();put('saved',saved);syncRem(old)}
+ try{const r=await fetch(FEED+'?t='+Math.floor(Date.now()/3e5),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j.matches))throw 0;const old=saved;data=short(j);stale=false;put('last',j);draw();put('saved',saved);syncRem(old);loadLive()}
  catch{if(data)stale=true;else failed=true;draw()}$('refresh').classList.remove('go')}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
  if(x.v){view=x.v;note={id:'',t:''};draw();scrollTo(0,0)}else if(x.l){lang=x.l;put('lang',lang);note={id:'',t:''};draw()}else if('g'in x){league=x.g;draw();scrollTo(0,0)}else if(x.f){fil=+x.f;draw()}
  else if(x.a==='load')load();else if(x.a==='save')save(find(x.m));
  else if(x.a==='share'){const m=find(x.m),text=t().shareT(m,callText(m));(NATIVE?PL.Share.share({text}):navigator.share({text})).catch(()=>{})}});
 // fill a section the first time it opens
-document.addEventListener('toggle',e=>{const d=e.target,k=d.dataset?.d;if(!k)return;const m=find(k.slice(1));if(!d.open){opened.delete(k);return}opened.add(k);if(m)d.lastElementChild.innerHTML=(k[0]==='p'?past:chances)(m)},true);
+document.addEventListener('toggle',e=>{const d=e.target,k=d.dataset?.d;if(d.id==='fin')finOpen=d.open;if(!k)return;const m=find(k.slice(1));if(!d.open){opened.delete(k);return}opened.add(k);if(m)d.lastElementChild.innerHTML=(k[0]==='p'?past:chances)(m)},true);
 $('q').addEventListener('input',draw);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-at>3e5)load()});setInterval(()=>{if(!document.hidden){if(Date.now()-at>9e5)load();else if(data&&state()!==sig)draw()}},6e4);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-at>3e5)load();loadLive()}});setInterval(()=>{if(!document.hidden){if(Date.now()-at>9e5)load();else if(data&&(state()!==sig||live.at&&Date.now()-live.at>36e4&&Date.now()-live.at<43e4))draw()}},6e4);setInterval(loadLive,15e3);
 load();
 }
 </script>
