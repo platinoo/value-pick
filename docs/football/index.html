@@ -5,162 +5,160 @@
 <title>Platino Picks</title>
 <meta name="description" content="Football match predictions for 12 leagues: who is likely to win, goals and the most likely scores.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d3b2a">
+<meta name="theme-color" content="#0d1117">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
-@font-face{font-family:'Figtree';font-weight:400;font-display:swap;src:url(fonts/figtree-400.woff2) format('woff2')}
-@font-face{font-family:'Figtree';font-weight:600;font-display:swap;src:url(fonts/figtree-600.woff2) format('woff2')}
-@font-face{font-family:'Figtree';font-weight:800;font-display:swap;src:url(fonts/figtree-800.woff2) format('woff2')}
-@font-face{font-family:'Great Vibes';font-weight:400;font-display:swap;src:url(fonts/great-vibes.woff2) format('woff2')}
-@font-face{font-family:'Playfair Display';font-weight:700;font-display:swap;src:url(fonts/playfair.woff2) format('woff2')}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1d17);--card:light-dark(#f4f1e6,#1b3027);--ink:light-dark(#10241b,#f8f4e8);--soft:light-dark(#4f5d55,#b9c7be);--line:light-dark(#ddd6c1,#3a5446);--y:#0d3b2a;--k:#f3d98b;--g:#d4a843;
---h:light-dark(#0b6b3a,#5cc98e);--d:light-dark(#b9b29b,#5f7469);--a:light-dark(#c08a16,#e6bd55);--hot:light-dark(#b3131a,#ff9a93)}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--y);z-index:5}
-main,.in{max-width:760px;margin:auto;padding-inline:16px}
-h1,h2,h3,p{margin:0}h2,.sum{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.15}h2{font-size:24px}.sum{font-size:21px}
-button,select,input{font:inherit;color:inherit;min-height:44px}button{cursor:pointer}
-:focus-visible{outline:3px solid #2467ff;outline-offset:2px}
-header{background:var(--y);color:var(--k);padding-top:calc(18px + env(safe-area-inset-top,0px))}
-header .in{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding-bottom:18px}
-h1{font:400 50px/.92 'Great Vibes','Snell Roundhand',cursive;padding:4px 0 0 2px}
-header img{width:140px;height:auto}
-.s{color:var(--soft);font-size:14px}
-.bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding-block:16px 14px}
-.bar select,.bar input{width:100%;border:2px solid var(--line);background:var(--bg);border-radius:22px;padding:0 14px;font-size:16px;font-weight:600}
-.day{font-size:17px;font-weight:800;margin:20px 0 10px}
-.list{display:grid;gap:12px}
-.m{display:block;width:100%;text-align:left;background:var(--card);border:0;border-radius:14px;padding:14px}
-.meta{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft)}
-.meta b{flex:none;color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tm{font-size:18px;font-weight:800;line-height:1.25;margin:4px 0 10px;overflow-wrap:anywhere}
-.tm i{font-style:normal;font-weight:400;color:var(--soft);font-size:15px}
-.pb{display:flex;gap:3px;height:12px}.pb i{display:block;border-radius:3px;min-width:4px}.pb i:first-child{border-radius:6px 3px 3px 6px}.pb i:last-child{border-radius:3px 6px 6px 3px}
-.h{background:var(--h)}.d{background:var(--d)}.a{background:var(--a)}
-.key{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-top:6px;font-variant-numeric:tabular-nums}
-.call{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-weight:600;font-size:15px}
-.call span:last-child{flex:none;white-space:nowrap;color:var(--soft);font-weight:400}
-.empty{background:var(--card);border-radius:14px;padding:24px 16px}.empty b{display:block;font-size:18px;margin-bottom:4px}
-section{padding-top:22px}#v-matches{padding-top:0}
-#v-about h3{font-size:17px;font-weight:800;margin:20px 0 4px}#v-about a{color:inherit;font-weight:600}
-.langs{display:flex;gap:8px;margin-top:8px}.langs button{border:2px solid var(--line);background:var(--bg);border-radius:22px;padding:0 18px;font-weight:600}.langs button[aria-pressed=true]{background:var(--y);color:var(--k);border-color:var(--g)}
-dialog{border:0;padding:0;width:100%;max-width:560px;max-height:88%;margin:auto auto 0;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:#000a}
-.dh{background:var(--y);color:var(--k);padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;position:sticky;top:0;z-index:2}
-.dh h2{font-size:22px;overflow-wrap:anywhere}.dh p{font-size:14px;margin-top:4px}
-.dh button{border:2px solid var(--k);background:none;border-radius:10px;padding:0 14px;font-weight:600;align-self:start}
-.db{padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}
-.db h3{font-size:17px;font-weight:800;margin:22px 0 6px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.two div{background:var(--card);border-radius:12px;padding:12px;font-size:14px;color:var(--soft)}
-.two strong{display:block;color:var(--ink);font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed}
-th,td{padding:9px 0;border-top:1px solid var(--line);text-align:right;font-weight:800;vertical-align:top}
-th{font-weight:400;text-align:left}thead th{border:0;color:var(--soft);font-size:14px;text-align:right;padding:2px 0 6px 6px;overflow-wrap:anywhere;line-height:1.25}thead th:first-child,tbody th{width:44%}
-.btn{display:block;width:100%;min-height:52px;border-radius:12px;font-weight:800;margin-top:12px;border:2px solid var(--ink);background:none}
-.btn.go{background:var(--y);color:var(--k);border-color:var(--g);margin-top:22px}
-nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
-nav div{display:grid;grid-template-columns:repeat(4,1fr);max-width:760px;margin:auto}
-nav button{border:0;background:none;min-height:60px;font-size:15px;font-weight:600;border-top:4px solid transparent;color:var(--soft);padding:0 2px}
-nav button[aria-current=page]{color:var(--ink);border-color:var(--g);font-weight:800}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{color-scheme:dark;--bg:#0d1117;--card:#161b22;--line:#262d36;--text:#e6edf3;--muted:#9aa4ae;--accent:#2ecc71;--dim:#1b3b2a;--warn:#f0b429;--blue:#79c0ff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}h1,h2,p{margin:0}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:rgba(13,17,23,.96);backdrop-filter:blur(8px);padding:calc(env(safe-area-inset-top,0px) + 10px) 0 8px;border-bottom:1px solid var(--line)}
+.in,main{max-width:680px;margin:auto;padding-inline:14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-size:22px;letter-spacing:-.3px;display:flex;align-items:center;white-space:nowrap}h1 span{color:var(--accent)}h1 img{height:30px;width:auto;margin-right:9px}
+.tr{display:flex;gap:6px;flex:none}
+.lsw{display:flex;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:3px}
+.lsw button{background:none;border:0;color:var(--muted);font-size:13px;font-weight:700;min-width:36px;min-height:36px;border-radius:18px;padding:0 6px}
+.lsw button[aria-pressed=true]{background:var(--dim);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent)}
+#refresh{background:var(--card);border:1px solid var(--line);border-radius:22px;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center}#refresh svg{width:20px;height:20px}#refresh.go svg{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+#upd{color:var(--muted);font-size:13px;margin-top:2px}
+.tabs{display:flex;gap:6px;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.tabs button{flex:1;background:none;border:0;color:var(--muted);font-size:15px;font-weight:600;min-height:40px;border-radius:9px;white-space:nowrap;padding:0 4px}
+.tabs button[aria-current=page]{background:var(--dim);color:var(--text)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 14px 2px;max-width:680px;margin:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:20px;min-height:36px;padding:0 13px;font-size:14px}.chips button i{font-style:normal;opacity:.75;margin-left:4px}
+.chips button[aria-pressed=true]{background:var(--dim);border-color:var(--accent);color:var(--text)}
+main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px)}
+#q{width:100%;min-height:44px;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;appearance:none}#q::placeholder{color:var(--muted)}
+.day{color:var(--muted);font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin:20px 2px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-bottom:10px;scroll-margin-top:200px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:13.5px}
+.match{font-weight:600;font-size:17px;margin:2px 0 8px;overflow-wrap:anywhere}
+.bell{flex:none;background:none;border:1px solid var(--line);color:var(--muted);border-radius:20px;font-size:13px;font-weight:600;min-height:36px;padding:0 11px}.bell[aria-pressed=true]{border-color:var(--accent);color:var(--text);background:var(--dim)}
+.rn{color:var(--accent);font-size:13.5px;margin:-2px 0 8px}
+.pred{background:#172033;border:1px solid #2d3f66;border-radius:12px;padding:10px 12px;margin:2px 0 6px}
+.ptop{font-size:17px;font-weight:700;margin-bottom:8px}.ptop span{color:var(--blue)}.ptop small{color:#a9b4c0;font-weight:500;font-size:14px}
+.prow{display:grid;grid-template-columns:max-content minmax(0,1fr) 64px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #263452;font-size:15px}.prow .q{color:#a9b4c0;font-size:14px}.prow b{text-align:right}
+.conf{font-size:13px;font-weight:700;border-radius:6px;padding:2px 4px;text-align:center}.c1{background:#1b3b2a;color:var(--accent)}.c2{background:#2b2a14;color:var(--warn)}.c3{background:#262c35;color:#a9b4c0}
+details summary{color:var(--muted);font-size:15px;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:7px;list-style:none}details summary::-webkit-details-marker{display:none}details[open]>summary .ar{transform:rotate(90deg)}.ar{display:inline-block;transition:transform .15s}
+.card details+details{border-top:1px solid var(--line)}
+.probs{display:flex;height:26px;border-radius:7px;overflow:hidden;margin:4px 0;font-size:13px;font-weight:700}.probs div{display:flex;align-items:center;justify-content:center;color:#0d1117;overflow:hidden}
+.pl{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px;margin-bottom:10px}
+h3{font-size:14px;color:var(--muted);font-weight:600;margin:14px 0 2px}
+.tb{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px;gap:6px;font-size:14.5px;padding:7px 0;border-top:1px solid var(--line)}.tb>:first-child{color:var(--muted)}.tb>*+*{text-align:right;font-weight:600}.tb.hd{border:0;font-size:13px;color:var(--muted);align-items:end}.tb.hd *{font-weight:400;overflow-wrap:anywhere}.tb.one{grid-template-columns:minmax(0,1fr) auto}
+.sc{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}.sc span{background:#0f1520;border-radius:8px;padding:5px 10px;font-size:14px;color:var(--muted)}.sc b{color:var(--text)}
+.fn{color:var(--muted);font-size:13px;padding:6px 0 4px}
+.fil{display:flex;gap:6px;margin:12px 0 10px}.fil button{flex:1;background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:10px;min-height:42px;padding:0 2px;font-size:14px;font-weight:600}.fil button[aria-pressed=true]{background:var(--dim);border-color:var(--accent);color:var(--text)}
+.thead{font-size:17px;font-weight:700;color:var(--blue);margin-bottom:2px}
+.tl{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;padding:3px 0}.tl span{color:var(--muted)}.tl b{text-align:right;flex:none}
+.bar{display:grid;grid-template-columns:104px 1fr 44px;gap:8px;align-items:center;font-size:13.5px;color:var(--muted);margin:5px 0}.bar i{display:block;height:8px;border-radius:4px;background:#0f1520;overflow:hidden}.bar u{display:block;height:100%;border-radius:4px}.bar b{color:var(--text);text-align:right}
+.note{color:var(--muted);font-size:14px;margin:12px 2px}
+.btn{display:block;width:100%;min-height:46px;margin:10px 0 4px;background:#0f1520;border:1px solid var(--line);border-radius:10px;font-size:15px;font-weight:600}.btn.g{background:var(--accent);border:0;color:#062012;font-weight:700}
+.empty{text-align:center;color:var(--muted);padding:44px 20px}.empty b{display:block;color:var(--text);font-size:18px;margin-bottom:6px}
+#about{border-top:1px solid var(--line);margin-top:26px;padding-top:6px;color:var(--muted);font-size:15px}#about summary{color:var(--text);font-weight:600}#about h3{color:var(--text);font-size:15.5px}#about a{color:var(--blue);display:inline-block;padding:10px 18px 10px 0}
+@media(max-width:389px){h1{font-size:18px}h1 img{height:24px;margin-right:6px}.lsw button{min-width:32px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="in"><h1>Platino Picks</h1><img src="logo.png" alt="" width="399" height="234"></div></header>
-<main>
-<section id="v-matches">
-<div class="bar"><select id="lg"></select><input id="q" type="search" autocomplete="off"></div>
-<p class="sum" id="sum" aria-live="polite"></p><p class="s" id="upd"></p>
-<div id="list"></div>
-</section>
-<section id="v-top" hidden><h2 id="toph"></h2><p class="s" id="topn" style="margin:6px 0 16px"></p><div class="list" id="top"></div></section>
-<section id="v-saved" hidden><h2 id="savh" style="margin-bottom:16px"></h2><div class="list" id="saved"></div></section>
-<section id="v-about" hidden></section>
-</main>
-<dialog id="dlg"></dialog>
-<nav><div><button data-v="matches"></button><button data-v="top"></button><button data-v="saved"></button><button data-v="about"></button></div></nav>
+<header><div class="in"><div class="top"><h1><img src="logo.png" alt="" width="399" height="234">Platino<span>Picks</span></h1><div class="tr"><div class="lsw"><button data-l="tr" lang="tr" aria-label="Türkçe">TR</button><button data-l="en" lang="en" aria-label="English">EN</button></div><button id="refresh" data-a="load"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-.6 4M20 4v7h-7"/></svg></button></div></div>
+<div id="upd" aria-live="polite"></div><div class="tabs"><button data-v="matches"></button><button data-v="trends"></button><button data-v="saved"></button></div></div><div class="chips" id="chips"></div></header>
+<main><input id="q" type="search" autocomplete="off"><div id="list"></div><details id="about"></details></main>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T={
-en:{loc:'en-GB',nav:['Matches','Strongest','Saved','About'],all:'All leagues',find:'Find a team',count:n=>n===1?'1 match coming up':n+' matches coming up',none:'No matches found',noneWhy:'Try another league or team name.',
-upd:a=>'Predictions updated '+a,today:'Today',tomorrow:'Tomorrow',toWin:t=>t+' to win',draw:'Draw',open:'Too close to call',score:'Likely score',load:'Loading matches',off:"Can't load the matches",offWhy:'Check your internet connection, then try again.',retry:'Try again',offOld:'No connection. Showing the last matches we loaded.',
-toph:'Strongest predictions',topn:'The matches in the next 7 days with the clearest favourite. Favourites still lose sometimes.',topNone:'No clear favourites this week',topWhy:'Look again when more matches are added.',
-savh:'Saved matches',savNone:'Nothing saved yet',savWhy:'Open a match and save it to find it here.',
-close:'Close',who:'Who is likely to win',goals:'Goals',over:'3 or more goals',under:'2 goals or fewer',both:'Both teams score',exp:'Goals we expect',scores:'Most likely scores',each:'Each team',s1:'Scores at least 1',s2:'Scores 2 or more',s0:'Lets in no goals',
-save:'Save match',saveR:'Save and remind me 30 minutes before',unsave:'Remove from saved',share:'Share',remOn:t=>'Reminder set: '+t+'.',remOff:'Saved. To get reminders, turn on notifications for Platino Picks in your phone settings.',remT:(h,a)=>h+' v '+a,remB:'Kicks off in 30 minutes',
-shareT:(m,c)=>`${m.home} v ${m.away}: ${c}. Likely score ${m.p.score}. From Platino Picks.`,started:'Started',
-about:`<h2>About Platino Picks</h2><p style="margin-top:8px">Football predictions for up to 12 leagues in Europe, updated every two days or so.</p>
+en:{loc:'en-GB',nav:['Matches','📈 Trends','🔔 Saved'],all:'All',find:'Find a team',up:(a,n)=>`Updated ${a} · ${n===1?'1 match':n+' matches'} coming up`,ref:'Refresh',today:'Today',tomorrow:'Tomorrow',load:'Loading matches…',off:"Can't load the matches",offWhy:'Check your internet connection, then try again.',retry:'Try again',offOld:'No connection. Showing the last matches we loaded.',none:'No matches found',noneWhy:'Try another league or team name.',
+pred:'Prediction',noCall:'No strong call',tight:'tight game',res:'Result',goals:'Goals',both:'Both teams score',likely:'Likely score',exp:'Goals',win:t=>t+' win',draw:'Draw',noFav:'No clear favourite',over:'Over 2.5 goals',under:'Under 2.5 goals',yes:'Yes',no:'No',bothL:y=>y?'Both teams to score':'Not both teams to score',strong:'Strong',lean:'Lean',even:'50/50',open:'Open',
+ch:'Chances and likely scores',scores:'5 most likely scores',s1:'Scores at least 1',s2:'Scores 2 or more',s0:'Lets in no goals',
+past:'Past seasons',last:s=>'Last season, '+s,wdl:'Won, drawn, lost',hw:'Home wins',aw:'Away wins',gf:'Goals scored per game',ga:'Goals let in per game',ov:'Games with 3+ goals',bt:'Games where both scored',meet:'Last meetings, since August 2023',from:(t,l)=>`${t} played in the ${l}.`,notin:t=>`No record for ${t}, who were in another division.`,finished:'Finished seasons only. This season’s results are not included.',
+fil:['All','Goals','Both score','Result'],tnone:'Nothing strong here right now',tnoneWhy:'Look again when more matches are added.',ours:'Prediction',ls:'Last season',of:(a,b)=>`${a} of ${b} games`,lw:'won at home',ll:'lost at home',awon:'won away',alost:'lost away',tnote:'The clearest predictions in the next 7 days, next to what both teams did last season. A strong prediction can still be wrong.',
+save:'🔔 Remind me',saveN:'☆ Save',saved:'🔔 Saved',savNone:'Nothing saved yet',savWhy:'Tap “Remind me” or “Save” on a match to find it here.',share:'Share this prediction',remOn:t=>'Reminder set: '+t+'.',remOff:'Saved. To get reminders, turn on notifications for Platino Picks in your phone settings.',remT:(h,a)=>h+' v '+a,remB:'Kicks off in 30 minutes',shareT:(m,c)=>`${m.home} v ${m.away}: ${c}. Likely score ${m.p.score}. From Platino Picks.`,started:'Started',abt:'About and how it works',
+about:`Football predictions for up to 12 leagues in Europe, updated every two days or so.</p>
 <h3>How the predictions work</h3><p>For each match we take the chance the betting market gives to each result and to 3 or more goals, using an average of its prices. A goals model then works out how many goals each team is likely to score, and from that the likely score and the chance that both teams score.</p>
 <h3>What the numbers mean</h3><p>70% means a team would win about 7 times out of 10 matches like this one. It would still fail to win the other 3. Nobody can know a result before the match.</p>
 <h3>Not a betting app</h3><p>Platino Picks is for following football. It takes no bets and has no links to betting companies.</p>
-<h3>Who makes it</h3><p>Match and market data come from The Odds API. Platino Picks is not run by or linked to any league or club.</p>`,lang:'Language',priv:'Privacy policy',help:'Help and contact'},
-tr:{loc:'tr-TR',nav:['Maçlar','En güçlü','Kayıtlı','Hakkında'],all:'Tüm ligler',find:'Takım ara',count:n=>'Sırada '+n+' maç var',none:'Maç bulunamadı',noneWhy:'Başka bir lig veya takım dene.',
-upd:a=>'Tahminler güncellendi: '+a,today:'Bugün',tomorrow:'Yarın',toWin:t=>t+' kazanır',draw:'Beraberlik',open:'Net favori yok',score:'Olası skor',load:'Maçlar yükleniyor',off:'Maçlar yüklenemedi',offWhy:'İnternet bağlantını kontrol edip tekrar dene.',retry:'Tekrar dene',offOld:'Bağlantı yok. Son yüklenen maçlar gösteriliyor.',
-toph:'En güçlü tahminler',topn:'Önümüzdeki 7 günde favorisi en net maçlar. Favoriler de bazen kaybeder.',topNone:'Bu hafta net favori yok',topWhy:'Yeni maçlar eklenince tekrar bak.',
-savh:'Kayıtlı maçlar',savNone:'Henüz kayıt yok',savWhy:'Bir maçı açıp kaydedersen burada görünür.',
-close:'Kapat',who:'Kim kazanır?',goals:'Goller',over:'3 veya daha fazla gol',under:'En fazla 2 gol',both:'İki takım da gol atar',exp:'Beklenen gol',scores:'En olası skorlar',each:'Takımlar',s1:'En az 1 gol atar',s2:'2 veya daha fazla atar',s0:'Gol yemez',
-save:'Maçı kaydet',saveR:'Kaydet ve 30 dakika önce hatırlat',unsave:'Kayıttan çıkar',share:'Paylaş',remOn:t=>'Hatırlatma saati: '+t+'.',remOff:'Kaydedildi. Hatırlatma için telefon ayarlarından Platino Picks bildirimlerini aç.',remT:(h,a)=>h+' - '+a,remB:'Maç 30 dakika sonra başlıyor',
-shareT:(m,c)=>`${m.home} - ${m.away}: ${c}. Olası skor ${m.p.score}. Platino Picks'ten.`,started:'Başladı',
-about:`<h2>Platino Picks hakkında</h2><p style="margin-top:8px">Avrupa'dan 12 lige kadar, yaklaşık iki günde bir güncellenen futbol tahminleri.</p>
+<h3>Who makes it</h3><p>Match and market data come from The Odds API. Past seasons come from openfootball. Platino Picks is not run by or linked to any league or club.</p>`,priv:'Privacy policy',help:'Help and contact'},
+tr:{loc:'tr-TR',nav:['Maçlar','📈 Trendler','🔔 Kayıtlı'],all:'Tümü',find:'Takım ara',up:(a,n)=>`Güncellendi: ${a} · Sırada ${n} maç var`,ref:'Yenile',today:'Bugün',tomorrow:'Yarın',load:'Maçlar yükleniyor…',off:'Maçlar yüklenemedi',offWhy:'İnternet bağlantını kontrol edip tekrar dene.',retry:'Tekrar dene',offOld:'Bağlantı yok. Son yüklenen maçlar gösteriliyor.',none:'Maç bulunamadı',noneWhy:'Başka bir lig veya takım dene.',
+pred:'Tahmin',noCall:'Net tahmin yok',tight:'dengeli maç',res:'Sonuç',goals:'Goller',both:'Karşılıklı gol',likely:'Olası skor',exp:'Gol',win:t=>t+' kazanır',draw:'Beraberlik',noFav:'Net favori yok',over:'2.5 Üst',under:'2.5 Alt',yes:'Var',no:'Yok',bothL:y=>y?'Karşılıklı gol var':'Karşılıklı gol yok',strong:'Güçlü',lean:'Eğilim',even:'50/50',open:'Açık',
+ch:'İhtimaller ve olası skorlar',scores:'En olası 5 skor',s1:'En az 1 gol atar',s2:'2 veya daha fazla atar',s0:'Gol yemez',
+past:'Geçmiş sezonlar',last:s=>'Geçen sezon, '+s,wdl:'Galibiyet, beraberlik, mağlubiyet',hw:'Evde galibiyet',aw:'Deplasmanda galibiyet',gf:'Maç başı attığı gol',ga:'Maç başı yediği gol',ov:'3+ gollü maçlar',bt:'Karşılıklı gollü maçlar',meet:'Son karşılaşmalar, Ağustos 2023’ten beri',from:(t,l)=>`${t} geçen sezon ${l} liginde oynadı.`,notin:t=>`${t} başka bir ligdeydi, kaydı yok.`,finished:'Yalnızca biten sezonlar. Bu sezonun sonuçları dahil değildir.',
+fil:['Tümü','Gol','KG','Sonuç'],tnone:'Şu an güçlü tahmin yok',tnoneWhy:'Yeni maçlar eklenince tekrar bak.',ours:'Tahmin',ls:'Geçen sezon',of:(a,b)=>`${a}/${b} maç`,lw:'evde kazandı',ll:'evde kaybetti',awon:'deplasmanda kazandı',alost:'deplasmanda kaybetti',tnote:'Önümüzdeki 7 günün en net tahminleri ve iki takımın geçen sezonu. Güçlü bir tahmin de yanlış çıkabilir.',
+save:'🔔 Hatırlat',saveN:'☆ Kaydet',saved:'🔔 Kayıtlı',savNone:'Henüz kayıt yok',savWhy:'Bir maçta “Hatırlat” veya “Kaydet” düğmesine dokun, burada görünür.',share:'Bu tahmini paylaş',remOn:t=>'Hatırlatma saati: '+t+'.',remOff:'Kaydedildi. Hatırlatma için telefon ayarlarından Platino Picks bildirimlerini aç.',remT:(h,a)=>h+' - '+a,remB:'Maç 30 dakika sonra başlıyor',shareT:(m,c)=>`${m.home} - ${m.away}: ${c}. Olası skor ${m.p.score}. Platino Picks'ten.`,started:'Başladı',abt:'Hakkında ve nasıl çalışır',
+about:`Avrupa'dan 12 lige kadar, yaklaşık iki günde bir güncellenen futbol tahminleri.</p>
 <h3>Tahminler nasıl hazırlanıyor?</h3><p>Her maç için bahis piyasasının ortalama olarak her sonuca ve 3 veya daha fazla gole verdiği ihtimali alıyoruz. Bir gol modeli her takımın kaç gol atabileceğini, buradan da olası skoru ve iki takımın da gol atma ihtimalini hesaplıyor.</p>
 <h3>Sayılar ne demek?</h3><p>%70, böyle 10 maçın yaklaşık 7'sini o takımın kazanacağı anlamına gelir. Diğer 3'ünde kazanamaz. Kimse sonucu önceden bilemez.</p>
 <h3>Bahis uygulaması değildir</h3><p>Platino Picks futbolu takip etmek içindir. Bahis almaz, bahis şirketlerine bağlantı vermez.</p>
-<h3>Kim hazırlıyor?</h3><p>Maç ve piyasa verileri The Odds API'den gelir. Platino Picks hiçbir lig veya kulüple bağlantılı değildir.</p>`,lang:'Dil',priv:'Gizlilik politikası',help:'Yardım ve iletişim'}};
-const LTR={'Turkish Super Lig':'Süper Lig','Swiss Super League':'İsviçre Süper Ligi','Scottish Premiership':'İskoçya Premiership','Primeira Liga':'Portekiz Primeira Liga','Premier League':'Premier Lig'};
+<h3>Kim hazırlıyor?</h3><p>Maç ve piyasa verileri The Odds API'den, geçmiş sezonlar openfootball'dan gelir. Platino Picks hiçbir lig veya kulüple bağlantılı değildir.</p>`,priv:'Gizlilik politikası',help:'Yardım ve iletişim'}};
+const LTR={'Swiss Super League':'İsviçre Süper Ligi','Scottish Premiership':'İskoçya Premiership','Primeira Liga':'Portekiz Primeira Liga','Premier League':'Premier Lig'},LO=['Premier League','Championship','Scottish Premiership','La Liga','Serie A','Bundesliga','Ligue 1','Turkish Super Lig','Eredivisie','Primeira Liga','Swiss Super League','Eliteserien'];
 const NATIVE=!!window.Capacitor?.isNativePlatform?.(),PL=NATIVE?window.Capacitor.Plugins||{}:{},LN=PL.LocalNotifications;
 const SITE='https://platinoo.github.io/value-pick/football/',FEED=(NATIVE?SITE:'')+'matches.json',LEAD=30*6e4;
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('pf-'+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('pf-'+k,JSON.stringify(v))}catch{}};
-let lang=get('lang',/^tr/i.test(navigator.language)?'tr':'en'),saved=get('saved',[]),data=null,stale=false,failed=false,view='matches',league='',open=null,note='',at=0;
-const t=()=>T[lang],pc=v=>lang==='tr'?'%'+Math.round(v):Math.round(v)+'%',ln=l=>lang==='tr'?LTR[l]||l:l==='Turkish Super Lig'?'Süper Lig':l;
-const num=v=>v==null?'–':v.toLocaleString(t().loc,{minimumFractionDigits:1,maximumFractionDigits:1});
+let lang=get('lang',/^tr/i.test(navigator.language)?'tr':'en'),saved=get('saved',[]),data=null,stale=false,failed=false,view='matches',league='',fil=0,at=0,note={id:'',t:''},sig='';
+// Short names, as people say them
+const SN={'Brighton and Hove Albion':'Brighton','Manchester United':'Man United','Manchester City':'Man City','Nottingham Forest':"Nott'm Forest",'Tottenham Hotspur':'Tottenham','Newcastle United':'Newcastle','Wolverhampton Wanderers':'Wolves','West Bromwich Albion':'West Brom','Queens Park Rangers':'QPR','Paris Saint Germain':'PSG','Real Racing Club de Santander':'Racing Santander','Deportivo La Coruña':'Deportivo','Borussia Monchengladbach':'Mönchengladbach','FC Twente Enschede':'FC Twente','Gazişehir Gaziantep':'Gaziantep','Torku Konyaspor':'Konyaspor','Falkirk F.C.':'Falkirk','Académico de Viseu':'Viseu'};
+const short=j=>{for(const m of j.matches)for(const k of['home','away'])if(SN[m[k]]){m.full=(m.full||'')+' '+m[k];m[k]=SN[m[k]]}return j};
+const opened=new Set(),t=()=>T[lang],pc=v=>lang==='tr'?'%'+Math.round(v):Math.round(v)+'%',ln=l=>l==='Turkish Super Lig'?'Süper Lig':lang==='tr'&&LTR[l]||l;
+const num=v=>v.toLocaleString(t().loc,{minimumFractionDigits:1,maximumFractionDigits:1});
 const time=d=>d.toLocaleTimeString(t().loc,{hour:'2-digit',minute:'2-digit'}),dkey=d=>d.toDateString();
-const dayName=d=>{const n=new Date(),m=new Date(n);m.setDate(n.getDate()+1);return dkey(d)===dkey(n)?t().today:dkey(d)===dkey(m)?t().tomorrow:d.toLocaleDateString(t().loc,{weekday:'long',day:'numeric',month:'long'})};
-const shortDay=d=>{const x=dayName(d);return x===t().today||x===t().tomorrow?x:d.toLocaleDateString(t().loc,{weekday:'short',day:'numeric',month:'short'})};
+const dayName=(d,w='long')=>{const n=new Date(),m=new Date(n);m.setDate(n.getDate()+1);return dkey(d)===dkey(n)?t().today:dkey(d)===dkey(m)?t().tomorrow:d.toLocaleDateString(t().loc,{weekday:w,day:'numeric',month:w})};
 const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').toLowerCase();
-// The favourite, or null when the match is too close to call
-function fav(m){const r=[['h',m.p.h],['d',m.p.d],['a',m.p.a]].sort((x,y)=>y[1]-x[1]);return r[0][1]>=60||r[0][1]>=45&&r[0][1]-r[1][1]>=15?r[0]:null}
-const name=(m,k)=>k==='d'?t().draw:t().toWin(k==='h'?m.home:m.away);
-const call=m=>{const f=fav(m);return f?name(m,f[0])+' '+pc(f[1]):t().open};
 // On till two hours after kick-off, then off the list
 const coming=()=>data?data.matches.filter(m=>Date.parse(m.ko)>Date.now()-72e5).sort((a,b)=>Date.parse(a.ko)-Date.parse(b.ko)):[];
-const bar=m=>`<div class="pb" aria-hidden="true"><i class="h" style="flex:${m.p.h}"></i><i class="d" style="flex:${m.p.d}"></i><i class="a" style="flex:${m.p.a}"></i></div><div class="key"><span>${esc(lang==='tr'?'Ev':'Home')} ${pc(m.p.h)}</span><span>${t().draw} ${pc(m.p.d)}</span><span>${esc(lang==='tr'?'Dep.':'Away')} ${pc(m.p.a)}</span></div>`;
-const card=(m,day)=>{const k=new Date(m.ko);return`<button class="m" data-m="${esc(m.id)}"><span class="meta"><span>${esc(ln(m.league))}${day?' · '+esc(shortDay(k)):''}</span><b>${k<Date.now()?t().started:time(k)}</b></span><div class="tm">${esc(m.home)} <i>v</i> ${esc(m.away)}</div>${bar(m)}<div class="call"><span>${esc(call(m))}</span><span>${t().score} ${esc(m.p.score)}</span></div></button>`};
-const empty=(a,b,x='')=>`<div class="empty"><b>${a}</b>${b}${x}</div>`;
-function draw(){document.documentElement.lang=t().loc;
- document.querySelectorAll('nav button').forEach((b,i)=>{b.textContent=t().nav[i];b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
- for(const v of['matches','top','saved','about'])$('v-'+v).hidden=v!==view;
- $('q').placeholder=t().find;$('q').setAttribute('aria-label',t().find);$('lg').setAttribute('aria-label',t().all);
- const all=coming(),ls=[...new Set(all.map(m=>m.league))].sort((a,b)=>ln(a).localeCompare(ln(b)));if(data&&league&&!ls.includes(league))league='';
- $('lg').innerHTML=`<option value="">${t().all}</option>`+ls.map(l=>`<option value="${esc(l)}"${l===league?' selected':''}>${esc(ln(l))}</option>`).join('');
- const q=plain($('q').value.trim()),ms=all.filter(m=>(!league||m.league===league)&&(!q||plain(m.home+' '+m.away).includes(q)));
- if(!data){$('sum').textContent=failed?'':t().load;$('upd').textContent='';$('list').innerHTML=failed?empty(t().off,t().offWhy,`<button class="btn go" data-a="retry">${t().retry}</button>`):''}
- else{$('sum').textContent=t().count(ms.length);const g=new Date(data.made);$('upd').textContent=stale?t().offOld:t().upd(g.toLocaleString(t().loc,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}));
-  let h='',d='';for(const m of ms){const k=new Date(m.ko),x=dkey(k);if(x!==d){h+=(d?'</div>':'')+`<h3 class="day">${esc(dayName(k))}</h3><div class="list">`;d=x}h+=card(m)}$('list').innerHTML=ms.length?h+'</div>':empty(t().none,t().noneWhy).replace('class="empty"','class="empty" style="margin-top:14px"')}
- $('toph').textContent=t().toph;$('topn').textContent=t().topn;
- const top=all.filter(m=>{const k=Date.parse(m.ko),f=fav(m);return f&&f[0]!=='d'&&f[1]>=55&&k>Date.now()&&k<Date.now()+7*864e5}).sort((a,b)=>fav(b)[1]-fav(a)[1]).slice(0,20);
- $('top').innerHTML=top.length?top.map(m=>card(m,1)).join(''):data?empty(t().topNone,t().topWhy):empty(failed?t().off:t().load,failed?t().offWhy:'');
- // a saved match uses the newest prediction when there is one
- saved=saved.map(s=>data?.matches.find(m=>m.id===s.id)||s).filter(m=>Date.parse(m.ko)>Date.now()-864e5);
- $('savh').textContent=t().savh;$('saved').innerHTML=saved.length?[...saved].sort((a,b)=>Date.parse(a.ko)-Date.parse(b.ko)).map(m=>card(m,1)).join(''):empty(t().savNone,t().savWhy);
- $('v-about').innerHTML=t().about+`<h3>${t().lang}</h3><div class="langs"><button data-l="en" lang="en" aria-pressed="${lang==='en'}">English</button><button data-l="tr" lang="tr" aria-pressed="${lang==='tr'}">Türkçe</button></div><p style="margin-top:20px"><a href="${SITE}privacy.html" target="_blank" rel="noopener">${t().priv}</a></p><p style="margin-top:12px"><a href="https://github.com/platinoo/value-pick/issues" target="_blank" rel="noopener">${t().help}</a></p>`}
+// The three calls for a match: k kind, a words, v chance, c how sure, o nothing stands out
+function calls(m){const p=m.p,cf=v=>v>=62?1:v>=55?2:3,r=[['h',p.h],['d',p.d],['a',p.a]].sort((x,y)=>y[1]-x[1]),o=!(r[0][1]>=60||r[0][1]>=45&&r[0][1]-r[1][1]>=15),w={h:t().win(m.home),d:t().draw,a:t().win(m.away)};
+ return[{k:'res',s:r[0][0],q:t().res,a:o?t().noFav:w[r[0][0]],v:r[0][1],c:r[0][1]>=60?1:o?3:2,o},
+ {k:'goals',s:p.over>=50?'over':'under',q:t().goals,a:p.over>=50?t().over:t().under,v:Math.max(p.over,100-p.over),c:cf(Math.max(p.over,100-p.over))},
+ {k:'both',s:p.both>=50?'yes':'no',q:t().both,a:p.both>=50?t().yes:t().no,v:Math.max(p.both,100-p.both),c:cf(Math.max(p.both,100-p.both))}]}
+const words=c=>c.k==='both'?t().bothL(c.s==='yes'):c.a,best=m=>calls(m).filter(c=>!c.o).sort((a,b)=>b.v-a.v)[0];
+const callText=m=>{const b=best(m);return b&&b.v>=55?words(b)+' '+pc(b.v):t().noCall};
+function pred(m){const b=best(m),ok=b&&b.v>=55,tag=c=>c.o?t().open:[t().strong,t().lean,t().even][c.c-1];
+ return`<div class="pred"><div class="ptop">🎯 ${t().pred}: <span>${esc(ok?words(b):t().noCall)}</span> <small>${ok?pc(b.v):t().tight}</small></div>${calls(m).map(c=>`<div class="prow"><span class="q">${c.q}</span><b>${esc(c.a)}${c.o?'':' · '+pc(c.v)}</b><span class="conf c${c.c}">${tag(c)}</span></div>`).join('')}<div class="prow"><span class="q">${t().likely}</span><b>${esc(m.p.score)}</b><span></span></div></div>`}
 // Goals model: each team's goals follow a Poisson spread around what we expect it to score
 function goals(m){const po=l=>{let x=Math.exp(-l),o=[x];for(let i=1;i<11;i++)o.push(x*=l/i);const s=o.reduce((a,b)=>a+b);return o.map(v=>100*v/s)},h=po(m.p.hg),a=po(m.p.ag),all=[];h.forEach((x,i)=>a.forEach((y,j)=>all.push([i,j,x*y/100])));return{h,a,top:all.sort((x,y)=>y[2]-x[2]).slice(0,5)}}
-function sheet(){const m=open;if(!m)return;const k=new Date(m.ko),sv=saved.some(s=>s.id===m.id),canShare=NATIVE?!!PL.Share:!!navigator.share,later=k-LEAD>Date.now();
- const row=(l,a,b)=>`<tr><th scope="row">${l}</th><td>${a}</td><td>${b}</td></tr>`,g=goals(m);
- $('dlg').setAttribute('aria-label',m.home+' v '+m.away);
- $('dlg').innerHTML=`<div class="dh"><div><h2>${esc(m.home)} v ${esc(m.away)}</h2><p>${esc(ln(m.league))} · ${esc(dayName(k))} ${time(k)}</p></div><button data-a="close">${t().close}</button></div><div class="db">
-<h3 style="margin-top:0">${t().who}</h3><p style="margin-bottom:12px">${esc(call(m))}</p>${bar(m)}
-<div class="two"><div><strong>${esc(m.p.score)}</strong>${t().score}</div><div><strong>${num(m.p.hg)} – ${num(m.p.ag)}</strong>${t().exp}</div></div>
-<h3>${t().goals}</h3><table><tbody><tr><th scope="row">${t().over}</th><td>${pc(m.p.over)}</td></tr><tr><th scope="row">${t().under}</th><td>${pc(100-m.p.over)}</td></tr><tr><th scope="row">${t().both}</th><td>${pc(m.p.both)}</td></tr></tbody></table>
-<h3>${t().scores}</h3><table><tbody>${g.top.map(s=>`<tr><th scope="row">${s[0]}-${s[1]}</th><td>${pc(s[2])}</td></tr>`).join('')}</tbody></table>
-<h3>${t().each}</h3><table><thead><tr><th scope="col"></th><th scope="col">${esc(m.home)}</th><th scope="col">${esc(m.away)}</th></tr></thead><tbody>${row(t().s1,pc(100-g.h[0]),pc(100-g.a[0]))}${row(t().s2,pc(100-g.h[0]-g.h[1]),pc(100-g.a[0]-g.a[1]))}${row(t().s0,pc(g.a[0]),pc(g.h[0]))}</tbody></table>
-<button class="btn go" data-a="save">${sv?t().unsave:LN&&later?t().saveR:t().save}</button><p class="s" id="rn" aria-live="polite" style="margin-top:8px">${sv?esc(note):''}</p>${canShare?`<button class="btn" data-a="share">${t().share}</button>`:''}</div>`}
+
+const tb=(l,a,b)=>`<div class="tb"><span>${l}</span><span>${a}</span><span>${b}</span></div>`,hd=m=>`<div class="tb hd"><span></span><span>${esc(m.home)}</span><span>${esc(m.away)}</span></div>`;
+function chances(m){const g=goals(m),p=m.p;return`<div class="probs" aria-hidden="true"><div style="flex:${p.h};background:#58a6ff">${p.h>9?pc(p.h):''}</div><div style="flex:${p.d};background:#8b949e">${p.d>9?pc(p.d):''}</div><div style="flex:${p.a};background:#d2a8ff">${p.a>9?pc(p.a):''}</div></div><div class="pl"><span>${esc(t().win(m.home))} ${pc(p.h)}</span><span>${t().draw} ${pc(p.d)}</span><span style="text-align:right">${esc(t().win(m.away))} ${pc(p.a)}</span></div>
+<h3>${t().scores}</h3><div class="sc">${g.top.map(s=>`<span><b>${s[0]}-${s[1]}</b> ${pc(s[2])}</span>`).join('')}</div>${hd(m)}${tb(t().s1,pc(100-g.h[0]),pc(100-g.a[0]))}${tb(t().s2,pc(100-g.h[0]-g.h[1]),pc(100-g.a[0]-g.a[1]))}${tb(t().s0,pc(g.a[0]),pc(g.h[0]))}${NATIVE?PL.Share?`<button class="btn" data-a="share" data-m="${esc(m.id)}">${t().share}</button>`:'':navigator.share?`<button class="btn" data-a="share" data-m="${esc(m.id)}">${t().share}</button>`:''}`}
+function past(m){const x=m.past,f=(r,fn)=>r?fn(r):'–',row=(l,fn)=>tb(l,f(x.h,fn),f(x.a,fn)),hit=k=>r=>r[k][0]+'/'+r[k][1];let h='';
+ if(x.h||x.a)h+=`<h3>${t().last(x.s)}</h3>${hd(m)}${row(t().wdl,r=>`${r.w}-${r.d}-${r.n-r.w-r.d}`)}${row(t().hw,hit('hw'))}${row(t().aw,hit('aw'))}${row(t().gf,r=>num(r.gf/r.n))}${row(t().ga,r=>num(r.ga/r.n))}${row(t().ov,r=>r.ov+'/'+r.n)}${row(t().bt,r=>r.bt+'/'+r.n)}`;
+ for(const[r,n]of[[x.h,m.home],[x.a,m.away]])if(r?.l)h+=`<p class="fn">${esc(t().from(n,r.l))}</p>`;else if(!r&&(x.h||x.a))h+=`<p class="fn">${esc(t().notin(n))}</p>`;
+ if(x.m.length)h+=`<h3>${t().meet}</h3>`+x.m.map(g=>`<div class="tb one"><span>${esc(new Date(g[0]+'T12:00').toLocaleDateString(t().loc,{month:'short',year:'numeric'}))}</span><span>${esc(g[1]?m.away:m.home)} ${g[2]}-${g[3]} ${esc(g[1]?m.home:m.away)}</span></div>`).join('');
+ return h+`<p class="fn">${t().finished}</p>`}
+const sec=(m,k,title,fn)=>{const key=k+m.id,o=opened.has(key);return`<details data-d="${esc(key)}"${o?' open':''}><summary><span class="ar" aria-hidden="true">›</span>${title}</summary><div>${o?fn(m):''}</div></details>`};
+const bell=m=>{const s=saved.some(x=>x.id===m.id),r=LN&&Date.parse(m.ko)-LEAD>Date.now();return`<button class="bell" data-a="save" data-m="${esc(m.id)}" aria-pressed="${s}" aria-label="${esc((s?t().saved:r?t().save:t().saveN)+': '+m.home+' v '+m.away)}">${s?t().saved:r?t().save:t().saveN}</button>`};
+const head=(m,day)=>{const k=new Date(m.ko);return`<div class="meta"><span>${day?esc(dayName(k,'short'))+' · ':''}${k<Date.now()?t().started:time(k)} · ${esc(ln(m.league))}</span>${bell(m)}</div><div class="match">${esc(m.home)} v ${esc(m.away)}</div><div class="rn" role="status"${note.id===m.id&&note.t?'':' hidden'}>${note.id===m.id?esc(note.t):''}</div>`};
+const card=(m,day)=>`<article class="card">${head(m,day)}${pred(m)}${m.past?sec(m,'p','📈 '+t().past,past):''}${sec(m,'c',t().ch,chances)}</article>`;
+// Trends: the clearest calls of the week beside last season's record
+function trendRows(){const KK=['','goals','both','res'];return coming().filter(m=>{const k=Date.parse(m.ko);return(!league||m.league===league)&&k>Date.now()&&k<Date.now()+7*864e5}).flatMap(m=>calls(m).filter(c=>!c.o&&c.c===1&&c.s!=='d'&&(!fil||c.k===KK[fil])).map(c=>({m,c})))}
+function trend({m,c}){const h=m.past?.h,a=m.past?.a,pick=(r,home)=>!r?null:c.s==='over'?[r.ov,r.n]:c.s==='under'?[r.n-r.ov,r.n]:c.s==='yes'?[r.bt,r.n]:c.s==='no'?[r.n-r.bt,r.n]:null;
+ let lines='',x=pick(h,1),y=pick(a,0);const line=(n,v,w='')=>v?`<div class="tl"><span>${esc(n)}${w?' '+w:''}</span><b>${esc(t().of(v[0],v[1]))}</b></div>`:'';
+ if(c.k==='res'){const win=c.s==='h';if(win?h:a)lines=win?line(m.home,h.hw,t().lw):line(m.away,a.aw,t().awon)}else lines=line(m.home,x)+line(m.away,y);
+ const bar=(l,v,col)=>`<div class="bar"><span>${l}</span><i><u style="width:${v}%;background:${col}"></u></i><b>${pc(v)}</b></div>`,ls=x&&y?100*(x[0]+y[0])/(x[1]+y[1]):null;
+ return`<article class="card">${head(m,0)}<div class="thead">${esc(words(c))}</div>${bar(t().ours,c.v,'#2ecc71')}${ls==null?'':bar(t().ls,ls,'#58a6ff')}${lines?`<h3 style="margin-top:8px">${t().ls}</h3>`+lines:''}</article>`}
+const empty=(a,b,x='')=>`<div class="empty"><b>${a}</b>${b}${x}</div>`;
+const byDay=(xs,ko,fn)=>{let h='',d='';for(const x of xs){const k=new Date(ko(x)),n=dkey(k);if(n!==d){h+=`<h2 class="day">${esc(dayName(k))}</h2>`;d=n}h+=fn(x)}return h};
+function draw(){document.documentElement.lang=t().loc;const all=coming();
+ document.querySelectorAll('.tabs button').forEach((b,i)=>{b.textContent=t().nav[i];b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+ document.querySelectorAll('.lsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));$('refresh').setAttribute('aria-label',t().ref);
+ const ls=LO.filter(l=>all.some(m=>m.league===l)).concat([...new Set(all.map(m=>m.league))].filter(l=>!LO.includes(l)));if(data&&league&&!ls.includes(league))league='';
+ const cx=$('chips').scrollLeft;$('chips').hidden=view==='saved'||!data;$('chips').innerHTML=['',...ls].map(l=>`<button data-g="${esc(l)}" aria-pressed="${l===league}">${l?esc(ln(l)):t().all}<i>${l?all.filter(m=>m.league===l).length:all.length}</i></button>`).join('');$('chips').scrollLeft=cx;
+ $('q').hidden=view!=='matches'||!data;$('q').placeholder=t().find;$('q').setAttribute('aria-label',t().find);
+ $('upd').textContent=!data?'':stale?t().offOld:t().up(new Date(data.made).toLocaleString(t().loc,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),all.filter(m=>Date.parse(m.ko)>Date.now()).length);
+ // a saved match uses the newest prediction when there is one
+ saved=saved.map(s=>data?.matches.find(m=>m.id===s.id)||s).filter(m=>Date.parse(m.ko)>Date.now()-864e5);
+ let h='';const q=plain($('q').value.trim());
+ if(view==='saved')h=saved.length?byDay([...saved].sort((a,b)=>Date.parse(a.ko)-Date.parse(b.ko)),m=>m.ko,m=>card(m)):empty(t().savNone,t().savWhy);
+ else if(!data)h=failed?empty(t().off,t().offWhy,`<button class="btn g" data-a="load" style="margin-top:18px">${t().retry}</button>`):empty(t().load,'');
+ else if(view==='trends'){const r=trendRows();r.sort((a,b)=>new Date(a.m.ko).setHours(0,0,0,0)-new Date(b.m.ko).setHours(0,0,0,0)||b.c.v-a.c.v);h=`<div class="fil">${t().fil.map((x,i)=>`<button data-f="${i}" aria-pressed="${i===fil}">${x}</button>`).join('')}</div><p class="note">${t().tnote}</p>`+(r.length?byDay(r,x=>x.m.ko,trend):empty(t().tnone,t().tnoneWhy))}
+ else{const ms=all.filter(m=>(!league||m.league===league)&&(!q||plain(m.home+' '+m.away+(m.full||'')).includes(q)));h=ms.length?byDay(ms,m=>m.ko,m=>card(m)):empty(t().none,t().noneWhy)}
+ $('list').innerHTML=h;sig=state();
+ const ao=$('about').open;$('about').innerHTML=`<summary><span class="ar" aria-hidden="true">›</span>${t().abt}</summary><p>${t().about}<p style="margin-top:8px"><a href="${SITE}privacy.html" target="_blank" rel="noopener">${t().priv}</a><a href="https://github.com/platinoo/value-pick/issues" target="_blank" rel="noopener">${t().help}</a></p>`;$('about').open=ao}
+// Redraw only when a match has started or the day has changed
+const state=()=>new Date().toDateString()+coming().filter(m=>Date.parse(m.ko)<Date.now()).length+'/'+coming().length;
 const rid=m=>{let h=7;for(const c of m.id)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)%2e9+1};
 // Reminders: returns the line to show under the button
 async function remind(m){const when=new Date(Date.parse(m.ko)-LEAD);if(!LN||when<=Date.now())return'';
@@ -169,20 +167,21 @@ async function remind(m){const when=new Date(Date.parse(m.ko)-LEAD);if(!LN||when
 async function unremind(m){try{await LN?.cancel({notifications:[{id:rid(m)}]})}catch{}}
 // If a saved match has moved to another time, move its reminder too
 async function syncRem(old){if(!LN)return;try{if((await LN.checkPermissions()).display!=='granted')return}catch{return}for(const s of saved){const o=old.find(x=>x.id===s.id);if(o&&o.ko!==s.ko){await unremind(s);await remind(s)}}}
-async function save(){const m=open,had=saved.some(s=>s.id===m.id);note='';saved=had?saved.filter(s=>s.id!==m.id):[...saved,m];put('saved',saved);
- if(had)unremind(m);sheet();draw();if(!had){const n=await remind(m);if(open?.id===m.id&&saved.some(s=>s.id===m.id)){note=n;$('rn').textContent=n}}}
-async function load(){at=Date.now();failed=false;if(!data){const c=get('last',null);if(c?.matches){data=c;stale=false}}draw();
- try{const r=await fetch(FEED+'?t='+Math.floor(Date.now()/3e5),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j.matches))throw 0;const old=saved;data=j;stale=false;put('last',j);draw();put('saved',saved);syncRem(old)}
- catch{if(data)stale=true;else failed=true;draw()}}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target===$('dlg'))$('dlg').close();return}
- const x=b.dataset;if(x.v){view=x.v;scrollTo(0,0);draw()}
- else if(x.m){open=data?.matches.find(m=>m.id===x.m)||saved.find(m=>m.id===x.m);note='';sheet();$('dlg').showModal();$('dlg').scrollTop=0}
- else if(x.l){lang=x.l;put('lang',lang);draw()}
- else if(x.a==='close')$('dlg').close();else if(x.a==='retry')load();else if(x.a==='save')save();
- else if(x.a==='share'){const text=t().shareT(open,call(open));(NATIVE?PL.Share.share({text}):navigator.share({text})).catch(()=>{})}});
-$('dlg').addEventListener('close',()=>open=null);
-$('lg').addEventListener('change',e=>{league=e.target.value;draw()});$('q').addEventListener('input',draw);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-at>3e5)load()});setInterval(()=>{if(!document.hidden)Date.now()-at>9e5?load():draw()},6e4);
+
+const find=id=>data?.matches.find(m=>m.id===id)||saved.find(m=>m.id===id);
+async function save(m){const had=saved.some(s=>s.id===m.id);note={id:'',t:''};saved=had?saved.filter(s=>s.id!==m.id):[...saved,m];put('saved',saved);draw();
+ if(had)return unremind(m);const n=await remind(m);if(!saved.some(s=>s.id===m.id))return unremind(m);if(n){note={id:m.id,t:n};draw()}}
+async function load(){at=Date.now();failed=false;$('refresh').classList.add('go');if(!data){const c=get('last',null);if(c?.matches){data=c;stale=false}draw()}
+ try{const r=await fetch(FEED+'?t='+Math.floor(Date.now()/3e5),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j.matches))throw 0;const old=saved;data=short(j);stale=false;put('last',j);draw();put('saved',saved);syncRem(old)}
+ catch{if(data)stale=true;else failed=true;draw()}$('refresh').classList.remove('go')}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+ if(x.v){view=x.v;note={id:'',t:''};draw();scrollTo(0,0)}else if(x.l){lang=x.l;put('lang',lang);note={id:'',t:''};draw()}else if('g'in x){league=x.g;draw();scrollTo(0,0)}else if(x.f){fil=+x.f;draw()}
+ else if(x.a==='load')load();else if(x.a==='save')save(find(x.m));
+ else if(x.a==='share'){const m=find(x.m),text=t().shareT(m,callText(m));(NATIVE?PL.Share.share({text}):navigator.share({text})).catch(()=>{})}});
+// fill a section the first time it opens
+document.addEventListener('toggle',e=>{const d=e.target,k=d.dataset?.d;if(!k)return;const m=find(k.slice(1));if(!d.open){opened.delete(k);return}opened.add(k);if(m)d.lastElementChild.innerHTML=(k[0]==='p'?past:chances)(m)},true);
+$('q').addEventListener('input',draw);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-at>3e5)load()});setInterval(()=>{if(!document.hidden){if(Date.now()-at>9e5)load();else if(data&&state()!==sig)draw()}},6e4);
 load();
 }
 </script>

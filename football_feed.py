@@ -4,7 +4,7 @@ Feed for the Platino Picks store app (docs/football/): match predictions only.
 
 Everything comes from The Odds API (its terms allow use in mobile apps) and our own goals
 model. football-data.co.uk is NOT used here: it only allows personal and academic use.
-No odds, bookmakers, value bets or coupons ever go into this file.
+Past seasons come from openfootball (public domain). No odds, bookmakers, value bets or coupons ever go into this file.
 
   python football_feed.py          # docs/odds_api.json -> docs/football/matches.json
 """
@@ -13,6 +13,7 @@ import os
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+import football_history
 import football_value_bets as fvb
 import odds_api
 import predict
@@ -45,6 +46,7 @@ def convert(oa, now=None):
     finally:
         fvb.SOFT_BOOKS = before
     out.sort(key=lambda m: (m["ko"], m["home"]))
+    football_history.attach(out, lambda m: m["id"].split("|")[0])
     return {"made": oa["fetched_at"], "matches": out}
 
 
