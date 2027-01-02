@@ -4,7 +4,8 @@ days before football-data.co.uk posts them.
 
 The free plan has 500 credits a month and each league costs 2 credits per update
 (match result + over/under), so with 12 leagues this calls the API every 40 hours. The last
-result is saved in docs/odds_api.json and reused in between.
+result is saved in docs/odds_api.json and reused in between. That file is kept in the private
+cache of the GitHub job, never in the public repo: their terms do not allow passing raw data on.
 
 Needs the ODDS_API_KEY environment variable (a GitHub Actions secret). Without it,
 this does nothing and the app just uses football-data.co.uk.
